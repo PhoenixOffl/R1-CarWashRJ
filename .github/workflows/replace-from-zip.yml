@@ -1,0 +1,70 @@
+name: Replace repository with ZIP contents
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/replace-from-zip.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore exact ZIP contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          git show 4f7b2fa54d76637c74c4a0b353f606782e206883:R1-CarWash-claude-react-nextjs.zip > /tmp/project.zip
+          python - <<'PY'
+          from pathlib import Path
+          import shutil
+          import zipfile
+
+          root = Path.cwd()
+          archive = Path("/tmp/project.zip")
+          prefix = "R1-CarWash-claude-react-nextjs/"
+
+          with zipfile.ZipFile(archive) as zf:
+              bad = zf.testzip()
+              if bad:
+                  raise RuntimeError(f"ZIP integrity check failed: {bad}")
+              members = [i for i in zf.infolist() if not i.is_dir() and i.filename.startswith(prefix)]
+              if len(members) != 81:
+                  raise RuntimeError(f"Expected 81 project files, found {len(members)}")
+
+              for item in root.iterdir():
+                  if item.name == ".git":
+                      continue
+                  if item.is_dir():
+                      shutil.rmtree(item)
+                  else:
+                      item.unlink()
+
+              for member in members:
+                  relative = Path(member.filename[len(prefix):])
+                  if not relative.parts:
+                      continue
+                  destination = root / relative
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  with zf.open(member) as source, destination.open("wb") as target:
+                      shutil.copyfileobj(source, target)
+
+          print(f"Restored {len(members)} files from the ZIP.")
+          PY
+
+      - name: Commit exact project contents
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f -A
+          git commit -m "Replace repository with exact ZIP project contents"
+          git push origin HEAD:main
