@@ -12,8 +12,8 @@ jobs:
         run: |
           mkdir -p /tmp/r1-next
           unzip -q r1-carwashnew1.zip -d /tmp/r1-next
-          root="$(find /tmp/r1-next -mindepth 1 -maxdepth 1 -type d | head -n 1)"
-          test -n "$root"
+          root="/tmp/r1-next/R1-CarWash-claude-react-nextjs"
+          test -f "$root/package.json"
           cp -a "$root"/. .
           rm -f r1-carwashnew1.zip
       - name: Commit extracted source
@@ -21,5 +21,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Extract Next.js project source"
+          git commit -m "Extract complete Next.js project source"
           git push
