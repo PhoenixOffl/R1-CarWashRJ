@@ -1,0 +1,25 @@
+name: Extract Next.js project
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project archive
+        run: |
+          mkdir -p /tmp/r1-next
+          unzip -q r1-carwashnew1.zip -d /tmp/r1-next
+          root="$(find /tmp/r1-next -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+          test -n "$root"
+          cp -a "$root"/. .
+          rm -f r1-carwashnew1.zip
+      - name: Commit extracted source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract Next.js project source"
+          git push
