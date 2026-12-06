@@ -1,5 +1,8 @@
 name: Extract Next.js project
 on:
+  push:
+    paths:
+      - ".github/workflows/extract-nextjs.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,11 +14,10 @@ jobs:
       - name: Extract project archive
         run: |
           mkdir -p /tmp/r1-next
-          unzip -q r1-carwashnew1.zip -d /tmp/r1-next
-          root="/tmp/r1-next/R1-CarWash-claude-react-nextjs"
-          test -f "$root/package.json"
-          cp -a "$root"/. .
-          rm -f r1-carwashnew1.zip
+          unzip -q r1carwashnew1.zip -d /tmp/r1-next
+          test -f /tmp/r1-next/package.json
+          cp -a /tmp/r1-next/. .
+          rm -f r1carwashnew1.zip
       - name: Commit extracted source
         run: |
           git config user.name "github-actions[bot]"
