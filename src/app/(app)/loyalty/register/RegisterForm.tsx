@@ -69,6 +69,7 @@ export default function RegisterForm() {
         </fieldset>)}
       {err && <div role="alert" className="r-error">{err}</div>}
       <button onClick={submit} disabled={pending || !f.vehicleCategory} className="r-btn r-btn-red r-btn-block">{pending ? "Saving…" : "Register card"}</button>
+      </section>
     </div>
   );
 }
