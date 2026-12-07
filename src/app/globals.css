@@ -269,3 +269,15 @@ body {
   .r-container { padding: 0; box-shadow: none; border-radius: 0; max-width: none; }
   .inv { border: 0; max-width: none; }
 }
+
+
+/* Whole invoice and customer rows/cards are tappable, matching the legacy mobile UI. */
+.r-table tbody tr.r-clickable-row { position: relative; cursor: pointer; }
+.r-table tbody tr.r-clickable-row td:first-child .r-row-main-link { position: static; }
+.r-table tbody tr.r-clickable-row td:first-child .r-row-main-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.r-table tbody tr.r-clickable-row:focus-within { outline: 2px solid var(--red-bright); outline-offset: 2px; }
+.r-table tbody tr.r-clickable-row:hover { background: #f7f7f7; }
+@media (max-width: 600px) {
+  .r-table tbody tr.r-clickable-row { cursor: pointer; }
+  .r-table tbody tr.r-clickable-row td:first-child .r-row-main-link::after { border-radius: 12px; }
+}
