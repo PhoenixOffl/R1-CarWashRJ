@@ -281,3 +281,8 @@ body {
   .r-table tbody tr.r-clickable-row { cursor: pointer; }
   .r-table tbody tr.r-clickable-row td:first-child .r-row-main-link::after { border-radius: 12px; }
 }
+
+
+/* Dedicated loyalty bottom navigation uses the legacy mobile-nav treatment. */
+.r-mobile-nav[aria-label="Loyalty navigation"] { justify-content: space-around; }
+.r-mobile-nav[aria-label="Loyalty navigation"] a { flex: 1; }
