@@ -11,7 +11,7 @@ function isActive(path: string, href: string) {
 }
 
 const TITLES: [string, string][] = [
-  ["/invoices", "INVOICE HISTORY"], ["/customers", "CUSTOMERS"], ["/loyalty/register", "LOYALTY — REGISTER"],
+  ["/invoices", "INVOICE HISTORY"], ["/customers", "CUSTOMERS"], ["/loyalty/register", "LOYALTY — REGISTER"], ["/loyalty/dashboard", "LOYALTY DASHBOARD"], ["/loyalty/invoices", "LOYALTY — VISIT HISTORY"],
   ["/loyalty", "LOYALTY"], ["/dashboard", "DASHBOARD"], ["/pricing", "PRICE LIST"], ["/users", "USERS"],
 ];
 function titleFor(path: string) {
@@ -37,8 +37,8 @@ export function MobileNav({ links }: { links: NavLink[] }) {
   const inLoyalty = path === "/loyalty" || path.startsWith("/loyalty/");
   const loyaltyLinks: NavLink[] = [
     { href: "/loyalty/register", label: "Register", short: "Register", icon: "＋" },
-    { href: "/loyalty", label: "Dashboard", short: "Dashboard", icon: "⌂" },
-    { href: "/invoices", label: "Invoices", short: "Invoices", icon: "▤" },
+    { href: "/loyalty/dashboard", label: "Dashboard", short: "Dashboard", icon: "⌂" },
+    { href: "/loyalty/invoices", label: "Invoices", short: "Invoices", icon: "▤" },
     { href: "/customers", label: "Customers", short: "Customers", icon: "♙" },
   ];
   const visibleLinks = inLoyalty ? loyaltyLinks : links;
