@@ -16,10 +16,6 @@ export async function login(_: { error?: string; username?: string } | undefined
   const username = String(form.get("username") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");
 
-  // Temporary demo-only access. Credentials are stored in encrypted Vercel environment variables.
-  if (process.env.DEMO_LOGIN_ENABLED === "true" && username === (process.env.DEMO_USERNAME ?? "").toLowerCase() && password === process.env.DEMO_PASSWORD) {
-    redirect("/demo");
-  }
   if (username && (await isLockedOut(db, username))) return { error: "Too many wrong attempts. Try again in 15 minutes, or ask an admin.", username };
   const [u] = await db.select().from(users).where(eq(users.username, username)).limit(1);
   const ok = await bcrypt.compare(password, u?.passwordHash ?? dummyHash());
