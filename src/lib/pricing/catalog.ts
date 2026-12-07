@@ -26,5 +26,5 @@ export function catalogPrice(category: string, name: string): number | null {
 /** Names that may be chosen for a vehicle category. */
 export function serviceNames(category: string): string[] {
   if (category === "Bike") return Object.keys(BIKE_PACKAGES);
-  return [...Object.keys(CAR_SERVICES[category] ?? {}), ...Object.keys(CAR_PACKAGES[category] ?? {})];
+  return [...Object.keys(CAR_PACKAGES[category] ?? {}), ...Object.keys(CAR_SERVICES[category] ?? {})];
 }
