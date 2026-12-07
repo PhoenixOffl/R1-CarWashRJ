@@ -11,10 +11,10 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   const catalogPrice = (c: string, n: string): number | null => prices[c]?.[n] ?? null;
   const serviceNames = (c: string) => Object.keys(prices[c] ?? {});
   const [name, setName] = useState(""); const [phone, setPhone] = useState("");
-  const [plate, setPlate] = useState(""); const [category, setCategory] = useState<string>(CATEGORIES[0]);
+  const [plate, setPlate] = useState(""); const [category, setCategory] = useState<string>("");
   const [items, setItems] = useState<Item[]>([{ name: "", price: "" }]);
   const [discount, setDiscount] = useState(""); const [received, setReceived] = useState("");
-  const [method, setMethod] = useState("CASH");
+  const [method, setMethod] = useState("");
   const [indicator, setIndicator] = useState<Indicator | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
@@ -72,20 +72,20 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
       <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
       <label className="r-field"><span>Vehicle Number</span><input value={plate} onChange={(e) => { autoPlate.current = null; setPlate(e.target.value.toUpperCase()); }} placeholder="Example: TN 70 AB 1234" autoCapitalize="characters" spellCheck={false} autoComplete="off" className="r-input" /></label>
-      <label className="r-field"><span>Vehicle Category</span><select value={category} onChange={(e) => { autoCat.current = null; setCategory(e.target.value); }} className="r-input">{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
-      <datalist id="r1-services">{serviceNames(category).map((n) => <option key={n} value={n} />)}</datalist>
+      <label className="r-field"><span>Vehicle Category</span><select value={category} onChange={(e) => { autoCat.current = null; setCategory(e.target.value); }} className="r-input"><option value="">Select Vehicle Category</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c === "Sedan/LUV" ? "Sedan / LUV" : c}</option>)}</select></label>
+      
       <div className="r-field">
         <span className="r-label">Services</span>
         {items.map((it, i) => (
           <div key={i} className="r-service-row">
-            <input placeholder="Select or type service" list="r1-services" value={it.name} onChange={(e) => setItems(items.map((x, j) => j === i ? { ...x, name: e.target.value } : x))} className="r-input" />
-            <input placeholder={String(catalogPrice(category, it.name.trim()) ?? "Price ₹")} aria-label="Price" inputMode="decimal" value={it.price} onChange={(e) => setItems(items.map((x, j) => j === i ? { ...x, price: e.target.value } : x))} className="r-input r-price" />
+            <select value={it.name} onChange={(e) => { const selected = e.target.value; setItems(items.map((x, j) => j === i ? { ...x, name: selected, price: catalogPrice(category, selected) === null ? "" : String(catalogPrice(category, selected)) } : x)); }} className="r-input" aria-label="Service"><option value="">Select Service</option>{category !== "Bike" && <optgroup label="Packages">{serviceNames(category).filter((n) => ["Silver", "Gold", "Platinum"].includes(n)).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}{category !== "Bike" && <optgroup label="Main Services">{serviceNames(category).filter((n) => !["Silver", "Gold", "Platinum"].includes(n)).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}{category === "Bike" && <optgroup label="Bike Packages">{serviceNames(category).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}</select>
+            <input placeholder="Price ₹" aria-label="Price" type="number" min="0" step="0.01" inputMode="decimal" value={it.price} onChange={(e) => setItems(items.map((x, j) => j === i ? { ...x, price: e.target.value } : x))} className="r-input r-price" />
             {items.length > 1 && <button type="button" className="r-btn r-btn-sm" onClick={() => setItems(items.filter((_, j) => j !== i))} aria-label="Remove service">Remove</button>}
           </div>))}
         <button type="button" onClick={() => setItems([...items, { name: "", price: "" }])} className="r-btn r-add">+ Add service</button>
       </div>
       <label className="r-field"><span>Payment Method</span><select value={prepaid ? "PREPAID" : free ? "LOYALTY REWARD" : method} disabled={prepaid || free} onChange={(e) => setMethod(e.target.value)} className="r-input">
-        {["CASH", "UPI", "CARD"].map((m) => <option key={m}>{m}</option>)}{(prepaid || free) && <option>{prepaid ? "PREPAID" : "LOYALTY REWARD"}</option>}</select></label>
+        <option value="">Select Payment Method</option>{["Cash", "UPI", "Card"].map((m) => <option key={m} value={m}>{m}</option>)}{(prepaid || free) && <option>{prepaid ? "PREPAID" : "LOYALTY REWARD"}</option>}</select></label>
       <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount amount" className="r-input" /></label>
       <label className="r-field"><span>Payment Received (₹)</span><input value={prepaid || free ? "0" : received} placeholder={String(total)} disabled={prepaid || free} onChange={(e) => setReceived(e.target.value)} inputMode="decimal" className="r-input" /></label>
       <div className="r-total">Total: ₹{free ? 0 : total.toFixed(2)}</div>
