@@ -35,7 +35,7 @@ export default function RegisterForm() {
   });
 
   return (
-    <div className="r-narrow" style={{ margin: "0 auto" }}>
+    <div className="r-loyalty-register">\n      <div className="r-loyalty-title"><h2>LOYALTY CARDS</h2><p>Register a new physical card or add verified history to an existing card</p></div>\n      <section className="r-loyalty-section">
       <div style={{ display: "flex", gap: 20, flexWrap: "wrap", marginBottom: 20, fontWeight: 600, fontSize: 14 }}>
         {["new", "existing"].map((t) => <label key={t}><input type="radio" name="rt" checked={f.registrationType === t} onChange={() => setType(t)} /> {t === "new" ? "New card" : "Existing card (with history)"}</label>)}
       </div>
