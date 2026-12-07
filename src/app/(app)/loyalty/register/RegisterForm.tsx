@@ -56,12 +56,12 @@ export default function RegisterForm() {
           <legend style={{ fontWeight: 700, padding: "0 6px" }}>Previous paid washes (up to 5)</legend>
           {visits.map((v, i) => (
             <div key={i} className="r-service-row" style={{ flexWrap: "wrap" }}>
-              <input type="date" aria-label="Wash date" value={v.date} onChange={(e) => setVisits(visits.map((x, j) => j === i ? { ...x, date: e.target.value } : x))} className="r-input" style={{ width: "auto", flex: 1, minWidth: 130 }} />
+              <input type="date" aria-label="Wash date" min={f.startDate} max={todayIso()} value={v.date} onChange={(e) => setVisits(visits.map((x, j) => j === i ? { ...x, date: e.target.value } : x))} className="r-input" style={{ width: "auto", flex: 1, minWidth: 130 }} />
               <select aria-label="Wash category" value={v.vehicleCategory} onChange={(e) => setVisits(visits.map((x, j) => j === i ? { ...x, vehicleCategory: e.target.value, serviceName: serviceNames(e.target.value)[0] } : x))} className="r-input" style={{ width: "auto", flex: 1, minWidth: 130 }}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
               <select aria-label="Wash service" value={v.serviceName} onChange={(e) => setVisits(visits.map((x, j) => j === i ? { ...x, serviceName: e.target.value } : x))} className="r-input" style={{ width: "auto", flex: 1, minWidth: 130 }}>{serviceNames(v.vehicleCategory).map((s) => <option key={s}>{s}</option>)}</select>
               <button type="button" className="r-btn r-btn-sm" aria-label="Remove wash" onClick={() => setVisits(visits.filter((_, j) => j !== i))}>Remove</button>
             </div>))}
-          {visits.length < 5 && <button type="button" className="r-btn r-add" style={{ marginBottom: 14 }} onClick={() => setVisits([...visits, { date: "", vehicleCategory: f.vehicleCategory, serviceName: serviceNames(f.vehicleCategory)[0] }])}>+ Add previous wash</button>}
+          {visits.length < 5 && <button type="button" className="r-btn r-add" style={{ marginBottom: 14 }} disabled={visits.length >= 5 || !f.vehicleCategory} onClick={() => setVisits([...visits, { date: "", vehicleCategory: f.vehicleCategory, serviceName: serviceNames(f.vehicleCategory)[0] ?? "" }])}>+ Add previous wash</button>}
           <label style={{ display: "block", fontSize: 14, margin: "8px 0 14px" }}><input type="checkbox" checked={f.rewardDone} onChange={(e) => set("rewardDone", e.target.checked)} /> The free wash was already given (needs 5 previous washes). This card will be saved as completed.</label>
           <label className="r-field"><span>Notes</span><input value={f.notes} onChange={(e) => set("notes", e.target.value)} className="r-input" /></label>
         </fieldset>)}
