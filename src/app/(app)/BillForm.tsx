@@ -26,7 +26,10 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   const subtotal = items.reduce((s, i) => s + priceOf(i), 0);
   const disc = Math.min(parseFloat(discount) || 0, subtotal);
   const total = Math.max(subtotal - disc, 0);
-  const free = indicator?.next === "free", prepaid = indicator?.next === "prepaid";\n\n  // Flask pre-fills the received amount with the current total whenever services or discount change.\n  useEffect(() => { if (!free && !prepaid) setReceived(total.toFixed(2)); }, [total, free, prepaid]);
+  const free = indicator?.next === "free", prepaid = indicator?.next === "prepaid";
+
+  // Flask pre-fills the received amount with the current total whenever services or discount change.
+  useEffect(() => { if (!free && !prepaid) setReceived(total.toFixed(2)); }, [total, free, prepaid]);
 
   // Customer autofill + indicator. The indicator is recomputed from the server on every change,
   // so it can never be stale: no active card means nothing is shown.
