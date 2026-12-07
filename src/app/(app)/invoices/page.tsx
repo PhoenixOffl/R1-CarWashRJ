@@ -35,9 +35,9 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
         <table className="r-table">
           <thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Vehicle</th><th>Service</th><th className="amount">Total</th><th>Status</th></tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.key} data-historical={r.historical}>
+            <tr key={r.key} className="r-clickable-row" data-historical={r.historical}>
               <td data-label="Invoice">
-                <Link href={r.href}>{r.ref}</Link>
+                <Link className="r-row-main-link" href={r.href} aria-label={`Open invoice ${r.ref}`}>{r.ref}</Link>
                 {r.historical && <span className="r-hist">HISTORICAL</span>}
               </td>
               <td data-label="Date">{r.date}</td><td data-label="Customer">{r.customer}</td><td data-label="Vehicle">{r.vehicle}</td><td data-label="Service">{r.service}</td>
