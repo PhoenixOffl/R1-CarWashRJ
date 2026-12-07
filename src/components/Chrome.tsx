@@ -34,9 +34,17 @@ export function DesktopNav({ links }: { links: NavLink[] }) {
 
 export function MobileNav({ links }: { links: NavLink[] }) {
   const path = usePathname();
+  const inLoyalty = path === "/loyalty" || path.startsWith("/loyalty/");
+  const loyaltyLinks: NavLink[] = [
+    { href: "/loyalty/register", label: "Register", short: "Register", icon: "＋" },
+    { href: "/loyalty", label: "Dashboard", short: "Dashboard", icon: "⌂" },
+    { href: "/invoices", label: "Invoices", short: "Invoices", icon: "▤" },
+    { href: "/customers", label: "Customers", short: "Customers", icon: "♙" },
+  ];
+  const visibleLinks = inLoyalty ? loyaltyLinks : links;
   return (
-    <nav className="r-mobile-nav" aria-label="Main navigation">
-      {links.map((l) => (
+    <nav className="r-mobile-nav" aria-label={inLoyalty ? "Loyalty navigation" : "Main navigation"}>
+      {visibleLinks.map((l) => (
         <Link key={l.href} href={l.href} className={isActive(path, l.href) ? "active" : ""}>
           <span className="nav-icon" aria-hidden="true">{l.icon}</span><span className="nav-label">{l.short ?? l.label}</span>
         </Link>))}
