@@ -76,7 +76,13 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
         <div className="inv-footer"><b>Thank you for choosing R1 Car Wash!</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
       </article>
       <div className="inv-actions no-print">
-        <InvoiceActions number={number} canEdit={s.role === "admin" && !cancelled} />
+        <InvoiceActions number={number} canEdit={s.role === "admin" && !cancelled} invoice={{
+          invoiceNumber: inv.invoiceNumber, invoiceDate: inv.invoiceDate, customerName: inv.customerName,
+          customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
+          paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
+          discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
+          items: items.map((item) => ({ serviceName: item.serviceName, price: item.price }))
+        }} />
       </div>
     </>
   );
