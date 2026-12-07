@@ -1,4 +1,4 @@
-import { and, desc, eq, sql } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "@/db/client";
 import { loyaltyCards, loyaltyRedemptions, loyaltyVisits } from "@/db/schema";
