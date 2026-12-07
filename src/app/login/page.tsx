@@ -28,7 +28,6 @@ export default function LoginPage() {
             <button type="submit" disabled={pending} className="r-login-submit">{pending ? "SIGNING IN…" : "SIGN IN →"}</button>
           </form>
           <p className="r-login-note">Authorized access only</p>
-          <p className="r-login-note" style={{ marginTop: 12 }}><a href="/demo" style={{ color: "#f02b3a", fontWeight: 700, textDecoration: "none" }}>Preview demo dashboard →</a></p>
         </section>
         <p className="r-login-foot">R1 CAR WASH · HOSUR, TAMIL NADU</p>
       </main>
