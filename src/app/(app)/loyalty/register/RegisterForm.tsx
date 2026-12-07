@@ -11,7 +11,7 @@ interface V { date: string; vehicleCategory: string; serviceName: string }
 
 export default function RegisterForm() {
   const router = useRouter();
-  const [f, setF] = useState({ customerName: "", customerPhone: "", cardNumber: "", vehicleNumber: "", vehicleCategory: CATEGORIES[0] as string,
+  const [f, setF] = useState({ customerName: "", customerPhone: "", cardNumber: "", vehicleNumber: "", vehicleCategory: "" as string,
     planType: "pay_per_wash", registrationType: "new", startDate: todayIso(), expiryDate: expiryFromStart(todayIso()), credits: "5", rewardDone: false, notes: "" });
   const [visits, setVisits] = useState<V[]>([]);
   const [err, setErr] = useState<string | null>(null);
@@ -27,7 +27,7 @@ export default function RegisterForm() {
     setErr(null);
     const r = await registerCardAction({
       customerName: f.customerName, customerPhone: f.customerPhone, cardNumber: f.cardNumber, vehicleNumber: f.vehicleNumber,
-      vehicleCategory: f.vehicleCategory as (typeof CATEGORIES)[number], planType: f.planType as "prepaid", registrationType: f.registrationType as "new",
+      vehicleCategory: f.vehicleCategory as (typeof CATEGORIES)[number], planType: f.planType as "pay_per_wash" | "prepaid", registrationType: f.registrationType as "new" | "existing",
       startDate: f.startDate, expiryDate: f.expiryDate, prepaidCreditsRemaining: parseInt(f.credits, 10) || 0, historicalRewardRedeemed: f.rewardDone,
       historyNotes: f.notes, visits: visits.map((v) => ({ date: v.date, vehicleCategory: v.vehicleCategory as (typeof CATEGORIES)[number], serviceName: v.serviceName })),
     });
@@ -44,8 +44,8 @@ export default function RegisterForm() {
         <label className="r-field"><span>Phone</span><input value={f.customerPhone} inputMode="numeric" onChange={(e) => set("customerPhone", e.target.value.replace(/\D/g, "").slice(0, 10))} className="r-input" /></label>
         <label className="r-field"><span>Card number</span><input value={f.cardNumber} onChange={(e) => set("cardNumber", e.target.value.toUpperCase())} className="r-input" /></label>
         <label className="r-field"><span>Vehicle number</span><input value={f.vehicleNumber} onChange={(e) => set("vehicleNumber", e.target.value.toUpperCase())} className="r-input" /></label>
-        <label className="r-field"><span>Vehicle category</span><select value={f.vehicleCategory} onChange={(e) => set("vehicleCategory", e.target.value)} className="r-input">{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
-        <label className="r-field"><span>Plan</span><select value={f.planType} onChange={(e) => set("planType", e.target.value)} className="r-input"><option value="pay_per_wash">Pay-per-wash</option><option value="prepaid">Prepaid</option></select></label>
+        <label className="r-field"><span>Vehicle category</span><select value={f.vehicleCategory} onChange={(e) => set("vehicleCategory", e.target.value)} className="r-input"><option value="">Select category</option>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
+        <label className="r-field"><span>Plan</span><select value={f.planType} onChange={(e) => set("planType", e.target.value)} className="r-input"><option value="pay_per_wash">Pay Per Wash</option><option value="prepaid">Prepaid Pay For Five Washes</option></select></label>
         <label className="r-field"><span>Start date</span><input type="date" value={f.startDate} disabled={isNew} onChange={(e) => set("startDate", e.target.value)} className="r-input" /></label>
         <label className="r-field"><span>Expiry date</span><input type="date" value={f.expiryDate} disabled={isNew} onChange={(e) => set("expiryDate", e.target.value)} className="r-input" /></label>
         {f.planType === "prepaid" && <label className="r-field"><span>Prepaid washes remaining (0 to 5)</span><input value={f.credits} disabled={isNew} inputMode="numeric" onChange={(e) => set("credits", e.target.value)} className="r-input" /></label>}
@@ -66,7 +66,7 @@ export default function RegisterForm() {
           <label className="r-field"><span>Notes</span><input value={f.notes} onChange={(e) => set("notes", e.target.value)} className="r-input" /></label>
         </fieldset>)}
       {err && <div role="alert" className="r-error">{err}</div>}
-      <button onClick={submit} disabled={pending} className="r-btn r-btn-red r-btn-block">{pending ? "Saving…" : "Register card"}</button>
+      <button onClick={submit} disabled={pending || !f.vehicleCategory} className="r-btn r-btn-red r-btn-block">{pending ? "Saving…" : "Register card"}</button>
     </div>
   );
 }
