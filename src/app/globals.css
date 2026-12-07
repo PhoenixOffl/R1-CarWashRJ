@@ -286,3 +286,31 @@ body {
 /* Dedicated loyalty bottom navigation uses the legacy mobile-nav treatment. */
 .r-mobile-nav[aria-label="Loyalty navigation"] { justify-content: space-around; }
 .r-mobile-nav[aria-label="Loyalty navigation"] a { flex: 1; }
+
+
+/* ---------- Flask-matched loyalty registration ---------- */
+.r-loyalty-register { width:100%; max-width:900px; margin:0 auto; }
+.r-loyalty-title { text-align:center; margin:10px 0 30px; }
+.r-loyalty-title h2 { margin:0 0 8px; color:#111; font-size:24px; line-height:1.25; font-weight:900; }
+.r-loyalty-title p { margin:0; color:#777; font-size:14px; line-height:1.55; }
+.r-loyalty-section { padding:25px; margin:0 0 25px; background:#fff; border:1px solid #ededed; border-radius:12px; box-shadow:0 3px 12px rgba(0,0,0,.04); }
+.r-loyalty-register .r-grid2 { gap:18px; }
+.r-loyalty-register .r-field { min-width:0; margin:0; display:flex; flex-direction:column; gap:7px; }
+.r-loyalty-register .r-field > span { margin:0; color:#171717; font-size:13px; font-weight:700; }
+.r-loyalty-register .r-input { min-width:0; padding:12px; border:1px solid #d0d0d0; border-radius:7px; font-size:14px; }
+.r-loyalty-register .r-input:focus { outline:2px solid #f5b8bb; border-color:#d71920; }
+.r-loyalty-register .r-plan-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.r-loyalty-register .r-plan-card { display:flex; align-items:center; gap:10px; min-height:54px; padding:14px 16px; border:1px solid #d0d0d0; border-radius:8px; background:#fff; cursor:pointer; }
+.r-loyalty-register .r-plan-card.is-selected { border-color:#d71920; background:#fffafa; box-shadow:0 0 0 2px rgba(215,25,32,.08); }
+.r-loyalty-register .r-plan-card input { width:18px; height:18px; margin:0; accent-color:#d71920; }
+.r-loyalty-register .r-help { color:#777; font-size:12px; line-height:1.5; }
+.r-loyalty-register .r-history { grid-column:1/-1; padding:16px; border:1px solid #eee; border-radius:9px; background:#fff; }
+.r-loyalty-register .r-history-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto; gap:8px; margin-bottom:12px; }
+.r-loyalty-register .r-history-row .r-input { width:100%; }
+.r-loyalty-register .r-full { grid-column:1/-1; }
+@media(max-width:700px) {
+ .r-loyalty-section { padding:16px; }
+ .r-loyalty-register .r-grid2,.r-loyalty-register .r-plan-options { grid-template-columns:1fr; }
+ .r-loyalty-register .r-history-row { grid-template-columns:1fr; }
+ .r-loyalty-title h2 { font-size:21px; }
+}
