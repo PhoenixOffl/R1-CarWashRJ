@@ -30,8 +30,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
         <table className="r-table">
           <thead><tr><th>Customer Name</th><th>Phone</th><th>Total Visits</th><th>Total Spent</th></tr></thead>
           <tbody>{rows.map((r) => (
-            <tr key={r.phone}>
-              <td data-label="Customer"><Link href={`/customers/${r.phone}`}>{r.name}</Link>
+            <tr key={r.phone} className="r-clickable-row">
+              <td data-label="Customer"><Link className="r-row-main-link" href={`/customers/${r.phone}`} aria-label={`Open customer ${r.name}`}>{r.name}</Link>
                 {active.has(r.phone) && <span data-testid="lc-indicator" className="lc-badge" title="Active loyalty card">LC</span>}</td>
               <td data-label="Phone">{r.phone}</td><td data-label="Total Visits">{r.visits}</td><td data-label="Total Spent">₹{r.spent.toFixed(2)}</td></tr>))}
             {rows.length === 0 && <tr className="r-empty"><td colSpan={4}>No customers found.</td></tr>}</tbody>
