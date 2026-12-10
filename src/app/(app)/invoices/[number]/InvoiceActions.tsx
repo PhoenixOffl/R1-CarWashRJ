@@ -81,7 +81,7 @@ export default function InvoiceActions({
         pdf.setFillColor(17, 17, 17);
         pdf.rect(0, 0, 210, 4, "F");
         const logo = await loadLogoDataUrl();
-        if (logo) pdf.addImage(logo, "PNG", left, 10, 25, 30.5);
+        if (logo) pdf.addImage(logo, "PNG", left, 10, 19.5, 23.7);
         pdf.setTextColor(20, 20, 20);
         pdf.setFont("helvetica", "bolditalic");
         pdf.setFontSize(20);
