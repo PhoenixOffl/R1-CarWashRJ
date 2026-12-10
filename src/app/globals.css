@@ -330,6 +330,7 @@ body {
 .inv-table th:nth-child(5), .inv-table td:nth-child(5) { width: 24%; }
 .inv-table td { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
+  body:has(.inv) { padding-bottom: 170px; }
   .inv-brand { align-items: center; gap: 0; }
   .inv-logo { width: 140px; height: 140px; }
   .inv-name { font-size: 23px; }
