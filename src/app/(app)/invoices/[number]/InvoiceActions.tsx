@@ -195,6 +195,17 @@ export default function InvoiceActions({
       });
 
       y += 12;
+      const summaryStartY = y;
+      pdf.setTextColor(215, 25, 32);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(8);
+      pdf.text("NOTES", left, summaryStartY);
+      pdf.setTextColor(95, 95, 95);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(8);
+      pdf.text("Please check your vehicle before leaving.", left, summaryStartY + 8);
+      pdf.text("Thank you for choosing R1 Car Wash.", left, summaryStartY + 14);
+
       const totalLine = (label: string, value: number, bold = false, color: [number, number, number] = [45, 45, 45]) => {
         if (y > pageBottom - 34) {
           pdf.addPage();
