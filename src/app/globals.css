@@ -314,3 +314,34 @@ body {
  .r-loyalty-register .r-history-row { grid-template-columns:1fr; }
  .r-loyalty-title h2 { font-size:21px; }
 }
+
+
+/* ---------- R1 invoice logo + print refinements ---------- */
+.inv-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.inv-logo { display: block; width: 76px; height: 92px; flex: 0 0 auto; object-fit: contain; }
+.inv-brand-copy { min-width: 0; }
+.inv-name { line-height: 1.12; }
+.inv-company { overflow-wrap: anywhere; }
+.inv-table { table-layout: fixed; }
+.inv-table th:nth-child(1), .inv-table td:nth-child(1) { width: 5%; }
+.inv-table th:nth-child(2), .inv-table td:nth-child(2) { width: 43%; }
+.inv-table th:nth-child(3), .inv-table td:nth-child(3) { width: 18%; }
+.inv-table th:nth-child(4), .inv-table td:nth-child(4) { width: 10%; }
+.inv-table th:nth-child(5), .inv-table td:nth-child(5) { width: 24%; }
+.inv-table td { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .inv-brand { align-items: flex-start; gap: 12px; }
+  .inv-logo { width: 58px; height: 70px; }
+  .inv-name { font-size: 21px; }
+  .inv-company { font-size: 10px; }
+}
+@page { size: A4; margin: 10mm; }
+@media print {
+  html, body { background: #fff !important; }
+  body { padding: 0 !important; }
+  .inv { width: 100%; max-width: none; border: 0; }
+  .inv-header, .inv-details, .inv-table-wrap, .inv-bottom, .inv-footer { break-inside: avoid; }
+  .inv-table { page-break-inside: auto; }
+  .inv-table tr { break-inside: avoid; }
+  .inv-logo { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
