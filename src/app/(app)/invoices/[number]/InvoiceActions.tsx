@@ -195,6 +195,10 @@ export default function InvoiceActions({
       });
 
       y += 12;
+      if (y > pageBottom - 65) {
+        pdf.addPage();
+        y = 20;
+      }
       const summaryStartY = y;
       pdf.setTextColor(215, 25, 32);
       pdf.setFont("helvetica", "bold");
