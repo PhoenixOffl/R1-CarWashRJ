@@ -23,7 +23,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       <article className="inv">
         <div className="inv-header">
           <div className="inv-brand">
-            <Image src="/r1-logo.svg" width={140} height={140} alt="R1 Car Wash logo" className="inv-logo" priority />
+            <Image src="/r1-logo-cropped.png" width={140} height={169} alt="R1 Car Wash logo" className="inv-logo" priority />
             <div className="inv-brand-copy">
               <h1 className="inv-name"><span className="brand-r">R1</span> CAR WASH</h1>
               <div className="inv-sub">PREMIUM CARE, PERFECT FINISH</div>

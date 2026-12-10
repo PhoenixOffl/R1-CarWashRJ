@@ -28,18 +28,17 @@ const printable = (value: string | number) =>
 
 async function loadLogoDataUrl(): Promise<string | null> {
   try {
-    const response = await fetch("/r1-logo.svg");
+    const response = await fetch("/r1-logo-cropped.png");
     if (!response.ok) return null;
-    const svg = await response.text();
-    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const blob = await response.blob();
     const objectUrl = URL.createObjectURL(blob);
     try {
       const image = new Image();
       image.src = objectUrl;
       await image.decode();
       const canvas = document.createElement("canvas");
-      canvas.width = 463;
-      canvas.height = 560;
+      canvas.width = 844;
+      canvas.height = 1021;
       const context = canvas.getContext("2d");
       if (!context) return null;
       context.drawImage(image, 0, 0, canvas.width, canvas.height);
@@ -81,7 +80,7 @@ export default function InvoiceActions({
         pdf.setFillColor(17, 17, 17);
         pdf.rect(0, 0, 210, 4, "F");
         const logo = await loadLogoDataUrl();
-        if (logo) pdf.addImage(logo, "PNG", left, 10, 19.5, 23.7);
+        if (logo) pdf.addImage(logo, "PNG", left, 10, 19.5, 23.6);
         pdf.setTextColor(20, 20, 20);
         pdf.setFont("helvetica", "bolditalic");
         pdf.setFontSize(20);
