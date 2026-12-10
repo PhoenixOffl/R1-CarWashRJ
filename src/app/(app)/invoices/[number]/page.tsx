@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { db } from "@/db/client";
@@ -21,12 +22,15 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
     <>
       <article className="inv">
         <div className="inv-header">
-          <div>
-            <h1 className="inv-name"><span className="brand-r">R</span>1 CAR WASH</h1>
-            <div className="inv-sub">PREMIUM CARE, PERFECT FINISH</div>
-            <div className="inv-company">
-              <strong>9500651089</strong> &nbsp;•&nbsp; @r1carwash_official &nbsp;•&nbsp; <span style={{ whiteSpace: "nowrap" }}>8:00 AM – 9:00 PM</span><br />
-              85/2 DINNUR, Denkanikottai Rd, Amman Nagar,<br /> Hosur, Tamil Nadu – 635 110
+          <div className="inv-brand">
+            <Image src="/r1-logo.svg" width={76} height={92} alt="R1 Car Wash logo" className="inv-logo" priority />
+            <div className="inv-brand-copy">
+              <h1 className="inv-name"><span className="brand-r">R1</span> CAR WASH</h1>
+              <div className="inv-sub">PREMIUM CARE, PERFECT FINISH</div>
+              <div className="inv-company">
+                <strong>9500651089</strong> &nbsp;•&nbsp; @r1carwash_official &nbsp;•&nbsp; <span style={{ whiteSpace: "nowrap" }}>8:00 AM – 9:00 PM</span><br />
+                85/2 DINNUR, Denkanikottai Rd, Amman Nagar,<br /> Hosur, Tamil Nadu – 635 110
+              </div>
             </div>
           </div>
           <div className="inv-title">
@@ -81,7 +85,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
           paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
           discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
-          items: items.map((item) => ({ serviceName: item.serviceName, price: item.price }))
+          items: items.map((item) => ({ serviceName: item.serviceName, price: item.price, quantity: 1 }))
         }} />
       </div>
     </>
