@@ -317,8 +317,8 @@ body {
 
 
 /* ---------- R1 invoice logo + print refinements ---------- */
-.inv-brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.inv-logo { display: block; width: 76px; height: 92px; flex: 0 0 auto; object-fit: contain; }
+.inv-brand { display: flex; align-items: center; gap: 0; min-width: 0; }
+.inv-logo { display: block; width: 130px; height: 130px; flex: 0 0 auto; object-fit: contain; }
 .inv-brand-copy { min-width: 0; }
 .inv-name { line-height: 1.12; }
 .inv-company { overflow-wrap: anywhere; }
@@ -330,9 +330,9 @@ body {
 .inv-table th:nth-child(5), .inv-table td:nth-child(5) { width: 24%; }
 .inv-table td { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
-  .inv-brand { align-items: flex-start; gap: 12px; }
-  .inv-logo { width: 58px; height: 70px; }
-  .inv-name { font-size: 21px; }
+  .inv-brand { align-items: center; gap: 0; }
+  .inv-logo { width: 125px; height: 125px; }
+  .inv-name { font-size: 23px; }
   .inv-company { font-size: 10px; }
 }
 @page { size: A4; margin: 10mm; }
