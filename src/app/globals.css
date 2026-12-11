@@ -336,7 +336,7 @@ body {
   /* Compact mobile invoice header, following the original bill layout. */
   .inv-header { padding: 18px 14px 18px; }
   .inv-brand { display: flex; width: 100%; align-items: center; gap: 0; }
-  .inv-logo { width: 90px; height: 108px; flex: 0 0 90px; }
+  .inv-logo { width: 88px; height: 106px; flex: 0 0 88px; }
   .inv-brand-copy { flex: 1 1 0; width: 0; min-width: 0; padding-left: 0; }
   .inv-name { width: 100%; font-size: 24px; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
   .inv-sub { margin-top: 5px; font-size: 14px; letter-spacing: .2px; line-height: 1.25; }
