@@ -57,14 +57,15 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
         <Link href="/loyalty/dashboard" className="r-btn">Dashboard</Link>
         <Link href="/loyalty" className="r-btn">Cardholders</Link>
       </nav>
-      <form className="loyalty-invoice-search" action="/loyalty/invoices" method="get">
-        {cardFilter && <input type="hidden" name="card" value={cardFilter} />}
-        <input name="q" type="search" defaultValue={q}
-          placeholder="Search visits, customers, cards, vehicles or invoices..."
-          aria-label="Search loyalty visits and redemptions" className="r-input" />
-        <button className="r-btn r-btn-red" type="submit">Search</button>
-        {q && <Link className="r-btn r-btn-ghost" href={cardFilter ? "/loyalty/invoices?card=" + encodeURIComponent(cardFilter) : "/loyalty/invoices"}>Clear</Link>}
-      </form>
+      {!cardFilter && (
+        <form className="loyalty-invoice-search" action="/loyalty/invoices" method="get">
+          <input name="q" type="search" defaultValue={q}
+            placeholder="Search visits, customers, cards, vehicles or invoices..."
+            aria-label="Search loyalty customers and visits" className="r-input" />
+          <button className="r-btn r-btn-red" type="submit">Search</button>
+          {q && <Link className="r-btn r-btn-ghost" href="/loyalty/invoices">Clear</Link>}
+        </form>
+      )}
 
       {!cardFilter ? (
         <section className="loyalty-invoice-panel">
