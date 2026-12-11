@@ -499,7 +499,7 @@ body {
 .loyalty-customer-card { display:block; min-width:0; padding:18px; color:#222; text-decoration:none; background:#fff; border:1px solid #e5e5e5; border-top:5px solid var(--red); border-radius:14px; box-shadow:0 4px 14px rgba(0,0,0,.06); transition:transform .15s ease,box-shadow .15s ease; }
 .loyalty-customer-card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,.1); }
 .loyalty-customer-card:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
-.customer-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid #eee; }
+.customer-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding-bottom:14px; }
 
 .customer-card-name-row { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-bottom:5px; }
 .customer-card-name-row h3 { margin:0; }
