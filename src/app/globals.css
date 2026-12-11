@@ -599,3 +599,21 @@ body {
   .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-muted { font-size:13px; }
 }
 
+/* Compact mobile sizing for the OG loyalty customer details layout */
+@media(max-width:700px) {
+  .loyalty-customer-details-page .loyalty-detail-heading { margin:16px 0 18px; }
+  .loyalty-customer-details-page .loyalty-detail-heading h1 { font-size:25px; line-height:1.2; }
+  .loyalty-customer-details-page .loyalty-detail-heading p { margin-top:8px; font-size:13px; line-height:1.4; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid { gap:8px; padding:8px; margin-bottom:14px; border-top-width:4px; border-radius:12px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-panel { padding:9px; border-radius:12px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-panel h2 { margin-bottom:9px; font-size:16px; line-height:1.3; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-field { gap:4px; padding:7px 0; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-label { font-size:10px; line-height:1.3; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-value { font-size:14px; line-height:1.3; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-status { padding:5px 8px; font-size:11px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-muted { font-size:11px; line-height:1.35; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-note { font-size:11px; line-height:1.35; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-progress { gap:4px; margin:8px 0; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-progress span { height:7px; }
+  .loyalty-customer-details-page .loyalty-detail-history-notes { margin:8px 0 14px; font-size:12px; }
+}
