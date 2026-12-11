@@ -550,14 +550,22 @@ body {
 .loyalty-detail-progress span.is-complete { background:var(--red); }
 .loyalty-detail-note,.loyalty-detail-muted { margin:5px 0 0; color:#777; font-size:12px; }
 .loyalty-detail-credit-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-.loyalty-detail-credit-grid > div { display:flex; flex-direction:column; gap:7px; padding:12px; border:1px solid #eee; border-radius:9px; }
+.loyalty-detail-credit-grid > div { display:flex; min-width:0; flex-direction:column; gap:7px; padding:12px; border:1px solid #eee; border-radius:9px; }
 .loyalty-detail-credit-grid strong { font-size:22px; }
+.loyalty-detail-credit-usage { margin-top:16px; }
+.loyalty-detail-credit-usage-label { display:flex; justify-content:space-between; gap:12px; margin-bottom:8px; color:#777; font-size:12px; }
+.loyalty-detail-credit-usage-label strong { color:#222; font-size:12px; }
+.loyalty-detail-credit-track { height:9px; overflow:hidden; border-radius:99px; background:#e7e7e7; }
+.loyalty-detail-credit-track span { display:block; height:100%; border-radius:inherit; background:var(--red); transition:width .2s ease; }
 .loyalty-detail-history-table tr.is-cancelled { opacity:.55; text-decoration:line-through; }
 .loyalty-detail-history-table a { color:var(--red); font-weight:700; text-decoration:none; }
 .loyalty-detail-history-table a:hover { text-decoration:underline; }
 @media(max-width:700px) {
   .loyalty-detail-summary-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
-  .loyalty-detail-credit-grid { grid-template-columns:1fr; }
+  .loyalty-detail-credit-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .loyalty-detail-credit-grid > div { padding:10px 8px; }
+  .loyalty-detail-credit-grid .loyalty-detail-label { font-size:11px; }
+  .loyalty-detail-credit-grid strong { font-size:20px; }
 }
 @media(max-width:600px) {
   .loyalty-detail-history-table thead { display:none; }
