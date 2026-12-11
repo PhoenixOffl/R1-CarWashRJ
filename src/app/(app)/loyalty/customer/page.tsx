@@ -32,7 +32,6 @@ export default async function LoyaltyPage({ searchParams }: { searchParams: Prom
           <button className="r-btn" type="submit">Search</button>
           {q && <Link href="/loyalty/customer" className="r-btn r-btn-ghost">Clear</Link>}
         </form>
-        <Link href="/loyalty/register" className="r-btn r-btn-red loyalty-customer-register">+ Register card</Link>
       </div>
 
       <div className="loyalty-customer-grid">
@@ -56,7 +55,6 @@ export default async function LoyaltyPage({ searchParams }: { searchParams: Prom
               <div><span>Plan</span><strong>{c.plan === "prepaid" ? "Prepaid" : "Pay-per-wash"}</strong></div>
               <div><span>Status</span><strong className={`customer-status customer-status-${c.effective}`}>{label[c.effective]}</strong></div>
               <div><span>{c.plan === "prepaid" ? "Prepaid credits" : "Paid washes"}</span><strong>{c.plan === "prepaid" ? `${c.creditsRemaining} remaining` : `${Math.min(c.paidVisits, 5)} / 5`}</strong></div>
-              {c.plan === "pay_per_wash" && <div><span>Reward</span><strong>{c.rewardTaken ? "Redeemed" : c.paidVisits >= 5 ? "Ready to redeem" : `${Math.max(5 - c.paidVisits, 0)} washes to go`}</strong></div>}
               <div><span>Started</span><strong>{c.startDate || "—"}</strong></div>
             </div>
 
