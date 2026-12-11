@@ -332,10 +332,28 @@ body {
 @media (max-width: 600px) {
   body:has(.inv) { padding-bottom: 12px; }
   body:has(.inv) .r-mobile-nav { display: none !important; }
-  .inv-brand { align-items: center; gap: 0; }
-  .inv-logo { width: 140px; height: 169px; }
-  .inv-name { font-size: 23px; }
-  .inv-company { font-size: 10px; }
+
+  /* Compact mobile invoice header, following the original bill layout. */
+  .inv-header { padding: 18px 14px 18px; }
+  .inv-brand { align-items: center; gap: 8px; }
+  .inv-logo { width: 100px; height: 121px; }
+  .inv-brand-copy { flex: 1 1 0; min-width: 0; }
+  .inv-name { font-size: 19px; line-height: 1.12; letter-spacing: .2px; }
+  .inv-sub { margin-top: 4px; font-size: 9px; letter-spacing: .65px; line-height: 1.35; }
+  .inv-company { margin-top: 9px; font-size: 9px; line-height: 1.55; overflow-wrap: anywhere; }
+
+  /* Keep currency values on one line on narrow screens. */
+  .inv-table-wrap { padding: 0 14px; }
+  .inv-table { table-layout: fixed; font-size: 11px; }
+  .inv-table thead th { padding: 10px 4px; font-size: 9px; letter-spacing: .3px; }
+  .inv-table tbody td { padding: 12px 4px; }
+  .inv-table th:nth-child(1), .inv-table td:nth-child(1) { width: 6%; }
+  .inv-table th:nth-child(2), .inv-table td:nth-child(2) { width: 38%; }
+  .inv-table th:nth-child(3), .inv-table td:nth-child(3) { width: 21%; }
+  .inv-table th:nth-child(4), .inv-table td:nth-child(4) { width: 10%; }
+  .inv-table th:nth-child(5), .inv-table td:nth-child(5) { width: 25%; }
+  .inv-table th.rt, .inv-table td.rt { white-space: nowrap; overflow-wrap: normal; }
+  .inv-table td.svc { overflow-wrap: anywhere; }
 }
 @page { size: A4; margin: 10mm; }
 @media print {

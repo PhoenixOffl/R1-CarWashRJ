@@ -60,7 +60,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
 
         <div className="inv-table-wrap">
           <table className="inv-table">
-            <thead><tr><th className="c">#</th><th style={{ width: "45%" }}>Service</th><th className="rt">Rate (₹)</th><th className="c">Qty</th><th className="rt">Amount (₹)</th></tr></thead>
+            <thead><tr><th className="c">#</th><th>Service</th><th className="rt">Rate (₹)</th><th className="c">Qty</th><th className="rt">Amount (₹)</th></tr></thead>
             <tbody>{items.map((i, n) => (
               <tr key={i.id}><td className="c">{n + 1}</td><td className="svc">{i.serviceName}</td><td className="rt">{rs(i.price)}</td><td className="c">1</td><td className="rt">{rs(i.price)}</td></tr>))}</tbody>
           </table>
