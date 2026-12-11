@@ -21,7 +21,7 @@ export async function lookupCustomerAction(phone: string): Promise<
   | { ok: false; error: string }
 > {
   await requireSession();
-  if (!/^\\d{10}$/.test(phone)) return { ok: false, error: "Enter a valid 10-digit mobile number." };
+  if (!/^\d{10}$/.test(phone)) return { ok: false, error: "Enter a valid 10-digit mobile number." };
   try {
     const [customer] = await db.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
     const cards = await db.select().from(loyaltyCards)
