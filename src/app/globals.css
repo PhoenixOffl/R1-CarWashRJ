@@ -673,3 +673,9 @@ body {
 .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-status {
   font-weight: 700;
 }
+
+
+/* Remove inherited panel top margins inside the customer details overview */
+.loyalty-customer-details-page .loyalty-detail-overview-grid > .loyalty-detail-panel {
+  margin-top: 0;
+}
