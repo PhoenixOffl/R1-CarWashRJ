@@ -47,7 +47,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       ))
       .limit(1);
 
-    if (!record || record.visit.isCancelled) notFound();
+    if (!record) notFound();
 
     const { visit, card } = record;
     const amount = visit.historicalAmount;
@@ -63,7 +63,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
       paymentMethod: "Historical paid",
       paymentReceived: amount,
-      paymentStatus: "PAID",
+      paymentStatus: visit.isCancelled ? "CANCELLED" : "PAID",
       discount: 0,
       grandTotal: amount,
       balanceDue: 0,
@@ -174,17 +174,15 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
         <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
       </article>
       <div className="inv-actions no-print">
-        {historical ? (
-          <Link className="r-btn r-btn-ghost" href="/loyalty/invoices">Back to Loyalty History</Link>
-        ) : (
-          <InvoiceActions number={number} canEdit={s.role === "admin" && !cancelled} invoice={{
+        <InvoiceActions number={number} canEdit={!historical && s.role === "admin" && !cancelled}
+          canCancel={s.role === "admin" && !cancelled}
+          invoice={{
             invoiceNumber: inv.invoiceNumber, invoiceDate: inv.invoiceDate, customerName: inv.customerName,
             customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
             paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
             discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
             items: items.map((item) => ({ serviceName: item.serviceName, price: item.price, quantity: 1 }))
           }} />
-        )}
       </div>
     </>
   );
