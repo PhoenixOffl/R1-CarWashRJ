@@ -39,23 +39,23 @@ export default async function LoyaltyPage({ searchParams }: { searchParams: Prom
           <Link className="loyalty-customer-card" href={`/loyalty/customer/${encodeURIComponent(c.cardNumber)}`} key={c.id}>
             <div className="customer-card-top">
               <div className="customer-card-identity">
-                <h3>{names.get(c.id) ?? "Customer"}</h3>
+                <div className="customer-card-name-row">
+                  <h3>{names.get(c.id) ?? "Customer"}</h3>
+                  <span className={`customer-state-badge customer-state-${c.effective}`}>{label[c.effective]}</span>
+                </div>
                 <span>{c.customerPhone}</span>
-              </div>
-              <div className="customer-card-badges">
-                <span className="customer-card-number">{c.cardNumber}</span>
-                {showsIndicator(c) && <span className="lc-badge" title="Active loyalty card">LC</span>}
-                {c.rewardTaken && <span className="customer-reward-badge">Reward completed</span>}
               </div>
             </div>
 
             <div className="customer-card-main">
-              <div><span>Vehicle</span><strong>{c.vehicleNumber || "—"}</strong></div>
-              <div><span>Category</span><strong>{c.vehicleCategory || "—"}</strong></div>
-              <div><span>Plan</span><strong>{c.plan === "prepaid" ? "Prepaid" : "Pay-per-wash"}</strong></div>
-              <div><span>Status</span><strong className={`customer-status customer-status-${c.effective}`}>{label[c.effective]}</strong></div>
+              <div><span>Physical card</span><strong>{c.cardNumber}</strong></div>
+              <div><span>Plan</span><strong>{c.plan === "prepaid" ? "Prepaid" : "Pay Per Wash"}</strong></div>
+              <div>
+                <span>Vehicle</span>
+                <strong>{c.vehicleNumber || "—"}</strong>
+                <small className="customer-card-category">{c.vehicleCategory || "—"}</small>
+              </div>
               <div><span>{c.plan === "prepaid" ? "Prepaid credits" : "Paid washes"}</span><strong>{c.plan === "prepaid" ? `${c.creditsRemaining} remaining` : `${Math.min(c.paidVisits, 5)} / 5`}</strong></div>
-              <div><span>Started</span><strong>{c.startDate || "—"}</strong></div>
             </div>
 
             <div className="customer-card-footer">
