@@ -106,43 +106,6 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
 
       {row.historyNotes && <p className="r-muted loyalty-detail-history-notes">{row.historyNotes}</p>}
 
-      <section className="loyalty-detail-summary-grid">
-        <div className="r-panel loyalty-detail-panel">
-          <h2>Wash Progress</h2>
-          {freeRewardRedeemed ? (
-            <div className="loyalty-detail-field">
-              <span className="loyalty-detail-label">Reward Status</span>
-              <span className="loyalty-detail-status">COMPLETED</span>
-            </div>
-          ) : (
-            <div className="loyalty-detail-field">
-              <span className="loyalty-detail-label">Previous paid washes</span>
-              <span className="loyalty-detail-value">{progress} / 5</span>
-              <div className="loyalty-detail-progress" role="progressbar" aria-label="Paid wash reward progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress}>
-                {Array.from({ length: 5 }, (_, index) => <span key={index} className={index < progress ? "is-complete" : ""} />)}
-              </div>
-              <p className="loyalty-detail-note">{progress} of 5 paid washes completed</p>
-            </div>
-          )}
-          {row.planType === "prepaid" && <p className="loyalty-detail-muted">Reward progress and prepaid credits are separate balances.</p>}
-        </div>
-
-        <div className="r-panel loyalty-detail-panel">
-          <h2>Payment Summary</h2>
-          {row.planType === "prepaid" ? (
-            <>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Package amount paid</span><span className="loyalty-detail-value">Not recorded</span></div>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Service credit value redeemed</span><span className="loyalty-detail-value">{money(serviceCreditValue)}</span></div>
-            </>
-          ) : (
-            <>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Amount received for paid loyalty washes</span><span className="loyalty-detail-value">{money(amountPaid + historicalPaidAmount)}</span></div>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Paid wash progress</span><span className="loyalty-detail-value">{progress} / 5</span></div>
-            </>
-          )}
-        </div>
-      </section>
-
       {row.planType === "prepaid" && (
         <section className="r-panel loyalty-detail-panel">
           <h2>Prepaid Credits</h2>
