@@ -39,6 +39,8 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
   const historicalPaidAmount = visitRows.reduce((total, { visit }) =>
     total + (visit.visitType === "historical_paid" ? visit.historicalAmount ?? 0 : 0), 0);
   const prepaidCreditsUsed = redemptions.filter((r) => r.redemptionType === "prepaid").length;
+  const prepaidCreditsPurchased = row.prepaidCreditsRemaining + prepaidCreditsUsed;
+  const prepaidUsagePercent = prepaidCreditsPurchased > 0 ? Math.round((prepaidCreditsUsed / prepaidCreditsPurchased) * 100) : 0;
   const freeRewardRedeemed = redemptions.some((r) => r.redemptionType === "free_reward");
   const progress = freeRewardRedeemed ? 5 : Math.min(Math.max(row.previousPaidVisits, 0), 5);
 
@@ -110,9 +112,15 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
         <section className="r-panel loyalty-detail-panel">
           <h2>Prepaid Credits</h2>
           <div className="loyalty-detail-credit-grid">
-            <div><span className="loyalty-detail-label">Credits purchased</span><strong>{row.prepaidCreditsRemaining + prepaidCreditsUsed}</strong></div>
-            <div><span className="loyalty-detail-label">Credits used</span><strong>{prepaidCreditsUsed}</strong></div>
-            <div><span className="loyalty-detail-label">Credits remaining</span><strong>{row.prepaidCreditsRemaining}</strong></div>
+            <div><span className="loyalty-detail-label">Purchased</span><strong>{prepaidCreditsPurchased}</strong></div>
+            <div><span className="loyalty-detail-label">Used</span><strong>{prepaidCreditsUsed}</strong></div>
+            <div><span className="loyalty-detail-label">Remaining</span><strong>{row.prepaidCreditsRemaining}</strong></div>
+          </div>
+          <div className="loyalty-detail-credit-usage">
+            <div className="loyalty-detail-credit-usage-label"><span>Package usage</span><strong>{prepaidUsagePercent}% used</strong></div>
+            <div className="loyalty-detail-credit-track" role="progressbar" aria-label="Prepaid package usage" aria-valuemin={0} aria-valuemax={100} aria-valuenow={prepaidUsagePercent}>
+              <span style={{ width: `${prepaidUsagePercent}%` }} />
+            </div>
           </div>
         </section>
       )}
