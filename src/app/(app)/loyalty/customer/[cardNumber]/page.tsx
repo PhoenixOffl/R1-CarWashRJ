@@ -50,58 +50,58 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
       </header>
 
       <section className="loyalty-detail-overview-grid">
-        <div className="loyalty-detail-column">
-          <div className="r-panel loyalty-detail-panel">
-            <h2>Customer Information</h2>
+        <div className="r-panel loyalty-detail-panel loyalty-detail-wide-panel">
+          <h2>Customer Information</h2>
+          <div className="loyalty-detail-info-grid">
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Customer name</span><span className="loyalty-detail-value">{row.customerName}</span></div>
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Phone number</span><span className="loyalty-detail-value">{row.customerPhone}</span></div>
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Vehicle number</span><span className="loyalty-detail-value">{row.vehicleNumber || "?"}</span></div>
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Vehicle category</span><span className="loyalty-detail-value">{row.vehicleCategory || "?"}</span></div>
           </div>
-          <div className="r-panel loyalty-detail-panel">
-            <h2>Wash Progress</h2>
-            {freeRewardRedeemed ? (
-              <div className="loyalty-detail-field">
-                <span className="loyalty-detail-label">Reward status</span>
-                <span className="loyalty-detail-status is-completed">COMPLETED</span>
-                <span className="loyalty-detail-muted">Free wash redeemed on {redemptions.find((r) => r.redemptionType === "free_reward")?.redemptionDate}</span>
-              </div>
-            ) : (
-              <div className="loyalty-detail-field">
-                <span className="loyalty-detail-label">Previous paid washes</span>
-                <span className="loyalty-detail-value">{progress} / 5</span>
-                <div className="loyalty-detail-progress" role="progressbar" aria-label="Paid wash reward progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress}>
-                  {Array.from({ length: 5 }, (_, index) => <span key={index} className={index < progress ? "is-complete" : ""} />)}
-                </div>
-                <p className="loyalty-detail-note">{progress} of 5 paid washes completed</p>
-              </div>
-            )}
-            {row.planType === "prepaid" && <p className="loyalty-detail-muted">Reward progress and prepaid credits are separate balances.</p>}
-          </div>
         </div>
-        <div className="loyalty-detail-column">
-          <div className="r-panel loyalty-detail-panel">
-            <h2>Physical Loyalty Card</h2>
+        <div className="r-panel loyalty-detail-panel loyalty-detail-wide-panel">
+          <h2>Physical Loyalty Card</h2>
+          <div className="loyalty-detail-info-grid">
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Card number</span><span className="loyalty-detail-value">{row.cardNumber}</span></div>
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Plan type</span><span className="loyalty-detail-value">{row.planType === "prepaid" ? "Prepaid" : "Pay Per Wash"}</span></div>
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Status</span><span className={`loyalty-detail-status ${card.effective === "completed" ? "is-completed" : ""}`}>{label[card.effective].toUpperCase()}</span></div>
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Start date</span><span className="loyalty-detail-value">{row.startDate}</span></div>
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Expiry date</span><span className="loyalty-detail-value">{row.expiryDate}</span></div>
           </div>
-          <div className="r-panel loyalty-detail-panel">
-            <h2>Payment Summary</h2>
-            {row.planType === "prepaid" ? (
-              <>
-                <div className="loyalty-detail-field"><span className="loyalty-detail-label">Package amount paid</span><span className="loyalty-detail-value">Not recorded</span></div>
-                <div className="loyalty-detail-field"><span className="loyalty-detail-label">Service credit value redeemed</span><span className="loyalty-detail-value">{money(serviceCreditValue)}</span></div>
-              </>
-            ) : (
-              <>
-                <div className="loyalty-detail-field"><span className="loyalty-detail-label">Amount received for paid loyalty washes</span><span className="loyalty-detail-value">{money(amountPaid + historicalPaidAmount)}</span></div>
-                <div className="loyalty-detail-field"><span className="loyalty-detail-label">Paid wash progress</span><span className="loyalty-detail-value">{progress} / 5</span></div>
-              </>
-            )}
-          </div>
+        </div>
+        <div className="r-panel loyalty-detail-panel">
+          <h2>Wash Progress</h2>
+          {freeRewardRedeemed ? (
+            <div className="loyalty-detail-field">
+              <span className="loyalty-detail-label">Reward status</span>
+              <span className="loyalty-detail-status is-completed">COMPLETED</span>
+              <span className="loyalty-detail-muted">Free wash redeemed on {redemptions.find((r) => r.redemptionType === "free_reward")?.redemptionDate}</span>
+            </div>
+          ) : (
+            <div className="loyalty-detail-field">
+              <span className="loyalty-detail-label">Previous paid washes</span>
+              <span className="loyalty-detail-value">{progress} / 5</span>
+              <div className="loyalty-detail-progress" role="progressbar" aria-label="Paid wash reward progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress}>
+                {Array.from({ length: 5 }, (_, index) => <span key={index} className={index < progress ? "is-complete" : ""} />)}
+              </div>
+              <p className="loyalty-detail-note">{progress} of 5 paid washes completed</p>
+            </div>
+          )}
+          {row.planType === "prepaid" && <p className="loyalty-detail-muted">Reward progress and prepaid credits are separate balances.</p>}
+        </div>
+        <div className="r-panel loyalty-detail-panel">
+          <h2>Payment Summary</h2>
+          {row.planType === "prepaid" ? (
+            <>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Package amount paid</span><span className="loyalty-detail-value">Not recorded</span></div>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Service credit value redeemed</span><span className="loyalty-detail-value">{money(serviceCreditValue)}</span></div>
+            </>
+          ) : (
+            <>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Amount received for paid loyalty washes</span><span className="loyalty-detail-value">{money(amountPaid + historicalPaidAmount)}</span></div>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Paid wash progress</span><span className="loyalty-detail-value">{progress} / 5</span></div>
+            </>
+          )}
         </div>
       </section>
 
@@ -118,6 +118,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
         </section>
       )}
 
+      <section className="loyalty-detail-history-grid">
       <section className="r-panel loyalty-detail-panel">
         <h2>Wash History</h2>
         <div className="r-table-wrap"><table className="r-table loyalty-detail-history-table">
@@ -143,7 +144,6 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
           {visitRows.length === 0 && <tr className="r-empty"><td colSpan={7}>No washes yet.</td></tr>}</tbody>
         </table></div>
       </section>
-
       <section className="r-panel loyalty-detail-panel">
         <h2>Redemption History</h2>
         <div className="loyalty-redemption-table-wrap"><table className="loyalty-redemption-table">
@@ -159,6 +159,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
           ))}
           {redemptions.length === 0 && <tr><td colSpan={5} className="loyalty-redemption-empty">No redemptions yet.</td></tr>}</tbody>
         </table></div>
+      </section>
       </section>
     </div>
   );
