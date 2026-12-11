@@ -44,18 +44,67 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
 
   return (
     <div className="loyalty-customer-details-page">
-      <div className="r-profile">
-        <h2>{row.cardNumber}{showsIndicator(card) && <span data-testid="lc-indicator" className="lc-badge" style={{ marginLeft: 0 }}>LC</span>}
-          <span data-testid="card-status" className="r-muted" style={{ fontSize: 14, fontWeight: 700 }}>{label[card.effective]}</span></h2>
-        <div className="r-info">
-          <div className="r-info-item"><span className="r-info-label">Customer</span><span className="r-info-value">{row.customerName}<small style={{ display: "block", fontWeight: 600, color: "#777" }}>{row.customerPhone}</small></span></div>
-          <div className="r-info-item"><span className="r-info-label">Vehicle</span><span className="r-info-value">{row.vehicleNumber}<small style={{ display: "block", fontWeight: 600, color: "#777" }}>{row.vehicleCategory}</small></span></div>
-          <div className="r-info-item"><span className="r-info-label">Plan</span><span className="r-info-value">{row.planType === "prepaid" ? "Prepaid" : "Pay-per-wash"}</span></div>
-          <div className="r-info-item"><span className="r-info-label">Valid</span><span className="r-info-value" style={{ fontSize: 15 }}>{row.startDate} to {row.expiryDate}</span></div>
-          {card.effective === "active" && <div className="r-info-item"><span className="r-info-label">Progress</span><span className="r-info-value r-red">{card.paidVisits} of 5{card.plan === "prepaid" ? ` · ${card.creditsRemaining} left` : ""}</span></div>}
+      <header className="loyalty-detail-heading">
+        <h1>{row.customerName}</h1>
+        <p>Dedicated loyalty card profile and wash history</p>
+      </header>
+
+      <section className="loyalty-detail-overview-grid">
+        <div className="r-panel loyalty-detail-panel">
+          <h2>Customer Information</h2>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Customer name</span><span className="loyalty-detail-value">{row.customerName}</span></div>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Phone number</span><span className="loyalty-detail-value">{row.customerPhone}</span></div>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Vehicle number</span><span className="loyalty-detail-value">{row.vehicleNumber || "?"}</span></div>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Vehicle category</span><span className="loyalty-detail-value">{row.vehicleCategory || "?"}</span></div>
         </div>
-        {row.historyNotes && <p className="r-muted" style={{ whiteSpace: "pre-line", marginTop: 16 }}>{row.historyNotes}</p>}
-      </div>
+
+        <div className="r-panel loyalty-detail-panel">
+          <h2>Physical Loyalty Card</h2>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Card number</span><span className="loyalty-detail-value">{row.cardNumber}</span></div>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Plan type</span><span className="loyalty-detail-value">{row.planType.replaceAll("_", " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase())}</span></div>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Status</span><span className={`loyalty-detail-status ${card.effective === "completed" ? "is-completed" : ""}`}>{label[card.effective].toUpperCase()}</span></div>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Start date</span><span className="loyalty-detail-value">{row.startDate}</span></div>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Expiry date</span><span className="loyalty-detail-value">{row.expiryDate}</span></div>
+        </div>
+
+        <div className="r-panel loyalty-detail-panel">
+          <h2>Wash Progress</h2>
+          {freeRewardRedeemed ? (
+            <div className="loyalty-detail-field">
+              <span className="loyalty-detail-label">Reward status</span>
+              <span className="loyalty-detail-status is-completed">COMPLETED</span>
+              <span className="loyalty-detail-muted">Free wash redeemed on {redemptions.find((r) => r.redemptionType === "free_reward")?.redemptionDate}</span>
+            </div>
+          ) : (
+            <div className="loyalty-detail-field">
+              <span className="loyalty-detail-label">Previous paid washes</span>
+              <span className="loyalty-detail-value">{progress} / 5</span>
+              <div className="loyalty-detail-progress" role="progressbar" aria-label="Paid wash reward progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress}>
+                {Array.from({ length: 5 }, (_, index) => <span key={index} className={index < progress ? "is-complete" : ""} />)}
+              </div>
+              <p className="loyalty-detail-note">{progress} of 5 paid washes completed</p>
+            </div>
+          )}
+          {row.planType === "prepaid" && <p className="loyalty-detail-muted">Reward progress and prepaid credits are separate balances.</p>}
+        </div>
+
+        <div className="r-panel loyalty-detail-panel">
+          <h2>Payment Summary</h2>
+          {row.planType === "prepaid" ? (
+            <>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Package amount paid</span><span className="loyalty-detail-value">Not recorded</span></div>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Service credit value redeemed</span><span className="loyalty-detail-value">{money(serviceCreditValue)}</span></div>
+            </>
+          ) : (
+            <>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Amount received for paid loyalty washes</span><span className="loyalty-detail-value">{money(amountPaid + historicalPaidAmount)}</span></div>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Paid wash progress</span><span className="loyalty-detail-value">{progress} / 5</span></div>
+            </>
+          )}
+        </div>
+      </section>
+
+      {row.historyNotes && <p className="r-muted loyalty-detail-history-notes">{row.historyNotes}</p>}
 
       <section className="loyalty-detail-summary-grid">
         <div className="r-panel loyalty-detail-panel">
