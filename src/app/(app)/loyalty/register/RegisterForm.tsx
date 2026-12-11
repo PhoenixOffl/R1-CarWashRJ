@@ -110,7 +110,7 @@ export default function RegisterForm() {
         serviceName: visit.serviceName,
       })),
     });
-    if (result.ok) router.push(`/loyalty/${result.cardNumber}`);
+    if (result.ok) router.push(`/loyalty/customer/${result.cardNumber}`);
     else setError(result.error);
   });
 
