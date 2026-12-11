@@ -160,7 +160,6 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
           {redemptions.length === 0 && <tr><td colSpan={5} className="loyalty-redemption-empty">No redemptions yet.</td></tr>}</tbody>
         </table></div>
       </section>
-      </section>
     </div>
   );
 }
