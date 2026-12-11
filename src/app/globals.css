@@ -501,20 +501,20 @@ body {
 .loyalty-customer-card:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
 .customer-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid #eee; }
 .customer-card-identity { min-width:0; }
-.customer-card-identity h3 { margin:0 0 5px; color:#202020; font-size:18px; font-weight:600; letter-spacing:-.2px; overflow-wrap:anywhere; }
+.customer-card-identity h3 { margin:0 0 5px; color:#171717; font-size:18px; font-weight:700; letter-spacing:0; overflow-wrap:anywhere; }
 .customer-card-identity>span { color:#777; font-size:13px; overflow-wrap:anywhere; }
 .customer-card-badges { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px; min-width:0; }
-.customer-card-number { color:#333; font-size:13px; font-weight:600; overflow-wrap:anywhere; }
+.customer-card-number { color:#222; font-size:13px; font-weight:700; overflow-wrap:anywhere; }
 .customer-reward-badge { padding:4px 7px; border-radius:6px; background:#e5f6eb; color:#176b36; font-size:10px; font-weight:600; }
 .customer-card-main { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; padding:15px 0; }
 .customer-card-main>div { display:flex; min-width:0; flex-direction:column; gap:5px; }
-.customer-card-main span { color:#858585; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.35px; }
-.customer-card-main strong { color:#303030; font-size:14px; font-weight:500; overflow-wrap:anywhere; }
+.customer-card-main span { color:#777; font-size:13px; font-weight:500; text-transform:uppercase; letter-spacing:0; }
+.customer-card-main strong { color:#222; font-size:14px; font-weight:600; overflow-wrap:anywhere; }
 .customer-card-main .customer-status-active { color:#16803c; }
 .customer-card-main .customer-status-completed { color:#176b36; }
 .customer-card-main .customer-status-expired,.customer-card-main .customer-status-inactive { color:#9a3030; }
 .customer-card-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:13px; border-top:1px solid #eee; color:#777; font-size:12px; font-weight:400; }
-.customer-card-arrow { color:var(--red); font-weight:600; }
+.customer-card-arrow { color:var(--red); font-weight:700; }
 .loyalty-customer-empty { grid-column:1/-1; padding:30px 18px; border:1px solid #e5e5e5; border-top:4px solid var(--red); border-radius:12px; color:#666; text-align:center; font-weight:700; }
 @media(max-width:600px) {
  .loyalty-customer-toolbar { gap:10px; }
