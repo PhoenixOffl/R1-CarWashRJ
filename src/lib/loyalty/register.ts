@@ -67,6 +67,11 @@ export async function registerCard(db: Db, raw: RegisterInput, today = isoToday(
     }
 
     const rewardDone = i.historicalRewardRedeemed;
+    // Existing prepaid history is the number of package washes already consumed.
+    // Derive the balance on the server so the client cannot submit a stale/manual value.
+    const prepaidCreditsRemaining = i.planType === "prepaid"
+      ? (i.registrationType === "new" ? 5 : Math.max(0, 5 - i.visits.length))
+      : 0;
     const status = rewardDone ? "completed" : i.expiryDate < today ? "expired" : "active";
     const notes = rewardDone ? `${i.historyNotes}\nFree wash was already redeemed before registration; redemption date not provided.`.trim() : i.historyNotes;
     await tx.insert(customers).values({ customerPhone: i.customerPhone, customerName: i.customerName })
@@ -74,7 +79,7 @@ export async function registerCard(db: Db, raw: RegisterInput, today = isoToday(
     const [card] = await tx.insert(loyaltyCards).values({
       cardNumber: i.cardNumber, customerName: i.customerName, customerPhone: i.customerPhone, vehicleNumber: i.vehicleNumber,
       vehicleCategory: i.vehicleCategory, planType: i.planType, startDate: i.startDate, expiryDate: i.expiryDate, status,
-      previousPaidVisits: rewardDone ? 0 : i.visits.length, prepaidCreditsRemaining: i.planType === "prepaid" ? i.prepaidCreditsRemaining : 0,
+      previousPaidVisits: rewardDone ? 0 : i.visits.length, prepaidCreditsRemaining,
       historyNotes: notes,
     }).returning({ id: loyaltyCards.id });
 
@@ -101,7 +106,12 @@ export async function cancelHistorical(db: Db, reference: string): Promise<void>
     const [given] = await tx.execute(sql`SELECT 1 AS x FROM loyalty_redemptions WHERE loyalty_card_id = ${card.id} AND redemption_type = 'free_reward' LIMIT 1`) as unknown as { x: number }[];
     if (given) throw new BillError("A free wash was already given on this card. Cancel that free wash first.", 409);
     await tx.update(loyaltyVisits).set({ isCancelled: true }).where(eq(loyaltyVisits.id, v.id));
-    await tx.update(loyaltyCards).set({ previousPaidVisits: sql`GREATEST(${loyaltyCards.previousPaidVisits} - 1, 0)` }).where(eq(loyaltyCards.id, card.id));
+    await tx.update(loyaltyCards).set({
+      previousPaidVisits: sql`GREATEST(${loyaltyCards.previousPaidVisits} - 1, 0)`,
+      ...(card.planType === "prepaid"
+        ? { prepaidCreditsRemaining: sql`LEAST(${loyaltyCards.prepaidCreditsRemaining} + 1, 5)` }
+        : {}),
+    }).where(eq(loyaltyCards.id, card.id));
   });
 }
 

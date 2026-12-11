@@ -23,7 +23,6 @@ export default function RegisterForm() {
     planType: "pay_per_wash",
     startDate: today,
     expiryDate: expiryFromStart(today),
-    credits: "5",
     rewardDone: false,
     notes: "",
   });
@@ -79,7 +78,6 @@ export default function RegisterForm() {
       ...(value === "new" ? {
         startDate: todayIso(),
         expiryDate: expiryFromStart(todayIso()),
-        credits: "5",
         rewardDone: false,
       } : {}),
     }));
@@ -103,7 +101,7 @@ export default function RegisterForm() {
       registrationType: f.registrationType as "new" | "existing",
       startDate: f.startDate,
       expiryDate: f.expiryDate,
-      prepaidCreditsRemaining: Number.parseInt(f.credits, 10) || 0,
+      prepaidCreditsRemaining: f.planType === "prepaid" ? Math.max(0, 5 - visits.length) : 0,
       historicalRewardRedeemed: f.rewardDone,
       historyNotes: f.notes,
       visits: visits.map((visit) => ({
@@ -118,12 +116,7 @@ export default function RegisterForm() {
 
   return (
     <div className="r-loyalty-register">
-      <div className="r-loyalty-title">
-        <h2>LOYALTY CARDS</h2>
-        <p>Register a new physical card or add verified history to an existing card</p>
-      </div>
-
-      <section className="r-loyalty-section">
+<section className="r-loyalty-section">
         <div className="r-grid2">
           <label className="r-field">
             <span>Customer Name</span>
@@ -190,15 +183,18 @@ export default function RegisterForm() {
 
           {f.planType === "prepaid" && isExisting && (
             <label className="r-field">
-              <span>Prepaid Washes Remaining (0 to 5)</span>
-              <input className="r-input" type="number" min="0" max="5" value={f.credits} onChange={(e) => setField("credits", e.target.value)} />
+              <span>Prepaid Washes Remaining</span>
+              <input className="r-input" type="number" value={Math.max(0, 5 - visits.length)} readOnly />
+              <small className="r-help">Automatically calculated: 5 prepaid washes minus the previous washes entered below.</small>
             </label>
           )}
 
           {isExisting && (
             <div className="r-history r-full">
               <h3>Previous Paid Wash History</h3>
-              <p className="r-help">Add verified previous paid washes from the physical card or business records. Historical washes do not deduct prepaid credits.</p>
+              <p className="r-help">{f.planType === "prepaid"
+                ? "Add the washes already used from this prepaid package. Each entry reduces the remaining prepaid balance."
+                : "Add verified previous paid washes from the physical card or business records."}</p>
               <div className="r-history-list">
                 {visits.map((visit, index) => (
                   <div className="r-history-row" key={index}>
@@ -227,7 +223,7 @@ export default function RegisterForm() {
               </div>
               <div className="r-history-footer">
                 <button type="button" className="r-btn r-add" disabled={visits.length >= 5 || !f.vehicleCategory} onClick={() => setVisits((current) => [...current, { date: "", vehicleCategory: f.vehicleCategory, serviceName: serviceNames(f.vehicleCategory)[0] ?? "" }])}>+ Add Historical Wash</button>
-                <strong>Total Previous Paid Washes: {visits.length}</strong>
+                <strong>Total Previous Washes: {visits.length}</strong>
               </div>
               <small className="r-help">Enter each previous paid wash date, vehicle category and service/package. Maximum five records.</small>
             </div>
