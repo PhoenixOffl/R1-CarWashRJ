@@ -54,10 +54,12 @@ async function loadLogoDataUrl(): Promise<string | null> {
 export default function InvoiceActions({
   number,
   canEdit,
+  canCancel = canEdit,
   invoice,
 }: {
   number: string;
   canEdit: boolean;
+  canCancel?: boolean;
   invoice: PdfInvoice;
 }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -280,9 +282,9 @@ export default function InvoiceActions({
         {sharing ? "Preparing PDF..." : "Share as PDF"}
       </button>
       <Link href="/invoices" className="r-btn r-btn-ghost">All invoices</Link>
-      {canEdit && (
+      {canEdit && <Link href={`/invoices/${number}/edit`} className="r-btn">Edit</Link>}
+      {canCancel && (
         <>
-          <Link href={`/invoices/${number}/edit`} className="r-btn">Edit</Link>
           <button disabled={pending} className="r-btn r-btn-red" onClick={() => {
             if (!confirm(`Cancel ${number}? The invoice is kept but marked CANCELLED, and any loyalty effect is reversed.`)) return;
             start(async () => {
