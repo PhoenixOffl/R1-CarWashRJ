@@ -68,12 +68,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
       )}
 
       {!cardFilter ? (
-        <section className="loyalty-invoice-panel">
-          <div className="loyalty-invoice-section-heading">
-            <div><h2>Loyalty Customers — Wash History</h2><p>Select a customer to view their recorded washes and invoice references.</p></div>
-            <span className="loyalty-invoice-count">{cards.length} customers</span>
-          </div>
-          <div className="loyalty-invoice-customer-grid">
+        <div className="loyalty-invoice-customer-grid">
             {cards.map((card) => (
               <Link className="loyalty-invoice-customer-card"
                 href={"/loyalty/invoices?card=" + encodeURIComponent(card.cardNumber)} key={card.id}>
@@ -89,8 +84,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
               </Link>
             ))}
             {cards.length === 0 && <p className="loyalty-invoice-empty">No loyalty customers found.</p>}
-          </div>
-        </section>
+        </div>
       ) : selectedCard ? (
         <section className="loyalty-invoice-panel loyalty-selected-customer">
           <div className="loyalty-selected-heading">
