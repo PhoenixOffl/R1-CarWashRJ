@@ -121,12 +121,6 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
         </div>
 
-        {historical && (
-          <div style={{ margin: "18px 35px 0", padding: "10px 14px", border: "1px solid #e2c9a0", background: "#fff8eb", color: "#79521b", fontSize: "12px", fontWeight: 700 }}>
-            HISTORICAL RECORD — VIEW ONLY. This is a previously recorded service, not a newly generated regular invoice.
-          </div>
-        )}
-
         <div className="inv-details">
           <div className="inv-card">
             <div className="inv-card-title">Bill To</div>
