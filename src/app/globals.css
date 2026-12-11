@@ -502,13 +502,13 @@ body {
 .customer-card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px solid #eee; }
 .customer-card-identity { min-width:0; }
 .customer-card-identity h3 { margin:0 0 5px; color:#171717; font-size:17px; overflow-wrap:anywhere; }
-.customer-card-identity>span { color:#6b7280; font-size:13px; overflow-wrap:anywhere; }
+.customer-card-identity>span, .customer-card-main>div>span { color:#6b7280; font-size:13px; overflow-wrap:anywhere; }
 .customer-card-badges { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:6px; min-width:0; }
 .customer-card-number { color:#222; font-size:13px; overflow-wrap:anywhere; }
 .customer-reward-badge { padding:4px 7px; border-radius:6px; background:#e5f6eb; color:#176b36; font-size:10px; font-weight:600; }
 .customer-card-main { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; padding:15px 0; }
 .customer-card-main>div { display:flex; min-width:0; flex-direction:column; gap:5px; }
-.customer-card-main span { color:#777; font-size:10px; text-transform:uppercase; }
+
 .customer-card-main strong { color:#222; font-size:14px; overflow-wrap:anywhere; }
 .customer-card-main .customer-status-active { color:#16803c; }
 .customer-card-main .customer-status-completed { color:#176b36; }
