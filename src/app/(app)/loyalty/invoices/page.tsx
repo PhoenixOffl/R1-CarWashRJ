@@ -130,7 +130,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
                       </span>
                     </div>
                     <p className="loyalty-visit-date">{visit.visitDate}</p>
-                    <div className="loyalty-visit-detail"><span>Vehicle</span><strong>{visit.vehicleNumber || card.vehicleNumber || "—"}</strong></div>
+                    <div className="loyalty-visit-detail"><span>Vehicle</span><strong>{card.vehicleNumber || "—"}</strong></div>
                     <div className="loyalty-visit-detail"><span>Service</span><strong>{visit.serviceName || "—"}</strong></div>
                     <div className="loyalty-visit-detail"><span>Customer</span><strong>{card.customerName}</strong></div>
                     <div className="loyalty-visit-detail"><span>Phone</span><strong>{card.customerPhone || "—"}</strong></div>
