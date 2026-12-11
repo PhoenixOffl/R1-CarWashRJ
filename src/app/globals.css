@@ -335,12 +335,12 @@ body {
 
   /* Compact mobile invoice header, following the original bill layout. */
   .inv-header { padding: 18px 14px 18px; }
-  .inv-brand { align-items: center; gap: 8px; }
-  .inv-logo { width: 100px; height: 121px; }
-  .inv-brand-copy { flex: 1 1 0; min-width: 0; }
-  .inv-name { font-size: 19px; line-height: 1.12; letter-spacing: .2px; }
-  .inv-sub { margin-top: 4px; font-size: 9px; letter-spacing: .65px; line-height: 1.35; }
-  .inv-company { margin-top: 9px; font-size: 9px; line-height: 1.55; overflow-wrap: anywhere; }
+  .inv-brand { display: flex; width: 100%; align-items: center; gap: 0; }
+  .inv-logo { width: 88px; height: 106px; flex: 0 0 88px; }
+  .inv-brand-copy { flex: 1 1 0; width: 0; min-width: 0; padding-left: 8px; }
+  .inv-name { width: 100%; font-size: 18px; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
+  .inv-sub { margin-top: 4px; font-size: 8.5px; letter-spacing: .35px; line-height: 1.3; }
+  .inv-company { width: 100%; margin-top: 8px; font-size: 9px; line-height: 1.5; overflow-wrap: anywhere; }
 
   /* Keep currency values on one line on narrow screens. */
   .inv-table-wrap { padding: 0 14px; }
