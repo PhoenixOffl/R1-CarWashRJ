@@ -58,11 +58,11 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
         <Link href="/loyalty" className="r-btn">Cardholders</Link>
       </nav>
       {!cardFilter && (
-        <form className="loyalty-invoice-search" action="/loyalty/invoices" method="get">
+        <form className="loyalty-customer-search loyalty-invoice-search" action="/loyalty/invoices" method="get">
           <input name="q" type="search" defaultValue={q}
             placeholder="Search visits, customers, cards, vehicles or invoices..."
             aria-label="Search loyalty customers and visits" className="r-input" />
-          <button className="r-btn r-btn-red" type="submit">Search</button>
+          <button className="r-btn" type="submit">Search</button>
           {q && <Link className="r-btn r-btn-ghost" href="/loyalty/invoices">Clear</Link>}
         </form>
       )}
