@@ -407,3 +407,83 @@ body {
   .r-loyalty-register .r-input { min-height: 48px; font-size: 16px; }
   .r-loyalty-register .r-loyalty-title h2 { font-size: 21px; }
 }
+
+
+/* ---------- OG loyalty invoices page ---------- */
+.loyalty-invoice-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+.loyalty-invoice-search { display:flex; align-items:center; gap:8px; margin:0 0 20px; }
+.loyalty-invoice-search .r-input { min-height:48px; flex:1; min-width:0; }
+.loyalty-invoice-panel { margin:18px 0; padding:18px; background:#fff; border:1px solid #e4e4e4; border-radius:14px; }
+.loyalty-invoice-section-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:14px; }
+.loyalty-invoice-section-heading h2 { margin:0 0 6px; font-size:20px; font-weight:900; }
+.loyalty-invoice-section-heading p { margin:0; color:#666; font-size:13px; line-height:1.5; }
+.loyalty-invoice-count { flex-shrink:0; padding:6px 9px; border-radius:7px; background:#f5f5f5; color:#555; font-size:11px; font-weight:800; }
+.loyalty-invoice-customer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:16px; margin-top:18px; }
+.loyalty-invoice-customer-card { display:block; min-width:0; padding:16px; color:#222; text-decoration:none; border:1px solid #e5e7eb; border-top:4px solid var(--red); border-radius:14px; background:#fff; box-shadow:0 3px 12px rgba(0,0,0,.05); transition:transform .15s ease,box-shadow .15s ease; }
+.loyalty-invoice-customer-card:hover { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.09); }
+.loyalty-invoice-customer-card:focus-visible,.loyalty-visit-card:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+.loyalty-invoice-card-top,.loyalty-invoice-card-footer { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+.loyalty-invoice-card-top h3 { margin:0 0 5px; font-size:16px; overflow-wrap:anywhere; }
+.loyalty-invoice-card-top p { margin:6px 0; color:#666; font-size:13px; overflow-wrap:anywhere; }
+.loyalty-invoice-card-number { font-size:12px; overflow-wrap:anywhere; text-align:right; }
+.loyalty-invoice-card-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:12px; }
+.loyalty-invoice-card-details>div,.loyalty-selected-details>div { display:flex; min-width:0; flex-direction:column; gap:5px; }
+.loyalty-invoice-card-details span,.loyalty-selected-details span { color:#777; font-size:11px; font-weight:800; }
+.loyalty-invoice-card-details strong,.loyalty-selected-details strong { color:#111; font-size:14px; overflow-wrap:anywhere; }
+.loyalty-invoice-card-footer { margin-top:12px; padding-top:10px; border-top:1px solid #eee; color:#c71920; font-size:12px; font-weight:800; }
+.loyalty-selected-customer { padding:18px; }
+.loyalty-selected-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
+.loyalty-selected-eyebrow { margin:0 0 6px; color:var(--red); font-size:11px; font-weight:800; letter-spacing:.08em; }
+.loyalty-selected-heading h2 { margin:0; overflow-wrap:anywhere; }
+.loyalty-selected-card-number { display:inline-block; margin-top:8px; padding:5px 9px; border-radius:6px; background:#f5f5f5; font-size:12px; font-weight:800; }
+.loyalty-all-customers { flex-shrink:0; color:#c71920; font-size:12px; font-weight:800; text-decoration:none; }
+.loyalty-all-customers:hover { text-decoration:underline; }
+.loyalty-selected-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px; margin-top:16px; padding-top:15px; border-top:1px solid #eee; }
+.loyalty-visit-cards { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-top:12px; }
+.loyalty-visit-card,.loyalty-visit-history-entry { display:block; width:100%; min-width:0; box-sizing:border-box; padding:14px 15px; color:#111; text-decoration:none; background:#fff; border:1px solid #e2e2e2; border-top:4px solid var(--red); border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,.045); overflow:hidden; }
+.loyalty-visit-card { transition:transform .15s ease,box-shadow .15s ease; }
+.loyalty-visit-card:hover { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.09); }
+.loyalty-visit-history-entry { border-top-color:#999; }
+.loyalty-visit-history-entry.is-cancelled { opacity:.68; background:#fafafa; }
+.loyalty-visit-card-header { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.loyalty-visit-invoice-number { font-size:15px; font-weight:900; overflow-wrap:anywhere; }
+.loyalty-visit-status { padding:5px 8px; border-radius:5px; background:#f2f2f2; color:#444; font-size:11px; font-weight:800; }
+.loyalty-visit-status.is-cancelled { background:#fdeaea; color:#b00020; }
+.loyalty-visit-date { margin:6px 0 10px; color:#777; font-size:12px; }
+.loyalty-visit-detail { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:8px 0; border-top:1px solid #eee; font-size:13px; }
+.loyalty-visit-detail span { flex-shrink:0; color:#777; }
+.loyalty-visit-detail strong { text-align:right; overflow-wrap:anywhere; }
+.loyalty-visit-total { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; padding:10px 0; border-top:1px solid #ddd; border-bottom:1px solid #eee; font-size:18px; }
+.loyalty-visit-total strong { color:var(--red); font-size:21px; font-weight:900; overflow-wrap:anywhere; }
+.loyalty-visit-action { padding-top:10px; color:var(--red); font-size:13px; font-weight:800; }
+.loyalty-redemption-table-wrap { width:100%; overflow-x:auto; }
+.loyalty-redemption-table { width:100%; border-collapse:collapse; background:#fff; }
+.loyalty-redemption-table th,.loyalty-redemption-table td { padding:11px; border-bottom:1px solid #ddd; text-align:left; white-space:nowrap; font-size:13px; }
+.loyalty-redemption-table th { background:#eee; }
+.loyalty-redemption-empty { padding:16px!important; color:#666; text-align:center!important; }
+.loyalty-invoice-empty { padding:16px 0; color:#666; }
+@media(max-width:600px) {
+  .loyalty-invoice-nav { display:none; }
+  .loyalty-invoice-search { flex-wrap:wrap; gap:8px; }
+  .loyalty-invoice-search .r-input { flex:1 1 100%; margin:0; }
+  .loyalty-invoice-search .r-btn { flex:1; }
+  .loyalty-invoice-panel { margin:16px 0; padding:14px; }
+  .loyalty-invoice-section-heading { gap:8px; }
+  .loyalty-invoice-section-heading h2 { font-size:17px; line-height:1.4; }
+  .loyalty-invoice-section-heading p { font-size:12px; }
+  .loyalty-invoice-count { font-size:10px; }
+  .loyalty-selected-customer { padding:15px; }
+  .loyalty-selected-heading { flex-wrap:wrap; gap:10px; }
+  .loyalty-selected-details { gap:14px 10px; }
+  .loyalty-visit-card,.loyalty-visit-history-entry { padding:14px; }
+  .loyalty-redemption-table-wrap { overflow:visible; }
+  .loyalty-redemption-table,.loyalty-redemption-table tbody,.loyalty-redemption-table tbody tr { display:block; width:100%; }
+  .loyalty-redemption-table thead { display:none; }
+  .loyalty-redemption-table tbody tr { box-sizing:border-box; margin-bottom:14px; padding:14px; border:1px solid #e2e2e2; border-top:4px solid var(--red); border-radius:12px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.06); }
+  .loyalty-redemption-table tbody td { display:flow-root; width:100%; box-sizing:border-box; padding:8px 0; border:0; white-space:normal; text-align:right; overflow-wrap:anywhere; }
+  .loyalty-redemption-table tbody td::before { content:attr(data-label); float:left; padding-right:8px; color:#777; font-size:12px; font-weight:700; text-align:left; }
+  .loyalty-redemption-table tbody td:first-child { margin-bottom:5px; padding-bottom:12px; border-bottom:1px solid #eee; font-weight:800; }
+  .loyalty-redemption-table tbody td:first-child::before { color:var(--red); font-weight:800; }
+  .loyalty-redemption-table-empty { text-align:left!important; }
+  .loyalty-redemption-empty::before { content:none!important; }
+}
