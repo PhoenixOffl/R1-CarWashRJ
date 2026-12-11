@@ -39,11 +39,11 @@ export default async function LoyaltyPage({ searchParams }: { searchParams: Prom
           <Link className="loyalty-customer-card" href={`/loyalty/customer/${encodeURIComponent(c.cardNumber)}`} key={c.id}>
             <div className="customer-card-top">
               <div className="customer-card-identity">
-                <div className="customer-card-name-row">
-                  <h3>{names.get(c.id) ?? "Customer"}</h3>
-                  <span className={`customer-state-badge customer-state-${c.effective}`}>{label[c.effective]}</span>
-                </div>
+                <h3>{names.get(c.id) ?? "Customer"}</h3>
                 <span>{c.customerPhone}</span>
+              </div>
+              <div className="customer-card-badges">
+                <span className={`customer-state-badge customer-state-${c.effective}`}>{label[c.effective]}</span>
               </div>
             </div>
 
