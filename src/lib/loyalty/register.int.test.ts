@@ -63,10 +63,11 @@ d("registerCard (real Postgres)", () => {
     await registerCard(db, existing({ visits: five }), T);
     expect((await createBill(db, bill(), null, T)).treatment).toBe("free_reward");
   });
-  it("historical washes count for prepaid cards too", async () => {
-    await registerCard(db, existing({ planType: "prepaid", prepaidCreditsRemaining: 2, visits: five.slice(0, 3) }), T);
-    expect(await card("R1-0001")).toMatchObject({ previousPaidVisits: 3, prepaidCreditsRemaining: 2 });
+  it("existing prepaid balance is derived from manually entered historical washes", async () => {
+    await registerCard(db, existing({ planType: "prepaid", prepaidCreditsRemaining: 1, visits: five.slice(0, 2) }), T);
+    expect(await card("R1-0001")).toMatchObject({ previousPaidVisits: 2, prepaidCreditsRemaining: 3 });
     expect((await createBill(db, bill(), null, T)).treatment).toBe("prepaid_credit");
+    expect(await card("R1-0001")).toMatchObject({ previousPaidVisits: 3, prepaidCreditsRemaining: 2 });
   });
   it("reward already redeemed: the card is completed and gives no LC or loyalty billing", async () => {
     await registerCard(db, existing({ historicalRewardRedeemed: true, visits: five }), T);
@@ -115,6 +116,12 @@ d("registerCard (real Postgres)", () => {
     expect((await card("R1-0001")).previousPaidVisits).toBe(2);
     await expect(cancelHistorical(db, "HIST-0002")).rejects.toMatchObject({ status: 409 });
     await expect(cancelHistorical(db, "HIST-9999")).rejects.toMatchObject({ status: 404 });
+  });
+  it("cancelling a prepaid historical wash restores one prepaid credit", async () => {
+    await registerCard(db, existing({ planType: "prepaid", visits: five.slice(0, 2) }), T);
+    expect((await card("R1-0001")).prepaidCreditsRemaining).toBe(3);
+    await cancelHistorical(db, "HIST-0001");
+    expect(await card("R1-0001")).toMatchObject({ previousPaidVisits: 1, prepaidCreditsRemaining: 4 });
   });
   it("cancelling a historical wash after a billed free wash is blocked", async () => {
     await registerCard(db, existing({ visits: five }), T);
