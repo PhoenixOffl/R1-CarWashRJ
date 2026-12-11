@@ -631,3 +631,41 @@ body {
   .loyalty-customer-details-page .loyalty-detail-left-column .loyalty-detail-muted { font-size:10px; line-height:1.3; }
 }
 
+
+
+/* Approved customer details arrangement */
+.loyalty-customer-details-page .loyalty-detail-overview-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.loyalty-customer-details-page .loyalty-detail-wide-panel {
+  grid-column: 1 / -1;
+}
+.loyalty-customer-details-page .loyalty-detail-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+.loyalty-customer-details-page .loyalty-detail-history-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 15px;
+  min-width: 0;
+  margin-top: 18px;
+}
+.loyalty-customer-details-page .loyalty-detail-history-grid > .loyalty-detail-panel {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .loyalty-customer-details-page .loyalty-detail-overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .loyalty-customer-details-page .loyalty-detail-history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .loyalty-customer-details-page .loyalty-detail-info-grid {
+    column-gap: 12px;
+  }
+}
