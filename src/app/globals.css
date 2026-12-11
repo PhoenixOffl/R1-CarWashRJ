@@ -640,7 +640,7 @@ body {
   align-items: stretch;
 }
 .loyalty-customer-details-page .loyalty-detail-wide-panel {
-  grid-column: auto;
+  grid-column: 1 / -1;
 }
 .loyalty-customer-details-page .loyalty-detail-info-grid {
   display: grid;
