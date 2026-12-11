@@ -1,4 +1,4 @@
-import { desc, eq, ilike, or } from "drizzle-orm";
+import { and, desc, eq, ilike, or } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "@/db/client";
 import { loyaltyCards, loyaltyRedemptions, loyaltyVisits } from "@/db/schema";
@@ -6,41 +6,173 @@ import { requireSession } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
-export default async function LoyaltyInvoices({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+const money = (value: number) => "₹" + value.toFixed(2);
+const planLabel = (value: string) => value.replaceAll("_", " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+export default async function LoyaltyInvoices({ searchParams }: { searchParams: Promise<{ q?: string; card?: string }> }) {
   await requireSession();
-  const q = ((await searchParams).q ?? "").trim();
-  const like = `%${q.replace(/[%_\\\\]/g, "\\\\$&")}%`;
+  const params = await searchParams;
+  const q = (params.q ?? "").trim();
+  const cardFilter = (params.card ?? "").trim().toUpperCase();
+  const like = "%" + q.replace(/[%_\\]/g, "\\$&") + "%";
+
+  const cards = await db.select().from(loyaltyCards)
+    .where(and(
+      cardFilter ? eq(loyaltyCards.cardNumber, cardFilter) : undefined,
+      q ? or(ilike(loyaltyCards.cardNumber, like), ilike(loyaltyCards.customerName, like),
+        ilike(loyaltyCards.customerPhone, like), ilike(loyaltyCards.vehicleNumber, like),
+        ilike(loyaltyCards.planType, like)) : undefined,
+    ))
+    .orderBy(desc(loyaltyCards.id)).limit(500);
+
   const visits = await db.select({ visit: loyaltyVisits, card: loyaltyCards })
     .from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
-    .where(q ? or(ilike(loyaltyCards.cardNumber, like), ilike(loyaltyCards.customerName, like), ilike(loyaltyCards.customerPhone, like),
-      ilike(loyaltyCards.vehicleNumber, like), ilike(loyaltyVisits.invoiceNumber, like), ilike(loyaltyVisits.historicalReference, like)) : undefined)
+    .where(and(
+      cardFilter ? eq(loyaltyCards.cardNumber, cardFilter) : undefined,
+      q ? or(ilike(loyaltyCards.cardNumber, like), ilike(loyaltyCards.customerName, like),
+        ilike(loyaltyCards.customerPhone, like), ilike(loyaltyCards.vehicleNumber, like),
+        ilike(loyaltyVisits.invoiceNumber, like), ilike(loyaltyVisits.historicalReference, like),
+        ilike(loyaltyVisits.serviceName, like), ilike(loyaltyVisits.visitType, like),
+        ilike(loyaltyVisits.notes, like)) : undefined,
+    ))
     .orderBy(desc(loyaltyVisits.visitDate), desc(loyaltyVisits.id)).limit(500);
-  const redemptions = await db.select().from(loyaltyRedemptions)
+
+  const redemptions = await db.select({ redemption: loyaltyRedemptions, card: loyaltyCards })
+    .from(loyaltyRedemptions).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyRedemptions.loyaltyCardId))
+    .where(and(
+      cardFilter ? eq(loyaltyCards.cardNumber, cardFilter) : undefined,
+      q ? or(ilike(loyaltyCards.cardNumber, like), ilike(loyaltyCards.customerName, like),
+        ilike(loyaltyCards.customerPhone, like), ilike(loyaltyRedemptions.vehicleNumber, like),
+        ilike(loyaltyRedemptions.serviceName, like), ilike(loyaltyRedemptions.invoiceNumber, like),
+        ilike(loyaltyRedemptions.redemptionType, like)) : undefined,
+    ))
     .orderBy(desc(loyaltyRedemptions.redemptionDate), desc(loyaltyRedemptions.id)).limit(500);
+
+  const selectedCard = cardFilter ? cards[0] : undefined;
+  const redemptionByInvoice = new Map(redemptions.map(({ redemption }) => [redemption.invoiceNumber, redemption]));
+
   return (
     <>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
-        <Link href="/loyalty/dashboard" className="r-btn">Dashboard</Link><Link href="/loyalty" className="r-btn">Cardholders</Link>
-      </div>
-      <form style={{ display: "flex", gap: 8, marginBottom: 18 }}>
-        <input name="q" defaultValue={q} placeholder="Search card, customer, phone, vehicle or reference..." className="r-input" />
-        <button className="r-btn">Search</button>
+      <nav className="loyalty-invoice-nav" aria-label="Loyalty pages">
+        <Link href="/loyalty/dashboard" className="r-btn">Dashboard</Link>
+        <Link href="/loyalty" className="r-btn">Cardholders</Link>
+      </nav>
+      <form className="loyalty-invoice-search" action="/loyalty/invoices" method="get">
+        {cardFilter && <input type="hidden" name="card" value={cardFilter} />}
+        <input name="q" type="search" defaultValue={q}
+          placeholder="Search visits, customers, cards, vehicles or invoices..."
+          aria-label="Search loyalty visits and redemptions" className="r-input" />
+        <button className="r-btn r-btn-red" type="submit">Search</button>
+        {q && <Link className="r-btn r-btn-ghost" href={cardFilter ? "/loyalty/invoices?card=" + encodeURIComponent(cardFilter) : "/loyalty/invoices"}>Clear</Link>}
       </form>
-      <div className="r-table-wrap"><table className="r-table">
-        <thead><tr><th>Date</th><th>Card</th><th>Customer</th><th>Vehicle</th><th>Visit type</th><th>Service</th><th>Invoice / Reference</th><th>Amount</th></tr></thead>
-        <tbody>{visits.map(({ visit, card }) => {
-          const cancelled = visit.isCancelled;
-          const redemption = visit.invoiceNumber ? redemptions.find((r) => r.invoiceNumber === visit.invoiceNumber) : undefined;
-          return <tr key={visit.id} style={cancelled ? { opacity: .5, textDecoration: "line-through" } : undefined}>
-            <td data-label="Date">{visit.visitDate}</td><td data-label="Card"><Link href={`/loyalty/${card.cardNumber}`}>{card.cardNumber}</Link></td>
-            <td data-label="Customer">{card.customerName}</td><td data-label="Vehicle">{card.vehicleNumber}</td>
-            <td data-label="Visit type">{cancelled ? "Cancelled" : visit.visitType.replaceAll("_", " ")}</td>
-            <td data-label="Service">{visit.serviceName}</td><td data-label="Invoice / Reference">{visit.invoiceNumber ?? visit.historicalReference ?? "—"}</td>
-            <td data-label="Amount">{visit.historicalAmount != null ? `₹${visit.historicalAmount.toFixed(2)}` : redemption ? redemption.redemptionType === "free_reward" ? "Free reward" : "Prepaid" : "—"}</td>
-          </tr>;
-        })}
-        {visits.length === 0 && <tr className="r-empty"><td colSpan={8}>No loyalty visits found.</td></tr>}</tbody>
-      </table></div>
+
+      {!cardFilter ? (
+        <section className="loyalty-invoice-panel">
+          <div className="loyalty-invoice-section-heading">
+            <div><h2>Loyalty Customers — Wash History</h2><p>Select a customer to view their recorded washes and invoice references.</p></div>
+            <span className="loyalty-invoice-count">{cards.length} customers</span>
+          </div>
+          <div className="loyalty-invoice-customer-grid">
+            {cards.map((card) => (
+              <Link className="loyalty-invoice-customer-card"
+                href={"/loyalty/invoices?card=" + encodeURIComponent(card.cardNumber)} key={card.id}>
+                <div className="loyalty-invoice-card-top">
+                  <div><h3>{card.customerName}</h3><p>{card.customerPhone}</p></div>
+                  <strong className="loyalty-invoice-card-number">{card.cardNumber}</strong>
+                </div>
+                <div className="loyalty-invoice-card-details">
+                  <div><span>VEHICLE</span><strong>{card.vehicleNumber || "Not provided"}</strong></div>
+                  <div><span>PLAN</span><strong>{planLabel(card.planType)}</strong></div>
+                </div>
+                <div className="loyalty-invoice-card-footer"><span>View wash history</span><span aria-hidden="true">→</span></div>
+              </Link>
+            ))}
+            {cards.length === 0 && <p className="loyalty-invoice-empty">No loyalty customers found.</p>}
+          </div>
+        </section>
+      ) : selectedCard ? (
+        <section className="loyalty-invoice-panel loyalty-selected-customer">
+          <div className="loyalty-selected-heading">
+            <div><p className="loyalty-selected-eyebrow">CUSTOMER WASH HISTORY</p><h2>{selectedCard.customerName}</h2>
+              <span className="loyalty-selected-card-number">{selectedCard.cardNumber}</span></div>
+            <Link className="loyalty-all-customers" href="/loyalty/invoices">← All customers</Link>
+          </div>
+          <div className="loyalty-selected-details">
+            <div><span>Phone</span><strong>{selectedCard.customerPhone || "Not provided"}</strong></div>
+            <div><span>Vehicle</span><strong>{selectedCard.vehicleNumber || "Not provided"}</strong></div>
+            <div><span>Plan</span><strong>{planLabel(selectedCard.planType)}</strong></div>
+            <div><span>Category</span><strong>{selectedCard.vehicleCategory || "Not set"}</strong></div>
+          </div>
+        </section>
+      ) : (
+        <section className="loyalty-invoice-panel"><p className="loyalty-invoice-empty">Loyalty card not found.</p>
+          <Link className="loyalty-all-customers" href="/loyalty/invoices">← All customers</Link></section>
+      )}
+
+      {cardFilter && (
+        <>
+          <section className="loyalty-invoice-panel">
+            <div className="loyalty-invoice-section-heading"><div><h2>Recorded Loyalty Visits</h2>
+              <p>Open a valid invoice reference to view the full invoice.</p></div><span className="loyalty-invoice-count">{visits.length} visits</span></div>
+            <div className="loyalty-visit-cards">
+              {visits.map(({ visit, card }) => {
+                const cancelled = visit.isCancelled;
+                const redemption = visit.invoiceNumber ? redemptionByInvoice.get(visit.invoiceNumber) : undefined;
+                const amount = visit.historicalAmount != null ? money(visit.historicalAmount)
+                  : redemption ? (redemption.redemptionType === "free_reward" ? "Free reward" : "Prepaid") : undefined;
+                const visitLabel = visit.visitType === "historical_paid" ? "Historical Paid" : planLabel(visit.visitType);
+                const body = (
+                  <>
+                    <div className="loyalty-visit-card-header">
+                      <span className="loyalty-visit-invoice-number">{visit.invoiceNumber || visit.historicalReference || "Loyalty Visit"}</span>
+                      <span className={"loyalty-visit-status" + (cancelled ? " is-cancelled" : "")}>
+                        {cancelled ? "CANCELLED" : visit.invoiceNumber ? "INVOICE" : visitLabel.toUpperCase()}
+                      </span>
+                    </div>
+                    <p className="loyalty-visit-date">{visit.visitDate}</p>
+                    <div className="loyalty-visit-detail"><span>Vehicle</span><strong>{visit.vehicleNumber || card.vehicleNumber || "—"}</strong></div>
+                    <div className="loyalty-visit-detail"><span>Service</span><strong>{visit.serviceName || "—"}</strong></div>
+                    <div className="loyalty-visit-detail"><span>Customer</span><strong>{card.customerName}</strong></div>
+                    <div className="loyalty-visit-detail"><span>Phone</span><strong>{card.customerPhone || "—"}</strong></div>
+                    <div className="loyalty-visit-detail"><span>Visit type</span><strong>{visitLabel}</strong></div>
+                    {amount && <div className="loyalty-visit-total"><span>Total</span><strong>{amount}</strong></div>}
+                    {visit.notes && <div className="loyalty-visit-detail"><span>Notes</span><strong>{visit.notes}</strong></div>}
+                    <div className="loyalty-visit-action">{cancelled ? "CANCELLED" : visit.invoiceNumber ? "View invoice →" : "Historical record"}</div>
+                  </>
+                );
+                return visit.invoiceNumber && !cancelled ? (
+                  <Link className="loyalty-visit-card" href={"/invoices/" + encodeURIComponent(visit.invoiceNumber)} key={visit.id}>{body}</Link>
+                ) : (
+                  <article className={"loyalty-visit-history-entry" + (cancelled ? " is-cancelled" : "")} key={visit.id}>{body}</article>
+                );
+              })}
+              {visits.length === 0 && <p className="loyalty-invoice-empty">No loyalty visits have been recorded.</p>}
+            </div>
+          </section>
+
+          <section className="loyalty-invoice-panel">
+            <div className="loyalty-invoice-section-heading"><div><h2>Reward and Prepaid Redemptions</h2>
+              <p>Recorded free-reward and prepaid wash usage.</p></div><span className="loyalty-invoice-count">{redemptions.length} redemptions</span></div>
+            <div className="loyalty-redemption-table-wrap">
+              <table className="loyalty-redemption-table">
+                <thead><tr><th>Date</th><th>Card</th><th>Customer</th><th>Type</th><th>Vehicle</th><th>Service</th><th>Invoice / Reference</th></tr></thead>
+                <tbody>
+                  {redemptions.map(({ redemption, card }) => (
+                    <tr key={redemption.id}>
+                      <td data-label="Date">{redemption.redemptionDate}</td><td data-label="Card">{card.cardNumber}</td>
+                      <td data-label="Customer">{card.customerName}</td><td data-label="Type">{planLabel(redemption.redemptionType)}</td>
+                      <td data-label="Vehicle">{redemption.vehicleNumber || "—"}</td><td data-label="Service">{redemption.serviceName || "—"}</td>
+                      <td data-label="Invoice / Reference">{redemption.redemptionType === "free_reward"
+                        ? "LC-" + card.cardNumber.split("-").at(-1) : redemption.invoiceNumber}</td>
+                    </tr>
+                  ))}
+                  {redemptions.length === 0 && <tr><td colSpan={7} className="loyalty-redemption-empty">No redemptions have been recorded.</td></tr>}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
+      )}
     </>
   );
 }
