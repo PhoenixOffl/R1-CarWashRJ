@@ -144,7 +144,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
                 return !cancelled && visit.invoiceNumber ? (
                   <Link className="loyalty-visit-card" href={"/invoices/" + encodeURIComponent(visit.invoiceNumber)} key={visit.id}>{body}</Link>
                 ) : !cancelled && visit.historicalReference ? (
-                  <Link className="loyalty-visit-card" href={"/historical-invoices/" + encodeURIComponent(visit.historicalReference)} key={visit.id}>{body}</Link>
+                  <Link className="loyalty-visit-card" href={"/invoices/" + encodeURIComponent(visit.historicalReference)} key={visit.id}>{body}</Link>
                 ) : (
                   <article className={"loyalty-visit-history-entry" + (cancelled ? " is-cancelled" : "")} key={visit.id}>{body}</article>
                 );
