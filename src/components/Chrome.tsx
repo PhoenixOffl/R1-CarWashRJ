@@ -39,7 +39,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
     { href: "/loyalty/register", label: "Register", short: "Register", icon: "＋" },
     { href: "/loyalty/dashboard", label: "Dashboard", short: "Dashboard", icon: "⌂" },
     { href: "/loyalty/invoices", label: "Invoices", short: "Invoices", icon: "▤" },
-    { href: "/customers", label: "Customers", short: "Customers", icon: "♙" },
+    { href: "/loyalty/customer", label: "Customers", short: "Customers", icon: "♙" },
   ];
   const visibleLinks = inLoyalty ? loyaltyLinks : links;
   return (
