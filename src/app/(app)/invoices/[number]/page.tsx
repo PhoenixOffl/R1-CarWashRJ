@@ -29,7 +29,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               <div className="inv-sub">PREMIUM CARE, PERFECT FINISH</div>
               <div className="inv-company">
                 <strong>9500651089</strong> &nbsp;•&nbsp; @r1carwash_official &nbsp;•&nbsp; <span style={{ whiteSpace: "nowrap" }}>8:00 AM – 9:00 PM</span><br />
-                85/2 DINNUR, Denkanikottai Rd, Amman Nagar,<br /> Hosur, Tamil Nadu – 635 110
+                85/2 DINNUR, Denkanikottai Rd, Amman Nagar, Hosur<br />
+                Tamil Nadu – 635 110
               </div>
             </div>
           </div>
