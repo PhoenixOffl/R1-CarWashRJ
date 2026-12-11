@@ -11,7 +11,7 @@ function isActive(path: string, href: string) {
 }
 
 const TITLES: [string, string][] = [
-  ["/invoices", "INVOICE HISTORY"], ["/customers", "CUSTOMERS"], ["/loyalty/register", "LOYALTY — REGISTER"], ["/loyalty/dashboard", "LOYALTY DASHBOARD"], ["/loyalty/invoices", "LOYALTY — VISIT HISTORY"],
+  ["/invoices", "INVOICE HISTORY"], ["/customers", "CUSTOMERS"], ["/loyalty/register", "LOYALTY CARDS"], ["/loyalty/dashboard", "LOYALTY DASHBOARD"], ["/loyalty/invoices", "LOYALTY — VISIT HISTORY"],
   ["/loyalty", "LOYALTY"], ["/dashboard", "DASHBOARD"], ["/pricing", "PRICE LIST"], ["/users", "USERS"],
 ];
 function titleFor(path: string) {
