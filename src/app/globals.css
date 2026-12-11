@@ -569,3 +569,33 @@ body {
   .loyalty-detail-history-table .r-empty td::before { content:none; }
 }
 
+/* OG customer details overview layout */
+.loyalty-customer-details-page .loyalty-detail-heading { margin:24px 0 28px; }
+.loyalty-customer-details-page .loyalty-detail-heading h1 { margin:0; color:#111; font-size:36px; font-weight:900; line-height:1.2; }
+.loyalty-customer-details-page .loyalty-detail-heading p { margin:14px 0 0; color:#888; font-size:17px; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; margin:0 0 22px; padding:15px; border:1px solid #e5e5e5; border-top:5px solid #c71920; border-radius:14px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.06); align-items:start; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-panel { min-width:0; padding:20px; background:#f7f7f7; border:1px solid #e9e9e9; border-radius:18px; box-shadow:none; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-panel h2 { margin:0 0 14px; color:#111; font-size:23px; font-weight:900; line-height:1.35; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-field { gap:7px; padding:11px 0; border:0; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-label { margin:0; color:#777; font-size:14px; font-weight:800; text-transform:uppercase; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-value { color:#171717; font-size:22px; font-weight:900; line-height:1.35; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-status { padding:9px 15px; border-radius:9px; background:#f1f1f1; color:#555; font-size:17px; font-weight:900; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-status.is-completed { background:#e1f5e9; color:#167344; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-muted { color:#888; font-size:16px; line-height:1.5; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-note { color:#888; font-size:14px; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-progress { gap:5px; margin:12px 0; }
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-progress span { height:9px; }
+.loyalty-customer-details-page .loyalty-detail-history-notes { white-space:pre-line; margin:12px 0 20px; }
+@media(max-width:700px) {
+  .loyalty-customer-details-page .loyalty-detail-heading { margin:22px 0 24px; }
+  .loyalty-customer-details-page .loyalty-detail-heading h1 { font-size:32px; }
+  .loyalty-customer-details-page .loyalty-detail-heading p { font-size:16px; line-height:1.5; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:10px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-panel { padding:12px; border-radius:16px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-panel h2 { font-size:19px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-label { font-size:12px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-value { font-size:17px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-status { padding:7px 10px; font-size:14px; }
+  .loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-muted { font-size:13px; }
+}
+
