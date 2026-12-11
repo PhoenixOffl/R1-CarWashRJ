@@ -99,7 +99,6 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
           ) : (
             <>
               <div className="loyalty-detail-field"><span className="loyalty-detail-label">Amount received for paid loyalty washes</span><span className="loyalty-detail-value">{money(amountPaid + historicalPaidAmount)}</span></div>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Paid wash progress</span><span className="loyalty-detail-value">{progress} / 5</span></div>
             </>
           )}
         </div>
