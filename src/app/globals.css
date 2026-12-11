@@ -339,8 +339,8 @@ body {
   .inv-logo { width: 88px; height: 106px; flex: 0 0 88px; }
   .inv-brand-copy { flex: 1 1 0; width: 0; min-width: 0; padding-left: 0; }
   .inv-name { width: 100%; font-size: 24px; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
-  .inv-sub { margin-top: 5px; font-size: 12px; letter-spacing: .2px; line-height: 1.25; }
-  .inv-company { width: 100%; margin-top: 9px; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+  .inv-sub { margin-top: 5px; font-size: 11px; letter-spacing: .2px; line-height: 1.25; }
+  .inv-company { width: 100%; margin-top: 9px; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
 
   /* Keep currency values on one line on narrow screens. */
   .inv-table-wrap { padding: 0 14px; }
