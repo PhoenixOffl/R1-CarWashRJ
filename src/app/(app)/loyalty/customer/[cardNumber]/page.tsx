@@ -118,7 +118,6 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
         </section>
       )}
 
-      <section className="loyalty-detail-history-grid">
       <section className="r-panel loyalty-detail-panel">
         <h2>Wash History</h2>
         <div className="r-table-wrap"><table className="r-table loyalty-detail-history-table">
@@ -144,6 +143,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
           {visitRows.length === 0 && <tr className="r-empty"><td colSpan={7}>No washes yet.</td></tr>}</tbody>
         </table></div>
       </section>
+
       <section className="r-panel loyalty-detail-panel">
         <h2>Redemption History</h2>
         <div className="loyalty-redemption-table-wrap"><table className="loyalty-redemption-table">
