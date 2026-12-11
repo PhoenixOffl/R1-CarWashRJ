@@ -61,7 +61,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
         <div className="r-panel loyalty-detail-panel">
           <h2>Physical Loyalty Card</h2>
           <div className="loyalty-detail-field"><span className="loyalty-detail-label">Card number</span><span className="loyalty-detail-value">{row.cardNumber}</span></div>
-          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Plan type</span><span className="loyalty-detail-value">{row.planType.replaceAll("_", " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase())}</span></div>
+          <div className="loyalty-detail-field"><span className="loyalty-detail-label">Plan type</span><span className="loyalty-detail-value">{(row.planType === "prepaid" ? "Prepaid" : "Pay Per Wash")}</span></div>
           <div className="loyalty-detail-field"><span className="loyalty-detail-label">Status</span><span className={`loyalty-detail-status ${card.effective === "completed" ? "is-completed" : ""}`}>{label[card.effective].toUpperCase()}</span></div>
           <div className="loyalty-detail-field"><span className="loyalty-detail-label">Start date</span><span className="loyalty-detail-value">{row.startDate}</span></div>
           <div className="loyalty-detail-field"><span className="loyalty-detail-label">Expiry date</span><span className="loyalty-detail-value">{row.expiryDate}</span></div>
