@@ -365,3 +365,45 @@ body {
   .inv-table tr { break-inside: avoid; }
   .inv-logo { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+
+/* ---------- OG loyalty registration form refinements ---------- */
+.r-loyalty-register .r-loyalty-section { padding: 25px; }
+.r-loyalty-register .r-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.r-loyalty-register .r-field { display: flex; min-width: 0; flex-direction: column; gap: 7px; margin: 0; }
+.r-loyalty-register .r-field > span { color: #171717; font-size: 15px; font-weight: 700; }
+.r-loyalty-register .r-input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 46px; padding: 12px; border: 1px solid #d0d0d0; border-radius: 7px; background: #fff; color: #171717; font: inherit; font-size: 14px; }
+.r-loyalty-register .r-input:focus { outline: 2px solid #f5b8bb; border-color: #d71920; }
+.r-loyalty-register .r-input:disabled { background: #f5f5f5; color: #666; opacity: 1; }
+.r-loyalty-register .r-help { color: #777; font-size: 12px; line-height: 1.5; }
+.r-loyalty-register .r-full { grid-column: 1 / -1; }
+.r-loyalty-register .r-plan-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.r-loyalty-register .r-plan-card { display: flex; align-items: center; gap: 12px; min-height: 62px; padding: 13px 16px; border: 1px solid #d0d0d0; border-radius: 8px; background: #fff; cursor: pointer; }
+.r-loyalty-register .r-plan-card.is-selected { border-color: #d71920; background: #fffafa; box-shadow: 0 0 0 2px rgba(215,25,32,.08); }
+.r-loyalty-register .r-plan-card input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0; accent-color: #d71920; }
+.r-loyalty-register .r-plan-card span { display: flex; flex-direction: column; gap: 4px; }
+.r-loyalty-register .r-plan-card strong { font-size: 14px; }
+.r-loyalty-register .r-plan-card small { color: #777; font-size: 12px; }
+.r-loyalty-register .r-history { min-width: 0; padding: 18px; border: 1px solid #eee; border-radius: 9px; background: #fff; }
+.r-loyalty-register .r-history h3 { margin: 0 0 7px; font-size: 16px; font-weight: 800; }
+.r-loyalty-register .r-history > .r-help { display: block; margin-bottom: 16px; }
+.r-loyalty-register .r-history-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 10px; margin-bottom: 12px; }
+.r-loyalty-register .r-history-row .r-input { width: 100%; }
+.r-loyalty-register .r-history-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 8px 0 12px; }
+.r-loyalty-register .r-history-footer strong { font-size: 13px; }
+.r-loyalty-register .r-history-remove { min-height: 42px; }
+.r-loyalty-register .r-reward-check { display: flex; align-items: flex-start; gap: 10px; }
+.r-loyalty-register .r-reward-check input { width: 18px; height: 18px; flex: 0 0 auto; margin-top: 2px; accent-color: #d71920; }
+.r-loyalty-register .r-reward-check span { display: flex; flex-direction: column; gap: 6px; }
+.r-loyalty-register .r-reward-check strong { font-size: 14px; }
+.r-loyalty-register .r-reward-check small { color: #777; font-size: 12px; line-height: 1.5; }
+.r-loyalty-register .r-history-notes { resize: vertical; }
+.r-loyalty-register .r-register-submit { min-height: 50px; margin-top: 6px; font-size: 15px; font-weight: 800; }
+@media (max-width: 700px) {
+  .r-loyalty-register .r-loyalty-section { padding: 16px; }
+  .r-loyalty-register .r-grid2, .r-loyalty-register .r-plan-options { grid-template-columns: 1fr; }
+  .r-loyalty-register .r-history-row { grid-template-columns: 1fr; }
+  .r-loyalty-register .r-history-footer { align-items: stretch; flex-direction: column; }
+  .r-loyalty-register .r-input { min-height: 48px; font-size: 16px; }
+  .r-loyalty-register .r-loyalty-title h2 { font-size: 21px; }
+}

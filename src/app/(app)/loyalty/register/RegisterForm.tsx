@@ -1,74 +1,259 @@
 "use client";
+
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
 import { CATEGORIES } from "@/lib/billing/categories";
 import { serviceNames } from "@/lib/pricing/catalog";
 import { expiryFromStart } from "@/lib/loyalty/rules";
-import { registerCardAction } from "../actions";
+import { lookupCustomerAction, registerCardAction } from "../actions";
 
 const todayIso = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-interface V { date: string; vehicleCategory: string; serviceName: string }
+const today = todayIso();
+interface Visit { date: string; vehicleCategory: string; serviceName: string }
 
 export default function RegisterForm() {
   const router = useRouter();
-  const [f, setF] = useState({ customerName: "", customerPhone: "", cardNumber: "", vehicleNumber: "", vehicleCategory: "" as string,
-    planType: "pay_per_wash", registrationType: "new", startDate: todayIso(), expiryDate: expiryFromStart(todayIso()), credits: "5", rewardDone: false, notes: "" });
-  const [visits, setVisits] = useState<V[]>([]);
-  const [err, setErr] = useState<string | null>(null);
-  const [pending, start] = useTransition();
-  const set = (k: string, v: string | boolean) => setF((p) => ({ ...p, [k]: v }));
-  const isNew = f.registrationType === "new";
+  const [f, setF] = useState({
+    customerName: "",
+    customerPhone: "",
+    cardNumber: "",
+    vehicleNumber: "",
+    vehicleCategory: "",
+    registrationType: "new",
+    planType: "pay_per_wash",
+    startDate: today,
+    expiryDate: expiryFromStart(today),
+    credits: "5",
+    rewardDone: false,
+    notes: "",
+  });
+  const [visits, setVisits] = useState<Visit[]>([]);
+  const [lookupStatus, setLookupStatus] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+  const lookupSequence = useRef(0);
 
-  function setType(t: string) {
-    set("registrationType", t);
-    if (t === "new") { setVisits([]); setF((p) => ({ ...p, registrationType: t, startDate: todayIso(), expiryDate: expiryFromStart(todayIso()), credits: "5", rewardDone: false })); }
+  const isExisting = f.registrationType === "existing";
+  const setField = (key: keyof typeof f, value: string | boolean) =>
+    setF((current) => ({ ...current, [key]: value }));
+  const updateVisit = (index: number, patch: Partial<Visit>) =>
+    setVisits((current) => current.map((visit, i) => i === index ? { ...visit, ...patch } : visit));
+
+  useEffect(() => {
+    if (f.customerPhone.length !== 10) {
+      setLookupStatus("");
+      return;
+    }
+    const sequence = ++lookupSequence.current;
+    setLookupStatus("Looking up customer...");
+    const timer = window.setTimeout(async () => {
+      try {
+        const result = await lookupCustomerAction(f.customerPhone);
+        if (sequence !== lookupSequence.current) return;
+        if (!result.ok) {
+          setLookupStatus("Lookup unavailable. Enter details manually.");
+          return;
+        }
+        if (!result.found) {
+          setLookupStatus("New customer. Enter details.");
+          return;
+        }
+        setF((current) => ({
+          ...current,
+          customerName: result.customerName || current.customerName,
+          vehicleNumber: result.vehicleNumber || current.vehicleNumber,
+          vehicleCategory: result.vehicleCategory || current.vehicleCategory,
+        }));
+        setLookupStatus("Existing customer found. Details filled.");
+      } catch {
+        if (sequence === lookupSequence.current) setLookupStatus("Lookup unavailable. Enter details manually.");
+      }
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [f.customerPhone]);
+
+  function changeRegistrationType(value: string) {
+    setF((current) => ({
+      ...current,
+      registrationType: value,
+      ...(value === "new" ? {
+        startDate: todayIso(),
+        expiryDate: expiryFromStart(todayIso()),
+        credits: "5",
+        rewardDone: false,
+      } : {}),
+    }));
+    if (value === "new") setVisits([]);
+    setError(null);
   }
-  const submit = () => start(async () => {
-    setErr(null);
-    const r = await registerCardAction({
-      customerName: f.customerName, customerPhone: f.customerPhone, cardNumber: f.cardNumber, vehicleNumber: f.vehicleNumber,
-      vehicleCategory: f.vehicleCategory as (typeof CATEGORIES)[number], planType: f.planType as "pay_per_wash" | "prepaid", registrationType: f.registrationType as "new" | "existing",
-      startDate: f.startDate, expiryDate: f.expiryDate, prepaidCreditsRemaining: parseInt(f.credits, 10) || 0, historicalRewardRedeemed: f.rewardDone,
-      historyNotes: f.notes, visits: visits.map((v) => ({ date: v.date, vehicleCategory: v.vehicleCategory as (typeof CATEGORIES)[number], serviceName: v.serviceName })),
+
+  function changeStartDate(value: string) {
+    setF((current) => ({ ...current, startDate: value, expiryDate: value ? expiryFromStart(value) : "" }));
+  }
+
+  const submit = () => startTransition(async () => {
+    setError(null);
+    const result = await registerCardAction({
+      customerName: f.customerName,
+      customerPhone: f.customerPhone,
+      cardNumber: f.cardNumber,
+      vehicleNumber: f.vehicleNumber,
+      vehicleCategory: f.vehicleCategory as (typeof CATEGORIES)[number],
+      planType: f.planType as "pay_per_wash" | "prepaid",
+      registrationType: f.registrationType as "new" | "existing",
+      startDate: f.startDate,
+      expiryDate: f.expiryDate,
+      prepaidCreditsRemaining: Number.parseInt(f.credits, 10) || 0,
+      historicalRewardRedeemed: f.rewardDone,
+      historyNotes: f.notes,
+      visits: visits.map((visit) => ({
+        date: visit.date,
+        vehicleCategory: visit.vehicleCategory as (typeof CATEGORIES)[number],
+        serviceName: visit.serviceName,
+      })),
     });
-    if (r.ok) router.push(`/loyalty/${r.cardNumber}`); else setErr(r.error);
+    if (result.ok) router.push(`/loyalty/${result.cardNumber}`);
+    else setError(result.error);
   });
 
   return (
     <div className="r-loyalty-register">
-      <div className="r-loyalty-title"><h2>LOYALTY CARDS</h2><p>Register a new physical card or add verified history to an existing card</p></div>
+      <div className="r-loyalty-title">
+        <h2>LOYALTY CARDS</h2>
+        <p>Register a new physical card or add verified history to an existing card</p>
+      </div>
+
       <section className="r-loyalty-section">
-      <div style={{ display: "flex", gap: 20, flexWrap: "wrap", marginBottom: 20, fontWeight: 600, fontSize: 14 }}>
-        {["new", "existing"].map((t) => <label key={t}><input type="radio" name="rt" checked={f.registrationType === t} onChange={() => setType(t)} /> {t === "new" ? "New card" : "Existing card (with history)"}</label>)}
-      </div>
-      <div className="r-grid2">
-        <label className="r-field"><span>Customer name</span><input value={f.customerName} onChange={(e) => set("customerName", e.target.value)} className="r-input" /></label>
-        <label className="r-field"><span>Phone</span><input value={f.customerPhone} inputMode="numeric" onChange={(e) => set("customerPhone", e.target.value.replace(/\D/g, "").slice(0, 10))} className="r-input" /></label>
-        <label className="r-field"><span>Card number</span><input value={f.cardNumber} onChange={(e) => set("cardNumber", e.target.value.toUpperCase())} className="r-input" /></label>
-        <label className="r-field"><span>Vehicle number</span><input value={f.vehicleNumber} onChange={(e) => set("vehicleNumber", e.target.value.toUpperCase())} className="r-input" /></label>
-        <label className="r-field"><span>Vehicle category</span><select value={f.vehicleCategory} onChange={(e) => set("vehicleCategory", e.target.value)} className="r-input"><option value="">Select category</option>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></label>
-        <label className="r-field"><span>Plan</span><select value={f.planType} onChange={(e) => set("planType", e.target.value)} className="r-input"><option value="pay_per_wash">Pay Per Wash</option><option value="prepaid">Prepaid Pay For Five Washes</option></select></label>
-        <label className="r-field"><span>Start date</span><input type="date" value={f.startDate} disabled={isNew} onChange={(e) => set("startDate", e.target.value)} className="r-input" /></label>
-        <label className="r-field"><span>Expiry date</span><input type="date" value={f.expiryDate} disabled={isNew} onChange={(e) => set("expiryDate", e.target.value)} className="r-input" /></label>
-        {f.planType === "prepaid" && <label className="r-field"><span>Prepaid washes remaining (0 to 5)</span><input value={f.credits} disabled={isNew} inputMode="numeric" onChange={(e) => set("credits", e.target.value)} className="r-input" /></label>}
-      </div>
-      {isNew && <p className="r-muted" style={{ marginBottom: 18, fontSize: 12 }}>New cards start today and expire six months later.</p>}
-      {!isNew && (
-        <fieldset style={{ border: "1px solid #ddd", borderRadius: 8, padding: 14, marginBottom: 20 }}>
-          <legend style={{ fontWeight: 700, padding: "0 6px" }}>Previous paid washes (up to 5)</legend>
-          {visits.map((v, i) => (
-            <div key={i} className="r-service-row" style={{ flexWrap: "wrap" }}>
-              <input type="date" aria-label="Wash date" min={f.startDate} max={todayIso()} value={v.date} onChange={(e) => setVisits(visits.map((x, j) => j === i ? { ...x, date: e.target.value } : x))} className="r-input" style={{ width: "auto", flex: 1, minWidth: 130 }} />
-              <select aria-label="Wash category" value={v.vehicleCategory} onChange={(e) => setVisits(visits.map((x, j) => j === i ? { ...x, vehicleCategory: e.target.value, serviceName: serviceNames(e.target.value)[0] } : x))} className="r-input" style={{ width: "auto", flex: 1, minWidth: 130 }}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
-              <select aria-label="Wash service" value={v.serviceName} onChange={(e) => setVisits(visits.map((x, j) => j === i ? { ...x, serviceName: e.target.value } : x))} className="r-input" style={{ width: "auto", flex: 1, minWidth: 130 }}>{serviceNames(v.vehicleCategory).map((s) => <option key={s}>{s}</option>)}</select>
-              <button type="button" className="r-btn r-btn-sm" aria-label="Remove wash" onClick={() => setVisits(visits.filter((_, j) => j !== i))}>Remove</button>
-            </div>))}
-          {visits.length < 5 && <button type="button" className="r-btn r-add" style={{ marginBottom: 14 }} disabled={visits.length >= 5 || !f.vehicleCategory} onClick={() => setVisits([...visits, { date: "", vehicleCategory: f.vehicleCategory, serviceName: serviceNames(f.vehicleCategory)[0] ?? "" }])}>+ Add previous wash</button>}
-          <label style={{ display: "block", fontSize: 14, margin: "8px 0 14px" }}><input type="checkbox" checked={f.rewardDone} onChange={(e) => set("rewardDone", e.target.checked)} /> The free wash was already given (needs 5 previous washes). This card will be saved as completed.</label>
-          <label className="r-field"><span>Notes</span><input value={f.notes} onChange={(e) => set("notes", e.target.value)} className="r-input" /></label>
-        </fieldset>)}
-      {err && <div role="alert" className="r-error">{err}</div>}
-      <button onClick={submit} disabled={pending || !f.vehicleCategory} className="r-btn r-btn-red r-btn-block">{pending ? "Saving…" : "Register card"}</button>
+        <div className="r-grid2">
+          <label className="r-field">
+            <span>Customer Name</span>
+            <input className="r-input" value={f.customerName} onChange={(e) => setField("customerName", e.target.value)} placeholder="Enter customer name" autoComplete="name" />
+          </label>
+
+          <label className="r-field">
+            <span>Mobile Number</span>
+            <input className="r-input" value={f.customerPhone} onChange={(e) => setField("customerPhone", e.target.value.replace(/\\D/g, "").slice(0, 10))} inputMode="numeric" maxLength={10} placeholder="10-digit mobile number" autoComplete="tel" />
+            <small className="r-help" aria-live="polite">{lookupStatus || "Enter a mobile number to check existing customer details."}</small>
+          </label>
+
+          <label className="r-field">
+            <span>Physical Card Number</span>
+            <input className="r-input" value={f.cardNumber} onChange={(e) => setField("cardNumber", e.target.value.toUpperCase())} placeholder="Enter physical card number" />
+          </label>
+
+          <label className="r-field">
+            <span>Vehicle Number</span>
+            <input className="r-input" value={f.vehicleNumber} onChange={(e) => setField("vehicleNumber", e.target.value.toUpperCase())} placeholder="e.g. TN 70 AB 1234" />
+          </label>
+
+          <label className="r-field">
+            <span>Vehicle Category</span>
+            <select className="r-input" value={f.vehicleCategory} onChange={(e) => setField("vehicleCategory", e.target.value)}>
+              <option value="">Select vehicle category</option>
+              {CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
+            </select>
+          </label>
+
+          <label className="r-field">
+            <span>Registration Type</span>
+            <select className="r-input" value={f.registrationType} onChange={(e) => changeRegistrationType(e.target.value)}>
+              <option value="new">New physical card</option>
+              <option value="existing">Existing physical card</option>
+            </select>
+            <small className="r-help">Existing cards can retain verified prior progress.</small>
+          </label>
+
+          <div className="r-field r-full">
+            <span>Choose Loyalty Plan</span>
+            <div className="r-plan-options">
+              <label className={`r-plan-card ${f.planType === "pay_per_wash" ? "is-selected" : ""}`}>
+                <input type="radio" name="loyalty-plan" value="pay_per_wash" checked={f.planType === "pay_per_wash"} onChange={() => setField("planType", "pay_per_wash")} />
+                <span><strong>Pay Per Wash</strong><small>Pay for each wash</small></span>
+              </label>
+              <label className={`r-plan-card ${f.planType === "prepaid" ? "is-selected" : ""}`}>
+                <input type="radio" name="loyalty-plan" value="prepaid" checked={f.planType === "prepaid"} onChange={() => setField("planType", "prepaid")} />
+                <span><strong>Prepaid</strong><small>Pay for five washes</small></span>
+              </label>
+            </div>
+          </div>
+
+          <label className="r-field">
+            <span>Start Date</span>
+            <input className="r-input" type="date" value={f.startDate} disabled={!isExisting} onChange={(e) => changeStartDate(e.target.value)} />
+          </label>
+
+          <label className="r-field">
+            <span>Expiry Date</span>
+            <input className="r-input" type="date" value={f.expiryDate} disabled readOnly />
+            <small className="r-help">Both plans are valid for six months.</small>
+          </label>
+
+          {f.planType === "prepaid" && isExisting && (
+            <label className="r-field">
+              <span>Prepaid Washes Remaining (0 to 5)</span>
+              <input className="r-input" type="number" min="0" max="5" value={f.credits} onChange={(e) => setField("credits", e.target.value)} />
+            </label>
+          )}
+
+          {isExisting && (
+            <div className="r-history r-full">
+              <h3>Previous Paid Wash History</h3>
+              <p className="r-help">Add verified previous paid washes from the physical card or business records. Historical washes do not deduct prepaid credits.</p>
+              <div className="r-history-list">
+                {visits.map((visit, index) => (
+                  <div className="r-history-row" key={index}>
+                    <label className="r-field">
+                      <span>Wash Date</span>
+                      <input className="r-input" type="date" min={f.startDate} max={todayIso()} value={visit.date} onChange={(e) => updateVisit(index, { date: e.target.value })} />
+                    </label>
+                    <label className="r-field">
+                      <span>Vehicle Category</span>
+                      <select className="r-input" value={visit.vehicleCategory} onChange={(e) => {
+                        const category = e.target.value;
+                        updateVisit(index, { vehicleCategory: category, serviceName: serviceNames(category)[0] ?? "" });
+                      }}>
+                        {CATEGORIES.map((category) => <option key={category} value={category}>{category}</option>)}
+                      </select>
+                    </label>
+                    <label className="r-field">
+                      <span>Service / Package</span>
+                      <select className="r-input" value={visit.serviceName} onChange={(e) => updateVisit(index, { serviceName: e.target.value })}>
+                        {serviceNames(visit.vehicleCategory).map((service) => <option key={service} value={service}>{service}</option>)}
+                      </select>
+                    </label>
+                    <button type="button" className="r-btn r-btn-sm r-history-remove" onClick={() => setVisits((current) => current.filter((_, i) => i !== index))}>Remove</button>
+                  </div>
+                ))}
+              </div>
+              <div className="r-history-footer">
+                <button type="button" className="r-btn r-add" disabled={visits.length >= 5 || !f.vehicleCategory} onClick={() => setVisits((current) => [...current, { date: "", vehicleCategory: f.vehicleCategory, serviceName: serviceNames(f.vehicleCategory)[0] ?? "" }])}>+ Add Historical Wash</button>
+                <strong>Total Previous Paid Washes: {visits.length}</strong>
+              </div>
+              <small className="r-help">Enter each previous paid wash date, vehicle category and service/package. Maximum five records.</small>
+            </div>
+          )}
+
+          {isExisting && visits.length >= 5 && (
+            <div className="r-history r-full">
+              <label className="r-reward-check">
+                <input type="checkbox" checked={f.rewardDone} onChange={(e) => setField("rewardDone", e.target.checked)} />
+                <span><strong>The free sixth wash has already been redeemed</strong><small>Verify the physical card or business records before marking this reward as redeemed. This applies to both plans.</small></span>
+              </label>
+            </div>
+          )}
+
+          {isExisting && (
+            <label className="r-field r-full">
+              <span>Notes (Optional)</span>
+              <textarea className="r-input r-history-notes" value={f.notes} onChange={(e) => setField("notes", e.target.value)} placeholder="Add any relevant verification notes" rows={3} />
+            </label>
+          )}
+        </div>
+
+        {error && <div role="alert" className="r-error">{error}</div>}
+        <button type="button" onClick={submit} disabled={pending} className="r-btn r-btn-red r-btn-block r-register-submit">
+          {pending ? "Registering..." : "Register Loyalty Card"}
+        </button>
       </section>
     </div>
   );
