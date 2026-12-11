@@ -27,7 +27,7 @@ export default async function LoyaltyDashboard() {
   return (
     <>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
-        <Link href="/loyalty" className="r-btn">Cardholders</Link>
+        <Link href="/loyalty/customer" className="r-btn">Cardholders</Link>
         <Link href="/loyalty/invoices" className="r-btn">Visit history</Link>
         <Link href="/loyalty/register" className="r-btn r-btn-red">+ Register card</Link>
       </div>
@@ -53,7 +53,7 @@ export default async function LoyaltyDashboard() {
           <thead><tr><th>Date</th><th>Card</th><th>Customer</th><th>Vehicle</th><th>Visit</th><th>Service</th></tr></thead>
           <tbody>{recent.map(({ visit, card }) => <tr key={visit.id} style={visit.isCancelled ? { opacity: .5 } : undefined}>
             <td data-label="Date">{visit.visitDate}</td>
-            <td data-label="Card"><Link href={`/loyalty/${card.cardNumber}`}>{card.cardNumber}</Link></td>
+            <td data-label="Card"><Link href={`/loyalty/customer/${card.cardNumber}`}>{card.cardNumber}</Link></td>
             <td data-label="Customer">{card.customerName}</td><td data-label="Vehicle">{card.vehicleNumber}</td>
             <td data-label="Visit">{visit.isCancelled ? "Cancelled" : visit.visitType.replaceAll("_", " ")}</td>
             <td data-label="Service">{visit.serviceName}</td>
