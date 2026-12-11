@@ -423,7 +423,7 @@ body {
 .loyalty-invoice-customer-card:hover { transform:translateY(-2px); box-shadow:0 7px 18px rgba(0,0,0,.09); }
 .loyalty-invoice-customer-card:focus-visible,.loyalty-visit-card:focus-visible { outline:3px solid var(--red); outline-offset:3px; }
 .loyalty-invoice-card-top,.loyalty-invoice-card-footer { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-.loyalty-invoice-card-top h3 { margin:0 0 5px; font-size:16px; overflow-wrap:anywhere; }
+.loyalty-invoice-card-top h3 { margin:0 0 5px; font-size:16px; font-weight:700; color:#171717; overflow-wrap:anywhere; }
 .loyalty-invoice-card-top p { margin:6px 0; color:#666; font-size:13px; overflow-wrap:anywhere; }
 .loyalty-invoice-card-number { font-size:12px; overflow-wrap:anywhere; text-align:right; }
 .loyalty-invoice-card-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:12px; }
