@@ -87,11 +87,11 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       .where(eq(invoiceItems.invoiceNumber, number));
 
     inv = regularInvoice;
-    items = regularItems;
+    items = regularItems.map((item) => ({ ...item, quantity: 1 }));
   }
 
   const cancelled = inv.paymentStatus === "CANCELLED";
-  const subtotal = items.reduce((total, item) => total + item.price * item.quantity, 0);
+  const subtotal = items.reduce((total, item) => total + item.price, 0);
   const statusClass = inv.paymentStatus === "PAID" ? "paid"
     : inv.paymentStatus === "UNPAID" ? "unpaid"
     : cancelled ? "cancelled" : "partial";
@@ -181,7 +181,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
             paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
             discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
-            items: items.map((item) => ({ serviceName: item.serviceName, price: item.price, quantity: item.quantity }))
+            items: items.map((item) => ({ serviceName: item.serviceName, price: item.price, quantity: 1 }))
           }} />
         )}
       </div>
