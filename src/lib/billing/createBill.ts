@@ -102,7 +102,7 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
       startDate: r.startDate, expiryDate: r.expiryDate, paidVisits: r.previousPaidVisits,
       creditsRemaining: r.prepaidCreditsRemaining, rewardTaken: done.has(r.id),
     }));
-    decision = decideBilling(asRules, { total, received }, today);
+    decision = decideBilling(asRules, { total, received }, recordDate);
     if ("cardId" in decision) { const id = decision.cardId; card = mine.find((r) => r.id === id); }
   }
 
