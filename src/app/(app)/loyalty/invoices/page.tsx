@@ -138,7 +138,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
                     <div className="loyalty-visit-detail"><span>Visit type</span><strong>{visitLabel}</strong></div>
                     {amount && <div className="loyalty-visit-total"><span>Total</span><strong>{amount}</strong></div>}
                     {visit.notes && <div className="loyalty-visit-detail"><span>Notes</span><strong>{visit.notes}</strong></div>}
-                    <div className="loyalty-visit-action">{cancelled ? "CANCELLED" : visit.invoiceNumber ? "View invoice →" : "Historical record"}</div>
+                    <div className="loyalty-visit-action">{cancelled ? "CANCELLED" : visit.invoiceNumber ? "View invoice →" : visit.historicalReference ? "View historical invoice →" : "Historical record"}</div>
                   </>
                 );
                 return !cancelled && visit.invoiceNumber ? (
