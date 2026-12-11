@@ -49,16 +49,16 @@ export async function registerCardAction(raw: RegisterInput): Promise<Res<{ card
   await requireSession();
   const p = registerInput.safeParse(raw);
   if (!p.success) return { ok: false, error: p.error.issues[0]?.message ?? "Invalid card details" };
-  try { const r = await registerCard(db, p.data); revalidatePath("/loyalty"); return { ok: true, cardNumber: r.cardNumber }; }
+  try { const r = await registerCard(db, p.data); revalidatePath("/loyalty/customer"); return { ok: true, cardNumber: r.cardNumber }; }
   catch (e) { return fail(e); }
 }
 
 // Admin only.
 export async function cancelHistoricalAction(ref: string, cardNumber: string): Promise<Res> {
   await requireSession("admin");
-  try { await cancelHistorical(db, ref); revalidatePath(`/loyalty/${cardNumber}`); return { ok: true }; } catch (e) { return fail(e); }
+  try { await cancelHistorical(db, ref); revalidatePath(`/loyalty/customer/${cardNumber}`); return { ok: true }; } catch (e) { return fail(e); }
 }
 export async function editHistoricalAction(ref: string, cardNumber: string, service: string, amount: number): Promise<Res> {
   await requireSession("admin");
-  try { await editHistorical(db, ref, service, amount); revalidatePath(`/loyalty/${cardNumber}`); return { ok: true }; } catch (e) { return fail(e); }
+  try { await editHistorical(db, ref, service, amount); revalidatePath(`/loyalty/customer/${cardNumber}`); return { ok: true }; } catch (e) { return fail(e); }
 }
