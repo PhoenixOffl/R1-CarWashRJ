@@ -113,6 +113,18 @@ d("edit and cancel with loyalty reversal (real Postgres)", () => {
     expect(await count("loyalty_visits")).toBe(1);
     expect((await inv(r.invoiceNumber)).invoiceNumber).toBe(r.invoiceNumber);
   });
+  it("editing an invoice after card expiry preserves eligibility on the original invoice date", async () => {
+    const c = await card({ expiryDate: "2026-10-31" });
+    const r = await createBill(db, bill(), null, "2026-10-20");
+    expect((await get(c.id)).previousPaidVisits).toBe(1);
+
+    const e = await updateBill(db, r.invoiceNumber, edit(), null, "2026-11-02");
+
+    expect(e.treatment).toBe("paid_progress");
+    expect((await get(c.id)).previousPaidVisits).toBe(1);
+    expect(await count("loyalty_visits")).toBe(1);
+    expect((await db.select().from(schema.loyaltyVisits))[0]).toMatchObject({ visitDate: "2026-10-20" });
+  });
   it("edit a prepaid wash price: still exactly one credit used", async () => {
     const c = await card({ planType: "prepaid", prepaidCreditsRemaining: 5 });
     const r = await createBill(db, bill(), null, T);
