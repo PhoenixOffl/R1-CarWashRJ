@@ -116,12 +116,7 @@ export default function RegisterForm() {
 
   return (
     <div className="r-loyalty-register">
-      <div className="r-loyalty-title">
-        <h2>LOYALTY CARDS</h2>
-        <p>Register a new physical card or add verified history to an existing card</p>
-      </div>
-
-      <section className="r-loyalty-section">
+<section className="r-loyalty-section">
         <div className="r-grid2">
           <label className="r-field">
             <span>Customer Name</span>
