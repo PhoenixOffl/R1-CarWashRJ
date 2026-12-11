@@ -655,3 +655,21 @@ body {
     column-gap: 12px;
   }
 }
+
+
+/* Fine spacing and lighter typography for the customer details overview */
+.loyalty-customer-details-page .loyalty-detail-overview-grid {
+  row-gap: 12px;
+}
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-panel h2 {
+  font-weight: 800;
+}
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-label {
+  font-weight: 700;
+}
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-value {
+  font-weight: 700;
+}
+.loyalty-customer-details-page .loyalty-detail-overview-grid .loyalty-detail-status {
+  font-weight: 700;
+}
