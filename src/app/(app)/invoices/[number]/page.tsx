@@ -170,7 +170,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
         </div>
 
-        <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}<\/b><small>PREMIUM CARE • PERFECT FINISH</small></div>
+        <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
       </article>
       <div className="inv-actions no-print">
         {historical ? (
