@@ -47,10 +47,11 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       ))
       .limit(1);
 
-    if (!record || record.visit.isCancelled || record.visit.historicalAmount == null) notFound();
+    if (!record || record.visit.isCancelled) notFound();
 
     const { visit, card } = record;
     const amount = visit.historicalAmount;
+    if (amount == null) notFound();
     historical = true;
     historicalNotes = visit.notes;
     inv = {
