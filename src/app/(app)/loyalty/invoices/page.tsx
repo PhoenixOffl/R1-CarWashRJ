@@ -3,6 +3,7 @@ import Link from "next/link";
 import { db } from "@/db/client";
 import { loyaltyCards, loyaltyRedemptions, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
+import { loadCards, showsIndicator } from "@/lib/loyalty/queries";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +25,9 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
         ilike(loyaltyCards.planType, like)) : undefined,
     ))
     .orderBy(desc(loyaltyCards.id)).limit(500);
+
+  const cardViews = await loadCards(db, [...new Set(cards.map((card) => card.customerPhone))]);
+  const cardViewById = new Map(cardViews.map((card) => [card.id, card]));
 
   const visits = await db.select({ visit: loyaltyVisits, card: loyaltyCards })
     .from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
@@ -79,13 +83,20 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
                 href={"/loyalty/invoices?card=" + encodeURIComponent(card.cardNumber)} key={card.id}>
                 <div className="loyalty-invoice-card-top">
                   <div><h3>{card.customerName}</h3><p>{card.customerPhone}</p></div>
-                  <strong className="loyalty-invoice-card-number">{card.cardNumber}</strong>
+                  <div className="loyalty-invoice-card-badges">
+                    <strong className="loyalty-invoice-card-number">{card.cardNumber}</strong>
+                    {(() => { const view = cardViewById.get(card.id); return view && showsIndicator(view) ? <span className="lc-badge">LC</span> : null; })()}
+                  </div>
                 </div>
                 <div className="loyalty-invoice-card-details">
-                  <div><span>VEHICLE</span><strong>{card.vehicleNumber || "Not provided"}</strong></div>
-                  <div><span>PLAN</span><strong>{planLabel(card.planType)}</strong></div>
+                  <div><span>VEHICLE</span><strong>{card.vehicleNumber || "—"}</strong></div>
+                  <div><span>CATEGORY</span><strong>{card.vehicleCategory || "—"}</strong></div>
+                  <div><span>PLAN</span><strong>{card.planType === "prepaid" ? "Prepaid" : "Pay-per-wash"}</strong></div>
+                  <div><span>STATUS</span><strong className={`customer-status customer-status-${cardViewById.get(card.id)?.effective ?? "inactive"}`}>{(cardViewById.get(card.id)?.effective ?? "inactive").replace(/^./, (c) => c.toUpperCase())}</strong></div>
+                  <div><span>{card.planType === "prepaid" ? "PREPAID CREDITS" : "PAID WASHES"}</span><strong>{card.planType === "prepaid" ? `${cardViewById.get(card.id)?.creditsRemaining ?? card.prepaidCreditsRemaining} remaining` : `${Math.min(cardViewById.get(card.id)?.paidVisits ?? card.previousPaidVisits, 5)} / 5`}</strong></div>
+                  <div><span>STARTED</span><strong>{card.startDate || "—"}</strong></div>
                 </div>
-                <div className="loyalty-invoice-card-footer"><span>View wash history</span><span aria-hidden="true">→</span></div>
+                <div className="loyalty-invoice-card-footer"><span>Expires {card.expiryDate || "Not set"}</span><span aria-hidden="true">View customer →</span></div>
               </Link>
             ))}
             {cards.length === 0 && <p className="loyalty-invoice-empty">No loyalty customers found.</p>}
