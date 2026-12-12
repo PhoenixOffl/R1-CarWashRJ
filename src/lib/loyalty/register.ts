@@ -134,6 +134,11 @@ export async function cancelHistorical(db: Db, reference: string): Promise<void>
         ? { prepaidCreditsRemaining: sql`LEAST(${loyaltyCards.prepaidCreditsRemaining} + 1, 5)` }
         : {}),
     }).where(eq(loyaltyCards.id, card.id));
+    if (card.planType === "prepaid") {
+      await tx.update(loyaltyPackages)
+        .set({ creditsRemaining: sql`LEAST(${loyaltyPackages.creditsRemaining} + 1, ${loyaltyPackages.washesPurchased})` })
+        .where(eq(loyaltyPackages.loyaltyCardId, card.id));
+    }
   });
 }
 
