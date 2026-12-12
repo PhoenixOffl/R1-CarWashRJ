@@ -51,8 +51,8 @@ describe("decideBilling", () => {
     expect(decideBilling([card({ plan: "prepaid", creditsRemaining: 3, paidVisits: 2 })], paid, T)).toEqual({ kind: "prepaid_credit", cardId: 1 }));
   it("prepaid ignores the amount entered", () =>
     expect(decideBilling([card({ plan: "prepaid", creditsRemaining: 5 })], { total: 500, received: 0 }, T)).toEqual({ kind: "prepaid_credit", cardId: 1 }));
-  it("6th wash is free for prepaid too", () =>
-    expect(decideBilling([card({ plan: "prepaid", creditsRemaining: 0, paidVisits: 5 })], paid, T)).toEqual({ kind: "free_reward", cardId: 1 }));
+  it("prepaid package ends after five credits and does not add a free sixth wash", () =>
+    expect(decideBilling([card({ plan: "prepaid", creditsRemaining: 0, paidVisits: 5 })], paid, T)).toEqual({ kind: "normal" }));
   it("prepaid with no credits and no reward due is normal", () =>
     expect(decideBilling([card({ plan: "prepaid", creditsRemaining: 0, paidVisits: 2 })], paid, T)).toEqual({ kind: "normal" }));
 
