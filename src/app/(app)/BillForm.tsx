@@ -44,7 +44,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         if (d.customer) {
           setName((n) => n || d.customer.name);
           if (d.customer.vehicleNumber && (!plate || plate === autoPlate.current)) { autoPlate.current = d.customer.vehicleNumber; setPlate(d.customer.vehicleNumber); }
-          if (d.customer.vehicleCategory && (CATEGORIES as readonly string[]).includes(d.customer.vehicleCategory) && category === (autoCat.current ?? category) && d.customer.vehicleCategory !== category) { autoCat.current = d.customer.vehicleCategory; setCategory(d.customer.vehicleCategory); }
+          if (d.customer.vehicleCategory && (CATEGORIES as readonly string[]).includes(d.customer.vehicleCategory) && (!category || category === autoCat.current) && d.customer.vehicleCategory !== category) { autoCat.current = d.customer.vehicleCategory; setCategory(d.customer.vehicleCategory); }
         }
       } catch { setIndicator(null); }
     }, 250);
