@@ -2,7 +2,7 @@ import { and, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import {
-  customers, invoiceAudit, invoiceItems, invoices, loyaltyCards, loyaltyRedemptions, loyaltyVisits,
+  customers, invoiceAudit, invoiceItems, invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits,
 } from "@/db/schema";
 import { decideBilling, normalizePlate, type LoyaltyCard } from "@/lib/loyalty/rules";
 import { isoToday, loadCards, showsIndicator } from "@/lib/loyalty/queries";
@@ -65,8 +65,12 @@ async function reverseLoyalty(tx: Tx, invoiceNumber: string, today: string): Pro
   await tx.delete(loyaltyVisits).where(eq(loyaltyVisits.invoiceNumber, invoiceNumber));
   await tx.update(loyaltyCards).set({
     previousPaidVisits: sql`GREATEST(${loyaltyCards.previousPaidVisits} - 1, 0)`,
-    ...(type === "prepaid" ? { prepaidCreditsRemaining: sql`${loyaltyCards.prepaidCreditsRemaining} + 1` } : {}),
+    ...(type === "prepaid" ? { prepaidCreditsRemaining: sql`LEAST(${loyaltyCards.prepaidCreditsRemaining} + 1, 5)` } : {}),
   }).where(eq(loyaltyCards.id, card.id));
+  if (type === "prepaid") {
+    await tx.update(loyaltyPackages).set({ creditsRemaining: sql`LEAST(${loyaltyPackages.creditsRemaining} + 1, ${loyaltyPackages.washesPurchased})` })
+      .where(eq(loyaltyPackages.loyaltyCardId, card.id));
+  }
 }
 
 /** Price, decide the loyalty treatment, write the invoice and the loyalty records. */
@@ -146,8 +150,10 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
       await tx.update(loyaltyCards).set({ previousPaidVisits: sql`${loyaltyCards.previousPaidVisits} + 1` }).where(eq(loyaltyCards.id, card.id));
     } else if (decision.kind === "prepaid_credit") {
       await visit("prepaid"); await redeem("prepaid");
-      await tx.update(loyaltyCards).set({ prepaidCreditsRemaining: sql`${loyaltyCards.prepaidCreditsRemaining} - 1`,
+      await tx.update(loyaltyCards).set({ prepaidCreditsRemaining: sql`GREATEST(${loyaltyCards.prepaidCreditsRemaining} - 1, 0)`,
         previousPaidVisits: sql`${loyaltyCards.previousPaidVisits} + 1` }).where(eq(loyaltyCards.id, card.id));
+      await tx.update(loyaltyPackages).set({ creditsRemaining: sql`GREATEST(${loyaltyPackages.creditsRemaining} - 1, 0)` })
+        .where(eq(loyaltyPackages.loyaltyCardId, card.id));
     } else if (decision.kind === "free_reward") {
       await visit("free_reward"); await redeem("free_reward");
       await tx.update(loyaltyCards).set({ previousPaidVisits: 0, status: "completed" }).where(eq(loyaltyCards.id, card.id));
