@@ -1,10 +1,9 @@
-import { eq } from "drizzle-orm";
+import { eq, desc } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { customers, invoices } from "@/db/schema";
 import { getSession } from "@/lib/auth/session";
-import { indicatorFor } from "@/lib/loyalty/queries";
-import { desc } from "drizzle-orm";
+import { indicatorFor, loadCards, showsIndicator } from "@/lib/loyalty/queries";
 
 // Used by the billing form: customer autofill + the LC indicator.
 export async function GET(req: Request) {
@@ -13,14 +12,35 @@ export async function GET(req: Request) {
   const phone = u.searchParams.get("phone") ?? "";
   const category = u.searchParams.get("category") ?? "";
   const plate = u.searchParams.get("plate") ?? "";
+
   let customer: { name: string; vehicleNumber: string; vehicleCategory: string } | null = null;
-  if (/^\d{10}$/.test(phone)) {
+  let indicator = null;
+
+  if (/^\\d{10}$/.test(phone)) {
     const [c] = await db.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
-    if (c) {
-      const [last] = await db.select().from(invoices).where(eq(invoices.customerPhone, phone)).orderBy(desc(invoices.id)).limit(1);
-      customer = { name: c.customerName, vehicleNumber: last?.vehicleNumber ?? "", vehicleCategory: last?.vehicleCategory ?? "" };
+    const [last] = await db.select().from(invoices).where(eq(invoices.customerPhone, phone)).orderBy(desc(invoices.id)).limit(1);
+    const activeCards = (await loadCards(db, [phone])).filter(showsIndicator);
+
+    // A single active card can be identified by phone alone. Use its registered
+    // vehicle details, not the customer's most recent invoice, for billing lookup.
+    if (activeCards.length === 1) {
+      const card = activeCards[0];
+      customer = {
+        name: c?.customerName ?? "",
+        vehicleNumber: card.vehicleNumber,
+        vehicleCategory: card.vehicleCategory,
+      };
+      indicator = await indicatorFor(db, phone, card.vehicleCategory, card.vehicleNumber);
+    } else {
+      if (c) customer = {
+        name: c.customerName,
+        vehicleNumber: last?.vehicleNumber ?? "",
+        vehicleCategory: last?.vehicleCategory ?? "",
+      };
+      // Multiple active cards require the operator to choose the correct vehicle.
+      indicator = category && plate ? await indicatorFor(db, phone, category, plate) : null;
     }
   }
-  const indicator = category && plate ? await indicatorFor(db, phone, category, plate) : null;
+
   return NextResponse.json({ customer, indicator }, { headers: { "Cache-Control": "no-store" } });
 }
