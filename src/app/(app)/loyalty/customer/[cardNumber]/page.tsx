@@ -2,7 +2,7 @@ import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { db } from "@/db/client";
-import { invoices, loyaltyCards, loyaltyRedemptions, loyaltyVisits } from "@/db/schema";
+import { invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import { loadCards, showsIndicator } from "@/lib/loyalty/queries";
 import HistoricalActions from "./HistoricalActions";
@@ -19,7 +19,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
   if (!row) notFound();
 
   const card = (await loadCards(db, [row.customerPhone])).find((c) => c.id === row.id)!;
-  const [visitRows, redemptions] = await Promise.all([
+  const [visitRows, redemptions, packages] = await Promise.all([
     db.select({ visit: loyaltyVisits, invoice: invoices })
       .from(loyaltyVisits)
       .leftJoin(invoices, eq(loyaltyVisits.invoiceNumber, invoices.invoiceNumber))
@@ -28,6 +28,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
     db.select().from(loyaltyRedemptions)
       .where(eq(loyaltyRedemptions.loyaltyCardId, row.id))
       .orderBy(desc(loyaltyRedemptions.redemptionDate), desc(loyaltyRedemptions.invoiceNumber)),
+    db.select().from(loyaltyPackages).where(eq(loyaltyPackages.loyaltyCardId, row.id)).orderBy(desc(loyaltyPackages.purchaseDate)),
   ]);
 
   // Keep the original Flask summary rules: only PAID invoice washes count as paid,
@@ -38,8 +39,9 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
     total + (visit.visitType === "prepaid" && invoice && invoice.paymentStatus !== "CANCELLED" ? invoice.loyaltyCredit : 0), 0);
   const historicalPaidAmount = visitRows.reduce((total, { visit }) =>
     total + (visit.visitType === "historical_paid" ? visit.historicalAmount ?? 0 : 0), 0);
-  const prepaidCreditsUsed = redemptions.filter((r) => r.redemptionType === "prepaid").length;
-  const prepaidCreditsPurchased = row.prepaidCreditsRemaining + prepaidCreditsUsed;
+  const prepaidCreditsUsed = visitRows.filter(({ visit, invoice }) => !visit.isCancelled && (visit.visitType === "historical_paid" || (visit.visitType === "prepaid" && invoice?.paymentStatus !== "CANCELLED"))).length;
+  const prepaidPackage = packages[0];
+  const prepaidCreditsPurchased = prepaidPackage?.washesPurchased ?? (prepaidCreditsUsed + row.prepaidCreditsRemaining);
   const prepaidUsagePercent = prepaidCreditsPurchased > 0 ? Math.round((prepaidCreditsUsed / prepaidCreditsPurchased) * 100) : 0;
   const freeRewardRedeemed = redemptions.some((r) => r.redemptionType === "free_reward");
   const progress = freeRewardRedeemed ? 5 : Math.min(Math.max(row.previousPaidVisits, 0), 5);
@@ -95,7 +97,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
           <h2>Payment Summary</h2>
           {row.planType === "prepaid" ? (
             <>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Package amount paid</span><span className="loyalty-detail-value">Not recorded</span></div>
+              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Package amount paid</span><span className="loyalty-detail-value">{prepaidPackage ? money(prepaidPackage.amountPaid) : "Not recorded"}</span></div>
               <div className="loyalty-detail-field"><span className="loyalty-detail-label">Service credit value redeemed</span><span className="loyalty-detail-value">{money(serviceCreditValue)}</span></div>
             </>
           ) : (
