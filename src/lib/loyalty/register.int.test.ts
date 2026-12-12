@@ -21,6 +21,7 @@ describe("validateRegistration (pure rules)", () => {
   it("new card cannot have history", () => expect(validateRegistration(base({ visits: [visit("2026-11-01")] }), T)).toMatch(/cannot have previous/));
   it("new prepaid card needs 5 credits", () => expect(validateRegistration(base({ planType: "prepaid", prepaidServiceName: "Wash", prepaidCreditsRemaining: 3 }), T)).toMatch(/five credits/));
   it("prepaid card requires a selected package", () => expect(validateRegistration(base({ planType: "prepaid" }), T)).toMatch(/Select the prepaid service/));
+  it("existing prepaid card requires its actual historical payment", () => expect(validateRegistration(existing({ planType: "prepaid", prepaidServiceName: "Wash", visits: five.slice(0, 2) }), T)).toMatch(/actual amount paid/));
   it("prepaid card does not allow an extra free sixth wash", () => expect(validateRegistration(existing({ planType: "prepaid", prepaidServiceName: "Wash", visits: five, historicalRewardRedeemed: true }), T)).toMatch(/do not receive/));
   it("expiry after start", () => expect(validateRegistration(existing({ expiryDate: "2026-10-01" }), T)).toMatch(/after the start/));
   it("rejects duplicate dates", () => expect(validateRegistration(existing({ visits: [visit("2026-10-02"), visit("2026-10-02")] }), T)).toMatch(/Duplicate/));
@@ -66,7 +67,7 @@ d("registerCard (real Postgres)", () => {
     expect((await createBill(db, bill(), null, T)).treatment).toBe("free_reward");
   });
   it("existing prepaid balance is derived from manually entered historical washes", async () => {
-    await registerCard(db, existing({ planType: "prepaid", prepaidServiceName: "Wash", prepaidCreditsRemaining: 1, visits: five.slice(0, 2) }), T);
+    await registerCard(db, existing({ planType: "prepaid", prepaidServiceName: "Wash", prepaidAmountPaid: 2500, prepaidCreditsRemaining: 1, visits: five.slice(0, 2) }), T);
     expect(await card("R1-0001")).toMatchObject({ previousPaidVisits: 2, prepaidCreditsRemaining: 3 });
     const [pkg] = await db.select().from(schema.loyaltyPackages);
     expect(pkg).toMatchObject({ washesPurchased: 5, amountPaid: 2500, discountAmount: 250, creditsRemaining: 3 });
@@ -122,7 +123,7 @@ d("registerCard (real Postgres)", () => {
     await expect(cancelHistorical(db, "HIST-9999")).rejects.toMatchObject({ status: 404 });
   });
   it("cancelling a prepaid historical wash restores one prepaid credit", async () => {
-    await registerCard(db, existing({ planType: "prepaid", prepaidServiceName: "Wash", visits: five.slice(0, 2) }), T);
+    await registerCard(db, existing({ planType: "prepaid", prepaidServiceName: "Wash", prepaidAmountPaid: 2500, visits: five.slice(0, 2) }), T);
     expect((await card("R1-0001")).prepaidCreditsRemaining).toBe(3);
     await cancelHistorical(db, "HIST-0001");
     expect(await card("R1-0001")).toMatchObject({ previousPaidVisits: 1, prepaidCreditsRemaining: 4 });
