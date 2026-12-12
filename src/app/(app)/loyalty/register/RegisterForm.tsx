@@ -21,6 +21,7 @@ export default function RegisterForm() {
     vehicleCategory: "",
     registrationType: "new",
     planType: "pay_per_wash",
+    prepaidServiceName: "",
     startDate: today,
     expiryDate: expiryFromStart(today),
     rewardDone: false,
@@ -98,6 +99,7 @@ export default function RegisterForm() {
       vehicleNumber: f.vehicleNumber,
       vehicleCategory: f.vehicleCategory as (typeof CATEGORIES)[number],
       planType: f.planType as "pay_per_wash" | "prepaid",
+      prepaidServiceName: f.prepaidServiceName,
       registrationType: f.registrationType as "new" | "existing",
       startDate: f.startDate,
       expiryDate: f.expiryDate,
@@ -180,6 +182,17 @@ export default function RegisterForm() {
             <input className="r-input" type="date" value={f.expiryDate} disabled readOnly />
             <small className="r-help">Both plans are valid for six months.</small>
           </label>
+
+          {f.planType === "prepaid" && (
+            <label className="r-field">
+              <span>Prepaid Service / Package</span>
+              <select className="r-input" value={f.prepaidServiceName} onChange={(e) => setField("prepaidServiceName", e.target.value)}>
+                <option value="">Select the wash/package covered by this prepaid card</option>
+                {serviceNames(f.vehicleCategory).map((service) => <option key={service} value={service}>{service}</option>)}
+              </select>
+              <small className="r-help">The five-wash package amount is calculated from the selected current price × 5, less the original ₹250 discount.</small>
+            </label>
+          )}
 
           {f.planType === "prepaid" && isExisting && (
             <label className="r-field">
