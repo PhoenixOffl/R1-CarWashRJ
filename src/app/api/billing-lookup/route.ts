@@ -14,7 +14,7 @@ export async function GET(req: Request) {
   const plate = u.searchParams.get("plate") ?? "";
 
   let customer: { name: string; vehicleNumber: string; vehicleCategory: string } | null = null;
-  let indicator = null;
+  let indicator: Awaited<ReturnType<typeof indicatorFor>> = null;
 
   if (/^\\d{10}$/.test(phone)) {
     const [c] = await db.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
