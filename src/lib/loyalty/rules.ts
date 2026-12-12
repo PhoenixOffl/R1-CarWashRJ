@@ -73,7 +73,9 @@ export function decideBilling(
   }
   const card = usable[0];
 
-  if (card.paidVisits >= FREE_AFTER_PAID_WASHES) {
+  // The original prepaid package is five paid washes with a ₹250 discount;
+  // it does not include an additional free sixth wash.
+  if (card.plan === "pay_per_wash" && card.paidVisits >= FREE_AFTER_PAID_WASHES) {
     return { kind: "free_reward", cardId: card.id };
   }
   if (card.plan === "prepaid") {
