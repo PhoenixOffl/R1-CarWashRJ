@@ -21,6 +21,7 @@ export const registerInput = z.object({
   startDate: iso, expiryDate: iso,
   prepaidCreditsRemaining: z.number().int().min(0).max(5).default(5),
   prepaidServiceName: z.string().trim().optional(),
+  prepaidAmountPaid: z.number().nonnegative().optional(),
   historicalRewardRedeemed: z.boolean().default(false),
   historyNotes: z.string().trim().default(""),
   visits: z.array(z.object({ date: iso, vehicleCategory: z.enum(CATEGORIES), serviceName: z.string().trim().min(1) })).max(5, "Enter no more than five previous paid washes").default([]),
@@ -43,8 +44,9 @@ export function validateRegistration(i: RegisterInput, today: string): string | 
   if (dates.some((d) => d > today || d < i.startDate || d > i.expiryDate)) return "Previous wash dates must fall within the card's valid dates and cannot be in the future.";
   for (const v of i.visits) if (!serviceNames(v.vehicleCategory).includes(v.serviceName)) return "A historical service/package is not valid for its vehicle category.";
   if (i.planType === "prepaid") {
-    if (!i.prepaidServiceName || !serviceNames(i.vehicleCategory).includes(i.prepaidServiceName)) return "Select the prepaid service/package for this card.";
-    if (i.visits.some((v) => v.vehicleCategory !== i.vehicleCategory || v.serviceName !== i.prepaidServiceName)) return "Historical prepaid washes must match the card vehicle category and selected prepaid service/package.";
+    const standardWash = i.vehicleCategory === "Bike" ? "Basic Wash" : "Wash";
+    if (i.prepaidServiceName !== standardWash) return "Prepaid cards cover the regular wash only.";
+    if (i.registrationType === "existing" && i.prepaidAmountPaid === undefined) return "Enter the actual amount paid for the existing prepaid package. Do not estimate it.";
     if (i.historicalRewardRedeemed) return "Prepaid cards do not receive an additional free sixth wash.";
   }
   if (i.historicalRewardRedeemed && i.visits.length !== FREE_AFTER_PAID_WASHES) return "Record five previous paid washes before marking the free wash as already redeemed.";
@@ -90,10 +92,15 @@ export async function registerCard(db: Db, raw: RegisterInput, today = isoToday(
     }).returning({ id: loyaltyCards.id });
 
     if (i.planType === "prepaid") {
-      const unitPrice = await lookupPrice(tx, i.vehicleCategory, i.prepaidServiceName!);
-      if (unitPrice === null) throw new BillError("The selected prepaid service/package is not on the current price list.", 400);
+      const standardWash = i.vehicleCategory === "Bike" ? "Basic Wash" : "Wash";
+      const unitPrice = await lookupPrice(tx, i.vehicleCategory, standardWash);
+      if (unitPrice === null) throw new BillError("The regular wash price is not configured for this vehicle category.", 400);
       const discountAmount = 250;
-      const amountPaid = Math.max(0, unitPrice * 5 - discountAmount);
+      // New packages use today's regular-wash price. Existing physical cards
+      // must retain their actual historical payment, never a guessed current price.
+      const amountPaid = i.registrationType === "existing"
+        ? i.prepaidAmountPaid!
+        : Math.max(0, unitPrice * 5 - discountAmount);
       await tx.insert(loyaltyPackages).values({
         loyaltyCardId: card.id,
         invoiceNumber: null,
