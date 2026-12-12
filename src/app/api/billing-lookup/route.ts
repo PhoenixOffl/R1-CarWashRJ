@@ -16,7 +16,7 @@ export async function GET(req: Request) {
   let customer: { name: string; vehicleNumber: string; vehicleCategory: string } | null = null;
   let indicator: Awaited<ReturnType<typeof indicatorFor>> = null;
 
-  if (/^\\d{10}$/.test(phone)) {
+  if (/^\d{10}$/.test(phone)) {
     const [c] = await db.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
     const [last] = await db.select().from(invoices).where(eq(invoices.customerPhone, phone)).orderBy(desc(invoices.id)).limit(1);
     const activeCards = (await loadCards(db, [phone])).filter(showsIndicator);
