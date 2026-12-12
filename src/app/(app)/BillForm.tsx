@@ -58,7 +58,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         customerName: name, customerPhone: phone, vehicleNumber: plate, vehicleCategory: category as (typeof CATEGORIES)[number],
         items: items.filter((i) => i.name.trim()).map((i) => ({ name: i.name, price: i.price === "" ? null : parseFloat(i.price) })),
         discount: parseFloat(discount) || 0, paymentReceived: prepaid || free ? 0 : (received === "" ? total : parseFloat(received) || 0),
-        paymentMethod: method, billToken,
+        paymentMethod: prepaid ? "PREPAID" : free ? "LOYALTY REWARD" : method, billToken,
       });
       if (res.ok) { setDone(res.result.invoiceNumber); setMsg({ ok: true, text: `Saved ${res.result.invoiceNumber}` + (res.result.treatment === "free_reward" ? " (free reward wash)" : res.result.treatment === "prepaid_credit" ? " (1 prepaid credit used)" : "") }); }
       else setMsg({ ok: false, text: res.error });
