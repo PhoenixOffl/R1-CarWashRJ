@@ -16,7 +16,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
   if (!row) notFound();
 
   const card = (await loadCards(db, [row.customerPhone])).find((c) => c.id === row.id)!;
-  const [visitRows, redemptions, packages] = await Promise.all([
+  const [visitRows, redemptionRows, packages] = await Promise.all([
     db.select({ visit: loyaltyVisits, invoice: invoices })
       .from(loyaltyVisits)
       .leftJoin(invoices, eq(loyaltyVisits.invoiceNumber, invoices.invoiceNumber))
@@ -27,6 +27,10 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
       .orderBy(desc(loyaltyRedemptions.redemptionDate), desc(loyaltyRedemptions.invoiceNumber)),
     db.select().from(loyaltyPackages).where(eq(loyaltyPackages.loyaltyCardId, row.id)).orderBy(desc(loyaltyPackages.purchaseDate)),
   ]);
+
+  // Redemption History is reserved for free loyalty rewards actually redeemed.
+  // Prepaid credit usage is tracked in the Loyalty Wallet, not as a reward redemption.
+  const redemptions = redemptionRows.filter((redemption) => redemption.redemptionType === "free_reward");
 
   // Keep the original Flask summary rules: only PAID invoice washes count as paid,
   // while prepaid service-credit value excludes cancelled invoices.
@@ -144,7 +148,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
           </div>
           <span className="loyalty-redemption-count">{redemptions.length} {redemptions.length === 1 ? "record" : "records"}</span>
         </div>
-        <p className="loyalty-redemption-description">Free rewards and prepaid washes used on this card.</p>
+        <p className="loyalty-redemption-description">Free loyalty rewards redeemed on this card.</p>
         {redemptions.length > 0 ? (
           <div className="loyalty-redemption-list">
             {redemptions.map((redemption) => (
