@@ -136,21 +136,43 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
         <div className="loyalty-invoice-shortcut-action"><span>View Invoice History</span><span aria-hidden="true">→</span></div>
       </Link>
 
-      <section className="r-panel loyalty-detail-panel">
-        <h2>Redemption History</h2>
-        <div className="loyalty-redemption-table-wrap"><table className="loyalty-redemption-table">
-          <thead><tr><th>Date</th><th>Type</th><th>Invoice</th><th>Vehicle</th><th>Service</th></tr></thead>
-          <tbody>{redemptions.map((redemption) => (
-            <tr key={redemption.id}>
-              <td data-label="Date">{redemption.redemptionDate}</td>
-              <td data-label="Type">{prettyType(redemption.redemptionType)}</td>
-              <td data-label="Invoice"><Link href={`/invoices/${encodeURIComponent(redemption.invoiceNumber)}`}>{redemption.invoiceNumber}</Link></td>
-              <td data-label="Vehicle">{redemption.vehicleNumber}</td>
-              <td data-label="Service">{redemption.serviceName}</td>
-            </tr>
-          ))}
-          {redemptions.length === 0 && <tr><td colSpan={5} className="loyalty-redemption-empty">No redemptions yet.</td></tr>}</tbody>
-        </table></div>
+      <section className="r-panel loyalty-detail-panel loyalty-redemption-history">
+        <div className="loyalty-redemption-heading">
+          <div><h2>Redemption History</h2><p>Free rewards and prepaid washes used on this card.</p></div>
+          <span className="loyalty-redemption-count">{redemptions.length} {redemptions.length === 1 ? "record" : "records"}</span>
+        </div>
+        {redemptions.length > 0 ? (
+          <div className="loyalty-redemption-list">
+            {redemptions.map((redemption) => (
+              <article className="loyalty-redemption-item" key={redemption.id}>
+                <div className="loyalty-redemption-item-top">
+                  <div className="loyalty-redemption-kind-icon" aria-hidden="true">✓</div>
+                  <div className="loyalty-redemption-item-title">
+                    <strong>{redemption.redemptionType === "free_reward" ? "Free Reward Wash" : prettyType(redemption.redemptionType)}</strong>
+                    <span>{redemption.redemptionDate}</span>
+                  </div>
+                  <span className={`loyalty-redemption-type-badge ${redemption.redemptionType === "free_reward" ? "is-reward" : "is-prepaid"}`}>
+                    {redemption.redemptionType === "free_reward" ? "FREE REWARD" : "PREPAID"}
+                  </span>
+                </div>
+                <div className="loyalty-redemption-item-details">
+                  <div><span>Vehicle</span><strong>{redemption.vehicleNumber || "—"}</strong></div>
+                  <div><span>Service</span><strong>{redemption.serviceName || "—"}</strong></div>
+                </div>
+                <div className="loyalty-redemption-item-footer">
+                  <span>Invoice reference</span>
+                  <Link href={`/invoices/${encodeURIComponent(redemption.invoiceNumber)}`}>{redemption.invoiceNumber}<span aria-hidden="true"> ↗</span></Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="loyalty-redemption-empty-state">
+            <span className="loyalty-redemption-empty-icon" aria-hidden="true">↻</span>
+            <strong>No redemptions yet</strong>
+            <p>Reward and prepaid wash redemptions will appear here.</p>
+          </div>
+        )}
       </section>
     </div>
   );
