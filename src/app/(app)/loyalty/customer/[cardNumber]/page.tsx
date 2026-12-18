@@ -138,9 +138,13 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
 
       <section className="r-panel loyalty-detail-panel loyalty-redemption-history">
         <div className="loyalty-redemption-heading">
-          <div><h2>Redemption History</h2><p>Free rewards and prepaid washes used on this card.</p></div>
+          <div className="loyalty-redemption-heading-title">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V13M16 13 9 6M16 13l7-7M6 13h20v5a9 9 0 0 1-9 9h0a9 9 0 0 1-9-9z"/></svg>
+            <h2>Redemption History</h2>
+          </div>
           <span className="loyalty-redemption-count">{redemptions.length} {redemptions.length === 1 ? "record" : "records"}</span>
         </div>
+        <p className="loyalty-redemption-description">Free rewards and prepaid washes used on this card.</p>
         {redemptions.length > 0 ? (
           <div className="loyalty-redemption-list">
             {redemptions.map((redemption) => (
@@ -149,23 +153,27 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
                   <div className="loyalty-redemption-kind-icon" aria-hidden="true">✓</div>
                   <div className="loyalty-redemption-item-title">
                     <strong>{redemption.redemptionType === "free_reward" ? "Free Reward Wash" : prettyType(redemption.redemptionType)}</strong>
-                    <span>{redemption.redemptionDate}</span>
+                    <span className="loyalty-redemption-date">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M6 3v4M14 3v4M3 9h14"/></svg>
+                      {redemption.redemptionDate}
+                    </span>
                   </div>
                   <span className={`loyalty-redemption-type-badge ${redemption.redemptionType === "free_reward" ? "is-reward" : "is-prepaid"}`}>
                     {redemption.redemptionType === "free_reward" ? "FREE REWARD" : "PREPAID"}
                   </span>
                 </div>
                 <div className="loyalty-redemption-item-details">
-                  <div><span>Vehicle</span><strong>{redemption.vehicleNumber || "—"}</strong></div>
-                  <div><span>Service</span><strong>{redemption.serviceName || "—"}</strong></div>
+                  <div><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 12l2-6h12l2 6v4h-2v-2H4v2H2zM5 6l1-3h8l1 3M5 12h.01M15 12h.01"/></svg>Vehicle</span><strong>{redemption.vehicleNumber || "—"}</strong></div>
+                  <div><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 12 8l6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Service</span><strong>{redemption.serviceName || "—"}</strong></div>
                 </div>
                 <div className="loyalty-redemption-item-footer">
                   <div className="loyalty-redemption-invoice-reference">
-                    <span>Invoice</span>
+                    <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5"/></svg>Invoice</span>
                     <strong>{redemption.invoiceNumber}</strong>
                   </div>
                   <Link className="loyalty-redemption-view-invoice" href={`/invoices/${encodeURIComponent(redemption.invoiceNumber)}`}>
-                    View Invoice <span aria-hidden="true">→</span>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10s3-5 8.5-5 8.5 5 8.5 5-3 5-8.5 5-8.5-5-8.5-5z"/><circle cx="10" cy="10" r="2.5"/></svg>
+                    View Invoice <span aria-hidden="true">›</span>
                   </Link>
                 </div>
               </article>
