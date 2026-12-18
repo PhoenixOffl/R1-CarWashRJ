@@ -702,27 +702,27 @@ body {
 .loyalty-wallet-heading h2 { margin:4px 0 0; color:#171717; font-size:22px; font-weight:900; }
 .loyalty-wallet-eyebrow { color:#888; font-size:10px; font-weight:800; letter-spacing:1.2px; }
 .loyalty-wallet-card-number { padding:7px 10px; border-radius:8px; background:#f2f2f2; color:#333; font-size:12px; font-weight:800; }
-.loyalty-wallet-surface { padding:20px; border-radius:14px; background:linear-gradient(145deg,#171717,#080808); color:#fff; }
-.loyalty-wallet-plan-row { display:flex; justify-content:space-between; align-items:center; gap:10px; color:#c4c4c4; font-size:10px; font-weight:800; letter-spacing:.8px; }
-.loyalty-wallet-status { padding:5px 8px; border-radius:6px; background:rgba(255,255,255,.1); color:#fff; font-size:9px; letter-spacing:.4px; }
+.loyalty-wallet-surface { padding:20px; border-radius:14px; background:#f7f7f7; color:#171717; border:1px solid #e9e9e9; }
+.loyalty-wallet-plan-row { display:flex; justify-content:space-between; align-items:center; gap:10px; color:#666; font-size:10px; font-weight:800; letter-spacing:.8px; }
+.loyalty-wallet-status { padding:5px 8px; border-radius:6px; background:#e8f5ec; color:#18733b; font-size:9px; letter-spacing:.4px; }
 .loyalty-wallet-balance { display:flex; align-items:baseline; flex-wrap:wrap; gap:9px; margin:16px 0 18px; }
-.loyalty-wallet-balance > strong { color:#fff; font-size:36px; font-weight:900; line-height:1; }
-.loyalty-wallet-balance > span { color:#c4c4c4; font-size:13px; font-weight:600; }
-.loyalty-wallet-denominator { color:#aaa; font-size:20px; }
+.loyalty-wallet-balance > strong { color:#171717; font-size:36px; font-weight:900; line-height:1; }
+.loyalty-wallet-balance > span { color:#666; font-size:13px; font-weight:600; }
+.loyalty-wallet-denominator { color:#777; font-size:20px; }
 .loyalty-wallet-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-bottom:16px; }
-.loyalty-wallet-stats > div { display:flex; flex-direction:column; gap:5px; padding:11px; border:1px solid #3a3a3a; border-radius:9px; background:rgba(255,255,255,.045); }
-.loyalty-wallet-stats span,.loyalty-wallet-financials span { color:#aaa; font-size:10px; font-weight:700; }
-.loyalty-wallet-stats strong { color:#fff; font-size:22px; font-weight:900; }
-.loyalty-wallet-progress { display:flex; gap:6px; width:100%; height:9px; overflow:hidden; border-radius:99px; background:#414141; }
+.loyalty-wallet-stats > div { display:flex; flex-direction:column; gap:5px; padding:11px; border:1px solid #e5e5e5; border-radius:9px; background:#fff; }
+.loyalty-wallet-stats span,.loyalty-wallet-financials span { color:#777; font-size:10px; font-weight:700; }
+.loyalty-wallet-stats strong { color:#171717; font-size:22px; font-weight:900; }
+.loyalty-wallet-progress { display:flex; gap:6px; width:100%; height:9px; overflow:hidden; border-radius:99px; background:#e5e5e5; }
 .loyalty-wallet-progress > span { display:block; height:100%; border-radius:99px; background:#414141; }
 .loyalty-wallet-progress > span.is-complete { background:#d71920; }
 .loyalty-wallet-progress:not([aria-valuemax="5"]) { display:block; }
-.loyalty-wallet-progress-caption { display:flex; justify-content:space-between; gap:10px; margin-top:8px; color:#aaa; font-size:10px; font-weight:600; }
-.loyalty-wallet-financials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; padding-top:15px; border-top:1px solid #3a3a3a; }
+.loyalty-wallet-progress-caption { display:flex; justify-content:space-between; gap:10px; margin-top:8px; color:#666; font-size:10px; font-weight:600; }
+.loyalty-wallet-financials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:18px; padding-top:15px; border-top:1px solid #e2e2e2; }
 .loyalty-wallet-financials > div { display:flex; flex-direction:column; gap:6px; min-width:0; }
-.loyalty-wallet-financials strong { color:#fff; font-size:19px; font-weight:900; overflow-wrap:anywhere; }
+.loyalty-wallet-financials strong { color:#171717; font-size:19px; font-weight:900; overflow-wrap:anywhere; }
 .loyalty-wallet-single-financial { grid-template-columns:1fr; }
-.loyalty-wallet-reward-hint { margin:12px 0 0; color:#ddd; font-size:12px; line-height:1.5; }
+.loyalty-wallet-reward-hint { margin:12px 0 0; color:#555; font-size:12px; line-height:1.5; }
 .loyalty-wallet-reward-complete { padding:10px 12px; border:1px solid #27633c; border-radius:8px; background:#153522; color:#c9f3d7; font-size:12px; font-weight:700; }
 @media(max-width:600px) {
   .loyalty-customer-details-page .loyalty-detail-wallet { padding:14px; margin-bottom:16px; }
