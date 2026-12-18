@@ -97,7 +97,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
                 <div><span>Used</span><strong>{prepaidCreditsUsed}</strong></div>
                 <div><span>Remaining</span><strong>{row.prepaidCreditsRemaining}</strong></div>
               </div>
-              <div className="loyalty-wallet-progress" role="progressbar" aria-label="Prepaid package usage" aria-valuemin={0} aria-valuemax={prepaidCreditsPurchased} aria-valuenow={prepaidCreditsUsed}>
+              <div className="loyalty-wallet-progress loyalty-wallet-prepaid-progress" role="progressbar" aria-label="Prepaid package usage" aria-valuemin={0} aria-valuemax={prepaidCreditsPurchased} aria-valuenow={prepaidCreditsUsed}>
                 <span style={{ width: `${prepaidUsagePercent}%` }} />
               </div>
               <div className="loyalty-wallet-progress-caption"><span>{prepaidCreditsUsed} used</span><span>{prepaidCreditsPurchased} purchased</span></div>
