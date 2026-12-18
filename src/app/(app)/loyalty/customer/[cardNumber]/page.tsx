@@ -127,13 +127,14 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
 
       {row.historyNotes && <p className="r-muted loyalty-detail-history-notes">{row.historyNotes}</p>}
 
-      <section className="r-panel loyalty-detail-panel" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
-        <div>
-          <h2 style={{ marginBottom: 6 }}>Invoice History</h2>
-          <p className="r-muted" style={{ margin: 0 }}>View all invoices and past wash records for this customer.</p>
+      <Link className="loyalty-invoice-shortcut" href={`/loyalty/invoices?card=${encodeURIComponent(row.cardNumber)}`}>
+        <div className="loyalty-invoice-shortcut-heading">
+          <h2>Customer Invoices</h2>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 3.5h16a2 2 0 0 1 2 2v23l-5-3-5 3-5-3-5 3v-23a2 2 0 0 1 2-2Z"/><path d="M12 11h8M12 16h8"/></svg>
         </div>
-        <Link className="r-btn" href={`/invoices?q=${encodeURIComponent(row.customerPhone)}`}>View Invoice History</Link>
-      </section>
+        <p>View all paid and unpaid invoices for this customer.</p>
+        <div className="loyalty-invoice-shortcut-action"><span>View Invoice History</span><span aria-hidden="true">→</span></div>
+      </Link>
 
       <section className="r-panel loyalty-detail-panel">
         <h2>Redemption History</h2>
