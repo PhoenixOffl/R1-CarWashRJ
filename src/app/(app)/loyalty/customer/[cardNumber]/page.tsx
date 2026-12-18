@@ -73,59 +73,62 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
             <div className="loyalty-detail-field"><span className="loyalty-detail-label">Expiry date</span><span className="loyalty-detail-value">{row.expiryDate}</span></div>
           </div>
         </div>
-        <div className="r-panel loyalty-detail-panel">
-          <h2>Wash Progress</h2>
-          {freeRewardRedeemed ? (
-            <div className="loyalty-detail-field">
-              <span className="loyalty-detail-label">Reward status</span>
-              <span className="loyalty-detail-status is-completed">COMPLETED</span>
-              <span className="loyalty-detail-muted">Free wash redeemed on {redemptions.find((r) => r.redemptionType === "free_reward")?.redemptionDate}</span>
-            </div>
-          ) : (
-            <div className="loyalty-detail-field">
-              <span className="loyalty-detail-label">Previous paid washes</span>
-              <span className="loyalty-detail-value">{progress} / 5</span>
-              <div className="loyalty-detail-progress" role="progressbar" aria-label="Paid wash reward progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress}>
-                {Array.from({ length: 5 }, (_, index) => <span key={index} className={index < progress ? "is-complete" : ""} />)}
-              </div>
-              <p className="loyalty-detail-note">{progress} of 5 paid washes completed</p>
-            </div>
-          )}
-          {row.planType === "prepaid" && <p className="loyalty-detail-muted">Reward progress and prepaid credits are separate balances.</p>}
+
+      </section>
+
+            <section className="r-panel loyalty-detail-wallet">
+        <div className="loyalty-wallet-heading">
+          <div>
+            <span className="loyalty-wallet-eyebrow">R1 MEMBERSHIP</span>
+            <h2>Loyalty Wallet</h2>
+          </div>
+          <span className="loyalty-wallet-card-number">{row.cardNumber}</span>
         </div>
-        <div className="r-panel loyalty-detail-panel">
-          <h2>Payment Summary</h2>
+        <div className="loyalty-wallet-surface">
+          <div className="loyalty-wallet-plan-row">
+            <span>{row.planType === "prepaid" ? "PREPAID PACKAGE" : "PAY PER WASH"} </span>
+            <span className="loyalty-wallet-status">{label[card.effective].toUpperCase()}</span>
+          </div>
           {row.planType === "prepaid" ? (
             <>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Package amount paid</span><span className="loyalty-detail-value">{prepaidPackage ? money(prepaidPackage.amountPaid) : "Not recorded"}</span></div>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Service credit value redeemed</span><span className="loyalty-detail-value">{money(serviceCreditValue)}</span></div>
+              <div className="loyalty-wallet-balance"><strong>{row.prepaidCreditsRemaining}</strong><span>credits remaining</span></div>
+              <div className="loyalty-wallet-stats">
+                <div><span>Purchased</span><strong>{prepaidCreditsPurchased}</strong></div>
+                <div><span>Used</span><strong>{prepaidCreditsUsed}</strong></div>
+                <div><span>Remaining</span><strong>{row.prepaidCreditsRemaining}</strong></div>
+              </div>
+              <div className="loyalty-wallet-progress" role="progressbar" aria-label="Prepaid package usage" aria-valuemin={0} aria-valuemax={prepaidCreditsPurchased} aria-valuenow={prepaidCreditsUsed}>
+                <span style={{ width: `${prepaidUsagePercent}%` }} />
+              </div>
+              <div className="loyalty-wallet-progress-caption"><span>{prepaidCreditsUsed} used</span><span>{prepaidCreditsPurchased} purchased</span></div>
+              <div className="loyalty-wallet-financials">
+                <div><span>Package amount paid</span><strong>{prepaidPackage ? money(prepaidPackage.amountPaid) : "Not recorded"}</strong></div>
+                <div><span>Service value redeemed</span><strong>{money(serviceCreditValue)}</strong></div>
+              </div>
             </>
           ) : (
             <>
-              <div className="loyalty-detail-field"><span className="loyalty-detail-label">Amount received for paid loyalty washes</span><span className="loyalty-detail-value">{money(amountPaid + historicalPaidAmount)}</span></div>
+              <div className="loyalty-wallet-balance"><strong>{progress}<span className="loyalty-wallet-denominator"> / 5</span></strong><span>paid washes completed</span></div>
+              {freeRewardRedeemed ? (
+                <div className="loyalty-wallet-reward-complete">Free wash reward redeemed on {redemptions.find((r) => r.redemptionType === "free_reward")?.redemptionDate}</div>
+              ) : (
+                <>
+                  <div className="loyalty-wallet-progress" role="progressbar" aria-label="Paid wash reward progress" aria-valuemin={0} aria-valuemax={5} aria-valuenow={progress}>
+                    {Array.from({ length: 5 }, (_, index) => <span key={index} className={index < progress ? "is-complete" : ""} />)}
+                  </div>
+                  <div className="loyalty-wallet-progress-caption"><span>{progress} of 5 paid washes</span><span>{Math.max(5 - progress, 0)} to reward</span></div>
+                  <p className="loyalty-wallet-reward-hint">{Math.max(5 - progress, 0)} more paid washes to unlock your 6th wash free.</p>
+                </>
+              )}
+              <div className="loyalty-wallet-financials loyalty-wallet-single-financial">
+                <div><span>Amount received for paid loyalty washes</span><strong>{money(amountPaid + historicalPaidAmount)}</strong></div>
+              </div>
             </>
           )}
         </div>
       </section>
 
       {row.historyNotes && <p className="r-muted loyalty-detail-history-notes">{row.historyNotes}</p>}
-
-      {row.planType === "prepaid" && (
-        <section className="r-panel loyalty-detail-panel">
-          <h2>Prepaid Credits</h2>
-          <div className="loyalty-detail-credit-grid">
-            <div><span className="loyalty-detail-label">Purchased</span><strong>{prepaidCreditsPurchased}</strong></div>
-            <div><span className="loyalty-detail-label">Used</span><strong>{prepaidCreditsUsed}</strong></div>
-            <div><span className="loyalty-detail-label">Remaining</span><strong>{row.prepaidCreditsRemaining}</strong></div>
-          </div>
-          <div className="loyalty-detail-credit-usage">
-            <div className="loyalty-detail-credit-usage-label"><span>Package usage</span><strong>{prepaidUsagePercent}% used</strong></div>
-            <div className="loyalty-detail-credit-track" role="progressbar" aria-label="Prepaid package usage" aria-valuemin={0} aria-valuemax={100} aria-valuenow={prepaidUsagePercent}>
-              <span style={{ width: `${prepaidUsagePercent}%` }} />
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="r-panel loyalty-detail-panel">
         <h2>Wash History</h2>
