@@ -3,9 +3,7 @@ import { desc, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import { db } from "@/db/client";
 import { invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits } from "@/db/schema";
-import { requireSession } from "@/lib/auth/session";
 import { loadCards, showsIndicator } from "@/lib/loyalty/queries";
-import HistoricalActions from "./HistoricalActions";
 
 export const dynamic = "force-dynamic";
 const label = { active: "Active", completed: "Completed", expired: "Expired", inactive: "Inactive" } as const;
@@ -13,7 +11,6 @@ const money = (value: number) => `₹${value.toFixed(2)}`;
 const prettyType = (value: string) => value.replaceAll("_", " ");
 
 export default async function CardPage({ params }: { params: Promise<{ cardNumber: string }> }) {
-  const s = await requireSession();
   const { cardNumber } = await params;
   const [row] = await db.select().from(loyaltyCards).where(eq(loyaltyCards.cardNumber, cardNumber.toUpperCase())).limit(1);
   if (!row) notFound();
@@ -50,7 +47,7 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
     <div className="loyalty-customer-details-page">
       <header className="loyalty-detail-heading">
         <h1>{row.customerName}</h1>
-        <p>Dedicated loyalty card profile and wash history</p>
+        <p>Customer profile and loyalty account overview</p>
       </header>
 
       <section className="loyalty-detail-overview-grid">
@@ -130,30 +127,12 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
 
       {row.historyNotes && <p className="r-muted loyalty-detail-history-notes">{row.historyNotes}</p>}
 
-      <section className="r-panel loyalty-detail-panel">
-        <h2>Wash History</h2>
-        <div className="r-table-wrap"><table className="r-table loyalty-detail-history-table">
-          <thead><tr><th>Date</th><th>Type</th><th>Service</th><th>Reference</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead>
-          <tbody>{visitRows.map(({ visit, invoice }) => {
-            const amount = visit.historicalAmount ?? invoice?.grandTotal ?? null;
-            const reference = visit.invoiceNumber ?? visit.historicalReference;
-            const cancelled = visit.isCancelled || invoice?.paymentStatus === "CANCELLED";
-            return (
-              <tr key={visit.id} className={cancelled ? "is-cancelled" : undefined}>
-                <td data-label="Date">{visit.visitDate}</td>
-                <td data-label="Type">{prettyType(visit.visitType)}</td>
-                <td data-label="Service">{visit.serviceName || "—"}</td>
-                <td data-label="Reference">{reference ? (visit.invoiceNumber ? <Link href={`/invoices/${encodeURIComponent(visit.invoiceNumber)}`}>{reference}</Link> : reference) : "—"}</td>
-                <td data-label="Amount">{amount == null ? "—" : money(amount)}</td>
-                <td data-label="Status">{cancelled ? "Cancelled" : invoice?.paymentStatus ?? (visit.visitType === "historical_paid" ? "Historical" : "—")}</td>
-                <td data-label="Actions">{s.role === "admin" && visit.visitType === "historical_paid" && !visit.isCancelled && visit.historicalReference
-                  ? <HistoricalActions reference={visit.historicalReference} cardNumber={row.cardNumber} service={visit.serviceName} amount={visit.historicalAmount ?? 0} />
-                  : "—"}</td>
-              </tr>
-            );
-          })}
-          {visitRows.length === 0 && <tr className="r-empty"><td colSpan={7}>No washes yet.</td></tr>}</tbody>
-        </table></div>
+      <section className="r-panel loyalty-detail-panel" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
+        <div>
+          <h2 style={{ marginBottom: 6 }}>Invoice History</h2>
+          <p className="r-muted" style={{ margin: 0 }}>View all invoices and past wash records for this customer.</p>
+        </div>
+        <Link className="r-btn" href={`/invoices?q=${encodeURIComponent(row.customerPhone)}`}>View Invoice History</Link>
       </section>
 
       <section className="r-panel loyalty-detail-panel">
