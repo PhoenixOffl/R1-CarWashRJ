@@ -148,26 +148,56 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
             </div>
           </section>
 
-          <section className="loyalty-invoice-panel">
-            <div className="loyalty-invoice-section-heading"><div><h2>Free Reward Redemptions</h2>
-              <p>Free loyalty rewards redeemed on this card.</p></div><span className="loyalty-invoice-count">{redemptions.length} redemptions</span></div>
-            <div className="loyalty-redemption-table-wrap">
-              <table className="loyalty-redemption-table">
-                <thead><tr><th>Date</th><th>Card</th><th>Customer</th><th>Type</th><th>Vehicle</th><th>Service</th><th>Invoice / Reference</th></tr></thead>
-                <tbody>
-                  {redemptions.map(({ redemption, card }) => (
-                    <tr key={redemption.id}>
-                      <td data-label="Date">{redemption.redemptionDate}</td><td data-label="Card">{card.cardNumber}</td>
-                      <td data-label="Customer">{card.customerName}</td><td data-label="Type">{planLabel(redemption.redemptionType)}</td>
-                      <td data-label="Vehicle">{redemption.vehicleNumber || "—"}</td><td data-label="Service">{redemption.serviceName || "—"}</td>
-                      <td data-label="Invoice / Reference">{redemption.redemptionType === "free_reward"
-                        ? "LC-" + card.cardNumber.split("-").at(-1) : redemption.invoiceNumber}</td>
-                    </tr>
-                  ))}
-                  {redemptions.length === 0 && <tr><td colSpan={7} className="loyalty-redemption-empty">No free rewards have been redeemed.</td></tr>}
-                </tbody>
-              </table>
+          <section className="loyalty-invoice-panel loyalty-redemption-history">
+            <div className="loyalty-redemption-heading">
+              <div className="loyalty-redemption-heading-title">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V13M16 13 9 6M16 13l7-7M6 13h20v5a9 9 0 0 1-9 9h0a9 9 0 0 1-9-9z"/></svg>
+                <h2>Redemption History</h2>
+              </div>
+              <span className="loyalty-redemption-count">{redemptions.length} {redemptions.length === 1 ? "record" : "records"}</span>
             </div>
+            <p className="loyalty-redemption-description">Free loyalty rewards redeemed on this card.</p>
+            {redemptions.length > 0 ? (
+              <div className="loyalty-redemption-list">
+                {redemptions.map(({ redemption, card }) => (
+                  <article className="loyalty-redemption-item" key={redemption.id}>
+                    <div className="loyalty-redemption-item-top">
+                      <div className="loyalty-redemption-kind-icon" aria-hidden="true">✓</div>
+                      <div className="loyalty-redemption-item-title">
+                        <strong>Free Reward Wash</strong>
+                        <span className="loyalty-redemption-date">
+                          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M6 3v4M14 3v4M3 9h14"/></svg>
+                          {redemption.redemptionDate}
+                        </span>
+                      </div>
+                      <span className="loyalty-redemption-type-badge is-reward">FREE REWARD</span>
+                    </div>
+                    <div className="loyalty-redemption-item-details">
+                      <div><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 12l2-6h12l2 6v4h-2v-2H4v2H2zM5 6l1-3h8l1 3M5 12h.01M15 12h.01"/></svg>Vehicle</span><strong>{redemption.vehicleNumber || card.vehicleNumber || "—"}</strong></div>
+                      <div><span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 12 8l6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>Service</span><strong>{redemption.serviceName || "Free Reward Wash"}</strong></div>
+                    </div>
+                    <div className="loyalty-redemption-item-footer">
+                      <div className="loyalty-redemption-invoice-reference">
+                        <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5zM12 2v4h4M8 10h5M8 13h5"/></svg>Invoice</span>
+                        <strong>{redemption.invoiceNumber || "—"}</strong>
+                      </div>
+                      {redemption.invoiceNumber && (
+                        <Link className="loyalty-redemption-view-invoice" href={"/invoices/" + encodeURIComponent(redemption.invoiceNumber)}>
+                          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.5 10s3-5 8.5-5 8.5 5 8.5 5-3 5-8.5 5-8.5-5-8.5-5z"/><circle cx="10" cy="10" r="2.5"/></svg>
+                          View Invoice <span aria-hidden="true">›</span>
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="loyalty-redemption-empty-state">
+                <span className="loyalty-redemption-empty-icon" aria-hidden="true">↻</span>
+                <strong>No redemptions yet</strong>
+                <p>Free loyalty rewards will appear here after they are redeemed.</p>
+              </div>
+            )}
           </section>
         </>
       )}
