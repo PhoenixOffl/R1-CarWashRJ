@@ -160,8 +160,13 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
                   <div><span>Service</span><strong>{redemption.serviceName || "—"}</strong></div>
                 </div>
                 <div className="loyalty-redemption-item-footer">
-                  <span>Invoice reference</span>
-                  <Link href={`/invoices/${encodeURIComponent(redemption.invoiceNumber)}`}>{redemption.invoiceNumber}<span aria-hidden="true"> ↗</span></Link>
+                  <div className="loyalty-redemption-invoice-reference">
+                    <span>Invoice</span>
+                    <strong>{redemption.invoiceNumber}</strong>
+                  </div>
+                  <Link className="loyalty-redemption-view-invoice" href={`/invoices/${encodeURIComponent(redemption.invoiceNumber)}`}>
+                    View Invoice <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
               </article>
             ))}
