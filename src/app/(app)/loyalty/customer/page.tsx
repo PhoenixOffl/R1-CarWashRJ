@@ -55,7 +55,7 @@ export default async function LoyaltyPage({ searchParams }: { searchParams: Prom
                 <strong>{c.vehicleNumber || "—"}</strong>
                 <small className="customer-card-category">{c.vehicleCategory || "—"}</small>
               </div>
-              <div><span>{c.plan === "prepaid" ? "Prepaid credits" : "Paid washes"}</span><strong>{c.plan === "prepaid" ? `${c.creditsRemaining} remaining` : `${Math.min(c.paidVisits, 5)} / 5`}</strong></div>
+              <div><span>{c.plan === "prepaid" ? "Prepaid credits" : "Paid washes"}</span><strong>{c.plan === "prepaid" ? `${c.creditsRemaining} remaining` : `${c.rewardTaken ? 5 : Math.min(c.paidVisits, 5)} / 5`}</strong></div>
             </div>
 
             <div className="customer-card-footer">
