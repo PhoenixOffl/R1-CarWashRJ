@@ -40,6 +40,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
   const redemptions = await db.select({ redemption: loyaltyRedemptions, card: loyaltyCards })
     .from(loyaltyRedemptions).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyRedemptions.loyaltyCardId))
     .where(and(
+      eq(loyaltyRedemptions.redemptionType, "free_reward"),
       cardFilter ? eq(loyaltyCards.cardNumber, cardFilter) : undefined,
       q ? or(ilike(loyaltyCards.cardNumber, like), ilike(loyaltyCards.customerName, like),
         ilike(loyaltyCards.customerPhone, like), ilike(loyaltyRedemptions.vehicleNumber, like),
@@ -148,8 +149,8 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
           </section>
 
           <section className="loyalty-invoice-panel">
-            <div className="loyalty-invoice-section-heading"><div><h2>Reward and Prepaid Redemptions</h2>
-              <p>Recorded free-reward and prepaid wash usage.</p></div><span className="loyalty-invoice-count">{redemptions.length} redemptions</span></div>
+            <div className="loyalty-invoice-section-heading"><div><h2>Free Reward Redemptions</h2>
+              <p>Free loyalty rewards redeemed on this card.</p></div><span className="loyalty-invoice-count">{redemptions.length} redemptions</span></div>
             <div className="loyalty-redemption-table-wrap">
               <table className="loyalty-redemption-table">
                 <thead><tr><th>Date</th><th>Card</th><th>Customer</th><th>Type</th><th>Vehicle</th><th>Service</th><th>Invoice / Reference</th></tr></thead>
@@ -163,7 +164,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
                         ? "LC-" + card.cardNumber.split("-").at(-1) : redemption.invoiceNumber}</td>
                     </tr>
                   ))}
-                  {redemptions.length === 0 && <tr><td colSpan={7} className="loyalty-redemption-empty">No redemptions have been recorded.</td></tr>}
+                  {redemptions.length === 0 && <tr><td colSpan={7} className="loyalty-redemption-empty">No free rewards have been redeemed.</td></tr>}
                 </tbody>
               </table>
             </div>
