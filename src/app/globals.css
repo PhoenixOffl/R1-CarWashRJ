@@ -434,7 +434,7 @@ body {
 .loyalty-selected-customer { padding:18px; }
 .loyalty-selected-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; }
 .loyalty-selected-eyebrow { margin:0 0 6px; color:var(--red); font-size:11px; font-weight:800; letter-spacing:.08em; }
-.loyalty-selected-heading h2 { margin:0; overflow-wrap:anywhere; }
+.loyalty-selected-heading h2 { margin:0; color:#171717; font-size:28px; font-weight:900; line-height:1.2; overflow-wrap:anywhere; }
 .loyalty-selected-card-number { display:inline-block; margin-top:8px; padding:5px 9px; border-radius:6px; background:#f5f5f5; font-size:12px; font-weight:800; }
 .loyalty-all-customers { flex-shrink:0; color:#c71920; font-size:12px; font-weight:800; text-decoration:none; }
 .loyalty-all-customers:hover { text-decoration:underline; }
