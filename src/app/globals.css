@@ -803,3 +803,10 @@ body {
   .loyalty-redemption-item-title strong { font-size:13px; }
   .loyalty-redemption-type-badge { padding:5px 6px; font-size:8px; }
 }
+
+
+.loyalty-redemption-invoice-reference { display:flex; min-width:0; flex-direction:column; gap:4px; }
+.loyalty-redemption-invoice-reference span { color:#888; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.3px; }
+.loyalty-redemption-invoice-reference strong { color:#333; font-size:12px; overflow-wrap:anywhere; }
+.loyalty-redemption-item-footer .loyalty-redemption-view-invoice { display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; padding:9px 12px; border-radius:8px; background:#fff1f1; color:var(--red); font-size:12px; font-weight:900; text-decoration:none; }
+.loyalty-redemption-item-footer .loyalty-redemption-view-invoice:hover { background:#ffe5e5; text-decoration:none; }
