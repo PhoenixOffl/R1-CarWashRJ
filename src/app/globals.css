@@ -714,7 +714,7 @@ body {
 .loyalty-wallet-stats span,.loyalty-wallet-financials span { color:#777; font-size:10px; font-weight:700; }
 .loyalty-wallet-stats strong { color:#171717; font-size:22px; font-weight:900; }
 .loyalty-wallet-progress { display:flex; gap:6px; width:100%; height:9px; overflow:hidden; border-radius:99px; background:#e5e5e5; }
-.loyalty-wallet-progress > span { display:block; height:100%; border-radius:99px; background:#414141; }
+.loyalty-wallet-progress > span { display:block; height:100%; border-radius:99px; background:#e5e5e5; }
 .loyalty-wallet-progress > span.is-complete { background:#d71920; }
 .loyalty-wallet-progress:not([aria-valuemax="5"]) { display:block; }
 .loyalty-wallet-progress-caption { display:flex; justify-content:space-between; gap:10px; margin-top:8px; color:#666; font-size:10px; font-weight:600; }
