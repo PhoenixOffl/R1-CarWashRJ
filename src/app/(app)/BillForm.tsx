@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { CATEGORIES } from "@/lib/billing/categories";
 
 import { submitBill } from "./actions";
@@ -10,6 +11,7 @@ interface Item { name: string; price: string }
 export default function BillForm({ billToken, prices }: { billToken: string; prices: Record<string, Record<string, number>> }) {
   const catalogPrice = (c: string, n: string): number | null => prices[c]?.[n] ?? null;
   const serviceNames = (c: string) => Object.keys(prices[c] ?? {});
+  const router = useRouter();
   const [name, setName] = useState(""); const [phone, setPhone] = useState("");
   const [plate, setPlate] = useState(""); const [category, setCategory] = useState<string>("");
   const [items, setItems] = useState<Item[]>([{ name: "", price: "" }]);
@@ -60,7 +62,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         discount: parseFloat(discount) || 0, paymentReceived: prepaid || free ? 0 : (received === "" ? total : parseFloat(received) || 0),
         paymentMethod: prepaid ? "PREPAID" : free ? "LOYALTY REWARD" : method, billToken,
       });
-      if (res.ok) { setDone(res.result.invoiceNumber); setMsg({ ok: true, text: `Saved ${res.result.invoiceNumber}` + (res.result.treatment === "free_reward" ? " (free reward wash)" : res.result.treatment === "prepaid_credit" ? " (1 prepaid credit used)" : "") }); }
+      if (res.ok) { router.push(`/invoices/${encodeURIComponent(res.result.invoiceNumber)}`); }
       else setMsg({ ok: false, text: res.error });
     });
   }
