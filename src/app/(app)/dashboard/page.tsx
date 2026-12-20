@@ -4,7 +4,7 @@ import { dashboardStats } from "@/lib/dashboard/stats";
 import RevenueAnalytics from "./RevenueAnalytics";
 import DateNavigator from "./DateNavigator";
 import { isoToday } from "@/lib/loyalty/queries";
-import { Wallet, Clock, Droplets, CarFront, Motorcycle } from "kubai-icons-react/line";
+import { Wallet, Clock, Droplets, CarFront, Motorcycle, Waves } from "kubai-icons-react/line";
 
 export const dynamic = "force-dynamic";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -22,6 +22,7 @@ const kubaiMetricIcons: Record<string, React.ComponentType<{ size?: number; stro
   droplet: Droplets,
   carFront: CarFront,
   motorcycle: Motorcycle,
+  waves: Waves,
 };
 
 function Metric({ label, value, icon, accent = false, className = "" }: { label: string; value: string; icon: string; accent?: boolean; className?: string }) {
@@ -63,18 +64,18 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     <RevenueAnalytics daily={s.daily} weekly={s.weekly} monthly={s.monthly} />
     <section className="dash-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">03 / ALL-TIME</span><h2>Business Total Overview</h2><p>Overall performance since the beginning</p></div></div>
-      <div className="dash-detail-panel"><div className="dash-total-hero"><span>Total Revenue</span><strong>{inr(s.totalSales)}</strong><small>Total billed sales, including historical paid washes</small></div>
+      <div className="dash-detail-panel business-total-panel"><div className="dash-total-hero"><span>Total Revenue</span><strong>{inr(s.totalSales)}</strong><small>Total billed sales, including historical paid washes</small></div>
       <div className="dash-total-money-grid">
-        <Metric label="Amount collected" value={inr(s.totalReceived)} icon="↗" />
-        <Metric label="Outstanding" value={inr(s.totalPending)} icon="◷" />
+        <Metric label="Amount collected" value={inr(s.totalReceived)} icon="wallet" />
+        <Metric label="Pending" value={inr(s.totalPending)} icon="clock" />
       </div>
       <div className="dash-service-summary">
         <h3>Total Service Summary</h3>
         <div className="dash-vehicle-grid">
-          <Metric label="Cars washed" value={String(s.totalCars)} icon="🚗" />
-          <Metric label="Bikes washed" value={String(s.totalBikes)} icon="🏍" />
+          <Metric label="Cars washed" value={String(s.totalCars)} icon="carFront" />
+          <Metric label="Bikes washed" value={String(s.totalBikes)} icon="motorcycle" />
         </div>
-        <div className="dash-total-washes"><span>Total washes</span><strong>{String(s.totalSalesCount)}</strong></div>
+        <Metric label="Total washes" value={String(s.totalSalesCount)} icon="waves" className="dash-total-washes" />
       </div>
       <p className="dash-footnote">Historical paid washes are included using their recorded price-list estimates. Cancelled invoices and cancelled historical washes are excluded.</p></div>
     </section>
