@@ -129,7 +129,7 @@ export default async function LoyaltyDashboard() {
             </div>
             <div className="ld-service-row">
               <span className="ld-detail-label">Visit / Service</span>
-              <strong>{visit.visitType.replaceAll("_", " ")} · {visit.serviceName}</strong>
+              <strong>{visit.visitType === "free_reward" ? visit.serviceName : `${visit.visitType.replaceAll("_", " ")} · ${visit.serviceName}`}</strong>
             </div>
             <div className="ld-visit-footer">
               <span className="ld-date">{visit.visitDate}</span>
