@@ -70,7 +70,7 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
       WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= ${historyStart}::date AND visit_date::date <= ${today}::date
       GROUP BY 1
     )
-    SELECT to_char(days.d,'DD Mon YY') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount
+    SELECT to_char(days.d,'DD Mon') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount
     FROM days LEFT JOIN totals USING(d)
     GROUP BY days.d
     ORDER BY days.d
@@ -90,7 +90,7 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
       WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= ${historyWeekStart}::date AND visit_date::date <= ${today}::date
       GROUP BY 1
     )
-    SELECT to_char(weeks.d,'DD Mon YY') || '–' || to_char(weeks.d + interval '6 days','DD Mon YY') AS label,
+    SELECT to_char(weeks.d,'DD Mon') || '–' || to_char(weeks.d + interval '6 days','DD Mon') AS label,
       COALESCE(sum(totals.amount),0)::float8 AS amount
     FROM weeks LEFT JOIN totals USING(d)
     GROUP BY weeks.d ORDER BY weeks.d
