@@ -3,7 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/db/client";
-import { invoiceItems, invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
+import { invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import InvoiceActions from "./InvoiceActions";
 
@@ -32,6 +32,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
 
   let inv: InvoiceView;
   let items: InvoiceLine[];
+  let paymentAllocations: { method: string; amount: number }[] = [];
   let historical = false;
   let historicalNotes = "";
 
@@ -82,10 +83,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       .limit(1);
     if (!regularInvoice) notFound();
 
-    const regularItems = await db
-      .select()
-      .from(invoiceItems)
-      .where(eq(invoiceItems.invoiceNumber, number));
+    const regularItems = await db.select().from(invoiceItems).where(eq(invoiceItems.invoiceNumber, number));
+    paymentAllocations = await db.select({ method: invoicePayments.method, amount: invoicePayments.amount }).from(invoicePayments).where(eq(invoicePayments.invoiceNumber, number));
 
     inv = regularInvoice;
     items = regularItems.map((item) => ({ ...item, quantity: 1 }));
@@ -131,7 +130,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
           <div className="inv-card">
             <div className="inv-card-title">Payment Status</div>
-            <div className="inv-row"><span className="l">Pay Mode</span><span className="v">{inv.paymentMethod}</span></div>
+            <div className="inv-row"><span className="l">Pay Mode</span><span className="v">{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</span></div>
             <div className="inv-row"><span className="l">Paid</span><span className="v">{rs(inv.paymentReceived)}</span></div>
             <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
           </div>
