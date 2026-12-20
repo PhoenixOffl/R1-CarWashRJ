@@ -1385,3 +1385,149 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .revenue-panel { padding:12px; }
   .revenue-chart { gap:3px; }
 }
+
+
+/* Today Overview only — refined to the approved card proportions */
+.today-overview-section .dash-section-heading { margin-bottom:18px; }
+.today-overview-panel {
+  padding:20px;
+  border:1px solid #e8e8e8;
+  border-radius:18px;
+  background:#fafafa;
+  box-shadow:0 2px 8px rgba(0,0,0,.035);
+}
+.today-overview-panel .today-main-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.today-overview-panel .today-main-grid .dash-metric {
+  min-height:116px;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  align-items:center;
+  column-gap:14px;
+  row-gap:8px;
+  padding:18px;
+  border:1px solid #e7e7e7;
+  border-radius:17px;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.025);
+}
+.today-overview-panel .today-main-grid .dash-metric-icon {
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:48px;
+  height:48px;
+  border-radius:15px;
+  background:#f1f1f1;
+  font-size:21px;
+}
+.today-overview-panel .today-main-grid .dash-metric-label {
+  align-self:end;
+  font-size:13px;
+  line-height:1.25;
+}
+.today-overview-panel .today-main-grid .dash-metric strong {
+  align-self:start;
+  font-size:clamp(19px,2.2vw,25px);
+  line-height:1.2;
+}
+.today-overview-panel .today-vehicle-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:14px;
+}
+.today-overview-panel .today-vehicle-metric {
+  min-height:116px;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  align-items:center;
+  column-gap:14px;
+  row-gap:8px;
+  padding:18px;
+  border:2px solid #e4e4e4;
+  border-radius:17px;
+  background:transparent;
+}
+.today-overview-panel .today-vehicle-metric .dash-metric-icon {
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:48px;
+  height:48px;
+  background:transparent;
+  color:var(--red);
+  font-size:23px;
+}
+.today-overview-panel .today-vehicle-metric .dash-metric-label {
+  align-self:end;
+  font-size:13px;
+  line-height:1.25;
+}
+.today-overview-panel .today-vehicle-metric strong {
+  align-self:start;
+  font-size:clamp(20px,2.2vw,25px);
+  line-height:1.2;
+}
+.today-overview-panel .dash-metric:hover {
+  transform:translateY(-2px);
+  box-shadow:0 7px 18px rgba(0,0,0,.07);
+}
+.today-overview-panel .dash-metric:focus,
+.today-overview-panel .dash-metric:focus-visible {
+  outline:none;
+}
+@media(max-width:760px) {
+  .today-overview-section .dash-section-heading { margin-bottom:15px; }
+  .today-overview-panel { padding:17px; border-radius:17px; }
+  .today-overview-panel .today-main-grid,
+  .today-overview-panel .today-vehicle-grid { gap:12px; }
+  .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-panel .today-vehicle-metric {
+    min-height:108px;
+    grid-template-columns:40px minmax(0,1fr);
+    column-gap:11px;
+    row-gap:7px;
+    padding:15px;
+    border-radius:15px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-icon,
+  .today-overview-panel .today-vehicle-metric .dash-metric-icon {
+    width:40px;
+    height:40px;
+    border-radius:13px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-label,
+  .today-overview-panel .today-vehicle-metric .dash-metric-label { font-size:12px; }
+  .today-overview-panel .today-main-grid .dash-metric strong,
+  .today-overview-panel .today-vehicle-metric strong { font-size:20px; }
+}
+@media(max-width:390px) {
+  .today-overview-panel { padding:13px; }
+  .today-overview-panel .today-main-grid,
+  .today-overview-panel .today-vehicle-grid { gap:10px; }
+  .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-panel .today-vehicle-metric {
+    min-height:100px;
+    grid-template-columns:32px minmax(0,1fr);
+    column-gap:8px;
+    padding:11px 9px;
+    border-radius:13px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-icon,
+  .today-overview-panel .today-vehicle-metric .dash-metric-icon {
+    width:32px;
+    height:32px;
+    border-radius:10px;
+    font-size:17px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-label,
+  .today-overview-panel .today-vehicle-metric .dash-metric-label { font-size:10px; }
+  .today-overview-panel .today-main-grid .dash-metric strong,
+  .today-overview-panel .today-vehicle-metric strong { font-size:17px; }
+}
