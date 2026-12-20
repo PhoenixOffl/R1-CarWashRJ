@@ -1115,3 +1115,29 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .invoice-history-summary-card.is-paid strong { color:#16803c; }
 .invoice-history-summary-card.is-cancelled strong { color:#c62828; }
 @media(max-width:520px) { .invoice-history-summary { gap:8px; margin:14px 0 18px; } .invoice-history-summary-card { min-height:82px; padding:12px; } .invoice-history-summary-card span { font-size:11px; } }
+
+
+/* Customer detail invoice cards — match main invoice card accent and hover */
+.customer-invoice-card {
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #e5e5e5;
+  border-top:5px solid var(--red);
+  border-radius:14px;
+  background:#fff;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.customer-invoice-card:hover,
+.customer-invoice-card:focus-visible {
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(0,0,0,.09);
+}
+.customer-invoice-card:focus-visible {
+  outline:2px solid #999;
+  outline-offset:2px;
+}
