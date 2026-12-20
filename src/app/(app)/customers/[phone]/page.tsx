@@ -53,21 +53,35 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
       </section>
 
       <section className="customer-detail-section">
-        <div className="customer-detail-section-heading"><div><h2>Loyalty Memberships</h2><p>Membership cards and wash progress</p></div><span>{cards.length} {cards.length === 1 ? "card" : "cards"}</span></div>
-        {cards.length === 0 ? <p className="r-muted">No loyalty cards.</p> : <div className="customer-loyalty-grid">{cards.map((k) => (
-          <article className="customer-loyalty-card" key={k.id} data-card-status={k.effective}>
-            <div className="customer-loyalty-top"><div><small>PHYSICAL CARD</small><h3>{k.cardNumber}</h3></div><span className={`customer-loyalty-status status-${k.effective}`}>{label[k.effective]}</span></div>
-            <div className="customer-loyalty-meta"><div><small>PLAN</small><strong>{k.plan === "prepaid" ? "Prepaid" : "Pay Per Wash"}</strong></div><div><small>VEHICLE</small><strong>{k.vehicleNumber}</strong><span>{k.vehicleCategory}</span></div></div>
-            <div className="customer-loyalty-progress"><div><small>{k.plan === "prepaid" ? "PREPAID CREDITS" : "PAID WASHES"}</small><strong>{k.plan === "prepaid" ? `${k.creditsRemaining} remaining` : `${k.paidVisits} / 5`}</strong></div>{k.expiryDate && <div><small>EXPIRES</small><strong>{k.expiryDate}</strong></div>}</div>
-            <Link href={`/loyalty/${k.cardNumber}`} className="customer-detail-link">View loyalty card <span aria-hidden="true">→</span></Link>
-          </article>
-        ))}</div>}
+        <div className="customer-detail-section-heading"><div><h2>Loyalty Cards</h2><p>Membership cards and wash progress</p></div><span>{cards.length} {cards.length === 1 ? "card" : "cards"}</span></div>
+        <div className="loyalty-customer-grid">
+          {cards.map((k) => (
+            <Link className="loyalty-customer-card" href={`/loyalty/customer/${encodeURIComponent(k.cardNumber)}`} key={k.id}>
+              <div className="customer-card-top">
+                <div className="customer-card-identity">
+                  <h3>{c.customerName}</h3>
+                  <span>{k.customerPhone}</span>
+                </div>
+                <div className="customer-card-badges">
+                  <span className={`customer-state-badge customer-state-${k.effective}`}>{label[k.effective]}</span>
+                </div>
+              </div>
+              <div className="customer-card-main">
+                <div><span>Physical card</span><strong>{k.cardNumber}</strong></div>
+                <div><span>Plan</span><strong>{k.plan === "prepaid" ? "Prepaid" : "Pay Per Wash"}</strong></div>
+                <div><span>Vehicle</span><strong>{k.vehicleNumber || "—"}</strong><small className="customer-card-category">{k.vehicleCategory || "—"}</small></div>
+                <div><span>{k.plan === "prepaid" ? "Prepaid credits" : "Paid washes"}</span><strong>{k.plan === "prepaid" ? `${k.creditsRemaining} remaining` : `${k.rewardTaken ? 5 : Math.min(k.paidVisits, 5)} / 5`}</strong></div>
+              </div>
+              <div className="customer-card-footer">
+                <span>Expires {k.expiryDate || "Not set"}</span>
+                <span className="customer-card-arrow">View loyalty card →</span>
+              </div>
+            </Link>
+          ))}
+          {cards.length === 0 && <div className="loyalty-customer-empty">No loyalty cards found.</div>}
+        </div>
       </section>
 
-      <section className="customer-detail-section">
-        <div className="customer-detail-section-heading"><div><h2>Invoice History</h2><p>Previous services and payments</p></div><span>{inv.length} invoices</span></div>
-        {inv.length === 0 ? <p className="r-muted">No invoice history found for this customer.</p> : <div className="r-table-wrap"><table className="r-table"><thead><tr><th>Invoice</th><th>Date</th><th>Vehicle</th><th>Service</th><th>Total</th><th>Status</th></tr></thead><tbody>{inv.map((i) => <tr key={i.id}><td data-label="Invoice"><Link href={`/invoices/${i.invoiceNumber}`}>{i.invoiceNumber}</Link></td><td data-label="Date">{i.invoiceDate}</td><td data-label="Vehicle">{i.vehicleNumber || "-"}</td><td data-label="Service">{i.service}</td><td data-label="Total">₹{i.grandTotal.toFixed(2)}</td><td data-label="Status" className="r-status">{i.paymentStatus}</td></tr>)}</tbody></table></div>}
-      </section>
       <div className="customer-detail-back"><Link href="/customers" className="r-btn">← Back to Customers</Link></div>
     </div>
   );
