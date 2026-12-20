@@ -11,8 +11,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   await requireSession();
   const q = ((await searchParams).q ?? "").trim();
   const like = `%${q.replace(/[%_\\\\]/g, "\\\\$&")}%`;
-  const [rows, totalRows] = await Promise.all([
-    db.select({
+  const rows = await db.select({
       phone: customers.customerPhone,
       name: customers.customerName,
       visits: sql<number>`count(${invoices.id}) filter (where ${invoices.paymentStatus} <> 'CANCELLED')`.mapWith(Number),
@@ -20,25 +19,13 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
     }).from(customers)
       .leftJoin(invoices, sql`${invoices.customerPhone} = ${customers.customerPhone}`)
       .where(q ? or(ilike(customers.customerName, like), ilike(customers.customerPhone, like)) : undefined)
-      .groupBy(customers.id).orderBy(desc(customers.id)).limit(200),
-    db.select({ count: sql<number>`count(*)`.mapWith(Number) }).from(customers),
-  ]);
+      .groupBy(customers.id).orderBy(desc(customers.id)).limit(200);
   // Keep the existing active-card rule: only cards that currently show the LC indicator qualify.
   const active = new Set((await loadCards(db, rows.map((r) => r.phone)))
     .filter(showsIndicator).map((c) => c.customerPhone));
 
   return (
     <section className="customers-page">
-      <div className="customers-summary">
-        <div className="customers-summary-icon" aria-hidden="true">♙</div>
-        <div>
-          <div className="customers-summary-line">
-            <strong>{totalRows[0]?.count ?? 0}</strong>
-            <span className="customers-summary-label">Registered Customers</span>
-          </div>
-        </div>
-      </div>
-
       <form className="customers-search" role="search">
         <label className="customers-search-field">
           <span className="sr-only">Search customers</span>
@@ -54,7 +41,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
           <h2>Customer list</h2>
           <p>{q ? `Search results for “${q}”` : "Your customer records"}</p>
         </div>
-        <span className="customers-result-count">{rows.length}{rows.length === 200 ? "+" : ""} shown</span>
+        <span className="customers-result-count">{rows.length}{rows.length === 200 ? "+" : ""} customers</span>
       </div>
 
       <div className="customers-grid">
