@@ -1208,3 +1208,29 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media(max-width:760px){.dashboard-page{gap:15px}.dash-section{padding:17px;border-radius:13px}.dash-section-heading h2{font-size:20px}.dash-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-vehicle-grid{gap:9px}.dash-metric{padding:12px;grid-template-columns:30px minmax(0,1fr);column-gap:8px}.dash-metric-icon{width:30px;height:30px;font-size:16px}.dash-metric-label{font-size:10px}.revenue-panel{padding:13px}.revenue-top{align-items:flex-start;flex-direction:column}.revenue-tabs{width:100%}.revenue-tabs button{flex:1;padding:9px 5px}.revenue-chart{gap:5px}.revenue-bar-wrap>span{font-size:9px}}
 @media(max-width:390px){.dash-section{padding:14px}.dash-metric{padding:10px 8px}.dash-metric strong{font-size:15px}.revenue-chart{gap:3px}}
 
+
+
+/* Dashboard hierarchy refinement: section headings sit on the common page surface */
+.dashboard-page { gap:24px; }
+.dash-section {
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.dash-section-heading { margin-bottom:15px; }
+.dash-total-hero {
+  margin:0 0 15px;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:#171717;
+}
+.dash-total-hero span { color:#777; }
+.dash-total-hero strong { color:#171717; }
+.dash-total-hero small { color:#888; }
+@media(max-width:760px) {
+  .dashboard-page { gap:22px; }
+  .dash-section { padding:0; border:0; border-radius:0; }
+}
