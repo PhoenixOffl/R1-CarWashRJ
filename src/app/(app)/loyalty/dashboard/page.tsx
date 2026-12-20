@@ -88,15 +88,13 @@ export default async function LoyaltyDashboard() {
         <div className="ld-plan-grid">
           <div className="ld-plan">
             <div className="ld-plan-name">Pay Per Wash</div>
-            <div className="ld-plan-count">{payPerWash.length}</div>
-            <div className="ld-plan-foot">Total registered cards</div>
-            <div className="ld-credit"><span>Active PPW</span><strong>{activePayPerWash.length}</strong></div>
+            <div className="ld-plan-count">{activePayPerWash.length}</div>
+            <div className="ld-plan-total"><span>Total PPW</span><strong>{payPerWash.length}</strong></div>
           </div>
           <div className="ld-plan">
             <div className="ld-plan-name">Prepaid Package</div>
-            <div className="ld-plan-count">{prepaid.length}</div>
-            <div className="ld-plan-foot">Total registered cards</div>
-            <div className="ld-credit"><span>Active Prepaid</span><strong>{activePrepaid.length}</strong></div>
+            <div className="ld-plan-count">{activePrepaid.length}</div>
+            <div className="ld-plan-total"><span>Total Prepaid</span><strong>{prepaid.length}</strong></div>
           </div>
           <div className="ld-plan">
             <div className="ld-plan-name">Expired Cards</div>
