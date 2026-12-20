@@ -58,7 +58,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
           <article className="customer-loyalty-card" key={k.id} data-card-status={k.effective}>
             <div className="customer-loyalty-top"><div><small>PHYSICAL CARD</small><h3>{k.cardNumber}</h3></div><span className={`customer-loyalty-status status-${k.effective}`}>{label[k.effective]}</span></div>
             <div className="customer-loyalty-meta"><div><small>PLAN</small><strong>{k.plan === "prepaid" ? "Prepaid" : "Pay Per Wash"}</strong></div><div><small>VEHICLE</small><strong>{k.vehicleNumber}</strong><span>{k.vehicleCategory}</span></div></div>
-            <div className="customer-loyalty-progress"><div><small>{k.plan === "prepaid" ? "PREPAID CREDITS" : "PAID WASHES"}</small><strong>{k.plan === "prepaid" ? `${k.creditsRemaining} remaining` : `${k.paidVisits} / 5`}</strong></div>{k.expiresAt && <div><small>EXPIRES</small><strong>{k.expiresAt}</strong></div>}</div>
+            <div className="customer-loyalty-progress"><div><small>{k.plan === "prepaid" ? "PREPAID CREDITS" : "PAID WASHES"}</small><strong>{k.plan === "prepaid" ? `${k.creditsRemaining} remaining` : `${k.paidVisits} / 5`}</strong></div>{k.expiryDate && <div><small>EXPIRES</small><strong>{k.expiryDate}</strong></div>}</div>
             <Link href={`/loyalty/${k.cardNumber}`} className="customer-detail-link">View loyalty card <span aria-hidden="true">→</span></Link>
           </article>
         ))}</div>}
