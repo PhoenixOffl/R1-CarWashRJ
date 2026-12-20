@@ -15,7 +15,7 @@ export default async function DashboardPage() {
   await requireSession("admin");
   const s = await dashboardStats(db, isoToday());
   return <main className="dashboard-page">
-    <section className="dash-section">
+    <section className="dash-section today-overview-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Today Overview</h2><p>Today's business at a glance</p></div></div>
       <div className="dash-detail-panel today-overview-panel"><div className="dash-metrics-grid today-main-grid">
         <Metric label="Today's sales" value={inr(s.todaySales)} icon="₹" accent />
@@ -23,9 +23,9 @@ export default async function DashboardPage() {
         <Metric label="Pending" value={inr(s.todayPending)} icon="◷" />
         <Metric label="Total washes" value={String(s.todayWashes)} icon="✦" />
       </div>
-      <div className="dash-vehicle-grid">
-        <Metric label="Cars" value={String(s.todayCars)} icon="🚗" />
-        <Metric label="Bikes" value={String(s.todayBikes)} icon="🏍" />
+      <div className="dash-vehicle-grid today-vehicle-grid">
+        <Metric label="Cars" value={String(s.todayCars)} icon="🚗" className="today-vehicle-metric" />
+        <Metric label="Bikes" value={String(s.todayBikes)} icon="🏍" className="today-vehicle-metric" />
       </div></div>
     </section>
     <RevenueAnalytics daily={s.daily} weekly={s.weekly} monthly={s.monthly} />
