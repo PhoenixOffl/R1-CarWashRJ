@@ -1066,3 +1066,9 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
  .customer-invoice-list { grid-template-columns:1fr; }
  .customer-invoice-card { padding:14px; }
 }
+
+/* Clickable invoice cards with R1 red action accent */
+.customer-invoice-card { display:block; color:inherit; text-decoration:none; cursor:pointer; transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease; }
+.customer-invoice-card:hover,.customer-invoice-card:focus-visible { border-color:var(--red); box-shadow:0 5px 16px rgba(0,0,0,.08); }
+.customer-invoice-card:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.customer-invoice-view { color:var(--red); font-size:12px; font-weight:900; text-decoration:none; }
