@@ -43,7 +43,7 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
         <div className="revenue-chart-heading">{chartCaption}</div>
         {points.length > 0 ? (
           <div className="revenue-chart-scroll" ref={chartScrollRef} aria-label={`${chartCaption}. Scroll horizontally to view all recorded periods.`}>
-            <div className={`revenue-chart revenue-chart-${period.toLowerCase()}`} style={{ gridTemplateColumns: `repeat(${points.length}, ${period === "Daily" ? 52 : 76}px)`, width: `${points.length * (period === "Daily" ? 52 : 76)}px` }}>
+            <div className={`revenue-chart revenue-chart-${period.toLowerCase()}`} style={{ gridTemplateColumns: `repeat(${points.length}, ${period === "Daily" ? 52 : period === "Weekly" ? 132 : 104}px)`, width: `${points.length * (period === "Daily" ? 52 : period === "Weekly" ? 132 : 104)}px` }}>
               {points.map((point, index) => {
                 const isSelected = activeSelection?.index === index;
                 return (
