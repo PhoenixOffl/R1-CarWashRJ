@@ -86,7 +86,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
         <div className="customer-detail-section-heading"><div><h2>Invoice History</h2><p>Previous services and payments</p></div><span>{inv.length} {inv.length === 1 ? "invoice" : "invoices"}</span></div>
         {inv.length === 0 ? <p className="r-muted">No invoice history found for this customer.</p> : <div className="customer-invoice-list">
           {inv.map((i) => (
-            <article className="customer-invoice-card" key={i.id}>
+            <Link className="customer-invoice-card" href={`/invoices/${encodeURIComponent(i.invoiceNumber)}`} key={i.id}>
               <div className="customer-invoice-top">
                 <div><small>INVOICE</small><strong>{i.invoiceNumber}</strong></div>
                 <span className={i.paymentStatus === "CANCELLED" ? "customer-invoice-status is-cancelled" : i.paymentStatus === "PAID" ? "customer-invoice-status is-paid" : "customer-invoice-status"}>{i.paymentStatus}</span>
@@ -98,9 +98,9 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
               </div>
               <div className="customer-invoice-footer">
                 <strong>₹{i.grandTotal.toFixed(2)}</strong>
-                <Link href={`/invoices/${encodeURIComponent(i.invoiceNumber)}`}>View invoice →</Link>
+                <span className="customer-invoice-view">View invoice →</span>
               </div>
-            </article>
+            </Link>
           ))}
         </div>}
       </section>
