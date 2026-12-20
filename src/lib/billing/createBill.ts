@@ -2,7 +2,7 @@ import { and, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import {
-  customers, invoiceAudit, invoiceItems, invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits,
+  customers, invoiceAudit, invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits,
 } from "@/db/schema";
 import { decideBilling, normalizePlate, type LoyaltyCard } from "@/lib/loyalty/rules";
 import { isoToday, loadCards, showsIndicator } from "@/lib/loyalty/queries";
@@ -22,6 +22,7 @@ export const billInput = z.object({
   discount: z.number().nonnegative().default(0),
   paymentReceived: z.number().nonnegative().default(0),
   paymentMethod: z.string().trim().min(1, "Payment method is required"),
+  payments: z.array(z.object({ method: z.enum(["CASH", "UPI", "CARD"]), amount: z.number().positive() })).max(3).optional(),
   billToken: z.string().trim().min(8).optional(),
 });
 export type BillInput = z.infer<typeof billInput>;
@@ -91,7 +92,13 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
   const subtotal = round2(lines.reduce((s, l) => s + l.price, 0));
   const discount = Math.min(input.discount, subtotal);
   let total = round2(subtotal - discount);
-  let received = Math.min(input.paymentReceived, total);
+  const allocations = input.payments?.length ? input.payments : [];
+  if (allocations.length && new Set(allocations.map((p) => p.method)).size !== allocations.length)
+    throw new BillError("Each payment method can be added only once.");
+  const allocationTotal = round2(allocations.reduce((sum, p) => sum + p.amount, 0));
+  if (allocations.length && allocationTotal > total)
+    throw new BillError("Payment amounts cannot exceed the invoice total.");
+  let received = Math.min(allocations.length ? allocationTotal : input.paymentReceived, total);
 
   let decision: ReturnType<typeof decideBilling> = { kind: "normal" };
   let card: typeof loyaltyCards.$inferSelect | undefined;
@@ -110,7 +117,7 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
     if ("cardId" in decision) { const id = decision.cardId; card = mine.find((r) => r.id === id); }
   }
 
-  let method = input.paymentMethod;
+  let method = allocations.length ? allocations.map((p) => p.method).join(' + ') : input.paymentMethod;
   let credit = 0;
   if (decision.kind === "free_reward") { total = 0; received = 0; method = "LOYALTY REWARD"; }
   if (decision.kind === "prepaid_credit") { credit = total; received = 0; method = "PREPAID"; }
@@ -130,11 +137,13 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
     invoiceNumber = existing.invoiceNumber;
     await tx.update(invoices).set(values).where(eq(invoices.invoiceNumber, invoiceNumber));
     await tx.delete(invoiceItems).where(eq(invoiceItems.invoiceNumber, invoiceNumber));
+    await tx.delete(invoicePayments).where(eq(invoicePayments.invoiceNumber, invoiceNumber));
   } else {
     const seq = await tx.execute(sql`SELECT nextval('r1_invoice_number_seq') AS n`);
     invoiceNumber = `R1-${String(Number((seq as unknown as { n: string }[])[0].n)).padStart(6, "0")}`;
     await tx.insert(invoices).values({ ...values, invoiceNumber, invoiceDate: today, billToken: input.billToken ?? null, createdBy: userId });
   }
+  if (allocations.length && !settled) await tx.insert(invoicePayments).values(allocations.map((p) => ({ invoiceNumber, method: p.method, amount: p.amount })));
   await tx.insert(invoiceItems).values(free ? [{ invoiceNumber, serviceName: serviceText, price: 0, quantity: 1 }]
     : lines.map((l) => ({ invoiceNumber, serviceName: l.name, price: l.price, quantity: 1 })));
   if (phone) await tx.insert(customers).values({ customerPhone: phone, customerName: input.customerName })
