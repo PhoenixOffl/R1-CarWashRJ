@@ -22,7 +22,6 @@ const kubaiMetricIcons: Record<string, React.ComponentType<{ size?: number; stro
   droplet: Droplets,
   carFront: CarFront,
   motorcycle: Motorcycle,
-  waves: Waves,
 };
 
 function Metric({ label, value, icon, accent = false, className = "" }: { label: string; value: string; icon: string; accent?: boolean; className?: string }) {
