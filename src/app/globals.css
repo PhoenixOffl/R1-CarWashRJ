@@ -2124,3 +2124,38 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   background:transparent;
   color:#d71920;
 }
+
+/* Business Total Overview metrics: icon, label and value stacked in three rows */
+.business-total-panel .dash-total-money-grid .dash-metric,
+.business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-align:center;
+}
+.business-total-panel .dash-total-money-grid .dash-metric-icon,
+.business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric-icon {
+  display:grid;
+  grid-row:auto;
+  flex:none;
+  width:34px;
+  height:34px;
+  margin:0;
+}
+.business-total-panel .dash-total-money-grid .dash-metric-label,
+.business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric-label {
+  color:#171717;
+  font-weight:850;
+  line-height:1.25;
+  text-align:center;
+}
+.business-total-panel .dash-total-money-grid .dash-metric strong,
+.business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric strong {
+  text-align:center;
+}
+.business-total-panel .dash-total-washes .dash-metric-label {
+  color:#171717;
+  font-weight:850;
+}
