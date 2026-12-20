@@ -3,7 +3,7 @@ import { requireSession } from "@/lib/auth/session";
 import { dashboardStats } from "@/lib/dashboard/stats";
 import RevenueAnalytics from "./RevenueAnalytics";
 import { isoToday } from "@/lib/loyalty/queries";
-import { Wallet, Clock, Droplet, CarFront, Motorcycle } from "kubai-icons-react/line";
+import { Wallet, Clock, Droplets, CarFront, Motorcycle } from "kubai-icons-react/line";
 
 export const dynamic = "force-dynamic";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -18,7 +18,7 @@ const metricIconPaths: Record<string, React.ReactNode> = {
 const kubaiMetricIcons: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; color?: string; title?: string }>> = {
   wallet: Wallet,
   clock: Clock,
-  droplet: Droplet,
+  droplet: Droplets,
   carFront: CarFront,
   motorcycle: Motorcycle,
 };
