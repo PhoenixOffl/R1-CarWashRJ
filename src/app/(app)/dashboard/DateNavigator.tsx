@@ -16,6 +16,12 @@ function displayDate(date: string) {
   });
 }
 
+function displayWeekday(date: string) {
+  return new Date(date + "T12:00:00").toLocaleDateString("en-IN", {
+    weekday: "long",
+  });
+}
+
 export default function DateNavigator({ selectedDate, today }: { selectedDate: string; today: string }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -39,8 +45,11 @@ export default function DateNavigator({ selectedDate, today }: { selectedDate: s
       </button>
 
       <label className="today-date-picker">
-        <span>{selectedDate === today ? "Today" : displayDate(selectedDate)}</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        <span className="today-date-current">
+          <span className="today-date-value">{selectedDate === today ? "Today" : displayDate(selectedDate)}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </span>
+        <span className="today-date-weekday">{displayWeekday(selectedDate)}</span>
         <input
           type="date"
           aria-label="Select date"
