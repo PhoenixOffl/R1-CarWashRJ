@@ -1869,3 +1869,68 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     gap:2px;
   }
 }
+
+
+/* Today Overview date navigation */
+.today-date-navigator {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  min-height:36px;
+  margin:0 0 14px;
+}
+.today-date-arrow {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  padding:0;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#222;
+  cursor:pointer;
+  transition:background .15s ease, transform .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.today-date-arrow:hover:not(:disabled) { background:#f0f0f0; }
+.today-date-arrow:active:not(:disabled) { transform:scale(.94); }
+.today-date-arrow:disabled { opacity:.28; cursor:not-allowed; }
+.today-date-arrow svg,
+.today-date-picker svg {
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.today-date-picker {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-width:112px;
+  min-height:34px;
+  color:#171717;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.today-date-picker svg { width:15px; height:15px; }
+.today-date-picker input {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+}
+@media(max-width:760px) {
+  .today-date-navigator { gap:16px; margin-bottom:12px; }
+}
