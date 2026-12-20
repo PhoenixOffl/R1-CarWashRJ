@@ -2104,3 +2104,23 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .revenue-chart-weekly .revenue-bar-label { font-size:9px; letter-spacing:-.1px; }
   .revenue-chart-monthly .revenue-bar-label { font-size:10px; }
 }
+
+/* Business Total Overview: light revenue hero and unboxed red icons */
+.business-total-panel .dash-total-hero {
+  background:#fff;
+  border:1px solid #e8e8e8;
+  color:#171717;
+}
+.business-total-panel .dash-total-hero span {
+  color:#555;
+}
+.business-total-panel .dash-total-hero strong {
+  color:#d71920;
+}
+.business-total-panel .dash-total-hero small {
+  color:#888;
+}
+.business-total-panel .dash-metric-icon {
+  background:transparent;
+  color:#d71920;
+}
