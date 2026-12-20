@@ -1141,3 +1141,16 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   outline:2px solid #999;
   outline-offset:2px;
 }
+
+
+/* Keep customer invoice cards' red top accent; hover uses the loyalty-card interaction */
+.customer-invoice-card:hover,
+.customer-invoice-card:focus-visible {
+  border-color:#e5e5e5;
+  border-top-color:var(--red);
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(0,0,0,.09);
+}
+.customer-invoice-card:focus-visible {
+  outline:none;
+}
