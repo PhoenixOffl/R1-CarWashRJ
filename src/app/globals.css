@@ -2242,3 +2242,64 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .r-billing-split-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.r-billing-received{grid-column:1/-1;display:flex;justify-content:space-between;padding:14px;border-radius:10px;background:#242424}
 .r-billing-summary{margin:24px 0;padding:20px;border:1px solid #5b171b;border-radius:14px;background:linear-gradient(120deg,#35090c,#160708)}.r-billing-summary>span{display:block;color:#ddd;font-size:13px;font-weight:700}.r-billing-summary>strong{display:block;margin:5px 0 18px;color:#fff;font-size:34px}.r-billing-summary>div{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid #542226;color:#ddd;font-size:13px}
 @media(max-width:640px){body:has(.r-billing-studio){padding:12px}.r-billing-studio{padding:16px;border-radius:14px}.r-billing-split-grid{grid-template-columns:1fr;gap:0}.r-billing-received{grid-column:auto}}
+
+
+/* Approved light-theme invoice studio. Scoped to the new billing form only. */
+.r-billing-studio{
+  width:100%;max-width:760px;box-sizing:border-box;padding:24px;
+  border:1px solid #e5e5e5;border-radius:18px;background:#fff;color:#171717;
+  box-shadow:0 5px 22px rgba(0,0,0,.055)
+}
+.r-billing-header{display:flex;flex-direction:column;gap:5px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #e8e8e8}
+.r-billing-header strong{font-size:25px;font-weight:900;letter-spacing:-.7px;color:#171717}
+.r-billing-header strong i{color:#d71920;font-style:italic}
+.r-billing-header span{font-size:11px;letter-spacing:1.1px;color:#777}
+.r-billing-studio .r-notice{margin-bottom:18px}
+.r-billing-section{margin:0 0 14px;padding:18px;border:1px solid #e9e9e9;border-radius:16px;background:#f8f8f8}
+.r-billing-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:#171717;font-size:18px;font-weight:850;letter-spacing:-.25px}
+.r-billing-studio .r-field{display:block;margin-bottom:13px}
+.r-billing-studio .r-field>span,.r-billing-studio .r-label{display:block;margin-bottom:7px;color:#333;font-size:13px;font-weight:750}
+.r-billing-studio .r-input{width:100%;min-height:48px;box-sizing:border-box;padding:12px 13px;border:1px solid #dedede;border-radius:10px;background:#fff;color:#171717;font:inherit;box-shadow:none}
+.r-billing-studio .r-input::placeholder{color:#929292}
+.r-billing-studio .r-input:focus{outline:none;border-color:#d71920;box-shadow:0 0 0 3px rgba(215,25,32,.09)}
+.r-billing-vehicle-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r-billing-vehicle-grid .r-field{min-width:0}
+.r-billing-services{display:grid;gap:10px}
+.r-billing-service-card{padding:10px;border:1px solid #e1e1e1;border-radius:12px;background:#fff;transition:transform .16s ease,box-shadow .16s ease}
+.r-billing-service-card:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.07)}
+.r-billing-service-fields{display:grid;grid-template-columns:minmax(0,1fr) 116px 34px;align-items:center;gap:8px}
+.r-billing-service-fields .r-input{min-width:0;margin:0}
+.r-billing-remove{width:34px;height:40px;border:0;border-radius:9px;background:#f1f1f1;color:#555;font-size:22px;cursor:pointer}
+.r-billing-studio .r-add{width:100%;min-height:44px;margin-top:10px;border:1px solid #d71920;border-radius:10px;background:#fff;color:#d71920;font-weight:800}
+.r-billing-studio .r-add:hover{background:#fff1f2}
+.r-billing-payment{margin-top:0;padding-top:18px;border-top:0}
+.r-billing-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:17px;padding:5px;border-radius:12px;background:#ededed}
+.r-billing-toggle button{min-height:46px;border:1px solid transparent;border-radius:9px;background:transparent;color:#333;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.r-billing-toggle button.is-active{border-color:#d71920;background:#d71920;color:#fff;box-shadow:0 2px 5px rgba(215,25,32,.18)}
+.r-billing-method-label{margin-bottom:9px;color:#333;font-size:13px;font-weight:750}
+.r-billing-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.r-billing-methods button{min-height:48px;border:1px solid #dedede;border-radius:10px;background:#fff;color:#333;font:inherit;font-weight:750;cursor:pointer}
+.r-billing-methods button.is-selected{border:2px solid #d71920;background:#fff4f4;color:#c91620}
+.r-billing-methods button:disabled{opacity:.5;cursor:not-allowed}
+.r-billing-payment-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r-billing-payment-fields .r-field{min-width:0}
+.r-billing-split-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.r-billing-total-received{align-self:start;min-height:70px;box-sizing:border-box;padding:12px;border:1px solid #e4e4e4;border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.r-billing-total-received span{color:#777;font-size:11px;font-weight:700}.r-billing-total-received strong{color:#171717;font-size:18px}
+.r-billing-summary{margin:0 0 14px;padding:18px;border:1px solid #d71920;border-radius:16px;background:#fff1f2;color:#171717}
+.r-billing-summary .r-billing-section-heading{margin-bottom:15px}
+.r-billing-summary-label{display:block;margin-bottom:7px;color:#8d353a;font-size:12px;font-weight:800;letter-spacing:.5px}
+.r-billing-summary>strong{display:block;color:#d71920;font-size:34px;font-weight:900;line-height:1.15}
+.r-billing-studio .r-billing-submit{min-height:54px;border-radius:12px;background:#d71920;color:#fff;font-size:17px;font-weight:850;box-shadow:0 4px 10px rgba(215,25,32,.16)}
+.r-billing-studio .r-billing-submit:hover{background:#b9151c;transform:translateY(-1px)}
+@media(max-width:640px){
+  .r-billing-studio{max-width:none;padding:16px;border:0;border-radius:0;box-shadow:none}
+  .r-billing-header{margin-bottom:16px}
+  .r-billing-section{padding:14px;border-radius:14px}
+  .r-billing-section-heading{font-size:16px}
+  .r-billing-service-fields{grid-template-columns:minmax(0,1fr) 92px 30px;gap:6px}
+  .r-billing-vehicle-grid{gap:8px}
+  .r-billing-payment-fields{gap:8px}
+  .r-billing-split-grid{grid-template-columns:1fr;gap:0}
+  .r-billing-studio .r-billing-submit{position:relative}
+}
