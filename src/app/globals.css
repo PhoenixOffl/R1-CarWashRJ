@@ -1154,3 +1154,18 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .customer-invoice-card:focus-visible {
   outline:none;
 }
+
+
+/* Customer page red accents: count and profile action */
+.customers-result-count {
+  color:var(--red);
+}
+.customer-card-footer a,
+.customer-card-footer a:hover,
+.customer-card-footer a:focus,
+.customer-card-footer a:focus-visible {
+  color:var(--red);
+}
+.customer-card-overlay-link:focus-visible {
+  outline:none;
+}
