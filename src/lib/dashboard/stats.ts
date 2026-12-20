@@ -56,14 +56,28 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
     )
     SELECT to_char(days.d,'DD Mon') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount FROM days LEFT JOIN totals USING(d) GROUP BY days.d ORDER BY days.d
   `) as unknown as {label:string;amount:number}[];
+  const weeklyStart = weekStart(ms);
   const weeklyRows = await db.execute(sql`
-    WITH weeks AS (SELECT generate_series((${weekStart(today)}::date - interval '6 weeks'), ${weekStart(today)}::date, interval '1 week')::date AS d),
+    WITH weeks AS (
+      SELECT generate_series(${weeklyStart}::date, ${weekStart(today)}::date, interval '1 week')::date AS d
+    ),
     totals AS (
-      SELECT date_trunc('week',invoice_date::date)::date AS d, sum(grand_total)::float8 AS amount FROM invoices WHERE payment_status <> 'CANCELLED' AND invoice_date::date >= (${weekStart(today)}::date - interval '6 weeks')::date AND invoice_date::date <= ${today}::date GROUP BY 1
+      SELECT date_trunc('week',invoice_date::date)::date AS d, sum(grand_total)::float8 AS amount
+      FROM invoices
+      WHERE payment_status <> 'CANCELLED' AND invoice_date::date >= ${weeklyStart}::date AND invoice_date::date <= ${today}::date
+      GROUP BY 1
       UNION ALL
-      SELECT date_trunc('week',visit_date::date)::date AS d, sum(historical_amount)::float8 AS amount FROM loyalty_visits WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= (${weekStart(today)}::date - interval '6 weeks')::date AND visit_date::date <= ${today}::date GROUP BY 1
+      SELECT date_trunc('week',visit_date::date)::date AS d, sum(historical_amount)::float8 AS amount
+      FROM loyalty_visits
+      WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= ${weeklyStart}::date AND visit_date::date <= ${today}::date
+      GROUP BY 1
     )
-    SELECT to_char(weeks.d,'DD Mon') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount FROM weeks LEFT JOIN totals USING(d) GROUP BY weeks.d ORDER BY weeks.d
+    SELECT
+      to_char(weeks.d,'DD Mon') || '–' || to_char(weeks.d + interval '6 days','DD Mon') AS label,
+      COALESCE(sum(totals.amount),0)::float8 AS amount
+    FROM weeks LEFT JOIN totals USING(d)
+    GROUP BY weeks.d
+    ORDER BY weeks.d
   `) as unknown as {label:string;amount:number}[];
   const monthlyRows = await db.execute(sql`
     WITH months AS (SELECT generate_series(date_trunc('month',${today}::date) - interval '5 months', date_trunc('month',${today}::date), interval '1 month')::date AS d),
