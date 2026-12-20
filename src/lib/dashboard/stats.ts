@@ -74,7 +74,8 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
     FROM days LEFT JOIN totals USING(d)
     GROUP BY days.d
     ORDER BY days.d
-  `) as unknown as {label:string;amount:number}[];\n  const weeklyRows = await db.execute(sql`
+  `) as unknown as {label:string;amount:number}[];
+  const weeklyRows = await db.execute(sql`
     WITH weeks AS (
       SELECT generate_series(${historyWeekStart}::date, ${weekStart(today)}::date, interval '1 week')::date AS d
     ),
@@ -93,7 +94,8 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
       COALESCE(sum(totals.amount),0)::float8 AS amount
     FROM weeks LEFT JOIN totals USING(d)
     GROUP BY weeks.d ORDER BY weeks.d
-  `) as unknown as {label:string;amount:number}[];\n  const monthlyRows = await db.execute(sql`
+  `) as unknown as {label:string;amount:number}[];
+  const monthlyRows = await db.execute(sql`
     WITH months AS (SELECT generate_series(${historyMonthStart}::date, date_trunc('month',${today}::date), interval '1 month')::date AS d),
     totals AS (
       SELECT date_trunc('month',invoice_date::date)::date AS d, sum(grand_total)::float8 AS amount FROM invoices WHERE payment_status <> 'CANCELLED' AND invoice_date::date >= ${historyMonthStart}::date AND invoice_date::date <= ${today}::date GROUP BY 1
