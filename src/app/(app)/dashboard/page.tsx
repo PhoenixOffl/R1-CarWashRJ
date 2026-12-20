@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const metricIconPaths: Record<string, React.ReactNode> = {
-  sales: <><path d="M6 3h12M6 7h12M8 3c5 0 7 2 7 5s-2 5-7 5h-2l9 8" /></>,
+  sales: <><path d="M3 17.5 8.2 12l4 3.5L21 6.5" /><path d="M15.5 6.5H21V12" /></>,
   collected: <><path d="M7 17 17 7M8 7h9v9" /></>,
   pending: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>,
   washes: <path d="M12 2.8 14.7 8l5.8.8-4.2 4.1 1 5.8-5.3-2.7-5.3 2.7 1-5.8-4.2-4.1L9.3 8 12 2.8Z" />,
