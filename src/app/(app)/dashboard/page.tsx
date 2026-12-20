@@ -4,7 +4,7 @@ import { dashboardStats } from "@/lib/dashboard/stats";
 import RevenueAnalytics from "./RevenueAnalytics";
 import DateNavigator from "./DateNavigator";
 import { isoToday } from "@/lib/loyalty/queries";
-import { Wallet, Clock, Droplets, CarFront, Motorcycle, Waves } from "kubai-icons-react/line";
+import { Wallet, Clock, Droplets, CarFront, Motorcycle } from "kubai-icons-react/line";
 
 export const dynamic = "force-dynamic";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -13,7 +13,7 @@ const metricIconPaths: Record<string, React.ReactNode> = {
   sales: <><path d="M3 17.5 8.2 12l4 3.5L21 6.5" /><path d="M15.5 6.5H21V12" /></>,
   collected: <><path d="M7 17 17 7M8 7h9v9" /></>,
   pending: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>,
-  washes: <path d="M12 2.8 14.7 8l5.8.8-4.2 4.1 1 5.8-5.3-2.7-5.3 2.7 1-5.8-4.2-4.1L9.3 8 12 2.8Z" />,
+  washes: <path d="M12 2.8 14.7 8l5.8.8-4.2 4.1 1 5.8-5.3-2.7-5.3 2.7 1-5.8-4.2-4.1L9.3 8 12 2.8Z" />,\n  waves: <><path d="M2 8c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" /><path d="M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" /></>,
 };
 
 const kubaiMetricIcons: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; color?: string; title?: string }>> = {
