@@ -32,9 +32,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       <div className="customers-summary">
         <div className="customers-summary-icon" aria-hidden="true">♙</div>
         <div>
-          <span className="customers-eyebrow">CUSTOMER DIRECTORY</span>
-          <strong>{totalRows[0]?.count ?? 0}</strong>
-          <span className="customers-summary-label">Total customers</span>
+          <div className="customers-summary-line">
+            <strong>{totalRows[0]?.count ?? 0}</strong>
+            <span className="customers-summary-label">Registered Customers</span>
+          </div>
         </div>
       </div>
 
