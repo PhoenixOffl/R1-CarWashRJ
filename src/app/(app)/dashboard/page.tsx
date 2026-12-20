@@ -3,6 +3,7 @@ import { requireSession } from "@/lib/auth/session";
 import { dashboardStats } from "@/lib/dashboard/stats";
 import RevenueAnalytics from "./RevenueAnalytics";
 import { isoToday } from "@/lib/loyalty/queries";
+import { Wallet, Clock, Droplet, CarFront, Motorcycle } from "kubai-icons-react/line";
 
 export const dynamic = "force-dynamic";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -14,9 +15,18 @@ const metricIconPaths: Record<string, React.ReactNode> = {
   washes: <path d="M12 2.8 14.7 8l5.8.8-4.2 4.1 1 5.8-5.3-2.7-5.3 2.7 1-5.8-4.2-4.1L9.3 8 12 2.8Z" />,
 };
 
+const kubaiMetricIcons: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; color?: string; title?: string }>> = {
+  wallet: Wallet,
+  clock: Clock,
+  droplet: Droplet,
+  carFront: CarFront,
+  motorcycle: Motorcycle,
+};
+
 function Metric({ label, value, icon, accent = false, className = "" }: { label: string; value: string; icon: string; accent?: boolean; className?: string }) {
   const graphic = metricIconPaths[icon];
-  return <article className={`dash-metric ${className}`}><span className="dash-metric-icon" aria-hidden="true">{graphic ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">{graphic}</svg> : icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong></article>;
+  const KubaiIcon = kubaiMetricIcons[icon];
+  return <article className={`dash-metric ${className}`}><span className="dash-metric-icon" aria-hidden="true">{graphic ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">{graphic}</svg> : KubaiIcon ? <KubaiIcon size={26} strokeWidth={2} color="currentColor" title={label} /> : icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong></article>;
 }
 
 export default async function DashboardPage() {
@@ -27,13 +37,13 @@ export default async function DashboardPage() {
       <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Today Overview</h2><p>Today's business at a glance</p></div></div>
       <div className="dash-detail-panel today-overview-panel"><div className="dash-metrics-grid today-main-grid">
         <Metric label="Today's sales" value={inr(s.todaySales)} icon="sales" accent />
-        <Metric label="Collected" value={inr(s.todayReceived)} icon="collected" />
-        <Metric label="Pending" value={inr(s.todayPending)} icon="pending" />
-        <Metric label="Total washes" value={String(s.todayWashes)} icon="washes" />
+        <Metric label="Collected" value={inr(s.todayReceived)} icon="wallet" />
+        <Metric label="Pending" value={inr(s.todayPending)} icon="clock" />
+        <Metric label="Total washes" value={String(s.todayWashes)} icon="droplet" />
       </div>
       <div className="dash-vehicle-grid today-vehicle-grid">
-        <Metric label="Cars" value={String(s.todayCars)} icon="🚗" className="today-vehicle-metric" />
-        <Metric label="Bikes" value={String(s.todayBikes)} icon="🏍" className="today-vehicle-metric" />
+        <Metric label="Cars" value={String(s.todayCars)} icon="carFront" className="today-vehicle-metric" />
+        <Metric label="Bikes" value={String(s.todayBikes)} icon="motorcycle" className="today-vehicle-metric" />
       </div></div>
     </section>
     <RevenueAnalytics daily={s.daily} weekly={s.weekly} monthly={s.monthly} />
