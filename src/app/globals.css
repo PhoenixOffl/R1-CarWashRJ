@@ -1076,8 +1076,8 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 /* Main invoice history — R1 premium automotive cards */
 .invoice-history-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
 .invoice-history-card { position:relative; display:block; min-width:0; overflow:hidden; padding:17px; border:1px solid #e5e5e5; border-top:5px solid var(--red); border-radius:14px; background:#fff; color:inherit; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.06); transition:transform .15s ease,box-shadow .15s ease; }
-.invoice-history-card:hover,.invoice-history-card:focus-visible { transform:translateY(-2px); border-color:var(--red); box-shadow:0 8px 20px rgba(0,0,0,.08); }
-.invoice-history-card:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.invoice-history-card:hover,.invoice-history-card:focus-visible { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.09); }
+.invoice-history-card:focus-visible { outline:2px solid #999; outline-offset:2px; }
 .invoice-history-head,.invoice-history-ref,.invoice-history-customer,.invoice-history-details,.invoice-history-total { display:flex; align-items:center; }
 .invoice-history-head,.invoice-history-total { justify-content:space-between; gap:10px; }
 .invoice-history-ref { gap:10px; min-width:0; }
