@@ -997,5 +997,6 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .customer-card-accent { height:4px; }
 .customer-card-overlay-link { inset:4px 0 0; }
 
-/* Inset the red accent so both ends have a clearly rounded finish. */
-.customer-card-accent { height:4px; margin:0 7px; border-radius:999px; }
+/* Full-width red accent clipped to the customer card's rounded top corners. */
+.customer-card { overflow:hidden; }
+.customer-card-accent { height:4px; margin:0; border-radius:0; }
