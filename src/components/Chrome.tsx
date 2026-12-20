@@ -2,12 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FilePlus, LayoutDashboard, Invoice, Group, Gift, Banknote, Menu, LogOut } from "kubai-icons-react/line";
+import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, Menu, LogOut } from "kubai-icons-react/line";
 
 export interface NavLink { href: string; label: string; icon: string; short?: string }
 
 const navIcons: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
-  "＋": FilePlus, "⌂": LayoutDashboard, "▤": Invoice, "♙": Group, "★": Gift,
+  "＋": FilePlus, "⌂": LayoutDashboard, "▤": Invoice, "♙": UserGroup, "★": Gift,
   "₹": Banknote, "⚙": LayoutDashboard, "📋": Invoice,
 };
 function NavIcon({ name, size = 20, color = "currentColor" }: { name: string; size?: number; color?: string }) {
