@@ -16,7 +16,9 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   const [plate, setPlate] = useState(""); const [category, setCategory] = useState<string>("");
   const [items, setItems] = useState<Item[]>([{ name: "", price: "" }]);
   const [discount, setDiscount] = useState(""); const [received, setReceived] = useState("");
-  const [method, setMethod] = useState("");
+  const [method, setMethod] = useState("CASH");
+  const [paymentMode, setPaymentMode] = useState<"single" | "split">("single");
+  const [cash, setCash] = useState(""); const [upi, setUpi] = useState(""); const [cardPay, setCardPay] = useState("");
   const [indicator, setIndicator] = useState<Indicator | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
@@ -29,6 +31,8 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   const disc = Math.min(parseFloat(discount) || 0, subtotal);
   const total = Math.max(subtotal - disc, 0);
   const free = indicator?.next === "free", prepaid = indicator?.next === "prepaid";
+  const splitTotal = (Number(cash)||0)+(Number(upi)||0)+(Number(cardPay)||0);
+  const payments = ([["CASH",cash],["UPI",upi],["CARD",cardPay]] as const).filter(([,v])=>Number(v)>0).map(([method,v])=>({method,amount:Number(v)}));
 
   // Flask pre-fills the received amount with the current total whenever services or discount change.
   useEffect(() => { if (!free && !prepaid) setReceived(total.toFixed(2)); }, [total, free, prepaid]);
@@ -59,8 +63,8 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       const res = await submitBill({
         customerName: name, customerPhone: phone, vehicleNumber: plate, vehicleCategory: category as (typeof CATEGORIES)[number],
         items: items.filter((i) => i.name.trim()).map((i) => ({ name: i.name, price: i.price === "" ? null : parseFloat(i.price) })),
-        discount: parseFloat(discount) || 0, paymentReceived: prepaid || free ? 0 : (received === "" ? total : parseFloat(received) || 0),
-        paymentMethod: prepaid ? "PREPAID" : free ? "LOYALTY REWARD" : method, billToken,
+        discount: parseFloat(discount) || 0, paymentReceived: prepaid || free ? 0 : paymentMode === "split" ? splitTotal : (received === "" ? total : parseFloat(received) || 0),
+        paymentMethod: prepaid ? "PREPAID" : free ? "LOYALTY REWARD" : method, payments: paymentMode === "split" && !prepaid && !free ? payments : undefined, billToken,
       });
       if (res.ok) { router.push(`/invoices/${encodeURIComponent(res.result.invoiceNumber)}`); }
       else setMsg({ ok: false, text: res.error });
@@ -68,7 +72,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   }
 
   return (
-    <div className="r-narrow" style={{ margin: "0 auto" }}>
+    <div className="r-narrow r-billing-studio" style={{ margin: "0 auto" }}><header className="r-billing-header"><strong><i>R1</i> CAR WASH</strong><span>NEW INVOICE · BILLING STUDIO</span></header>
       {indicator && (
         <div className="r-notice">
           <span data-testid="lc-indicator" className="lc-badge" style={{ marginLeft: 0, marginRight: 8 }}>LC</span>
@@ -89,12 +93,12 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           </div>))}
         <button type="button" onClick={() => setItems([...items, { name: "", price: "" }])} className="r-btn r-add">+ Add service</button>
       </div>
-      <label className="r-field"><span>Payment Method</span><select value={prepaid ? "PREPAID" : free ? "LOYALTY REWARD" : method} disabled={prepaid || free} onChange={(e) => setMethod(e.target.value)} className="r-input">
-        <option value="">Select Payment Method</option>{["Cash", "UPI", "Card"].map((m) => <option key={m} value={m}>{m}</option>)}{(prepaid || free) && <option>{prepaid ? "PREPAID" : "LOYALTY REWARD"}</option>}</select></label>
-      <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount amount" className="r-input" /></label>
-      <label className="r-field"><span>Payment Received (₹)</span><input value={prepaid || free ? "0" : received} placeholder={String(total)} disabled={prepaid || free} onChange={(e) => setReceived(e.target.value)} inputMode="decimal" className="r-input" /></label>
-      <div className="r-total">Total: ₹{free ? 0 : total.toFixed(2)}</div>
-      <button onClick={save} disabled={pending || !!done} className="r-btn r-btn-red r-btn-block">{pending ? "Saving…" : "Generate Bill"}</button>
+      <section className="r-billing-payment"><h2>Payment Details</h2>
+        <div className="r-billing-toggle"><button type="button" className={paymentMode==="single"?"is-active":""} onClick={()=>setPaymentMode("single")}>Single Payment</button><button type="button" className={paymentMode==="split"?"is-active":""} onClick={()=>setPaymentMode("split")}>Split Payment</button></div>
+        {paymentMode==="single"?<><label className="r-field"><span>Payment Method</span><select value={method} disabled={prepaid||free} onChange={e=>setMethod(e.target.value)} className="r-input"><option value="CASH">Cash</option><option value="UPI">UPI</option><option value="CARD">Card</option></select></label><label className="r-field"><span>Amount Received (₹)</span><input value={prepaid||free?"0":received} disabled={prepaid||free} onChange={e=>setReceived(e.target.value)} inputMode="decimal" className="r-input"/></label></>:<div className="r-billing-split-grid">{([["Cash",cash,setCash],["UPI",upi,setUpi],["Card",cardPay,setCardPay]] as const).map(([label,value,setter])=><label className="r-field" key={label}><span>{label} (₹)</span><input type="number" min="0" step="0.01" inputMode="decimal" value={value} onChange={e=>setter(e.target.value)} className="r-input" placeholder="0.00"/></label>)}<div className="r-billing-received">Total received <strong>₹{splitTotal.toFixed(2)}</strong></div></div>}
+        <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={e=>setDiscount(e.target.value)} inputMode="decimal" className="r-input" placeholder="Enter discount amount"/></label></section>
+      <section className="r-billing-summary"><span>Total Amount</span><strong>₹{(free?0:total).toFixed(2)}</strong><div><span>Received</span><b>₹{(free||prepaid?0:paymentMode==="split"?splitTotal:Number(received)||0).toFixed(2)}</b></div><div><span>Balance due</span><b>₹{Math.max(0,(free||prepaid?0:total)-(paymentMode==="split"?splitTotal:Number(received)||0)).toFixed(2)}</b></div></section>
+      <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block">{pending ? "Saving…" : "Generate Bill"}</button>
       {msg && <p role="status" className={msg.ok ? "r-ok" : "r-bad"} style={{ marginTop: 16 }}>{msg.text}{done && <> · <button type="button" style={{ textDecoration: "underline", background: "none", border: 0, cursor: "pointer", font: "inherit", color: "inherit" }} onClick={() => window.location.reload()}>New bill</button></>}</p>}
     </div>
   );
