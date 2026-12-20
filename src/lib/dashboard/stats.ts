@@ -5,13 +5,15 @@ export interface DashboardStats {
   totalInvoices: number; totalSalesCount: number; totalSales: number; totalReceived: number; totalPending: number;
   todaySales: number; todayReceived: number; todayPending: number; todayWashes: number; todayCars: number; todayBikes: number;
   totalCars: number; totalBikes: number;
+  weeklySales: number; weeklySalesCount: number; monthlySales: number; monthlySalesCount: number;
   daily: { label: string; amount: number }[];
   weekly: { label: string; amount: number }[];
   monthly: { label: string; amount: number }[];
 }
 
 const addDays = (iso: string, n: number) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const weekStart = (iso: string) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
+/** Monday of the week containing the ISO date. */
+export const weekStart = (iso: string) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 const monthStart = (iso: string) => iso.slice(0, 8) + "01";
 
 export async function dashboardStats(db: Db, today: string): Promise<DashboardStats> {
@@ -37,7 +39,11 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
       (SELECT count(*) FROM all_washes WHERE d = ${today} AND category = 'Bike')::int AS today_bikes,
       (SELECT count(*) FROM all_washes WHERE d = ${today} AND category <> 'Bike')::int AS today_cars,
       (SELECT count(*) FROM all_washes WHERE category = 'Bike')::int AS total_bikes,
-      (SELECT count(*) FROM all_washes WHERE category <> 'Bike')::int AS total_cars
+      (SELECT count(*) FROM all_washes WHERE category <> 'Bike')::int AS total_cars,
+      COALESCE((SELECT sum(amount) FROM all_washes WHERE d >= ${ws} AND d < ${addDays(ws,7)}),0)::float8 AS weekly_sales,
+      (SELECT count(*) FROM all_washes WHERE d >= ${ws} AND d < ${addDays(ws,7)})::int AS weekly_sales_count,
+      COALESCE((SELECT sum(amount) FROM all_washes WHERE d >= ${ms} AND d <= ${today}),0)::float8 AS monthly_sales,
+      (SELECT count(*) FROM all_washes WHERE d >= ${ms} AND d <= ${today})::int AS monthly_sales_count
   `) as unknown as Record<string, number>[];
   const r = base[0];
 
@@ -72,6 +78,7 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
   return {
     totalInvoices:r.total_invoices, totalSalesCount:r.total_washes, totalSales:r.total_sales, totalReceived:r.total_received, totalPending:r.total_pending,
     todaySales:r.today_sales, todayReceived:r.today_received, todayPending:r.today_pending, todayWashes:r.today_washes, todayCars:r.today_cars, todayBikes:r.today_bikes,
-    totalCars:r.total_cars, totalBikes:r.total_bikes, daily:dailyRows, weekly:weeklyRows, monthly:monthlyRows,
+    totalCars:r.total_cars, totalBikes:r.total_bikes, weeklySales:r.weekly_sales, weeklySalesCount:r.weekly_sales_count,
+    monthlySales:r.monthly_sales, monthlySalesCount:r.monthly_sales_count, daily:dailyRows, weekly:weeklyRows, monthly:monthlyRows,
   };
 }
