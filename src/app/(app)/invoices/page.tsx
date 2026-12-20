@@ -43,11 +43,6 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
         <button className="r-btn" type="submit">Search</button>
         {q && <Link href="/invoices" className="r-btn r-btn-ghost">Clear</Link>}
       </form>
-      <div className="invoice-history-summary">
-        <div className="invoice-history-summary-card"><strong>{summary.total}</strong><span>Invoices</span></div>
-        <div className="invoice-history-summary-card is-paid"><strong>{summary.paid}</strong><span>Paid</span></div>
-        <div className="invoice-history-summary-card is-cancelled"><strong>{summary.cancelled}</strong><span>Cancelled</span></div>
-      </div>
       <div className="invoice-history-grid">
         {rows.map((r) => (
           <Link className="invoice-history-card" href={r.href} key={r.key} data-historical={r.historical}>
