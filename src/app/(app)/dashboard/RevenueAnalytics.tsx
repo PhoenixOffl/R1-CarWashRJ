@@ -2,14 +2,25 @@
 import { useMemo, useState } from "react";
 type Point = { label: string; amount: number };
 type Props = { daily: Point[]; weekly: Point[]; monthly: Point[] };
+type Period = "Daily" | "Weekly" | "Monthly";
 const money = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
-  const [period, setPeriod] = useState<"Daily" | "Weekly" | "Monthly">("Daily");
+  const [period, setPeriod] = useState<Period>("Daily");
+  const [selected, setSelected] = useState<{ period: Period; label: string; amount: number } | null>(null);
   const points = period === "Daily" ? daily : period === "Weekly" ? weekly : monthly;
   const total = useMemo(() => points.reduce((sum, point) => sum + point.amount, 0), [points]);
   const max = Math.max(1, ...points.map(point => point.amount));
-  const windowLabel = period === "Daily" ? "Last 7 days" : period === "Weekly" ? "Last 7 weeks" : "Last 6 months";
+  const windowLabel = period === "Daily" ? "Last 7 days" : period === "Weekly" ? "Current month · Monday–Sunday" : "Last 6 months";
   const chartCaption = period === "Daily" ? "Revenue by day" : period === "Weekly" ? "Revenue by week" : "Revenue by month";
+  const activeSelection = selected?.period === period ? selected : null;
+  const displayAmount = activeSelection?.amount ?? total;
+  const displayLabel = activeSelection
+    ? `Selected ${period.toLowerCase()} · ${activeSelection.label}`
+    : `${windowLabel} · Total revenue`;
+  const choosePeriod = (option: Period) => {
+    setPeriod(option);
+    setSelected(null);
+  };
   return (
     <section className="dash-section revenue-section">
       <div className="dash-section-heading">
@@ -17,22 +28,38 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
       </div>
       <div className="dash-detail-panel revenue-panel">
         <div className="revenue-top">
-          <div><span className="dash-muted">{windowLabel} · Total revenue</span><strong>{money(total)}</strong></div>
+          <div className="revenue-total-display" aria-live="polite">
+            <span className="dash-muted">{displayLabel}</span>
+            <strong>{money(displayAmount)}</strong>
+            {activeSelection && <button type="button" className="revenue-reset" onClick={() => setSelected(null)}>Show total</button>}
+          </div>
           <div className="revenue-tabs" role="group" aria-label="Revenue period">
             {(["Daily", "Weekly", "Monthly"] as const).map(option => (
-              <button key={option} type="button" className={period === option ? "active" : ""} aria-pressed={period === option} onClick={() => setPeriod(option)}>{option}</button>
+              <button key={option} type="button" className={period === option ? "active" : ""} aria-pressed={period === option} onClick={() => choosePeriod(option)}>{option}</button>
             ))}
           </div>
         </div>
         <div className="revenue-chart-heading">{chartCaption}</div>
         {points.length > 0 ? (
-          <div className="revenue-chart" aria-label={chartCaption}>
-            {points.map(point => (
-              <div className="revenue-bar-wrap" key={point.label}>
-                <div className="revenue-bar-track"><div className="revenue-bar" style={{ height: Math.max(3, point.amount / max * 100) + "%" }} title={money(point.amount)} /></div>
-                <span>{point.label}</span>
-              </div>
-            ))}
+          <div className={`revenue-chart revenue-chart-${period.toLowerCase()}`} aria-label={chartCaption} style={{ gridTemplateColumns: `repeat(${points.length}, minmax(0, 1fr))` }}>
+            {points.map(point => {
+              const isSelected = activeSelection?.label === point.label;
+              return (
+                <button
+                  className={`revenue-bar-wrap${isSelected ? " selected" : ""}${point.amount === 0 ? " is-zero" : ""}`}
+                  key={point.label}
+                  type="button"
+                  aria-pressed={isSelected}
+                  aria-label={`${point.label}: ${money(point.amount)}. ${isSelected ? "Selected." : "Select revenue."}`}
+                  onClick={() => setSelected(isSelected ? null : { period, label: point.label, amount: point.amount })}
+                >
+                  <span className="revenue-bar-track">
+                    <span className={`revenue-bar${point.amount === 0 ? " revenue-bar-zero" : ""}`} style={{ height: point.amount === 0 ? "5px" : Math.max(3, point.amount / max * 100) + "%" }} />
+                  </span>
+                  <span className="revenue-bar-label">{point.label}</span>
+                </button>
+              );
+            })}
           </div>
         ) : <p className="dash-empty">No revenue recorded for this period.</p>}
       </div>
