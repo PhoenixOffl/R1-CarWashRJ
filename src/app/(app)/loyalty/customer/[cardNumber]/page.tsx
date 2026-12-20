@@ -102,6 +102,11 @@ export default async function CardPage({ params }: { params: Promise<{ cardNumbe
                 <span style={{ width: `${prepaidUsagePercent}%` }} />
               </div>
               <div className="loyalty-wallet-progress-caption"><span>{prepaidCreditsUsed} used</span><span>{prepaidCreditsPurchased} purchased</span></div>
+              {freeRewardRedeemed && (
+                <div className="loyalty-wallet-reward-complete">
+                  Free wash reward redeemed on {redemptions[0]?.redemptionDate}
+                </div>
+              )}
               <div className="loyalty-wallet-financials">
                 <div><span>Package amount paid</span><strong>{prepaidPackage ? money(prepaidPackage.amountPaid) : "Not recorded"}</strong></div>
                 <div><span>Service value redeemed</span><strong>{money(serviceCreditValue)}</strong></div>
