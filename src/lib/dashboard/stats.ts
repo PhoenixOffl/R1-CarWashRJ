@@ -86,7 +86,7 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
       UNION ALL
       SELECT date_trunc('month',visit_date::date)::date AS d, sum(historical_amount)::float8 AS amount FROM loyalty_visits WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= (date_trunc('month',${today}::date) - interval '5 months')::date AND visit_date::date <= ${today}::date GROUP BY 1
     )
-    SELECT to_char(months.d,'Mon YY') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount FROM months LEFT JOIN totals USING(d) GROUP BY months.d ORDER BY months.d
+    SELECT to_char(months.d,'Mon') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount FROM months LEFT JOIN totals USING(d) GROUP BY months.d ORDER BY months.d
   `) as unknown as {label:string;amount:number}[];
 
   return {
