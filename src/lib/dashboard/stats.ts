@@ -47,15 +47,11 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
   `) as unknown as Record<string, number>[];
   const r = base[0];
 
-  const historyStartRows = await db.execute(sql`
-    SELECT LEAST(
-      COALESCE((SELECT min(invoice_date)::date FROM invoices WHERE payment_status <> 'CANCELLED'), ${today}::date),
-      COALESCE((SELECT min(visit_date)::date FROM loyalty_visits WHERE visit_type='historical_paid' AND NOT is_cancelled), ${today}::date)
-    )::text AS start_date
-  `) as unknown as { start_date: string }[];
-  const historyStart = historyStartRows[0]?.start_date ?? today;
+  // Keep the full business timeline visible even when a period has no revenue.
+  const historyStart = "2026-02-01";
   const historyWeekStart = weekStart(historyStart);
-  const historyMonthStart = monthStart(historyStart);
+  // Monthly view intentionally shows the full Jan–Dec 2026 calendar year.
+  const historyMonthStart = "2026-01-01";
 
   const dailyRows = await db.execute(sql`
     WITH days AS (SELECT generate_series(${historyStart}::date, ${today}::date, interval '1 day')::date AS d),
