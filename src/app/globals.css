@@ -1072,3 +1072,38 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .customer-invoice-card:hover,.customer-invoice-card:focus-visible { border-color:var(--red); box-shadow:0 5px 16px rgba(0,0,0,.08); }
 .customer-invoice-card:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
 .customer-invoice-view { color:var(--red); font-size:12px; font-weight:900; text-decoration:none; }
+
+/* Main invoice history — R1 premium automotive cards */
+.invoice-history-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.invoice-history-card { position:relative; display:block; min-width:0; overflow:hidden; padding:17px; border:1px solid #e6e6e6; border-radius:15px; background:#fff; color:inherit; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.045); transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease; }
+.invoice-history-card:hover,.invoice-history-card:focus-visible { transform:translateY(-2px); border-color:var(--red); box-shadow:0 8px 20px rgba(0,0,0,.08); }
+.invoice-history-card:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.invoice-history-head,.invoice-history-ref,.invoice-history-customer,.invoice-history-details,.invoice-history-total { display:flex; align-items:center; }
+.invoice-history-head,.invoice-history-total { justify-content:space-between; gap:10px; }
+.invoice-history-ref { gap:10px; min-width:0; }
+.invoice-history-icon,.invoice-history-avatar { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:11px; background:#f5f5f5; color:var(--red); font-size:21px; font-weight:900; }
+.invoice-history-ref small,.invoice-history-date span,.invoice-history-details small,.invoice-history-total small { display:block; color:#888; font-size:9px; font-weight:850; letter-spacing:.55px; }
+.invoice-history-ref strong { display:block; margin-top:3px; font-size:17px; font-weight:950; overflow-wrap:anywhere; }
+.invoice-history-ref em,.invoice-history-total em { display:block; margin-top:3px; color:#916400; font-size:9px; font-style:normal; font-weight:800; }
+.invoice-history-status { flex-shrink:0; padding:6px 9px; border-radius:7px; background:#f2f2f2; color:#555; font-size:9px; font-weight:900; text-transform:uppercase; }
+.invoice-history-status.is-paid { background:var(--lc-bg); color:var(--lc-fg); }
+.invoice-history-status.is-cancelled { background:#f8eaea; color:#b3261e; }
+.invoice-history-customer { gap:10px; margin-top:17px; }
+.invoice-history-avatar { background:#f4f4f4; color:#555; font-size:20px; }
+.invoice-history-customer>div:nth-child(2) { min-width:0; }
+.invoice-history-customer>div:nth-child(2) strong,.invoice-history-customer>div:nth-child(2) small { display:block; }
+.invoice-history-customer>div:nth-child(2) strong { font-size:14px; font-weight:850; }
+.invoice-history-customer>div:nth-child(2) small { margin-top:2px; color:#888; font-size:10px; }
+.invoice-history-date { display:flex; align-items:center; gap:6px; margin-left:auto; color:#555; font-size:11px; }
+.invoice-history-date span { color:var(--red); font-size:16px; }
+.invoice-history-details { gap:10px; margin-top:15px; padding:12px; border-radius:10px; background:#f7f7f7; }
+.invoice-history-details>div { flex:1; min-width:0; }
+.invoice-history-details>div>span { display:block; margin-bottom:4px; color:#777; font-size:14px; }
+.invoice-history-details strong { display:block; margin-top:4px; color:#222; font-size:11px; font-weight:800; overflow-wrap:anywhere; }
+.invoice-history-total { margin-top:15px; padding-top:13px; border-top:1px solid #eee; }
+.invoice-history-total>div>strong { display:block; margin-top:3px; color:#171717; font-size:23px; font-weight:950; }
+.invoice-history-open { color:var(--red); font-size:11px; font-weight:900; }
+.invoice-history-open b { margin-left:3px; font-size:16px; }
+.invoice-history-bottom-accent { position:absolute; right:0; bottom:0; left:0; height:4px; background:var(--red); }
+.invoice-history-empty { grid-column:1/-1; padding:28px; border:1px dashed #ddd; border-radius:12px; color:#777; text-align:center; }
+@media(max-width:700px) { .invoice-history-grid { grid-template-columns:1fr; gap:11px; } .invoice-history-card { padding:15px; } }
