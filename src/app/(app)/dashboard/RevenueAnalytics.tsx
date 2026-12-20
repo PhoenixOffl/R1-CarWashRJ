@@ -11,13 +11,10 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
   const points = period === "Daily" ? daily : period === "Weekly" ? weekly : monthly;
   const total = useMemo(() => points.reduce((sum, point) => sum + point.amount, 0), [points]);
   const max = Math.max(1, ...points.map(point => point.amount));
-  const windowLabel = "All-time";
   const chartCaption = period === "Daily" ? "Revenue by day" : period === "Weekly" ? "Revenue by week" : "Revenue by month";
   const activeSelection = selected?.period === period ? selected : null;
   const displayAmount = activeSelection?.amount ?? total;
-  const displayLabel = activeSelection
-    ? `Selected ${period.toLowerCase()} · ${activeSelection.label}`
-    : `${windowLabel} · Total revenue`;
+  const displayLabel = activeSelection ? `Selected ${period.toLowerCase()} · ${activeSelection.label}` : "All-time · Total revenue";
   useEffect(() => {
     if (chartScrollRef.current) chartScrollRef.current.scrollLeft = chartScrollRef.current.scrollWidth;
   }, [period, points.length]);
@@ -45,33 +42,10 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
         </div>
         <div className="revenue-chart-heading">{chartCaption}</div>
         {points.length > 0 ? (
-          period === "Daily" ? (
-            <div className="revenue-chart-scroll" ref={chartScrollRef} aria-label="Daily revenue chart. Scroll horizontally to view all recorded days.">
-              <div className="revenue-chart revenue-chart-daily" style={{ gridTemplateColumns: `repeat(${points.length}, 52px)`, width: `${points.length * 52}px` }}>
-                {points.map((point, index) => {
-                  const isSelected = activeSelection?.index === index;
-                  return (
-                    <button
-                      className={`revenue-bar-wrap${isSelected ? " selected" : ""}${point.amount === 0 ? " is-zero" : ""}`}
-                      key={`${point.label}-${index}`}
-                      type="button"
-                      aria-pressed={isSelected}
-                      aria-label={`${point.label}: ${money(point.amount)}. ${isSelected ? "Selected." : "Select revenue."}`}
-                      onClick={() => setSelected(isSelected ? null : { period, index, label: point.label, amount: point.amount })}
-                    >
-                      <span className="revenue-bar-track">
-                        <span className={`revenue-bar${point.amount === 0 ? " revenue-bar-zero" : ""}`} style={{ height: point.amount === 0 ? "5px" : Math.max(3, point.amount / max * 100) + "%" }} />
-                      </span>
-                      <span className="revenue-bar-label">{point.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ) : (
-            <div className="revenue-chart-scroll" ref={chartScrollRef} aria-label={`${chartCaption}. Scroll horizontally to view all recorded periods.`}>\n            <div className={`revenue-chart revenue-chart-${period.toLowerCase()}`} style={{ gridTemplateColumns: `repeat(${points.length}, 76px)`, width: `${points.length * 76}px` }}>
-              {points.map(point => {
-                const isSelected = activeSelection?.label === point.label;
+          <div className="revenue-chart-scroll" ref={chartScrollRef} aria-label={`${chartCaption}. Scroll horizontally to view all recorded periods.`}>
+            <div className={`revenue-chart revenue-chart-${period.toLowerCase()}`} style={{ gridTemplateColumns: `repeat(${points.length}, ${period === "Daily" ? 52 : 76}px)`, width: `${points.length * (period === "Daily" ? 52 : 76)}px` }}>
+              {points.map((point, index) => {
+                const isSelected = activeSelection?.index === index;
                 return (
                   <button
                     className={`revenue-bar-wrap${isSelected ? " selected" : ""}${point.amount === 0 ? " is-zero" : ""}`}
@@ -89,7 +63,7 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
                 );
               })}
             </div>
-          )
+          </div>
         ) : <p className="dash-empty">No revenue recorded for this period.</p>}
       </div>
     </section>
