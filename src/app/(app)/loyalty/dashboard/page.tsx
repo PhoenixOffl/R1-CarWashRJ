@@ -13,6 +13,8 @@ export default async function LoyaltyDashboard() {
   const active = cards.filter((c) => c.effective === "active");
   const expired = cards.filter((c) => c.effective === "expired");
   const completed = cards.filter((c) => c.effective === "completed");
+  const prepaid = cards.filter((c) => c.plan === "prepaid");
+  const payPerWash = cards.filter((c) => c.plan === "pay_per_wash");
   const activePrepaid = active.filter((c) => c.plan === "prepaid");
   const activePayPerWash = active.filter((c) => c.plan === "pay_per_wash");
   const recent = await db.select({ visit: loyaltyVisits, card: loyaltyCards })
@@ -85,24 +87,24 @@ export default async function LoyaltyDashboard() {
         <div className="ld-section-head"><h2>Membership plans</h2><span className="r-muted" style={{ fontSize: 12 }}>{cards.length} total cards</span></div>
         <div className="ld-plan-grid">
           <div className="ld-plan">
+            <div className="ld-plan-name">Pay Per Wash</div>
+            <div className="ld-plan-count">{payPerWash.length}</div>
+            <div className="ld-plan-foot">Total registered cards</div>
+          </div>
+          <div className="ld-plan">
             <div className="ld-plan-name">Active Pay Per Wash</div>
             <div className="ld-plan-count">{activePayPerWash.length}</div>
             <div className="ld-plan-foot">Currently active memberships</div>
           </div>
           <div className="ld-plan">
+            <div className="ld-plan-name">Prepaid Package</div>
+            <div className="ld-plan-count">{prepaid.length}</div>
+            <div className="ld-plan-foot">Total registered cards</div>
+          </div>
+          <div className="ld-plan">
             <div className="ld-plan-name">Active Prepaid</div>
             <div className="ld-plan-count">{activePrepaid.length}</div>
             <div className="ld-plan-foot">Currently active memberships</div>
-          </div>
-          <div className="ld-plan">
-            <div className="ld-plan-name">Expired cards</div>
-            <div className="ld-plan-count">{expired.length}</div>
-            <div className="ld-plan-foot">Memberships past expiry</div>
-          </div>
-          <div className="ld-plan">
-            <div className="ld-plan-name">Completed cards</div>
-            <div className="ld-plan-count">{completed.length}</div>
-            <div className="ld-plan-foot">Reward cycle completed</div>
           </div>
         </div>
       </section>
