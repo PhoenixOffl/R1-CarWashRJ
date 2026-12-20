@@ -1,5 +1,6 @@
 import { desc, ilike, or, sql } from "drizzle-orm";
 import Link from "next/link";
+import { ContactRound, Phone, PhoneCall, Footprints, Banknote, CircleCheck, ArrowRight } from "kubai-icons-react/line";
 import { db } from "@/db/client";
 import { customers, invoices } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
@@ -57,28 +58,28 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                 </div>
                 {active.has(r.phone) && (
                   <span data-testid="lc-indicator" className="customer-lc-badge" title="Active loyalty card">
-                    <span aria-hidden="true">✓</span> LC Active
+                    <CircleCheck size={14} color="currentColor" aria-hidden="true" /> LC Active
                   </span>
                 )}
               </div>
 
               <div className="customer-phone-row">
-                <span className="customer-phone-icon" aria-hidden="true">⌕</span>
+                <span className="customer-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
                 <div className="customer-phone-copy">
                   <span>PHONE NUMBER</span>
                   <strong>{r.phone}</strong>
                 </div>
-                <a className="customer-call-button" href={`tel:${r.phone}`} aria-label={`Call ${r.name}`} title="Call customer">☎</a>
+                <a className="customer-call-button" href={`tel:${r.phone}`} aria-label={`Call ${r.name}`} title="Call customer"><PhoneCall size={20} color="currentColor" /></a>
               </div>
 
               <div className="customer-stats">
                 <div className="customer-stat">
-                  <span className="customer-stat-icon" aria-hidden="true">♧</span>
+                  <span className="customer-stat-icon" aria-hidden="true"><Footprints size={19} color="currentColor" /></span>
                   <span className="customer-stat-label">TOTAL VISITS</span>
                   <strong>{r.visits}</strong>
                 </div>
                 <div className="customer-stat">
-                  <span className="customer-stat-icon" aria-hidden="true">▣</span>
+                  <span className="customer-stat-icon" aria-hidden="true"><Banknote size={19} color="currentColor" /></span>
                   <span className="customer-stat-label">TOTAL SPENT</span>
                   <strong>₹{r.spent.toFixed(2)}</strong>
                 </div>
@@ -86,7 +87,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
               <div className="customer-card-footer">
                 <Link href={`/customers/${encodeURIComponent(r.phone)}`}>
-                  View full profile <span aria-hidden="true">→</span>
+                  View full profile <span aria-hidden="true"><ArrowRight size={19} color="currentColor" /></span>
                 </Link>
               </div>
             </div>
@@ -96,7 +97,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
       {rows.length === 0 && (
         <div className="customers-empty">
-          <span aria-hidden="true">♙</span>
+          <span aria-hidden="true"><ContactRound size={32} color="currentColor" /></span>
           <strong>No customers found</strong>
           <p>Try searching with a different name or phone number.</p>
           {q && <Link href="/customers">Clear search</Link>}
