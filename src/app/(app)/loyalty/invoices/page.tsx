@@ -25,7 +25,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
     ))
     .orderBy(desc(loyaltyCards.id)).limit(500);
 
-  const visits = await db.select({ visit: loyaltyVisits, card: loyaltyCards })
+  const visits = await db.select({ visit: loyaltyVisits, card: loyaltyCards, invoice: invoices })
     .from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
     .leftJoin(invoices, eq(invoices.invoiceNumber, loyaltyVisits.invoiceNumber))
     .where(and(
