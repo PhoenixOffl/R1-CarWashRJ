@@ -2011,3 +2011,18 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .today-date-arrow:hover:not(:disabled) {
   background:transparent;
 }
+
+
+/* Force R1 red on date navigator icon strokes, including the disabled next arrow */
+.today-date-navigator .today-date-arrow svg,
+.today-date-navigator .today-date-picker .today-date-chevron {
+  color:#d71920 !important;
+  stroke:#d71920 !important;
+}
+.today-date-navigator .today-date-arrow svg path,
+.today-date-navigator .today-date-picker .today-date-chevron path {
+  stroke:#d71920 !important;
+}
+.today-date-navigator .today-date-arrow:disabled {
+  opacity:.55;
+}
