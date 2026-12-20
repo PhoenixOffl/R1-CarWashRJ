@@ -1977,3 +1977,37 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .today-date-picker { min-width:150px; min-height:48px; }
   .today-date-current { font-size:15px; }
 }
+
+
+/* Date navigator: R1 red arrows and dropdown; shared date/weekday centre */
+.today-date-arrow,
+.today-date-picker .today-date-chevron {
+  color:var(--red) !important;
+}
+.today-date-picker .today-date-chevron {
+  stroke:var(--red);
+}
+.today-date-picker .today-date-current {
+  display:grid;
+  grid-template-columns:1fr 16px;
+  align-items:center;
+  justify-items:center;
+  width:100%;
+  position:relative;
+}
+.today-date-picker .today-date-value {
+  grid-column:1;
+  justify-self:center;
+  text-align:center;
+}
+.today-date-picker .today-date-chevron {
+  grid-column:2;
+  justify-self:end;
+}
+.today-date-weekday {
+  width:100%;
+  text-align:center;
+}
+.today-date-arrow:hover:not(:disabled) {
+  background:transparent;
+}
