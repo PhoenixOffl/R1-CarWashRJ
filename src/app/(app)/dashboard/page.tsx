@@ -2,6 +2,7 @@ import { db } from "@/db/client";
 import { requireSession } from "@/lib/auth/session";
 import { dashboardStats } from "@/lib/dashboard/stats";
 import RevenueAnalytics from "./RevenueAnalytics";
+import DateNavigator from "./DateNavigator";
 import { isoToday } from "@/lib/loyalty/queries";
 import { Wallet, Clock, Droplets, CarFront, Motorcycle } from "kubai-icons-react/line";
 
@@ -29,21 +30,34 @@ function Metric({ label, value, icon, accent = false, className = "" }: { label:
   return <article className={`dash-metric ${className}`}><span className="dash-metric-icon" aria-hidden="true">{graphic ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">{graphic}</svg> : KubaiIcon ? <KubaiIcon size={26} strokeWidth={2} color="currentColor" title={label} /> : icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong></article>;
 }
 
-export default async function DashboardPage() {
+function isValidDashboardDate(value: string | undefined, today: string): value is string {
+  if (!value || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value) || value > today) return false;
+  const parsed = new Date(value + "T00:00:00Z");
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ date?: string }> }) {
   await requireSession("admin");
-  const s = await dashboardStats(db, isoToday());
+  const today = isoToday();
+  const params = await searchParams;
+  const selectedDate = isValidDashboardDate(params.date, today) ? params.date : today;
+  const [s, selectedStats] = await Promise.all([
+    dashboardStats(db, today),
+    selectedDate === today ? Promise.resolve(null) : dashboardStats(db, selectedDate),
+  ]);
+  const overview = selectedStats ?? s;
   return <main className="dashboard-page">
     <section className="dash-section today-overview-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Today Overview</h2><p>Today's business at a glance</p></div></div>
-      <div className="dash-detail-panel today-overview-panel"><div className="dash-metrics-grid today-main-grid">
-        <Metric label="Today's sales" value={inr(s.todaySales)} icon="sales" accent />
-        <Metric label="Collected" value={inr(s.todayReceived)} icon="wallet" />
-        <Metric label="Pending" value={inr(s.todayPending)} icon="clock" />
-        <Metric label="Total washes" value={String(s.todayWashes)} icon="droplet" />
+      <div className="dash-detail-panel today-overview-panel"><DateNavigator selectedDate={selectedDate} today={today} /><div className="dash-metrics-grid today-main-grid">
+        <Metric label="Today's sales" value={inr(overview.todaySales)} icon="sales" accent />
+        <Metric label="Collected" value={inr(overview.todayReceived)} icon="wallet" />
+        <Metric label="Pending" value={inr(overview.todayPending)} icon="clock" />
+        <Metric label="Total washes" value={String(overview.todayWashes)} icon="droplet" />
       </div>
       <div className="dash-vehicle-grid today-vehicle-grid">
-        <Metric label="Cars" value={String(s.todayCars)} icon="carFront" className="today-vehicle-metric" />
-        <Metric label="Bikes" value={String(s.todayBikes)} icon="motorcycle" className="today-vehicle-metric" />
+        <Metric label="Cars" value={String(overview.todayCars)} icon="carFront" className="today-vehicle-metric" />
+        <Metric label="Bikes" value={String(overview.todayBikes)} icon="motorcycle" className="today-vehicle-metric" />
       </div></div>
     </section>
     <RevenueAnalytics daily={s.daily} weekly={s.weekly} monthly={s.monthly} />
