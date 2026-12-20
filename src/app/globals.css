@@ -1663,3 +1663,42 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .today-overview-panel .today-main-grid .dash-metric-label,
   .today-overview-panel .today-vehicle-grid .dash-metric-label { font-size:11px; }
 }
+
+
+/* Final Today Overview alignment correction */
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+  align-items:flex-start;
+  justify-content:flex-start;
+  min-height:164px;
+  padding:17px;
+  gap:11px;
+  text-align:left;
+}
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+  align-self:flex-start;
+  margin:0;
+}
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric strong,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric strong,
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-label,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-label {
+  text-align:left;
+}
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:154px;
+    padding:14px;
+    gap:10px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:144px;
+    padding:12px;
+    gap:9px;
+  }
+}
