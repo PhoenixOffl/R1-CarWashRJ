@@ -1702,3 +1702,19 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     gap:9px;
   }
 }
+
+
+/* Today Overview: remove the separate icon tile background */
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  width:auto;
+  height:auto;
+  min-width:0;
+  min-height:0;
+  flex:0 0 auto;
+  padding:0;
+}
