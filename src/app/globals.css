@@ -2026,3 +2026,9 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .today-date-navigator .today-date-arrow:disabled {
   opacity:.55;
 }
+
+
+/* Date navigator: shift only the date text to align with the weekday centre */
+.today-date-picker .today-date-value {
+  transform:translateX(8px);
+}
