@@ -884,7 +884,7 @@ a.loyalty-wash-history-card:hover { transform:translateY(-2px); box-shadow:0 8px
 
 /* Premium-simple loyalty invoice history cards */
 .loyalty-visit-cards { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:16px; }
-.loyalty-wash-history-card { display:block; padding:20px; border:1px solid #e8e8e8; border-radius:18px; background:#fff; color:inherit; text-decoration:none; box-shadow:0 3px 12px rgba(0,0,0,.035); transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
+.loyalty-wash-history-card { display:block; padding:20px; border:1px solid #e8e8e8; border-top:4px solid #cf1825; border-radius:18px; background:#fff; color:inherit; text-decoration:none; box-shadow:0 3px 12px rgba(0,0,0,.035); transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
 a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px rgba(0,0,0,.07); transform:translateY(-1px); }
 .loyalty-wash-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .loyalty-wash-invoice-number { color:#171717; font-size:20px; font-weight:850; letter-spacing:-.35px; overflow-wrap:anywhere; }
