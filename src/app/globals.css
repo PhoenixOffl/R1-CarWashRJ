@@ -996,3 +996,6 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .customers-summary-label { color:#555; font-size:14px; font-weight:750; }
 .customer-card-accent { height:4px; }
 .customer-card-overlay-link { inset:4px 0 0; }
+
+/* Round both ends of the customer-card red top accent */
+.customer-card-accent { border-radius:14px 14px 0 0; }
