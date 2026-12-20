@@ -6,7 +6,7 @@ export interface DashboardStats {
   todaySales: number; todayReceived: number; todayPending: number; todayWashes: number; todayCars: number; todayBikes: number;
   totalCars: number; totalBikes: number;
   weeklySales: number; weeklySalesCount: number; monthlySales: number; monthlySalesCount: number;
-  daily: { label: string; amount: number }[];
+  daily: { label: string; fullLabel: string; amount: number }[];
   weekly: { label: string; amount: number }[];
   monthly: { label: string; amount: number }[];
 }
@@ -66,11 +66,11 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
       WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= ${historyStart}::date AND visit_date::date <= ${today}::date
       GROUP BY 1
     )
-    SELECT to_char(days.d,'DD Mon') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount
+    SELECT to_char(days.d,'DD Mon') AS label, to_char(days.d,'DD Mon YYYY') AS full_label, COALESCE(sum(totals.amount),0)::float8 AS amount
     FROM days LEFT JOIN totals USING(d)
     GROUP BY days.d
     ORDER BY days.d
-  `) as unknown as {label:string;amount:number}[];
+  `) as unknown as {label:string;full_label:string;amount:number}[];
   const weeklyRows = await db.execute(sql`
     WITH weeks AS (
       SELECT generate_series(${historyWeekStart}::date, ${weekStart(today)}::date, interval '1 week')::date AS d
@@ -105,6 +105,6 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
     totalInvoices:r.total_invoices, totalSalesCount:r.total_washes, totalSales:r.total_sales, totalReceived:r.total_received, totalPending:r.total_pending,
     todaySales:r.today_sales, todayReceived:r.today_received, todayPending:r.today_pending, todayWashes:r.today_washes, todayCars:r.today_cars, todayBikes:r.today_bikes,
     totalCars:r.total_cars, totalBikes:r.total_bikes, weeklySales:r.weekly_sales, weeklySalesCount:r.weekly_sales_count,
-    monthlySales:r.monthly_sales, monthlySalesCount:r.monthly_sales_count, daily:dailyRows, weekly:weeklyRows, monthly:monthlyRows,
+    monthlySales:r.monthly_sales, monthlySalesCount:r.monthly_sales_count, daily:dailyRows.map(({label,full_label,amount}) => ({label,fullLabel:full_label,amount})), weekly:weeklyRows, monthly:monthlyRows,
   };
 }
