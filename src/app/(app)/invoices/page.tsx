@@ -1,5 +1,6 @@
 import { and, count, desc, eq, ilike, or } from "drizzle-orm";
 import Link from "next/link";
+import { Invoice, ContactRound, CalendarDays, CarFront, Droplets, ArrowUpRight } from "kubai-icons-react/line";
 import { db } from "@/db/client";
 import { invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
@@ -48,23 +49,23 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
           <Link className="invoice-history-card" href={r.href} key={r.key} data-historical={r.historical}>
             <div className="invoice-history-head">
               <div className="invoice-history-ref">
-                <span className="invoice-history-icon">▤</span>
+                <span className="invoice-history-icon"><Invoice size={22} color="currentColor" /></span>
                 <div><small>R1 INVOICE</small><strong>#{r.ref}</strong>{r.historical && <em>HISTORICAL</em>}</div>
               </div>
               <span className={`invoice-history-status ${r.cancelled ? "is-cancelled" : r.status === "PAID" ? "is-paid" : ""}`}>{r.status}</span>
             </div>
             <div className="invoice-history-customer">
-              <span className="invoice-history-avatar">♙</span>
+              <span className="invoice-history-avatar"><ContactRound size={20} color="currentColor" /></span>
               <div><strong>{r.customer}</strong><small>Customer</small></div>
-              <div className="invoice-history-date"><span>▦</span><strong>{r.date}</strong></div>
+              <div className="invoice-history-date"><CalendarDays size={16} color="var(--red)" /><strong>{r.date}</strong></div>
             </div>
             <div className="invoice-history-details">
-              <div><span>🚘</span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong></div>
-              <div><span>✦</span><small>SERVICE</small><strong>{r.service}</strong></div>
+              <div><span><CarFront size={14} color="currentColor" /></span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong></div>
+              <div><span><Droplets size={14} color="currentColor" /></span><small>SERVICE</small><strong>{r.service}</strong></div>
             </div>
             <div className="invoice-history-total">
               <div><small>INVOICE TOTAL</small><strong>₹{r.total.toFixed(2)}</strong>{r.historical && <em>Estimated historical amount</em>}</div>
-              <span className="invoice-history-open">View invoice <b>↗</b></span>
+              <span className="invoice-history-open">View invoice <b><ArrowUpRight size={16} color="currentColor" /></b></span>
             </div>
             <div className="invoice-history-bottom-accent"/>
           </Link>
