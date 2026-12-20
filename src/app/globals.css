@@ -2232,3 +2232,13 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     font-size:11px;
   }
 }
+
+/* R1 billing studio */
+.r-billing-studio{max-width:760px;padding:24px;border:1px solid #292929;border-radius:18px;background:linear-gradient(145deg,#171717,#080808);color:#fff}
+.r-billing-header{display:flex;flex-direction:column;gap:4px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid #303030}.r-billing-header strong{font-size:25px;font-weight:900}.r-billing-header strong i{color:var(--red-bright)}.r-billing-header span{color:#aaa;font-size:11px;letter-spacing:1.2px}
+.r-billing-studio .r-field>span,.r-billing-studio .r-label{color:#eee}.r-billing-studio .r-input{border-color:#383838;background:#101010;color:#fff}
+.r-billing-payment{margin-top:28px;padding-top:20px;border-top:1px solid #303030}.r-billing-payment h2{margin:0 0 14px;font-size:19px}.r-billing-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;padding:5px;border-radius:12px;background:#242424}
+.r-billing-toggle button{min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:#ddd;font:inherit;font-weight:700;cursor:pointer}.r-billing-toggle button.is-active{border-color:var(--red-bright);background:var(--red);color:white}
+.r-billing-split-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.r-billing-received{grid-column:1/-1;display:flex;justify-content:space-between;padding:14px;border-radius:10px;background:#242424}
+.r-billing-summary{margin:24px 0;padding:20px;border:1px solid #5b171b;border-radius:14px;background:linear-gradient(120deg,#35090c,#160708)}.r-billing-summary>span{display:block;color:#ddd;font-size:13px;font-weight:700}.r-billing-summary>strong{display:block;margin:5px 0 18px;color:#fff;font-size:34px}.r-billing-summary>div{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid #542226;color:#ddd;font-size:13px}
+@media(max-width:640px){body:has(.r-billing-studio){padding:12px}.r-billing-studio{padding:16px;border-radius:14px}.r-billing-split-grid{grid-template-columns:1fr;gap:0}.r-billing-received{grid-column:auto}}
