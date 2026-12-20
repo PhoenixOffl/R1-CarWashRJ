@@ -974,3 +974,15 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .customer-card-body{padding:17px;}
 .customer-stat{min-height:105px;padding:12px;}
 }
+
+/* Customer card is a full-surface profile link; keep the call action above it. */
+.customer-card { position:relative; cursor:pointer; }
+.customer-card-overlay-link { position:absolute; inset:6px 0 0; z-index:1; border-radius:0 0 14px 14px; }
+.customer-card-overlay-link:focus-visible { outline:3px solid var(--red); outline-offset:-4px; }
+.customer-call-button { position:relative; z-index:2; }
+.customer-card-footer { pointer-events:none; }
+.customer-card-footer>span { display:inline-flex; align-items:center; gap:9px; color:#555; font-size:12px; font-weight:800; }
+.customer-card-footer>span span { font-size:19px; }
+@media(hover:hover) {
+ .customer-card:hover .customer-card-footer>span { color:var(--red); }
+}
