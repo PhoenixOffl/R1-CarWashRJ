@@ -21,6 +21,8 @@ export default function RegisterForm() {
     vehicleCategory: "",
     registrationType: "new",
     planType: "pay_per_wash",
+    prepaidServiceName: "",
+    prepaidAmountPaid: "",
     startDate: today,
     expiryDate: expiryFromStart(today),
     rewardDone: false,
@@ -98,6 +100,8 @@ export default function RegisterForm() {
       vehicleNumber: f.vehicleNumber,
       vehicleCategory: f.vehicleCategory as (typeof CATEGORIES)[number],
       planType: f.planType as "pay_per_wash" | "prepaid",
+      prepaidServiceName: f.vehicleCategory === "Bike" ? "Basic Wash" : "Wash",
+      prepaidAmountPaid: f.registrationType === "existing" && f.planType === "prepaid" ? Number(f.prepaidAmountPaid) : undefined,
       registrationType: f.registrationType as "new" | "existing",
       startDate: f.startDate,
       expiryDate: f.expiryDate,
@@ -110,7 +114,7 @@ export default function RegisterForm() {
         serviceName: visit.serviceName,
       })),
     });
-    if (result.ok) router.push(`/loyalty/${result.cardNumber}`);
+    if (result.ok) router.push(`/loyalty/customer/${result.cardNumber}`);
     else setError(result.error);
   });
 
@@ -180,6 +184,25 @@ export default function RegisterForm() {
             <input className="r-input" type="date" value={f.expiryDate} disabled readOnly />
             <small className="r-help">Both plans are valid for six months.</small>
           </label>
+
+          {f.planType === "prepaid" && isExisting && (
+            <label className="r-field">
+              <span>Original Package Amount Paid (₹)</span>
+              <input className="r-input" type="number" min="0" step="0.01" value={f.prepaidAmountPaid} onChange={(e) => setField("prepaidAmountPaid", e.target.value)} placeholder="Enter verified amount paid" />
+              <small className="r-help">Enter the amount actually paid for this old physical card. Do not estimate it using today’s price.</small>
+            </label>
+          )}
+
+          {f.planType === "prepaid" && (
+            <label className="r-field">
+              <span>Prepaid Service / Package</span>
+              <select className="r-input" value={f.prepaidServiceName} onChange={(e) => setField("prepaidServiceName", e.target.value)}>
+                <option value="">Select the wash/package covered by this prepaid card</option>
+                <option value={f.vehicleCategory === "Bike" ? "Basic Wash" : "Wash"}>{f.vehicleCategory === "Bike" ? "Basic Wash" : "Regular Wash"}</option>
+              </select>
+              <small className="r-help">New cards: (regular Wash price × 5) − ₹250. Existing cards: enter the verified original payment above.</small>
+            </label>
+          )}
 
           {f.planType === "prepaid" && isExisting && (
             <label className="r-field">

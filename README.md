@@ -6,7 +6,7 @@ Rebuild of the Flask app. Admin and billing side only; public site and booking c
 ## Rules implemented (confirmed by the owner, 2 Nov 2026)
 - Active loyalty card for the customer + vehicle => the bill is always a loyalty bill (no normal billing).
 - Pay-per-wash progress counts only on a fully paid wash. Prepaid uses exactly one credit (payment ignored, method PREPAID).
-- 5 paid washes, the 6th is free, both plans. Historical washes count. Free wash => zero invoice, card completed, LC hidden.
+- Pay-per-wash: 5 paid washes, the 6th is free. Prepaid: five washes purchased upfront with the original ₹250 discount; no additional free sixth wash. Verified historical washes on an existing prepaid card consume its five-credit balance.
 - One active card per vehicle. Same customer may hold cards for different vehicles.
 - Cards expire 6 months after start, or when the free wash is taken.
 - LC indicator shows ONLY while a card is active (billing screen, customers list, customer details, cards list).
@@ -16,7 +16,7 @@ Rebuild of the Flask app. Admin and billing side only; public site and booking c
 ## Where things are
 - `src/lib/loyalty/rules.ts` pure rules (31 tests). `queries.ts` the one place that decides LC visibility.
 - `src/lib/billing/createBill.ts` create / edit / cancel with loyalty reversal, one transaction each.
-- `src/lib/loyalty/register.ts` card registration, historical washes. `src/lib/dashboard/stats.ts`. `src/lib/users/manage.ts`.
+- `src/lib/loyalty/register.ts` card registration, historical washes, and prepaid package purchase records. `src/lib/dashboard/stats.ts`. `src/lib/users/manage.ts`.
 - `src/db/schema.ts` same tables/columns as Flask (data loads as-is) + `users`, `invoice_audit`, `invoices.bill_token`.
 - `scripts/create-user.mts` first admin. `scripts/import-from-flask.mts` data import (dry run by default).
 

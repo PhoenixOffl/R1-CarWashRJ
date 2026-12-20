@@ -1,7 +1,7 @@
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "@/db/client";
-import { customers, loyaltyCards, loyaltyVisits } from "@/db/schema";
+import { customers, loyaltyCards, loyaltyPackages, loyaltyVisits } from "@/db/schema";
 import { BillError } from "@/lib/billing/createBill";
 import { CATEGORIES } from "@/lib/billing/categories";
 import { serviceNames } from "@/lib/pricing/catalog";
@@ -20,6 +20,8 @@ export const registerInput = z.object({
   registrationType: z.enum(["new", "existing"]),
   startDate: iso, expiryDate: iso,
   prepaidCreditsRemaining: z.number().int().min(0).max(5).default(5),
+  prepaidServiceName: z.string().trim().optional(),
+  prepaidAmountPaid: z.number().nonnegative().optional(),
   historicalRewardRedeemed: z.boolean().default(false),
   historyNotes: z.string().trim().default(""),
   visits: z.array(z.object({ date: iso, vehicleCategory: z.enum(CATEGORIES), serviceName: z.string().trim().min(1) })).max(5, "Enter no more than five previous paid washes").default([]),
@@ -41,6 +43,12 @@ export function validateRegistration(i: RegisterInput, today: string): string | 
   if (dates.join() !== [...dates].sort().join()) return "Enter previous wash dates in chronological order.";
   if (dates.some((d) => d > today || d < i.startDate || d > i.expiryDate)) return "Previous wash dates must fall within the card's valid dates and cannot be in the future.";
   for (const v of i.visits) if (!serviceNames(v.vehicleCategory).includes(v.serviceName)) return "A historical service/package is not valid for its vehicle category.";
+  if (i.planType === "prepaid") {
+    const standardWash = i.vehicleCategory === "Bike" ? "Basic Wash" : "Wash";
+    if (i.prepaidServiceName !== standardWash) return "Prepaid cards cover the regular wash only.";
+    if (i.registrationType === "existing" && i.prepaidAmountPaid === undefined) return "Enter the actual amount paid for the existing prepaid package. Do not estimate it.";
+    if (i.historicalRewardRedeemed) return "Prepaid cards do not receive an additional free sixth wash.";
+  }
   if (i.historicalRewardRedeemed && i.visits.length !== FREE_AFTER_PAID_WASHES) return "Record five previous paid washes before marking the free wash as already redeemed.";
   return null;
 }
@@ -83,6 +91,27 @@ export async function registerCard(db: Db, raw: RegisterInput, today = isoToday(
       historyNotes: notes,
     }).returning({ id: loyaltyCards.id });
 
+    if (i.planType === "prepaid") {
+      const standardWash = i.vehicleCategory === "Bike" ? "Basic Wash" : "Wash";
+      const unitPrice = await lookupPrice(tx, i.vehicleCategory, standardWash);
+      if (unitPrice === null) throw new BillError("The regular wash price is not configured for this vehicle category.", 400);
+      const discountAmount = 250;
+      // New packages use today's regular-wash price. Existing physical cards
+      // must retain their actual historical payment, never a guessed current price.
+      const amountPaid = i.registrationType === "existing"
+        ? i.prepaidAmountPaid!
+        : Math.max(0, unitPrice * 5 - discountAmount);
+      await tx.insert(loyaltyPackages).values({
+        loyaltyCardId: card.id,
+        invoiceNumber: null,
+        purchaseDate: i.startDate,
+        washesPurchased: 5,
+        amountPaid,
+        discountAmount,
+        creditsRemaining: prepaidCreditsRemaining,
+      });
+    }
+
     for (const v of i.visits) {
       const seq = await tx.execute(sql`SELECT nextval('r1_historical_reference_seq') AS n`);
       const ref = `HIST-${String(Number((seq as unknown as { n: string }[])[0].n)).padStart(4, "0")}`;
@@ -112,6 +141,11 @@ export async function cancelHistorical(db: Db, reference: string): Promise<void>
         ? { prepaidCreditsRemaining: sql`LEAST(${loyaltyCards.prepaidCreditsRemaining} + 1, 5)` }
         : {}),
     }).where(eq(loyaltyCards.id, card.id));
+    if (card.planType === "prepaid") {
+      await tx.update(loyaltyPackages)
+        .set({ creditsRemaining: sql`LEAST(${loyaltyPackages.creditsRemaining} + 1, ${loyaltyPackages.washesPurchased})` })
+        .where(eq(loyaltyPackages.loyaltyCardId, card.id));
+    }
   });
 }
 

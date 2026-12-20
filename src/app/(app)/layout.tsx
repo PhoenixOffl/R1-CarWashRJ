@@ -13,10 +13,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   ];
   const menu: NavLink[] = [
     { href: "/", label: "Billing", icon: "\u{1F4CB}" },
-    { href: "/loyalty", label: "Loyalty", icon: "\u{1F465}" },
+    { href: "/loyalty/customer", label: "Loyalty", icon: "\u{1F465}" },
     ...(admin ? [{ href: "/pricing", label: "Price list", icon: "₹" }, { href: "/users", label: "Users", icon: "⚙" }] : []),
   ];
-  const desktop: NavLink[] = [...main, { href: "/loyalty", label: "Loyalty", icon: "★" }, ...(admin ? [{ href: "/pricing", label: "Prices", icon: "₹" }, { href: "/users", label: "Users", icon: "⚙" }] : [])];
+  const desktop: NavLink[] = [...main, { href: "/loyalty/customer", label: "Loyalty", icon: "★" }, ...(admin ? [{ href: "/pricing", label: "Prices", icon: "₹" }, { href: "/users", label: "Users", icon: "⚙" }] : [])];
   return (
     <>
       <DesktopNav links={desktop} />

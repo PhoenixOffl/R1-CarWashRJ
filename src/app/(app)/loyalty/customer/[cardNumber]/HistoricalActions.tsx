@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { cancelHistoricalAction, editHistoricalAction } from "../actions";
+import { cancelHistoricalAction, editHistoricalAction } from "../../actions";
 
 export default function HistoricalActions({ reference, cardNumber, service, amount }: { reference: string; cardNumber: string; service: string; amount: number }) {
   const router = useRouter();

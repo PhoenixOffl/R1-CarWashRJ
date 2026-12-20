@@ -1,23 +1,102 @@
 import Image from "next/image";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { db } from "@/db/client";
-import { invoiceItems, invoices } from "@/db/schema";
+import { invoiceItems, invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import InvoiceActions from "./InvoiceActions";
 
 export const dynamic = "force-dynamic";
 const rs = (n: number) => `₹${Math.round(n)}`;
 
+type InvoiceView = {
+  invoiceNumber: string;
+  invoiceDate: string;
+  customerName: string;
+  customerPhone: string | null;
+  vehicleNumber: string | null;
+  vehicleCategory: string;
+  paymentMethod: string;
+  paymentReceived: number;
+  paymentStatus: string;
+  discount: number;
+  grandTotal: number;
+  balanceDue: number;
+};
+type InvoiceLine = { id: number; serviceName: string; price: number; quantity: number };
+
 export default async function InvoicePage({ params }: { params: Promise<{ number: string }> }) {
   const s = await requireSession();
   const { number } = await params;
-  const [inv] = await db.select().from(invoices).where(eq(invoices.invoiceNumber, number)).limit(1);
-  if (!inv) notFound();
-  const items = await db.select().from(invoiceItems).where(eq(invoiceItems.invoiceNumber, number));
+
+  let inv: InvoiceView;
+  let items: InvoiceLine[];
+  let historical = false;
+  let historicalNotes = "";
+
+  // HIST references belong to loyalty_visits.historical_reference, not invoices.invoice_number.
+  if (number.toUpperCase().startsWith("HIST-")) {
+    const [record] = await db
+      .select({ visit: loyaltyVisits, card: loyaltyCards })
+      .from(loyaltyVisits)
+      .innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
+      .where(and(
+        eq(loyaltyVisits.historicalReference, number),
+        eq(loyaltyVisits.visitType, "historical_paid"),
+      ))
+      .limit(1);
+
+    if (!record) notFound();
+
+    const { visit, card } = record;
+    const amount = visit.historicalAmount;
+    if (amount == null) notFound();
+    historical = true;
+    historicalNotes = visit.notes;
+    inv = {
+      invoiceNumber: visit.historicalReference ?? number,
+      invoiceDate: visit.visitDate,
+      customerName: card.customerName,
+      customerPhone: card.customerPhone,
+      vehicleNumber: card.vehicleNumber,
+      vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
+      paymentMethod: "Historical paid",
+      paymentReceived: amount,
+      paymentStatus: visit.isCancelled ? "CANCELLED" : "PAID",
+      discount: 0,
+      grandTotal: amount,
+      balanceDue: 0,
+    };
+    items = [{
+      id: visit.id,
+      serviceName: visit.serviceName || "Wash",
+      price: amount,
+      quantity: 1,
+    }];
+  } else {
+    const [regularInvoice] = await db
+      .select()
+      .from(invoices)
+      .where(eq(invoices.invoiceNumber, number))
+      .limit(1);
+    if (!regularInvoice) notFound();
+
+    const regularItems = await db
+      .select()
+      .from(invoiceItems)
+      .where(eq(invoiceItems.invoiceNumber, number));
+
+    inv = regularInvoice;
+    items = regularItems.map((item) => ({ ...item, quantity: 1 }));
+  }
+
   const cancelled = inv.paymentStatus === "CANCELLED";
-  const subtotal = items.reduce((t, i) => t + i.price, 0);
-  const statusClass = inv.paymentStatus === "PAID" ? "paid" : inv.paymentStatus === "UNPAID" ? "unpaid" : cancelled ? "cancelled" : "partial";
+  const subtotal = items.reduce((total, item) => total + item.price, 0);
+  const statusClass = inv.paymentStatus === "PAID" ? "paid"
+    : inv.paymentStatus === "UNPAID" ? "unpaid"
+    : cancelled ? "cancelled" : "partial";
+
   return (
     <>
       <article className="inv">
@@ -29,14 +108,14 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               <div className="inv-sub">PREMIUM CARE, PERFECT FINISH</div>
               <div className="inv-company">
                 <strong>9500651089</strong> &nbsp;•&nbsp; @r1carwash_official &nbsp;•&nbsp; <span style={{ whiteSpace: "nowrap" }}>8:00 AM – 9:00 PM</span><br />
-                85/2 DINNUR, Denkanikottai Rd, Amman Nagar, Hosur , Tamil Nadu – 635 110
+                85/2 DINNUR, Denkanikottai Rd, Amman Nagar, Hosur, Tamil Nadu – 635 110
               </div>
             </div>
           </div>
           <div className="inv-title">
             <h2>INVOICE</h2>
             <div className="inv-meta">
-              <div><strong>Invoice</strong> {inv.invoiceNumber}</div>
+              <div><strong>{historical ? "Reference" : "Invoice"}</strong> {inv.invoiceNumber}</div>
               <div><strong>Date</strong> {inv.invoiceDate}</div>
             </div>
           </div>
@@ -54,20 +133,29 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             <div className="inv-card-title">Payment Status</div>
             <div className="inv-row"><span className="l">Pay Mode</span><span className="v">{inv.paymentMethod}</span></div>
             <div className="inv-row"><span className="l">Paid</span><span className="v">{rs(inv.paymentReceived)}</span></div>
-            <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{inv.paymentStatus}</span>
+            <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
           </div>
         </div>
 
         <div className="inv-table-wrap">
           <table className="inv-table">
             <thead><tr><th className="c">#</th><th>Service</th><th className="rt">Rate (₹)</th><th className="c">Qty</th><th className="rt">Amount (₹)</th></tr></thead>
-            <tbody>{items.map((i, n) => (
-              <tr key={i.id}><td className="c">{n + 1}</td><td className="svc">{i.serviceName}</td><td className="rt">{rs(i.price)}</td><td className="c">1</td><td className="rt">{rs(i.price)}</td></tr>))}</tbody>
+            <tbody>{items.map((item, index) => (
+              <tr key={item.id}>
+                <td className="c">{index + 1}</td>
+                <td className="svc">{item.serviceName}</td>
+                <td className="rt">{rs(item.price)}</td>
+                <td className="c">{item.quantity}</td>
+                <td className="rt">{rs(item.price * item.quantity)}</td>
+              </tr>
+            ))}</tbody>
           </table>
         </div>
 
         <div className="inv-bottom">
-          <div className="inv-notes"><b>Notes</b>Please check your vehicle before leaving.<br />Thank you for choosing R1 Car Wash.</div>
+          <div className="inv-notes"><b>{historical ? "Historical Notes" : "Notes"}</b>
+            {historical ? (historicalNotes || "No additional notes recorded.") : <>Please check your vehicle before leaving.<br />Thank you for choosing R1 Car Wash.</>}
+          </div>
           <div className="inv-totals">
             <div className="inv-tr"><span>Subtotal</span><strong>{rs(subtotal)}</strong></div>
             <div className="inv-tr"><span>Discount</span><strong>{rs(inv.discount)}</strong></div>
@@ -77,16 +165,18 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
         </div>
 
-        <div className="inv-footer"><b>Thank you for choosing R1 Car Wash!</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
+        <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
       </article>
       <div className="inv-actions no-print">
-        <InvoiceActions number={number} canEdit={s.role === "admin" && !cancelled} invoice={{
-          invoiceNumber: inv.invoiceNumber, invoiceDate: inv.invoiceDate, customerName: inv.customerName,
-          customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
-          paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
-          discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
-          items: items.map((item) => ({ serviceName: item.serviceName, price: item.price, quantity: 1 }))
-        }} />
+        <InvoiceActions number={number} canEdit={!historical && s.role === "admin" && !cancelled}
+          canCancel={s.role === "admin" && !cancelled}
+          invoice={{
+            invoiceNumber: inv.invoiceNumber, invoiceDate: inv.invoiceDate, customerName: inv.customerName,
+            customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
+            paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
+            discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
+            items: items.map((item) => ({ serviceName: item.serviceName, price: item.price, quantity: 1 }))
+          }} />
       </div>
     </>
   );

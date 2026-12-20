@@ -22,7 +22,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
   const rows: Row[] = [
     ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: i.invoiceDate, customer: i.customerName, vehicle: i.vehicleNumber,
       service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: false, cancelled: i.paymentStatus === "CANCELLED" })),
-    ...hist.map(({ v, c }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: `/loyalty/${c.cardNumber}`, date: v.visitDate, customer: c.customerName, vehicle: c.vehicleNumber,
+    ...hist.map(({ v, c }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: v.visitDate, customer: c.customerName, vehicle: c.vehicleNumber,
       service: v.serviceName, total: v.historicalAmount ?? 0, status: v.isCancelled ? "CANCELLED" : "HISTORICAL", historical: true, cancelled: v.isCancelled })),
   ].sort((a, b) => b.date.localeCompare(a.date) || b.ref.localeCompare(a.ref)).slice(0, 300);
   return (
