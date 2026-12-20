@@ -986,3 +986,13 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media(hover:hover) {
  .customer-card:hover .customer-card-footer>span { color:var(--red); }
 }
+
+/* Compact registered-customer count summary */
+.customers-summary { gap:13px; padding:13px 17px; margin-bottom:18px; }
+.customers-summary-icon { flex-basis:44px; width:44px; height:44px; font-size:24px; }
+.customers-summary>div:last-child { display:block; }
+.customers-summary-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:9px; }
+.customers-summary-line strong { font-size:27px; line-height:1; }
+.customers-summary-label { color:#555; font-size:14px; font-weight:750; }
+.customer-card-accent { height:4px; }
+.customer-card-overlay-link { inset:4px 0 0; }
