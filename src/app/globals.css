@@ -1848,3 +1848,24 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     gap:4px;
   }
 }
+
+
+/* Today Overview: final content-fit card height refinement */
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    height:96px;
+    min-height:96px;
+    padding:7px 10px;
+    gap:3px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    height:92px;
+    min-height:92px;
+    padding:6px 8px;
+    gap:2px;
+  }
+}
