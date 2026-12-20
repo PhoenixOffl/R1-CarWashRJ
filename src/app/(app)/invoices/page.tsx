@@ -1,4 +1,4 @@
-import { and, desc, eq, ilike, or } from "drizzle-orm";
+import { and, count, desc, eq, ilike, or } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "@/db/client";
 import { invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
@@ -11,7 +11,14 @@ interface Row { key: string; ref: string; href: string; date: string; customer: 
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireSession();
   const q = ((await searchParams).q ?? "").trim();
-  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
+  const like = `%${q.replace(/[%_\\]/g, "\\  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
+")}%`;
+  const [allCount, paidCount, cancelledCount] = await Promise.all([
+    db.select({ value: count() }).from(invoices),
+    db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "PAID")),
+    db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "CANCELLED")),
+  ]);
+  const summary = { total: allCount[0]?.value ?? 0, paid: paidCount[0]?.value ?? 0, cancelled: cancelledCount[0]?.value ?? 0 };
   const inv = await db.select().from(invoices)
     .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
     .orderBy(desc(invoices.id)).limit(300);
@@ -32,6 +39,11 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
         <button className="r-btn" type="submit">Search</button>
         {q && <Link href="/invoices" className="r-btn r-btn-ghost">Clear</Link>}
       </form>
+      <div className="invoice-history-summary">
+        <div className="invoice-history-summary-card"><strong>{summary.total}</strong><span>Invoices</span></div>
+        <div className="invoice-history-summary-card is-paid"><strong>{summary.paid}</strong><span>Paid</span></div>
+        <div className="invoice-history-summary-card is-cancelled"><strong>{summary.cancelled}</strong><span>Cancelled</span></div>
+      </div>
       <div className="invoice-history-grid">
         {rows.map((r) => (
           <Link className="invoice-history-card" href={r.href} key={r.key} data-historical={r.historical}>
