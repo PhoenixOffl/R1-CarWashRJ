@@ -1102,8 +1102,8 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .invoice-history-details strong { display:block; margin-top:4px; color:#222; font-size:11px; font-weight:800; overflow-wrap:anywhere; }
 .invoice-history-total { margin-top:15px; padding-top:13px; border-top:1px solid #eee; }
 .invoice-history-total>div>strong { display:block; margin-top:3px; color:#171717; font-size:23px; font-weight:950; }
-.invoice-history-open { color:var(--red); font-size:11px; font-weight:900; }
-.invoice-history-open b { margin-left:3px; font-size:16px; }
+.invoice-history-open { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; color:var(--red); font-size:11px; font-weight:900; }
+.invoice-history-open b { display:inline-flex; align-items:center; justify-content:center; margin:0; line-height:1; }
 .invoice-history-bottom-accent { display:none; }
 .invoice-history-empty { grid-column:1/-1; padding:28px; border:1px dashed #ddd; border-radius:12px; color:#777; text-align:center; }
 @media(max-width:700px) { .invoice-history-grid { grid-template-columns:1fr; gap:11px; } .invoice-history-card { padding:15px; } }
