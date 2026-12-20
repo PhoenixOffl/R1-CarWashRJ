@@ -1718,3 +1718,49 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   flex:0 0 auto;
   padding:0;
 }
+
+
+/* Verified Today Overview icon sizing and brand accents */
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:28px !important;
+  height:28px !important;
+  min-width:28px !important;
+  min-height:28px !important;
+  flex:0 0 28px !important;
+  font-size:24px !important;
+  line-height:1 !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon svg,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon svg {
+  display:block !important;
+  width:24px !important;
+  height:24px !important;
+  min-width:24px !important;
+  min-height:24px !important;
+  flex:none !important;
+  stroke-width:2.2;
+}
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon { color:var(--red) !important; }
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric:first-child strong { color:var(--red) !important; }
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric:not(:first-child) strong { color:#171717 !important; }
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+    width:26px !important;height:26px !important;min-width:26px !important;
+    min-height:26px !important;flex-basis:26px !important;font-size:22px !important;
+  }
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon svg,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon svg {
+    width:22px !important;height:22px !important;min-width:22px !important;min-height:22px !important;
+  }
+}
