@@ -72,11 +72,6 @@ export default async function LoyaltyDashboard() {
           <h1 className="ld-title">Loyalty Overview</h1>
           <p className="ld-sub">Membership performance and recent customer activity.</p>
         </div>
-        <div className="ld-actions">
-          <Link href="/loyalty/customer" className="r-btn">Cardholders</Link>
-          <Link href="/loyalty/invoices" className="r-btn">Visit history</Link>
-          <Link href="/loyalty/register" className="r-btn r-btn-red">+ Register card</Link>
-        </div>
       </header>
 
       <div className="ld-stats">
@@ -102,8 +97,7 @@ export default async function LoyaltyDashboard() {
             <div className="ld-plan-foot">Registered cards</div>
             <div className="ld-credit"><span>Credits remaining</span><strong>{creditsRemaining}</strong></div>
           </div>
-        </div>
-        <div className="ld-plan">
+          <div className="ld-plan">
             <div className="ld-plan-name">Expired cards</div>
             <div className="ld-plan-count">{expired.length}</div>
             <div className="ld-plan-foot">Memberships past expiry</div>
@@ -113,6 +107,7 @@ export default async function LoyaltyDashboard() {
             <div className="ld-plan-count">{completed.length}</div>
             <div className="ld-plan-foot">Reward cycle completed</div>
           </div>
+        </div>
       </section>
 
       <section className="r-panel ld-section">
