@@ -17,50 +17,119 @@ export default async function LoyaltyDashboard() {
   const payPerWash = cards.filter((c) => c.plan === "pay_per_wash");
   const recent = await db.select({ visit: loyaltyVisits, card: loyaltyCards })
     .from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
-    .orderBy(desc(loyaltyVisits.visitDate), desc(loyaltyVisits.id)).limit(10);
+    .orderBy(desc(loyaltyVisits.visitDate), desc(loyaltyVisits.id)).limit(8);
   const redeemed = await db.select({ n: sql<number>`count(*)`.mapWith(Number) }).from(loyaltyRedemptions);
   const totalVisits = await db.select({ n: sql<number>`count(*)`.mapWith(Number) }).from(loyaltyVisits).where(eq(loyaltyVisits.isCancelled, false));
+  const creditsRemaining = prepaid.reduce((n, c) => n + c.creditsRemaining, 0);
   const stats = [
-    ["Total cards", cards.length], ["Active cards", active.length], ["Expired cards", expired.length],
-    ["Completed cards", completed.length], ["Total visits", totalVisits[0]?.n ?? 0], ["Rewards redeemed", redeemed[0]?.n ?? 0],
+    { label: "Total cards", value: cards.length, note: "All registered memberships", icon: "▣" },
+    { label: "Active cards", value: active.length, note: "Currently active", icon: "✓", green: true },
+    { label: "Total visits", value: totalVisits[0]?.n ?? 0, note: "Excludes cancelled visits", icon: "↗" },
+    { label: "Rewards redeemed", value: redeemed[0]?.n ?? 0, note: "Completed reward redemptions", icon: "◇" },
   ];
   return (
-    <>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 18 }}>
-        <Link href="/loyalty/customer" className="r-btn">Cardholders</Link>
-        <Link href="/loyalty/invoices" className="r-btn">Visit history</Link>
-        <Link href="/loyalty/register" className="r-btn r-btn-red">+ Register card</Link>
-      </div>
-      <div className="r-grid2" style={{ marginBottom: 20 }}>
-        {stats.map(([label, value]) => <div className="r-panel" key={label} style={{ margin: 0 }}>
-          <div className="r-muted" style={{ fontSize: 13 }}>{label}</div>
-          <div className="r-red" style={{ fontSize: 28, fontWeight: 800 }}>{value}</div>
+    <div className="r-loyalty-dashboard">
+      <style>{`
+        .r-loyalty-dashboard .ld-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+        .r-loyalty-dashboard .ld-eyebrow{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#b91c1c;margin-bottom:6px}
+        .r-loyalty-dashboard .ld-title{font-size:clamp(24px,4vw,32px);font-weight:850;line-height:1.1;margin:0}
+        .r-loyalty-dashboard .ld-sub{color:#777;margin:7px 0 0;font-size:14px}
+        .r-loyalty-dashboard .ld-actions{display:flex;gap:8px;flex-wrap:wrap}
+        .r-loyalty-dashboard .ld-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+        .r-loyalty-dashboard .ld-stat{border:1px solid #e8e8e8;border-radius:16px;background:#fff;padding:16px;min-width:0;box-shadow:0 3px 12px rgba(0,0,0,.025)}
+        .r-loyalty-dashboard .ld-stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+        .r-loyalty-dashboard .ld-icon{width:34px;height:34px;border-radius:10px;background:#f5f5f5;display:grid;place-items:center;font-size:18px;font-weight:800}
+        .r-loyalty-dashboard .ld-icon.green{background:#e8f6ee;color:#16834a}
+        .r-loyalty-dashboard .ld-stat-value{font-size:30px;font-weight:850;line-height:1.15;margin-top:12px}
+        .r-loyalty-dashboard .ld-stat-label{font-size:13px;font-weight:750}
+        .r-loyalty-dashboard .ld-note{font-size:11px;color:#888;margin-top:5px}
+        .r-loyalty-dashboard .ld-section{margin:0 0 16px}
+        .r-loyalty-dashboard .ld-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+        .r-loyalty-dashboard .ld-section-head h2{font-size:19px;font-weight:850;margin:0}
+        .r-loyalty-dashboard .ld-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .r-loyalty-dashboard .ld-plan{border:1px solid #e9e9e9;border-radius:14px;padding:16px;background:#fafafa}
+        .r-loyalty-dashboard .ld-plan-name{font-size:13px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.7px}
+        .r-loyalty-dashboard .ld-plan-count{font-size:26px;font-weight:850;margin:7px 0 2px}
+        .r-loyalty-dashboard .ld-plan-foot{font-size:12px;color:#777}
+        .r-loyalty-dashboard .ld-credit{margin-top:12px;border-top:1px solid #e7e7e7;padding-top:12px;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#777}
+        .r-loyalty-dashboard .ld-list{display:grid;gap:10px}
+        .r-loyalty-dashboard .ld-visit{border:1px solid #e8e8e8;border-top:3px solid #c91d2b;border-radius:13px;padding:14px;background:#fff}
+        .r-loyalty-dashboard .ld-visit-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+        .r-loyalty-dashboard .ld-cardno{font-size:16px;font-weight:850;color:#171717;text-decoration:none}
+        .r-loyalty-dashboard .ld-status{font-size:10px;font-weight:850;letter-spacing:.4px;text-transform:uppercase;padding:6px 10px;border-radius:30px;background:#e8f6ee;color:#187b48}
+        .r-loyalty-dashboard .ld-status.cancelled{background:#f1f1f1;color:#777}
+        .r-loyalty-dashboard .ld-date{font-size:12px;color:#888;margin-top:7px}
+        .r-loyalty-dashboard .ld-visit-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid #eee;margin-top:12px;padding-top:12px}
+        .r-loyalty-dashboard .ld-detail-label{font-size:10px;font-weight:800;letter-spacing:.5px;color:#999;text-transform:uppercase}
+        .r-loyalty-dashboard .ld-detail-value{font-size:13px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+        .r-loyalty-dashboard .ld-empty{padding:24px;text-align:center;color:#888;background:#fafafa;border:1px dashed #ddd;border-radius:12px}
+        @media(max-width:680px){.r-loyalty-dashboard .ld-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-stat{padding:13px}.r-loyalty-dashboard .ld-stat-value{font-size:26px}.r-loyalty-dashboard .ld-plan-grid{grid-template-columns:1fr}.r-loyalty-dashboard .ld-visit-details{grid-template-columns:1fr 1fr}.r-loyalty-dashboard .ld-visit-details>div:last-child{grid-column:1/-1}}
+      `}</style>
+
+      <header className="ld-head">
+        <div>
+          <div className="ld-eyebrow">R1 Membership</div>
+          <h1 className="ld-title">Loyalty Overview</h1>
+          <p className="ld-sub">Membership performance and recent customer activity.</p>
+        </div>
+        <div className="ld-actions">
+          <Link href="/loyalty/customer" className="r-btn">Cardholders</Link>
+          <Link href="/loyalty/invoices" className="r-btn">Visit history</Link>
+          <Link href="/loyalty/register" className="r-btn r-btn-red">+ Register card</Link>
+        </div>
+      </header>
+
+      <div className="ld-stats">
+        {stats.map((stat) => <div className="ld-stat" key={stat.label}>
+          <div className="ld-stat-top"><span className="ld-stat-label">{stat.label}</span><span className={`ld-icon${stat.green ? " green" : ""}`}>{stat.icon}</span></div>
+          <div className="ld-stat-value">{stat.value}</div>
+          <div className="ld-note">{stat.note}</div>
         </div>)}
       </div>
-      <section className="r-panel">
-        <h2>Plan breakdown</h2>
-        <div className="r-info">
-          <div className="r-info-item"><span className="r-info-label">Pay-per-wash</span><span className="r-info-value">{payPerWash.length} cards</span></div>
-          <div className="r-info-item"><span className="r-info-label">Prepaid</span><span className="r-info-value">{prepaid.length} cards</span></div>
-          <div className="r-info-item"><span className="r-info-label">Prepaid credits remaining</span><span className="r-info-value">{prepaid.reduce((n, c) => n + c.creditsRemaining, 0)}</span></div>
+
+      <section className="r-panel ld-section">
+        <div className="ld-section-head"><h2>Membership plans</h2><span className="r-muted" style={{ fontSize: 12 }}>{cards.length} total cards</span></div>
+        <div className="ld-plan-grid">
+          <div className="ld-plan">
+            <div className="ld-plan-name">Pay Per Wash</div>
+            <div className="ld-plan-count">{payPerWash.length}</div>
+            <div className="ld-plan-foot">Registered cards</div>
+            <div className="ld-credit"><span>Active memberships</span><strong>{payPerWash.filter((c) => c.effective === "active").length}</strong></div>
+          </div>
+          <div className="ld-plan">
+            <div className="ld-plan-name">Prepaid Package</div>
+            <div className="ld-plan-count">{prepaid.length}</div>
+            <div className="ld-plan-foot">Registered cards</div>
+            <div className="ld-credit"><span>Credits remaining</span><strong>{creditsRemaining}</strong></div>
+          </div>
+        </div>
+        <div className="r-info" style={{ marginTop: 12 }}>
+          <div className="r-info-item"><span className="r-info-label">Expired cards</span><span className="r-info-value">{expired.length}</span></div>
+          <div className="r-info-item"><span className="r-info-label">Completed cards</span><span className="r-info-value">{completed.length}</span></div>
         </div>
       </section>
-      <section className="r-panel">
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-          <h2>Recent visits</h2><Link href="/loyalty/invoices">View all →</Link>
+
+      <section className="r-panel ld-section">
+        <div className="ld-section-head">
+          <div><h2>Recent loyalty activity</h2><div className="r-muted" style={{ fontSize: 12, marginTop: 4 }}>Latest 8 recorded visits</div></div>
+          <Link href="/loyalty/invoices" className="r-red" style={{ fontWeight: 750, textDecoration: "none" }}>View all →</Link>
         </div>
-        <div className="r-table-wrap"><table className="r-table">
-          <thead><tr><th>Date</th><th>Card</th><th>Customer</th><th>Vehicle</th><th>Visit</th><th>Service</th></tr></thead>
-          <tbody>{recent.map(({ visit, card }) => <tr key={visit.id} style={visit.isCancelled ? { opacity: .5 } : undefined}>
-            <td data-label="Date">{visit.visitDate}</td>
-            <td data-label="Card"><Link href={`/loyalty/customer/${card.cardNumber}`}>{card.cardNumber}</Link></td>
-            <td data-label="Customer">{card.customerName}</td><td data-label="Vehicle">{card.vehicleNumber}</td>
-            <td data-label="Visit">{visit.isCancelled ? "Cancelled" : visit.visitType.replaceAll("_", " ")}</td>
-            <td data-label="Service">{visit.serviceName}</td>
-          </tr>)}
-          {recent.length === 0 && <tr className="r-empty"><td colSpan={6}>No loyalty visits recorded yet.</td></tr>}</tbody>
-        </table></div>
+        <div className="ld-list">
+          {recent.map(({ visit, card }) => <article className="ld-visit" key={visit.id}>
+            <div className="ld-visit-top">
+              <Link className="ld-cardno" href={`/loyalty/customer/${card.cardNumber}`}>{card.cardNumber}</Link>
+              <span className={`ld-status${visit.isCancelled ? " cancelled" : ""}`}>{visit.isCancelled ? "Cancelled" : "Recorded"}</span>
+            </div>
+            <div className="ld-date">{visit.visitDate}</div>
+            <div className="ld-visit-details">
+              <div><div className="ld-detail-label">Customer</div><div className="ld-detail-value">{card.customerName}</div></div>
+              <div><div className="ld-detail-label">Vehicle</div><div className="ld-detail-value">{card.vehicleNumber || "—"}</div></div>
+              <div><div className="ld-detail-label">Visit / Service</div><div className="ld-detail-value">{visit.visitType.replaceAll("_", " ")} · {visit.serviceName}</div></div>
+            </div>
+          </article>)}
+          {recent.length === 0 && <div className="ld-empty">No loyalty visits recorded yet.</div>}
+        </div>
       </section>
-    </>
+    </div>
   );
 }
