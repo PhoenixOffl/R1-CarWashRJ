@@ -51,7 +51,7 @@ export default async function LoyaltyDashboard() {
         .r-loyalty-dashboard .ld-plan{border:1px solid #e9e9e9;border-radius:14px;padding:12px;background:#fafafa;min-width:0;height:148px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
         .r-loyalty-dashboard .ld-plan-name{font-size:13px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.7px}
         .r-loyalty-dashboard .ld-plan-count{font-size:26px;font-weight:850;margin:7px 0 2px}
-        .r-loyalty-dashboard .ld-plan-foot{font-size:12px;color:#777}
+        .r-loyalty-dashboard .ld-plan-foot{font-size:12px;color:#777}.r-loyalty-dashboard .ld-plan-total{width:100%;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:9px;border-top:1px solid #e7e7e7;font-size:12px;color:#777}.r-loyalty-dashboard .ld-plan-total span{display:block}.r-loyalty-dashboard .ld-plan-total strong{display:block;flex:0 0 auto;font-size:13px;font-weight:850;color:#171717}
         .r-loyalty-dashboard .ld-credit{margin-top:5px;border-top:1px solid #e7e7e7;padding-top:6px;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#777}
         .r-loyalty-dashboard .ld-list{display:grid;gap:10px}
         .r-loyalty-dashboard .ld-visit{border:1px solid #e8e8e8;border-top:3px solid #c91d2b;border-radius:13px;padding:14px;background:#fff}
