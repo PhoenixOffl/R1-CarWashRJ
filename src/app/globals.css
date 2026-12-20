@@ -1170,4 +1170,41 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   outline:none;
 }
 
-/* dashboard verification marker */
+
+/* R1 dashboard — responsive business overview */
+.dashboard-page{display:grid;gap:22px;padding-bottom:24px}
+.dash-section{min-width:0;padding:22px;border:1px solid #e9e9e9;border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.045)}
+.dash-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.dash-kicker{display:block;margin-bottom:7px;color:var(--red);font-size:10px;font-weight:900;letter-spacing:1.15px}
+.dash-section-heading h2{margin:0;color:#171717;font-size:23px;line-height:1.2;font-weight:900}
+.dash-section-heading p{margin:6px 0 0;color:#777;font-size:13px}
+.dash-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dash-vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.dash-metric{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;column-gap:10px;row-gap:5px;min-width:0;padding:15px;border:1px solid #e9e9e9;border-radius:12px;background:#fafafa;transition:transform .16s ease,box-shadow .16s ease}
+.dash-metric:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.dash-metric-icon{display:grid;place-items:center;grid-row:span 2;width:36px;height:36px;border-radius:10px;background:#f1f1f1;color:var(--red);font-size:18px;font-weight:900}
+.dash-metric-label{min-width:0;color:#777;font-size:11px;font-weight:750}
+.dash-metric strong{min-width:0;color:#171717;font-size:clamp(16px,2vw,21px);font-weight:950;overflow-wrap:anywhere}
+.dash-metric strong.is-red{color:var(--red)}
+.dash-total-hero{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;padding:20px;border-radius:13px;background:#171717;color:#fff}
+.dash-total-hero span{color:#c8c8c8;font-size:12px;font-weight:750}
+.dash-total-hero strong{color:#fff;font-size:clamp(27px,4vw,38px);line-height:1.15;font-weight:950}
+.dash-total-hero small{color:#aaa;font-size:11px}
+.dash-footnote{margin:14px 0 0;color:#888;font-size:11px;line-height:1.5}
+.revenue-panel{padding:18px;border:1px solid #e9e9e9;border-radius:13px;background:#fafafa}
+.revenue-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.revenue-top>div:first-child{display:flex;flex-direction:column;gap:5px}
+.dash-muted{color:#777;font-size:11px;font-weight:750}
+.revenue-top strong{color:#171717;font-size:clamp(22px,3vw,29px);font-weight:950}
+.revenue-tabs{display:flex;gap:4px;padding:4px;border:1px solid #e8e8e8;border-radius:9px;background:#fff}
+.revenue-tabs button{padding:8px 11px;border:0;border-radius:6px;background:transparent;color:#666;font-size:11px;font-weight:800;cursor:pointer}
+.revenue-tabs button.active{background:#171717;color:#fff}
+.revenue-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:10px;min-height:180px;margin-top:22px;padding-top:10px;border-bottom:1px solid #e5e5e5}
+.revenue-bar-wrap{display:flex;min-width:0;height:160px;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.revenue-bar-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:135px}
+.revenue-bar{width:min(34px,70%);min-height:3px;border-radius:6px 6px 2px 2px;background:var(--red)}
+.revenue-bar-wrap>span{color:#777;font-size:10px;font-weight:750;white-space:nowrap}
+.dash-empty{padding:18px 0;color:#888;font-size:12px;text-align:center}
+@media(max-width:760px){.dashboard-page{gap:15px}.dash-section{padding:17px;border-radius:13px}.dash-section-heading h2{font-size:20px}.dash-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-vehicle-grid{gap:9px}.dash-metric{padding:12px;grid-template-columns:30px minmax(0,1fr);column-gap:8px}.dash-metric-icon{width:30px;height:30px;font-size:16px}.dash-metric-label{font-size:10px}.revenue-panel{padding:13px}.revenue-top{align-items:flex-start;flex-direction:column}.revenue-tabs{width:100%}.revenue-tabs button{flex:1;padding:9px 5px}.revenue-chart{gap:5px}.revenue-bar-wrap>span{font-size:9px}}
+@media(max-width:390px){.dash-section{padding:14px}.dash-metric{padding:10px 8px}.dash-metric strong{font-size:15px}.revenue-chart{gap:3px}}
+
