@@ -29,7 +29,8 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     <>
       <form className="r-search" style={{ display: "flex", gap: 8 }}>
         <input name="q" defaultValue={q} placeholder="Search invoice, customer, phone or vehicle..." className="r-input" />
-        <button className="r-btn">Search</button>
+        <button className="r-btn" type="submit">Search</button>
+        {q && <Link href="/invoices" className="r-btn r-btn-ghost">Clear</Link>}
       </form>
       <div className="invoice-history-grid">
         {rows.map((r) => (
