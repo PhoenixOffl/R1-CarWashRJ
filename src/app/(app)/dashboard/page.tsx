@@ -44,7 +44,6 @@ export default async function DashboardPage() {
         </div>
         <div className="dash-total-washes"><span>Total washes</span><strong>{String(s.totalSalesCount)}</strong></div>
       </div>
-      <div className="dash-invoice-count"><Metric label="Total invoices (including cancelled)" value={String(s.totalInvoices)} icon="▤" /></div>
       <p className="dash-footnote">Historical paid washes are included using their recorded price-list estimates. Cancelled invoices and cancelled historical washes are excluded.</p></div>
     </section>
   </main>;
