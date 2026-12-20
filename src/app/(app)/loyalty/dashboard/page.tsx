@@ -48,11 +48,11 @@ export default async function LoyaltyDashboard() {
         .r-loyalty-dashboard .ld-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
         .r-loyalty-dashboard .ld-section-head h2{font-size:19px;font-weight:850;margin:0}
         .r-loyalty-dashboard .ld-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-        .r-loyalty-dashboard .ld-plan{border:1px solid #e9e9e9;border-radius:14px;padding:16px;background:#fafafa;min-width:0;min-height:150px}
+        .r-loyalty-dashboard .ld-plan{border:1px solid #e9e9e9;border-radius:14px;padding:12px;background:#fafafa;min-width:0;height:148px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
         .r-loyalty-dashboard .ld-plan-name{font-size:13px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.7px}
         .r-loyalty-dashboard .ld-plan-count{font-size:26px;font-weight:850;margin:7px 0 2px}
         .r-loyalty-dashboard .ld-plan-foot{font-size:12px;color:#777}
-        .r-loyalty-dashboard .ld-credit{margin-top:12px;border-top:1px solid #e7e7e7;padding-top:12px;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#777}
+        .r-loyalty-dashboard .ld-credit{margin-top:5px;border-top:1px solid #e7e7e7;padding-top:6px;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#777}
         .r-loyalty-dashboard .ld-list{display:grid;gap:10px}
         .r-loyalty-dashboard .ld-visit{border:1px solid #e8e8e8;border-top:3px solid #c91d2b;border-radius:13px;padding:14px;background:#fff}
         .r-loyalty-dashboard .ld-visit-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -64,7 +64,7 @@ export default async function LoyaltyDashboard() {
         .r-loyalty-dashboard .ld-detail-label{font-size:10px;font-weight:800;letter-spacing:.5px;color:#999;text-transform:uppercase}
         .r-loyalty-dashboard .ld-detail-value{font-size:13px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
         .r-loyalty-dashboard .ld-empty{padding:24px;text-align:center;color:#888;background:#fafafa;border:1px dashed #ddd;border-radius:12px}
-        @media(max-width:680px){.r-loyalty-dashboard .ld-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-stat{padding:13px}.r-loyalty-dashboard .ld-stat-value{font-size:26px}.r-loyalty-dashboard .ld-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-plan{padding:13px;min-height:142px}.r-loyalty-dashboard .ld-plan-count{font-size:24px}.r-loyalty-dashboard .ld-credit{font-size:11px}.r-loyalty-dashboard .ld-visit-details{grid-template-columns:1fr 1fr}.r-loyalty-dashboard .ld-visit-details>div:last-child{grid-column:1/-1}}
+        @media(max-width:680px){.r-loyalty-dashboard .ld-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-stat{padding:13px}.r-loyalty-dashboard .ld-stat-value{font-size:26px}.r-loyalty-dashboard .ld-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-plan{padding:11px;height:148px}.r-loyalty-dashboard .ld-plan-count{font-size:24px}.r-loyalty-dashboard .ld-credit{font-size:11px}.r-loyalty-dashboard .ld-visit-details{grid-template-columns:1fr 1fr}.r-loyalty-dashboard .ld-visit-details>div:last-child{grid-column:1/-1}}
       `}</style>
 
       <header className="ld-head">
@@ -90,21 +90,23 @@ export default async function LoyaltyDashboard() {
             <div className="ld-plan-name">Pay Per Wash</div>
             <div className="ld-plan-count">{payPerWash.length}</div>
             <div className="ld-plan-foot">Total registered cards</div>
-          </div>
-          <div className="ld-plan">
-            <div className="ld-plan-name">Active Pay Per Wash</div>
-            <div className="ld-plan-count">{activePayPerWash.length}</div>
-            <div className="ld-plan-foot">Currently active memberships</div>
+            <div className="ld-credit"><span>Active PPW</span><strong>{activePayPerWash.length}</strong></div>
           </div>
           <div className="ld-plan">
             <div className="ld-plan-name">Prepaid Package</div>
             <div className="ld-plan-count">{prepaid.length}</div>
             <div className="ld-plan-foot">Total registered cards</div>
+            <div className="ld-credit"><span>Active Prepaid</span><strong>{activePrepaid.length}</strong></div>
           </div>
           <div className="ld-plan">
-            <div className="ld-plan-name">Active Prepaid</div>
-            <div className="ld-plan-count">{activePrepaid.length}</div>
-            <div className="ld-plan-foot">Currently active memberships</div>
+            <div className="ld-plan-name">Expired Cards</div>
+            <div className="ld-plan-count">{expired.length}</div>
+            <div className="ld-plan-foot">Memberships past expiry</div>
+          </div>
+          <div className="ld-plan">
+            <div className="ld-plan-name">Completed Cards</div>
+            <div className="ld-plan-count">{completed.length}</div>
+            <div className="ld-plan-foot">Reward cycle completed</div>
           </div>
         </div>
       </section>
