@@ -7,8 +7,16 @@ import { isoToday } from "@/lib/loyalty/queries";
 export const dynamic = "force-dynamic";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+const metricIconPaths: Record<string, React.ReactNode> = {
+  sales: <><path d="M6 3h12M6 7h12M8 3c5 0 7 2 7 5s-2 5-7 5h-2l9 8" /></>,
+  collected: <><path d="M7 17 17 7M8 7h9v9" /></>,
+  pending: <><circle cx="12" cy="12" r="8.5" /><path d="M12 7v5l3.5 2" /></>,
+  washes: <path d="M12 2.8 14.7 8l5.8.8-4.2 4.1 1 5.8-5.3-2.7-5.3 2.7 1-5.8-4.2-4.1L9.3 8 12 2.8Z" />,
+};
+
 function Metric({ label, value, icon, accent = false, className = "" }: { label: string; value: string; icon: string; accent?: boolean; className?: string }) {
-  return <article className={`dash-metric ${className}`}><span className="dash-metric-icon" aria-hidden="true">{icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong></article>;
+  const graphic = metricIconPaths[icon];
+  return <article className={`dash-metric ${className}`}><span className="dash-metric-icon" aria-hidden="true">{graphic ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">{graphic}</svg> : icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong></article>;
 }
 
 export default async function DashboardPage() {
@@ -18,10 +26,10 @@ export default async function DashboardPage() {
     <section className="dash-section today-overview-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Today Overview</h2><p>Today's business at a glance</p></div></div>
       <div className="dash-detail-panel today-overview-panel"><div className="dash-metrics-grid today-main-grid">
-        <Metric label="Today's sales" value={inr(s.todaySales)} icon="₹" accent />
-        <Metric label="Collected" value={inr(s.todayReceived)} icon="↗" />
-        <Metric label="Pending" value={inr(s.todayPending)} icon="◷" />
-        <Metric label="Total washes" value={String(s.todayWashes)} icon="✦" />
+        <Metric label="Today's sales" value={inr(s.todaySales)} icon="sales" accent />
+        <Metric label="Collected" value={inr(s.todayReceived)} icon="collected" />
+        <Metric label="Pending" value={inr(s.todayPending)} icon="pending" />
+        <Metric label="Total washes" value={String(s.todayWashes)} icon="washes" />
       </div>
       <div className="dash-vehicle-grid today-vehicle-grid">
         <Metric label="Cars" value={String(s.todayCars)} icon="🚗" className="today-vehicle-metric" />
