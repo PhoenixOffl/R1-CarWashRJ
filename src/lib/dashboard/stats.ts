@@ -7,8 +7,8 @@ export interface DashboardStats {
   totalCars: number; totalBikes: number;
   weeklySales: number; weeklySalesCount: number; monthlySales: number; monthlySalesCount: number;
   daily: { label: string; fullLabel: string; amount: number }[];
-  weekly: { label: string; amount: number }[];
-  monthly: { label: string; amount: number }[];
+  weekly: { label: string; fullLabel: string; amount: number }[];
+  monthly: { label: string; fullLabel: string; amount: number }[];
 }
 
 const addDays = (iso: string, n: number) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -87,10 +87,11 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
       GROUP BY 1
     )
     SELECT to_char(weeks.d,'DD Mon') || '–' || to_char(weeks.d + interval '6 days','DD Mon') AS label,
+      to_char(weeks.d,'DD Mon YYYY') || '–' || to_char(weeks.d + interval '6 days','DD Mon YYYY') AS full_label,
       COALESCE(sum(totals.amount),0)::float8 AS amount
     FROM weeks LEFT JOIN totals USING(d)
     GROUP BY weeks.d ORDER BY weeks.d
-  `) as unknown as {label:string;amount:number}[];
+  `) as unknown as {label:string;full_label:string;amount:number}[];
   const monthlyRows = await db.execute(sql`
     WITH months AS (SELECT generate_series(${historyMonthStart}::date, date_trunc('month',${today}::date), interval '1 month')::date AS d),
     totals AS (
@@ -98,13 +99,13 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
       UNION ALL
       SELECT date_trunc('month',visit_date::date)::date AS d, sum(historical_amount)::float8 AS amount FROM loyalty_visits WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= ${historyMonthStart}::date AND visit_date::date <= ${today}::date GROUP BY 1
     )
-    SELECT to_char(months.d,'Mon') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount FROM months LEFT JOIN totals USING(d) GROUP BY months.d ORDER BY months.d
-  `) as unknown as {label:string;amount:number}[];
+    SELECT to_char(months.d,'Mon') AS label, to_char(months.d,'Mon YYYY') AS full_label, COALESCE(sum(totals.amount),0)::float8 AS amount FROM months LEFT JOIN totals USING(d) GROUP BY months.d ORDER BY months.d
+  `) as unknown as {label:string;full_label:string;amount:number}[];
 
   return {
     totalInvoices:r.total_invoices, totalSalesCount:r.total_washes, totalSales:r.total_sales, totalReceived:r.total_received, totalPending:r.total_pending,
     todaySales:r.today_sales, todayReceived:r.today_received, todayPending:r.today_pending, todayWashes:r.today_washes, todayCars:r.today_cars, todayBikes:r.today_bikes,
     totalCars:r.total_cars, totalBikes:r.total_bikes, weeklySales:r.weekly_sales, weeklySalesCount:r.weekly_sales_count,
-    monthlySales:r.monthly_sales, monthlySalesCount:r.monthly_sales_count, daily:dailyRows.map(({label,full_label,amount}) => ({label,fullLabel:full_label,amount})), weekly:weeklyRows, monthly:monthlyRows,
+    monthlySales:r.monthly_sales, monthlySalesCount:r.monthly_sales_count, daily:dailyRows.map(({label,full_label,amount}) => ({label,fullLabel:full_label,amount})), weekly:weeklyRows.map(({label,full_label,amount}) => ({label,fullLabel:full_label,amount})), monthly:monthlyRows.map(({label,full_label,amount}) => ({label,fullLabel:full_label,amount})),
   };
 }
