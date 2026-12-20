@@ -880,3 +880,34 @@ a.loyalty-wash-history-card:hover { transform:translateY(-2px); box-shadow:0 8px
  .loyalty-wash-payment-row strong { font-size:19px; }
  .loyalty-wash-view-link { margin-top:20px; font-size:13px; }
 }
+
+
+/* Premium-simple loyalty invoice history cards */
+.loyalty-visit-cards { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:16px; }
+.loyalty-wash-history-card { display:block; padding:20px; border:1px solid #e8e8e8; border-radius:18px; background:#fff; color:inherit; text-decoration:none; box-shadow:0 3px 12px rgba(0,0,0,.035); transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
+a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px rgba(0,0,0,.07); transform:translateY(-1px); }
+.loyalty-wash-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.loyalty-wash-invoice-number { color:#171717; font-size:20px; font-weight:850; letter-spacing:-.35px; overflow-wrap:anywhere; }
+.loyalty-wash-payment-status { flex:0 0 auto; padding:6px 11px; border-radius:999px; background:#f0f0f0; color:#555; font-size:10px; font-weight:850; letter-spacing:.45px; }
+.loyalty-wash-payment-status.is-paid { background:#e6f6ec; color:#187a43; }
+.loyalty-wash-payment-status.is-cancelled { background:#fdebed; color:#bd1720; }
+.loyalty-wash-payment-status.is-unpaid { background:#fff3df; color:#98600a; }
+.loyalty-wash-date { margin:12px 0 17px; color:#777; font-size:13px; font-weight:500; }
+.loyalty-wash-payment-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:15px 0; border-top:1px solid #eee; border-bottom:1px solid #eee; }
+.loyalty-wash-payment-grid div { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.loyalty-wash-payment-grid div span,.loyalty-wash-total span { color:#888; font-size:10px; font-weight:800; letter-spacing:.55px; }
+.loyalty-wash-payment-grid div strong { color:#292929; font-size:14px; font-weight:750; overflow-wrap:anywhere; }
+.loyalty-wash-total { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; padding:13px 14px; border-radius:12px; background:#f7f7f7; }
+.loyalty-wash-total strong { color:#171717; font-size:21px; font-weight:900; white-space:nowrap; letter-spacing:-.4px; }
+.loyalty-wash-view-link { display:flex; align-items:center; justify-content:space-between; margin-top:16px; color:#bd1720; font-size:13px; font-weight:850; }
+.loyalty-wash-view-link span { font-size:17px; }
+.loyalty-wash-history-card.is-cancelled { opacity:.65; }
+@media(max-width:600px) {
+ .loyalty-visit-cards { gap:12px; }
+ .loyalty-wash-history-card { padding:17px; border-radius:16px; }
+ .loyalty-wash-invoice-number { font-size:18px; }
+ .loyalty-wash-payment-grid { gap:9px; }
+ .loyalty-wash-payment-grid div strong { font-size:13px; }
+ .loyalty-wash-total { padding:12px; }
+ .loyalty-wash-total strong { font-size:19px; }
+}
