@@ -1,39 +1,48 @@
 import { db } from "@/db/client";
 import { requireSession } from "@/lib/auth/session";
 import { dashboardStats } from "@/lib/dashboard/stats";
-import { loyaltyStats } from "@/lib/dashboard/loyaltyStats";
-import Link from "next/link";
+import RevenueAnalytics from "./RevenueAnalytics";
 import { isoToday } from "@/lib/loyalty/queries";
 
-const wash = (n: number) => `${n} ${n === 1 ? "wash" : "washes"}`;
 export const dynamic = "force-dynamic";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+function Metric({ label, value, icon, accent = false }: { label: string; value: string; icon: string; accent?: boolean }) {
+  return <article className="dash-metric"><span className="dash-metric-icon" aria-hidden="true">{icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong></article>;
+}
+
 export default async function DashboardPage() {
   await requireSession("admin");
-  const today = isoToday();
-  const s = await dashboardStats(db, today);
-  const l = await loyaltyStats(db, today);
-  const cards: [string, string, string?][] = [
-    ["Total invoices", String(s.totalInvoices)],
-    ["Total sales", inr(s.totalSales), wash(s.totalSalesCount)],
-    ["Money received", inr(s.totalReceived)],
-    ["Pending balance", inr(s.totalPending)],
-    ["This week", inr(s.weeklySales), wash(s.weeklySalesCount)],
-    ["This month", inr(s.monthlySales), wash(s.monthlySalesCount)],
-  ];
-  const Card = ({ k, v, sub }: { k: string; v: string; sub?: string }) => (
-    <div className="r-card"><div className="r-card-title">{k}</div><div className="r-card-value" data-stat={k}>{v}</div>{sub && <small>{sub}</small>}</div>);
-  return (
-    <>
-      <div className="r-cards">{cards.map(([k, v, sub]) => <Card key={k} k={k} v={v} sub={sub} />)}</div>
-      <h2 className="r-section-title">Loyalty cards</h2>
-      <div className="r-cards">{([["Active cards", l.active], ["Ready for a free wash", l.readyForFree], ["Free washes given", l.freeWashesGiven],
-        ["Completed", l.completed], ["Expired", l.expired], ["Prepaid washes outstanding", l.prepaidCreditsOutstanding]] as [string, number][]).map(([k, v]) => <Card key={k} k={k} v={String(v)} />)}</div>
-      <section className="r-panel"><h2>Expiring in 14 days</h2>
-        {l.expiringSoon.length === 0 ? <p className="r-muted">None.</p> : <ul style={{ margin: 0, padding: 0, listStyle: "none", fontSize: 14, lineHeight: 2 }}>{l.expiringSoon.map((c) => (
-          <li key={c.cardNumber}><Link href={`/loyalty/${c.cardNumber}`} style={{ fontWeight: 800, color: "#111" }}>{c.cardNumber}</Link> · {c.customer} · {c.vehicle} · {c.expiryDate}</li>))}</ul>}</section>
-      <p className="r-muted" style={{ marginTop: 18, fontSize: 12 }}>Historical washes are included in sales and money received, using price-list estimates. Cancelled invoices are excluded.</p>
-    </>
-  );
+  const s = await dashboardStats(db, isoToday());
+  return <main className="dashboard-page">
+    <section className="dash-section">
+      <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Today Overview</h2><p>Today's business at a glance</p></div></div>
+      <div className="dash-metrics-grid">
+        <Metric label="Today's sales" value={inr(s.todaySales)} icon="₹" accent />
+        <Metric label="Collected" value={inr(s.todayReceived)} icon="↗" />
+        <Metric label="Pending" value={inr(s.todayPending)} icon="◷" />
+        <Metric label="Total washes" value={String(s.todayWashes)} icon="✦" />
+      </div>
+      <div className="dash-vehicle-grid">
+        <Metric label="Cars" value={String(s.todayCars)} icon="🚗" />
+        <Metric label="Bikes" value={String(s.todayBikes)} icon="🏍" />
+      </div>
+    </section>
+    <RevenueAnalytics daily={s.daily} weekly={s.weekly} monthly={s.monthly} />
+    <section className="dash-section">
+      <div className="dash-section-heading"><div><span className="dash-kicker">03 / ALL-TIME</span><h2>Business Total Overview</h2><p>Overall performance since the beginning</p></div></div>
+      <div className="dash-total-hero"><span>Total Revenue</span><strong>{inr(s.totalSales)}</strong><small>All recorded sales, including historical paid washes</small></div>
+      <div className="dash-metrics-grid dash-total-grid">
+        <Metric label="Amount collected" value={inr(s.totalReceived)} icon="↗" />
+        <Metric label="Outstanding" value={inr(s.totalPending)} icon="◷" />
+        <Metric label="Total invoices" value={String(s.totalInvoices)} icon="▤" />
+        <Metric label="Total washes" value={String(s.totalSalesCount)} icon="✦" />
+      </div>
+      <div className="dash-vehicle-grid">
+        <Metric label="Cars washed" value={String(s.totalCars)} icon="🚗" />
+        <Metric label="Bikes washed" value={String(s.totalBikes)} icon="🏍" />
+      </div>
+      <p className="dash-footnote">Historical paid washes are included using their recorded price-list estimates. Cancelled invoices and cancelled historical washes are excluded.</p>
+    </section>
+  </main>;
 }
