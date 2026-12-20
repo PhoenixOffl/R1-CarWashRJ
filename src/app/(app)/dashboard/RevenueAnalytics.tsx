@@ -6,12 +6,12 @@ type Period = "Daily" | "Weekly" | "Monthly";
 const money = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
   const [period, setPeriod] = useState<Period>("Daily");
-  const [selected, setSelected] = useState<{ period: Period; label: string; amount: number } | null>(null);
-  const dailyScrollRef = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<{ period: Period; index: number; label: string; amount: number } | null>(null);
+  const chartScrollRef = useRef<HTMLDivElement>(null);
   const points = period === "Daily" ? daily : period === "Weekly" ? weekly : monthly;
   const total = useMemo(() => points.reduce((sum, point) => sum + point.amount, 0), [points]);
   const max = Math.max(1, ...points.map(point => point.amount));
-  const windowLabel = period === "Daily" ? "Last 30 days" : period === "Weekly" ? "Current month · Monday–Sunday" : "Last 6 months";
+  const windowLabel = "All-time";
   const chartCaption = period === "Daily" ? "Revenue by day" : period === "Weekly" ? "Revenue by week" : "Revenue by month";
   const activeSelection = selected?.period === period ? selected : null;
   const displayAmount = activeSelection?.amount ?? total;
@@ -19,10 +19,8 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
     ? `Selected ${period.toLowerCase()} · ${activeSelection.label}`
     : `${windowLabel} · Total revenue`;
   useEffect(() => {
-    if (period === "Daily" && dailyScrollRef.current) {
-      dailyScrollRef.current.scrollLeft = dailyScrollRef.current.scrollWidth;
-    }
-  }, [period, daily.length]);
+    if (chartScrollRef.current) chartScrollRef.current.scrollLeft = chartScrollRef.current.scrollWidth;
+  }, [period, points.length]);
   const choosePeriod = (option: Period) => {
     setPeriod(option);
     setSelected(null);
@@ -48,18 +46,18 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
         <div className="revenue-chart-heading">{chartCaption}</div>
         {points.length > 0 ? (
           period === "Daily" ? (
-            <div className="revenue-chart-scroll" ref={dailyScrollRef} aria-label="Daily revenue chart. Scroll horizontally to view the last 30 days.">
+            <div className="revenue-chart-scroll" ref={chartScrollRef} aria-label="Daily revenue chart. Scroll horizontally to view all recorded days.">
               <div className="revenue-chart revenue-chart-daily" style={{ gridTemplateColumns: `repeat(${points.length}, 52px)`, width: `${points.length * 52}px` }}>
-                {points.map(point => {
-                  const isSelected = activeSelection?.label === point.label;
+                {points.map((point, index) => {
+                  const isSelected = activeSelection?.index === index;
                   return (
                     <button
                       className={`revenue-bar-wrap${isSelected ? " selected" : ""}${point.amount === 0 ? " is-zero" : ""}`}
-                      key={point.label}
+                      key={`${point.label}-${index}`}
                       type="button"
                       aria-pressed={isSelected}
                       aria-label={`${point.label}: ${money(point.amount)}. ${isSelected ? "Selected." : "Select revenue."}`}
-                      onClick={() => setSelected(isSelected ? null : { period, label: point.label, amount: point.amount })}
+                      onClick={() => setSelected(isSelected ? null : { period, index, label: point.label, amount: point.amount })}
                     >
                       <span className="revenue-bar-track">
                         <span className={`revenue-bar${point.amount === 0 ? " revenue-bar-zero" : ""}`} style={{ height: point.amount === 0 ? "5px" : Math.max(3, point.amount / max * 100) + "%" }} />
@@ -71,17 +69,17 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
               </div>
             </div>
           ) : (
-            <div className={`revenue-chart revenue-chart-${period.toLowerCase()}`} aria-label={chartCaption} style={{ gridTemplateColumns: `repeat(${points.length}, minmax(0, 1fr))` }}>
+            <div className="revenue-chart-scroll" ref={chartScrollRef} aria-label={`${chartCaption}. Scroll horizontally to view all recorded periods.`}>\n            <div className={`revenue-chart revenue-chart-${period.toLowerCase()}`} style={{ gridTemplateColumns: `repeat(${points.length}, 76px)`, width: `${points.length * 76}px` }}>
               {points.map(point => {
                 const isSelected = activeSelection?.label === point.label;
                 return (
                   <button
                     className={`revenue-bar-wrap${isSelected ? " selected" : ""}${point.amount === 0 ? " is-zero" : ""}`}
-                    key={point.label}
+                    key={`${point.label}-${index}`}
                     type="button"
                     aria-pressed={isSelected}
                     aria-label={`${point.label}: ${money(point.amount)}. ${isSelected ? "Selected." : "Select revenue."}`}
-                    onClick={() => setSelected(isSelected ? null : { period, label: point.label, amount: point.amount })}
+                    onClick={() => setSelected(isSelected ? null : { period, index, label: point.label, amount: point.amount })}
                   >
                     <span className="revenue-bar-track">
                       <span className={`revenue-bar${point.amount === 0 ? " revenue-bar-zero" : ""}`} style={{ height: point.amount === 0 ? "5px" : Math.max(3, point.amount / max * 100) + "%" }} />
