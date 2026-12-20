@@ -44,9 +44,9 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
           <span className="sr-only">Search customers</span>
           <span className="customers-search-icon" aria-hidden="true">⌕</span>
           <input name="q" defaultValue={q} placeholder="Search customer name or phone..." />
-          {q && <Link href="/customers" className="customers-clear" aria-label="Clear search">×</Link>}
         </label>
         <button type="submit">Search</button>
+        {q && <Link href="/customers" className="r-btn r-btn-ghost">Clear</Link>}
       </form>
 
       <div className="customers-list-heading">
