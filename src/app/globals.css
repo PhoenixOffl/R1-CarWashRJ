@@ -1045,3 +1045,24 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
  .customer-detail-stat small { font-size:9px; letter-spacing:.25px; }
  .customer-vehicle-grid,.customer-loyalty-grid { grid-template-columns:1fr; }
 }
+
+/* Customer invoice history cards */
+.customer-invoice-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.customer-invoice-card { min-width:0; padding:15px; border:1px solid #e5e5e5; border-radius:12px; background:#fff; box-shadow:0 3px 10px rgba(0,0,0,.04); }
+.customer-invoice-top,.customer-invoice-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.customer-invoice-top small,.customer-invoice-meta small { display:block; color:#777; font-size:10px; font-weight:800; letter-spacing:.5px; }
+.customer-invoice-top strong { display:block; margin-top:3px; color:#171717; font-size:16px; font-weight:900; overflow-wrap:anywhere; }
+.customer-invoice-status { flex-shrink:0; padding:6px 9px; border-radius:7px; background:#f1f1f1; color:#555; font-size:10px; font-weight:850; }
+.customer-invoice-status.is-paid { background:var(--lc-bg); color:var(--lc-fg); }
+.customer-invoice-status.is-cancelled { background:#f4eaea; color:#a33; }
+.customer-invoice-meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:15px; }
+.customer-invoice-meta strong { display:block; margin-top:4px; color:#222; font-size:12px; font-weight:750; overflow-wrap:anywhere; }
+.customer-invoice-meta>div:last-child { grid-column:1/-1; }
+.customer-invoice-footer { margin-top:14px; padding-top:12px; border-top:1px solid #eee; }
+.customer-invoice-footer>strong { color:#171717; font-size:18px; font-weight:900; }
+.customer-invoice-footer a { color:#444; font-size:12px; font-weight:850; text-decoration:none; }
+.customer-invoice-footer a:hover { color:var(--red); }
+@media(max-width:650px) {
+ .customer-invoice-list { grid-template-columns:1fr; }
+ .customer-invoice-card { padding:14px; }
+}
