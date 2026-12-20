@@ -1,7 +1,7 @@
 import { and, desc, eq, ilike, or } from "drizzle-orm";
 import Link from "next/link";
 import { db } from "@/db/client";
-import { loyaltyCards, loyaltyRedemptions, loyaltyVisits } from "@/db/schema";
+import { invoices, loyaltyCards, loyaltyRedemptions, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +27,7 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
 
   const visits = await db.select({ visit: loyaltyVisits, card: loyaltyCards })
     .from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
+    .leftJoin(invoices, eq(invoices.invoiceNumber, loyaltyVisits.invoiceNumber))
     .where(and(
       cardFilter ? eq(loyaltyCards.cardNumber, cardFilter) : undefined,
       q ? or(ilike(loyaltyCards.cardNumber, like), ilike(loyaltyCards.customerName, like),
@@ -111,37 +112,32 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
             <div className="loyalty-invoice-section-heading"><div><h2>Recorded Loyalty Visits</h2>
               <p>Open a valid invoice reference to view the full invoice.</p></div><span className="loyalty-invoice-count">{visits.length} visits</span></div>
             <div className="loyalty-visit-cards">
-              {visits.map(({ visit, card }) => {
+              {visits.map(({ visit, card, invoice }) => {
                 const cancelled = visit.isCancelled;
-                const redemption = visit.invoiceNumber ? redemptionByInvoice.get(visit.invoiceNumber) : undefined;
-                const amount = visit.historicalAmount != null ? money(visit.historicalAmount)
-                  : redemption ? (redemption.redemptionType === "free_reward" ? "Free reward" : "Prepaid") : undefined;
                 const visitLabel = visit.visitType === "historical_paid" ? "Historical Paid" : planLabel(visit.visitType);
+                const total = invoice ? invoice.grandTotal : visit.historicalAmount;
+                const received = invoice ? invoice.paymentReceived : visit.historicalAmount;
+                const method = invoice?.paymentMethod || (visit.visitType === "historical_paid" ? "Historical" : visitLabel);
+                const status = cancelled ? "CANCELLED" : invoice?.paymentStatus?.toUpperCase() || (visit.visitType === "historical_paid" ? "PAID" : "RECORDED");
+                const invoiceHref = visit.invoiceNumber || visit.historicalReference;
                 const body = (
                   <>
-                    <div className="loyalty-visit-card-header">
-                      <span className="loyalty-visit-invoice-number">{visit.invoiceNumber || visit.historicalReference || "Loyalty Visit"}</span>
-                      <span className={"loyalty-visit-status" + (cancelled ? " is-cancelled" : "")}>
-                        {cancelled ? "CANCELLED" : visit.invoiceNumber ? "INVOICE" : visitLabel.toUpperCase()}
-                      </span>
+                    <div className="loyalty-wash-card-top">
+                      <strong className="loyalty-wash-invoice-number">{visit.invoiceNumber || visit.historicalReference || "Loyalty Visit"}</strong>
+                      <span className={"loyalty-wash-payment-status" + (cancelled ? " is-cancelled" : status === "PAID" ? " is-paid" : "")}>{status}</span>
                     </div>
-                    <p className="loyalty-visit-date">{visit.visitDate}</p>
-                    <div className="loyalty-visit-detail"><span>Vehicle</span><strong>{card.vehicleNumber || "—"}</strong></div>
-                    <div className="loyalty-visit-detail"><span>Service</span><strong>{visit.serviceName || "—"}</strong></div>
-                    <div className="loyalty-visit-detail"><span>Customer</span><strong>{card.customerName}</strong></div>
-                    <div className="loyalty-visit-detail"><span>Phone</span><strong>{card.customerPhone || "—"}</strong></div>
-                    <div className="loyalty-visit-detail"><span>Visit type</span><strong>{visitLabel}</strong></div>
-                    {amount && <div className="loyalty-visit-total"><span>Total</span><strong>{amount}</strong></div>}
-                    {visit.notes && <div className="loyalty-visit-detail"><span>Notes</span><strong>{visit.notes}</strong></div>}
-                    <div className="loyalty-visit-action">{cancelled ? "CANCELLED" : visit.invoiceNumber ? "View invoice →" : visit.historicalReference ? "View historical invoice →" : "Historical record"}</div>
+                    <p className="loyalty-wash-date">{visit.visitDate}{visit.serviceName ? " · " + visit.serviceName : ""}</p>
+                    <div className="loyalty-wash-payment-row">
+                      <span>{method} · ₹{Number(received ?? 0).toFixed(2)} received</span>
+                      <strong>{total != null ? money(Number(total)) : "Not recorded"}</strong>
+                    </div>
+                    <span className="loyalty-wash-view-link">{cancelled ? "CANCELLED" : invoiceHref ? "View Invoice →" : "Historical record"}</span>
                   </>
                 );
-                return !cancelled && visit.invoiceNumber ? (
-                  <Link className="loyalty-visit-card" href={"/invoices/" + encodeURIComponent(visit.invoiceNumber)} key={visit.id}>{body}</Link>
-                ) : !cancelled && visit.historicalReference ? (
-                  <Link className="loyalty-visit-card" href={"/invoices/" + encodeURIComponent(visit.historicalReference)} key={visit.id}>{body}</Link>
+                return !cancelled && invoiceHref ? (
+                  <Link className="loyalty-wash-history-card" href={"/invoices/" + encodeURIComponent(invoiceHref)} key={visit.id}>{body}</Link>
                 ) : (
-                  <article className={"loyalty-visit-history-entry" + (cancelled ? " is-cancelled" : "")} key={visit.id}>{body}</article>
+                  <article className={"loyalty-wash-history-card" + (cancelled ? " is-cancelled" : "")} key={visit.id}>{body}</article>
                 );
               })}
               {visits.length === 0 && <p className="loyalty-invoice-empty">No loyalty visits have been recorded.</p>}
