@@ -59,18 +59,18 @@ export async function dashboardStats(db: Db, today: string): Promise<DashboardSt
   const weeklyRows = await db.execute(sql`
     WITH weeks AS (SELECT generate_series((${weekStart(today)}::date - interval '6 weeks'), ${weekStart(today)}::date, interval '1 week')::date AS d),
     totals AS (
-      SELECT date_trunc('week',invoice_date::date)::date AS d, sum(grand_total)::float8 AS amount FROM invoices WHERE payment_status <> 'CANCELLED' AND invoice_date >= ( ${weekStart(today)}::date - interval '6 weeks') AND invoice_date <= ${today} GROUP BY 1
+      SELECT date_trunc('week',invoice_date::date)::date AS d, sum(grand_total)::float8 AS amount FROM invoices WHERE payment_status <> 'CANCELLED' AND invoice_date::date >= (${weekStart(today)}::date - interval '6 weeks')::date AND invoice_date::date <= ${today}::date GROUP BY 1
       UNION ALL
-      SELECT date_trunc('week',visit_date::date)::date AS d, sum(historical_amount)::float8 AS amount FROM loyalty_visits WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date >= (${weekStart(today)}::date - interval '6 weeks') AND visit_date <= ${today} GROUP BY 1
+      SELECT date_trunc('week',visit_date::date)::date AS d, sum(historical_amount)::float8 AS amount FROM loyalty_visits WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= (${weekStart(today)}::date - interval '6 weeks')::date AND visit_date::date <= ${today}::date GROUP BY 1
     )
     SELECT to_char(weeks.d,'DD Mon') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount FROM weeks LEFT JOIN totals USING(d) GROUP BY weeks.d ORDER BY weeks.d
   `) as unknown as {label:string;amount:number}[];
   const monthlyRows = await db.execute(sql`
     WITH months AS (SELECT generate_series(date_trunc('month',${today}::date) - interval '5 months', date_trunc('month',${today}::date), interval '1 month')::date AS d),
     totals AS (
-      SELECT date_trunc('month',invoice_date::date)::date AS d, sum(grand_total)::float8 AS amount FROM invoices WHERE payment_status <> 'CANCELLED' AND invoice_date >= (date_trunc('month',${today}::date) - interval '5 months')::date AND invoice_date <= ${today} GROUP BY 1
+      SELECT date_trunc('month',invoice_date::date)::date AS d, sum(grand_total)::float8 AS amount FROM invoices WHERE payment_status <> 'CANCELLED' AND invoice_date::date >= (date_trunc('month',${today}::date) - interval '5 months')::date AND invoice_date::date <= ${today}::date GROUP BY 1
       UNION ALL
-      SELECT date_trunc('month',visit_date::date)::date AS d, sum(historical_amount)::float8 AS amount FROM loyalty_visits WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date >= (date_trunc('month',${today}::date) - interval '5 months')::date AND visit_date <= ${today} GROUP BY 1
+      SELECT date_trunc('month',visit_date::date)::date AS d, sum(historical_amount)::float8 AS amount FROM loyalty_visits WHERE visit_type='historical_paid' AND NOT is_cancelled AND visit_date::date >= (date_trunc('month',${today}::date) - interval '5 months')::date AND visit_date::date <= ${today}::date GROUP BY 1
     )
     SELECT to_char(months.d,'Mon YY') AS label, COALESCE(sum(totals.amount),0)::float8 AS amount FROM months LEFT JOIN totals USING(d) GROUP BY months.d ORDER BY months.d
   `) as unknown as {label:string;amount:number}[];
