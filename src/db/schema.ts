@@ -157,3 +157,17 @@ export const loginFailures = pgTable("login_failures", {
   username: text("username").notNull(),
   at: timestamp("at").notNull().defaultNow(),
 }, (t) => [index("idx_login_failures_user_at").on(t.username, t.at)]);
+
+
+/** Individual tender allocations for an invoice; legacy invoices may have no rows. */
+export const invoicePayments = pgTable("invoice_payments", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  invoiceNumber: text("invoice_number").notNull(),
+  method: text("method").notNull(),
+  amount: doublePrecision("amount").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+}, (t) => [
+  index("idx_invoice_payments_invoice").on(t.invoiceNumber),
+  check("invoice_payments_method_check", sql`${t.method} IN ('CASH','UPI','CARD')`),
+  check("invoice_payments_amount_check", sql`${t.amount} > 0`),
+]);
