@@ -78,27 +78,69 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           <span data-testid="lc-indicator" className="lc-badge" style={{ marginLeft: 0, marginRight: 8 }}>LC</span>
           Card {indicator.cardNumber}: {free ? "this wash is FREE (6th wash)" : prepaid ? `1 prepaid credit will be used (${indicator.creditsRemaining} left)` : `${indicator.paidVisits} of 5 paid washes. Pay in full to count this wash`}
         </div>)}
-      <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
-      <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
-      <label className="r-field"><span>Vehicle Number</span><input value={plate} onChange={(e) => { autoPlate.current = null; setPlate(e.target.value.toUpperCase()); }} placeholder="Example: TN 70 AB 1234" autoCapitalize="characters" spellCheck={false} autoComplete="off" className="r-input" /></label>
-      <label className="r-field"><span>Vehicle Category</span><select value={category} onChange={(e) => { autoCat.current = null; setCategory(e.target.value); }} className="r-input"><option value="">Select Vehicle Category</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c === "Sedan/LUV" ? "Sedan / LUV" : c}</option>)}</select></label>
-      
-      <div className="r-field">
-        <span className="r-label">Services</span>
-        {items.map((it, i) => (
-          <div key={i} className="r-service-row">
-            <select value={it.name} onChange={(e) => { const selected = e.target.value; setItems(items.map((x, j) => j === i ? { ...x, name: selected, price: catalogPrice(category, selected) === null ? "" : String(catalogPrice(category, selected)) } : x)); }} className="r-input" aria-label="Service"><option value="">Select Service</option>{category !== "Bike" && <optgroup label="Packages">{serviceNames(category).filter((n) => ["Silver", "Gold", "Platinum"].includes(n)).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}{category !== "Bike" && <optgroup label="Main Services">{serviceNames(category).filter((n) => !["Silver", "Gold", "Platinum"].includes(n)).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}{category === "Bike" && <optgroup label="Bike Packages">{serviceNames(category).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}</select>
-            <input placeholder="Price ₹" aria-label="Price" type="number" min="0" step="0.01" inputMode="decimal" value={it.price} onChange={(e) => setItems(items.map((x, j) => j === i ? { ...x, price: e.target.value } : x))} className="r-input r-price" />
-            {items.length > 1 && <button type="button" className="r-btn r-btn-sm" onClick={() => setItems(items.filter((_, j) => j !== i))} aria-label="Remove service">Remove</button>}
-          </div>))}
-        <button type="button" onClick={() => setItems([...items, { name: "", price: "" }])} className="r-btn r-add">+ Add service</button>
-      </div>
-      <section className="r-billing-payment"><h2>Payment Details</h2>
-        <div className="r-billing-toggle"><button type="button" className={paymentMode==="single"?"is-active":""} onClick={()=>setPaymentMode("single")}>Single Payment</button><button type="button" className={paymentMode==="split"?"is-active":""} onClick={()=>setPaymentMode("split")}>Split Payment</button></div>
-        {paymentMode==="single"?<><label className="r-field"><span>Payment Method</span><select value={method} disabled={prepaid||free} onChange={e=>setMethod(e.target.value)} className="r-input"><option value="CASH">Cash</option><option value="UPI">UPI</option><option value="CARD">Card</option></select></label><label className="r-field"><span>Amount Received (₹)</span><input value={prepaid||free?"0":received} disabled={prepaid||free} onChange={e=>setReceived(e.target.value)} inputMode="decimal" className="r-input"/></label></>:<div className="r-billing-split-grid">{([["Cash",cash,setCash],["UPI",upi,setUpi],["Card",cardPay,setCardPay]] as const).map(([label,value,setter])=><label className="r-field" key={label}><span>{label} (₹)</span><input type="number" min="0" step="0.01" inputMode="decimal" value={value} onChange={e=>setter(e.target.value)} className="r-input" placeholder="0.00"/></label>)}<div className="r-billing-received">Total received <strong>₹{splitTotal.toFixed(2)}</strong></div></div>}
-        <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={e=>setDiscount(e.target.value)} inputMode="decimal" className="r-input" placeholder="Enter discount amount"/></label></section>
-      <section className="r-billing-summary"><span>Total Amount</span><strong>₹{(free?0:total).toFixed(2)}</strong></section>
-      <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block">{pending ? "Saving…" : "Generate Bill"}</button>
+      <section className="r-billing-section">
+        <div className="r-billing-section-heading"><span>01 — Customer Details</span></div>
+        <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
+        <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
+        <div className="r-billing-vehicle-grid">
+          <label className="r-field"><span>Vehicle Number</span><input value={plate} onChange={(e) => { autoPlate.current = null; setPlate(e.target.value.toUpperCase()); }} placeholder="Example: TN 70 AB 1234" autoCapitalize="characters" spellCheck={false} autoComplete="off" className="r-input" /></label>
+          <label className="r-field"><span>Category</span><select value={category} onChange={(e) => { autoCat.current = null; setCategory(e.target.value); }} className="r-input"><option value="">Select Category</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c === "Sedan/LUV" ? "Sedan / LUV" : c}</option>)}</select></label>
+        </div>
+      </section>
+
+      <section className="r-billing-section">
+        <div className="r-billing-section-heading"><span>02 — Services</span></div>
+        <div className="r-billing-services">
+          {items.map((it, i) => (
+            <div key={i} className="r-billing-service-card">
+              <div className="r-billing-service-fields">
+                <select value={it.name} onChange={(e) => { const selected = e.target.value; setItems(items.map((x, j) => j === i ? { ...x, name: selected, price: catalogPrice(category, selected) === null ? "" : String(catalogPrice(category, selected)) } : x)); }} className="r-input" aria-label="Service">
+                  <option value="">Select Service</option>
+                  {category !== "Bike" && <optgroup label="Packages">{serviceNames(category).filter((n) => ["Silver", "Gold", "Platinum"].includes(n)).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}
+                  {category !== "Bike" && <optgroup label="Main Services">{serviceNames(category).filter((n) => !["Silver", "Gold", "Platinum"].includes(n)).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}
+                  {category === "Bike" && <optgroup label="Bike Packages">{serviceNames(category).map((n) => <option key={n} value={n}>{n}</option>)}</optgroup>}
+                </select>
+                <input placeholder="Price ₹" aria-label="Price" type="number" min="0" step="0.01" inputMode="decimal" value={it.price} onChange={(e) => setItems(items.map((x, j) => j === i ? { ...x, price: e.target.value } : x))} className="r-input r-price" />
+                {items.length > 1 && <button type="button" className="r-billing-remove" onClick={() => setItems(items.filter((_, j) => j !== i))} aria-label="Remove service">×</button>}
+              </div>
+            </div>
+          ))}
+        </div>
+        <button type="button" onClick={() => setItems([...items, { name: "", price: "" }])} className="r-btn r-add">+ Add Service</button>
+      </section>
+
+      <section className="r-billing-section r-billing-payment">
+        <div className="r-billing-section-heading"><span>03 — Payment Details</span></div>
+        <div className="r-billing-toggle">
+          <button type="button" className={paymentMode === "single" ? "is-active" : ""} onClick={() => setPaymentMode("single")}>Single Payment</button>
+          <button type="button" className={paymentMode === "split" ? "is-active" : ""} onClick={() => setPaymentMode("split")}>Split Payment</button>
+        </div>
+        {paymentMode === "single" ? <>
+          <div className="r-billing-method-label">Payment Method</div>
+          <div className="r-billing-methods">
+            {(["CASH", "UPI", "CARD"] as const).map((m) => <button key={m} type="button" disabled={prepaid || free} className={method === m ? "is-selected" : ""} onClick={() => setMethod(m)}>{m === "CASH" ? "Cash" : m === "UPI" ? "UPI" : "Card"}</button>)}
+          </div>
+          <div className="r-billing-payment-fields">
+            <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount amount" className="r-input" /></label>
+            <label className="r-field"><span>Amount Received (₹)</span><input value={prepaid || free ? "0" : received} placeholder={String(total)} disabled={prepaid || free} onChange={(e) => setReceived(e.target.value)} inputMode="decimal" className="r-input" /></label>
+          </div>
+        </> : <>
+          <div className="r-billing-split-grid">
+            {([["Cash", cash, setCash], ["UPI", upi, setUpi], ["Card", cardPay, setCardPay]] as const).map(([label, value, setter]) => <label className="r-field" key={label}><span>{label} (₹)</span><input type="number" min="0" step="0.01" inputMode="decimal" value={value} onChange={(e) => setter(e.target.value)} className="r-input" placeholder="0.00" /></label>)}
+          </div>
+          <div className="r-billing-payment-fields">
+            <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount amount" className="r-input" /></label>
+            <div className="r-billing-total-received"><span>Total Received</span><strong>₹{splitTotal.toFixed(2)}</strong></div>
+          </div>
+        </>}
+      </section>
+
+      <section className="r-billing-summary">
+        <div className="r-billing-section-heading"><span>04 — Invoice Summary</span></div>
+        <span className="r-billing-summary-label">TOTAL AMOUNT</span>
+        <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
+      </section>
+      <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit">{pending ? "Saving…" : "Generate Invoice"}</button>
       {msg && <p role="status" className={msg.ok ? "r-ok" : "r-bad"} style={{ marginTop: 16 }}>{msg.text}{done && <> · <button type="button" style={{ textDecoration: "underline", background: "none", border: 0, cursor: "pointer", font: "inherit", color: "inherit" }} onClick={() => window.location.reload()}>New bill</button></>}</p>}
     </div>
   );
