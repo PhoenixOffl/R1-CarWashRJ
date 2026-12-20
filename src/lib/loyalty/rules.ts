@@ -73,15 +73,16 @@ export function decideBilling(
   }
   const card = usable[0];
 
-  // The original prepaid package is five paid washes with a ₹250 discount;
-  // it does not include an additional free sixth wash.
-  if (card.plan === "pay_per_wash" && card.paidVisits >= FREE_AFTER_PAID_WASHES) {
+  // Both plans earn the sixth wash free after five completed paid/prepaid washes.
+  // Prepaid still contains exactly five purchased credits; the reward is separate.
+  if (card.paidVisits >= FREE_AFTER_PAID_WASHES &&
+      (card.plan === "pay_per_wash" || (card.plan === "prepaid" && card.creditsRemaining === 0))) {
     return { kind: "free_reward", cardId: card.id };
   }
   if (card.plan === "prepaid") {
     return card.creditsRemaining > 0
       ? { kind: "prepaid_credit", cardId: card.id }
-      : { kind: "normal" }; // no credits and no reward due: nothing to apply
+      : { kind: "normal" }; // package exhausted before five qualifying washes
   }
   const fullyPaid = invoice.total > 0 && invoice.received >= invoice.total;
   return fullyPaid
