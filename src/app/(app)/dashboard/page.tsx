@@ -7,8 +7,8 @@ import { isoToday } from "@/lib/loyalty/queries";
 export const dynamic = "force-dynamic";
 const inr = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-function Metric({ label, value, icon, accent = false }: { label: string; value: string; icon: string; accent?: boolean }) {
-  return <article className="dash-metric"><span className="dash-metric-icon" aria-hidden="true">{icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong></article>;
+function Metric({ label, value, icon, accent = false, className = "" }: { label: string; value: string; icon: string; accent?: boolean; className?: string }) {
+  return <article className={`dash-metric ${className}`}><span className="dash-metric-icon" aria-hidden="true">{icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong></article>;
 }
 
 export default async function DashboardPage() {
@@ -17,7 +17,7 @@ export default async function DashboardPage() {
   return <main className="dashboard-page">
     <section className="dash-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Today Overview</h2><p>Today's business at a glance</p></div></div>
-      <div className="dash-detail-panel"><div className="dash-metrics-grid">
+      <div className="dash-detail-panel today-overview-panel"><div className="dash-metrics-grid today-main-grid">
         <Metric label="Today's sales" value={inr(s.todaySales)} icon="₹" accent />
         <Metric label="Collected" value={inr(s.todayReceived)} icon="↗" />
         <Metric label="Pending" value={inr(s.todayPending)} icon="◷" />
