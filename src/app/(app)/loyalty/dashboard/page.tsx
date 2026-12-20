@@ -54,7 +54,7 @@ export default async function LoyaltyDashboard() {
         .r-loyalty-dashboard .ld-plan-foot{font-size:12px;color:#777}.r-loyalty-dashboard .ld-plan-total{width:100%;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:9px;border-top:1px solid #e7e7e7;font-size:12px;color:#777}.r-loyalty-dashboard .ld-plan-total span{display:block}.r-loyalty-dashboard .ld-plan-total strong{display:block;flex:0 0 auto;font-size:13px;font-weight:850;color:#171717}
         .r-loyalty-dashboard .ld-credit{margin-top:5px;border-top:1px solid #e7e7e7;padding-top:6px;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#777}
         .r-loyalty-dashboard .ld-list{display:grid;gap:10px}
-        .r-loyalty-dashboard .ld-visit{border:1px solid #e8e8e8;border-top:3px solid #c91d2b;border-radius:13px;padding:14px;background:#fff}
+        .r-loyalty-dashboard .ld-visit{border:1px solid #e8e8e8;border-top:3px solid #c91d2b;border-radius:13px;padding:12px;background:#fff}.r-loyalty-dashboard .ld-service-box{margin-top:10px;padding:10px 11px;border-radius:9px;background:#f7f7f7}.r-loyalty-dashboard .ld-service-name{font-size:11px;color:#777;margin-top:2px}.r-loyalty-dashboard .ld-visit-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #eee;font-size:11px;color:#888}.r-loyalty-dashboard .ld-visit-footer a{color:#c91d2b;text-decoration:none;font-weight:800}
         .r-loyalty-dashboard .ld-visit-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
         .r-loyalty-dashboard .ld-cardno{font-size:16px;font-weight:850;color:#171717;text-decoration:none}
         .r-loyalty-dashboard .ld-status{font-size:10px;font-weight:850;letter-spacing:.4px;text-transform:uppercase;padding:6px 10px;border-radius:30px;background:#e8f6ee;color:#187b48}
@@ -117,14 +117,24 @@ export default async function LoyaltyDashboard() {
         <div className="ld-list">
           {recent.map(({ visit, card }) => <article className="ld-visit" key={visit.id}>
             <div className="ld-visit-top">
-              <Link className="ld-cardno" href={`/loyalty/customer/${card.cardNumber}`}>{card.cardNumber}</Link>
+              <div>
+                <Link className="ld-cardno" href={`/loyalty/customer/${card.cardNumber}`}>{card.cardNumber}</Link>
+                <div className="ld-date">{visit.visitDate}</div>
+              </div>
               <span className={`ld-status${visit.isCancelled ? " cancelled" : ""}`}>{visit.isCancelled ? "Cancelled" : "Recorded"}</span>
             </div>
-            <div className="ld-date">{visit.visitDate}</div>
             <div className="ld-visit-details">
               <div><div className="ld-detail-label">Customer</div><div className="ld-detail-value">{card.customerName}</div></div>
-              <div><div className="ld-detail-label">Vehicle</div><div className="ld-detail-value">{card.vehicleNumber || "—"}</div></div>
-              <div><div className="ld-detail-label">Visit / Service</div><div className="ld-detail-value">{visit.visitType.replaceAll("_", " ")} · {visit.serviceName}</div></div>
+              <div><div className="ld-detail-label">Vehicle Number</div><div className="ld-detail-value">{card.vehicleNumber || "—"}</div></div>
+            </div>
+            <div className="ld-service-box">
+              <div className="ld-detail-label">Visit Type</div>
+              <div className="ld-detail-value">{visit.visitType.replaceAll("_", " ")}</div>
+              <div className="ld-service-name">{visit.serviceName}</div>
+            </div>
+            <div className="ld-visit-footer">
+              <span>Loyalty visit record</span>
+              <Link href={`/loyalty/customer/${card.cardNumber}`}>View customer →</Link>
             </div>
           </article>)}
           {recent.length === 0 && <div className="ld-empty">No loyalty visits recorded yet.</div>}
