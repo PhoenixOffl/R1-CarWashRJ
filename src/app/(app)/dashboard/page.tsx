@@ -17,7 +17,7 @@ export default async function DashboardPage() {
   return <main className="dashboard-page">
     <section className="dash-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Today Overview</h2><p>Today's business at a glance</p></div></div>
-      <div className="dash-metrics-grid">
+      <div className="dash-detail-panel"><div className="dash-metrics-grid">
         <Metric label="Today's sales" value={inr(s.todaySales)} icon="₹" accent />
         <Metric label="Collected" value={inr(s.todayReceived)} icon="↗" />
         <Metric label="Pending" value={inr(s.todayPending)} icon="◷" />
@@ -26,12 +26,12 @@ export default async function DashboardPage() {
       <div className="dash-vehicle-grid">
         <Metric label="Cars" value={String(s.todayCars)} icon="🚗" />
         <Metric label="Bikes" value={String(s.todayBikes)} icon="🏍" />
-      </div>
+      </div></div>
     </section>
     <RevenueAnalytics daily={s.daily} weekly={s.weekly} monthly={s.monthly} />
     <section className="dash-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">03 / ALL-TIME</span><h2>Business Total Overview</h2><p>Overall performance since the beginning</p></div></div>
-      <div className="dash-total-hero"><span>Total Revenue</span><strong>{inr(s.totalSales)}</strong><small>All recorded sales, including historical paid washes</small></div>
+      <div className="dash-detail-panel"><div className="dash-total-hero"><span>Total Revenue</span><strong>{inr(s.totalSales)}</strong><small>All recorded sales, including historical paid washes</small></div>
       <div className="dash-metrics-grid dash-total-grid">
         <Metric label="Amount collected" value={inr(s.totalReceived)} icon="↗" />
         <Metric label="Outstanding" value={inr(s.totalPending)} icon="◷" />
@@ -42,7 +42,7 @@ export default async function DashboardPage() {
         <Metric label="Cars washed" value={String(s.totalCars)} icon="🚗" />
         <Metric label="Bikes washed" value={String(s.totalBikes)} icon="🏍" />
       </div>
-      <p className="dash-footnote">Historical paid washes are included using their recorded price-list estimates. Cancelled invoices and cancelled historical washes are excluded.</p>
+      <p className="dash-footnote">Historical paid washes are included using their recorded price-list estimates. Cancelled invoices and cancelled historical washes are excluded.</p></div>
     </section>
   </main>;
 }
