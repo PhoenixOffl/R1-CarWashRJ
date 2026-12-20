@@ -855,3 +855,28 @@ body {
   .loyalty-redemption-invoice-reference strong { font-size:12px; }
   .loyalty-redemption-item-footer .loyalty-redemption-view-invoice { padding:9px 10px; font-size:11px; }
 }
+
+
+/* Compact invoice-style cards for recorded loyalty visits */
+.loyalty-visit-cards { display:grid; grid-template-columns:1fr; gap:16px; }
+.loyalty-wash-history-card { display:block; padding:20px 22px; border:1px solid #e9e9e9; border-radius:18px; background:#f5f5f5; color:inherit; text-decoration:none; transition:transform .18s ease,box-shadow .18s ease; }
+a.loyalty-wash-history-card:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.07); }
+.loyalty-wash-card-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.loyalty-wash-invoice-number { font-size:20px; font-weight:900; color:#171717; overflow-wrap:anywhere; }
+.loyalty-wash-payment-status { flex:0 0 auto; padding:7px 13px; border-radius:999px; background:#eee; color:#555; font-size:11px; font-weight:800; }
+.loyalty-wash-payment-status.is-paid { background:#dcf5e5; color:#14783a; }
+.loyalty-wash-payment-status.is-cancelled { background:#fde7e7; color:#bd1720; }
+.loyalty-wash-date { margin:18px 0 22px; color:#777; font-size:14px; }
+.loyalty-wash-payment-row { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.loyalty-wash-payment-row span { color:#777; font-size:14px; }
+.loyalty-wash-payment-row strong { color:#171717; font-size:22px; font-weight:900; white-space:nowrap; }
+.loyalty-wash-view-link { display:inline-block; margin-top:24px; color:#bd1720; font-size:14px; font-weight:800; }
+.loyalty-wash-history-card.is-cancelled { opacity:.65; }
+@media(max-width:600px) {
+ .loyalty-wash-history-card { padding:17px 16px; border-radius:16px; }
+ .loyalty-wash-invoice-number { font-size:18px; }
+ .loyalty-wash-date { margin:15px 0 18px; font-size:13px; }
+ .loyalty-wash-payment-row span { font-size:12px; }
+ .loyalty-wash-payment-row strong { font-size:19px; }
+ .loyalty-wash-view-link { margin-top:20px; font-size:13px; }
+}
