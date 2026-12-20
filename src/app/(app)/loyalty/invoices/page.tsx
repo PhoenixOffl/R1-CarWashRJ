@@ -119,19 +119,24 @@ export default async function LoyaltyInvoices({ searchParams }: { searchParams: 
                 const received = invoice ? invoice.paymentReceived : visit.historicalAmount;
                 const method = invoice?.paymentMethod || (visit.visitType === "historical_paid" ? "Historical" : visitLabel);
                 const status = cancelled ? "CANCELLED" : invoice?.paymentStatus?.toUpperCase() || (visit.visitType === "historical_paid" ? "PAID" : "RECORDED");
+                const statusClass = status === "PAID" ? "is-paid" : status === "CANCELLED" ? "is-cancelled" : status === "UNPAID" || status === "PENDING" ? "is-unpaid" : "";
                 const invoiceHref = visit.invoiceNumber || visit.historicalReference;
                 const body = (
                   <>
                     <div className="loyalty-wash-card-top">
                       <strong className="loyalty-wash-invoice-number">{visit.invoiceNumber || visit.historicalReference || "Loyalty Visit"}</strong>
-                      <span className={"loyalty-wash-payment-status" + (cancelled ? " is-cancelled" : status === "PAID" ? " is-paid" : "")}>{status}</span>
+                      <span className={"loyalty-wash-payment-status " + statusClass}>{status}</span>
                     </div>
                     <p className="loyalty-wash-date">{visit.visitDate}{visit.serviceName ? " · " + visit.serviceName : ""}</p>
-                    <div className="loyalty-wash-payment-row">
-                      <span>{method} · ₹{Number(received ?? 0).toFixed(2)} received</span>
+                    <div className="loyalty-wash-payment-grid">
+                      <div><span>PAYMENT METHOD</span><strong>{method}</strong></div>
+                      <div><span>AMOUNT RECEIVED</span><strong>{money(Number(received ?? 0))}</strong></div>
+                    </div>
+                    <div className="loyalty-wash-total">
+                      <span>TOTAL SERVICE VALUE</span>
                       <strong>{total != null ? money(Number(total)) : "Not recorded"}</strong>
                     </div>
-                    <span className="loyalty-wash-view-link">{cancelled ? "CANCELLED" : invoiceHref ? "View Invoice →" : "Historical record"}</span>
+                    <span className="loyalty-wash-view-link">{cancelled ? "CANCELLED" : invoiceHref ? "View Invoice" : "Historical record"} <span aria-hidden="true">↗</span></span>
                   </>
                 );
                 return !cancelled && invoiceHref ? (
