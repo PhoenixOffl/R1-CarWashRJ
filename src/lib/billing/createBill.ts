@@ -191,7 +191,7 @@ export async function createBill(db: Db, raw: BillInput, userId: number | null, 
 }
 
 /** Editable fields only. Phone, vehicle and category stay fixed so the loyalty link cannot be broken by a typo. */
-export const editInput = billInput.pick({ customerName: true, items: true, discount: true, paymentReceived: true, paymentMethod: true });
+export const editInput = billInput.pick({ customerName: true, items: true, discount: true, paymentReceived: true, paymentMethod: true, payments: true });
 export type EditInput = z.infer<typeof editInput>;
 
 export async function updateBill(db: Db, invoiceNumber: string, raw: EditInput, userId: number | null, today = isoToday()): Promise<BillResult> {
