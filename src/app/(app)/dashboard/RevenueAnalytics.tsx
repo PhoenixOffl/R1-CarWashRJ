@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-type Point = { label: string; amount: number };
+type Point = { label: string; amount: number; fullLabel?: string };
 type Props = { daily: Point[]; weekly: Point[]; monthly: Point[] };
 type Period = "Daily" | "Weekly" | "Monthly";
 const money = (n: number) => "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
   const [period, setPeriod] = useState<Period>("Daily");
-  const [selected, setSelected] = useState<{ period: Period; index: number; label: string; amount: number } | null>(null);
+  const [selected, setSelected] = useState<{ period: Period; index: number; label: string; fullLabel?: string; amount: number } | null>(null);
   const chartScrollRef = useRef<HTMLDivElement>(null);
   const points = period === "Daily" ? daily : period === "Weekly" ? weekly : monthly;
   const total = useMemo(() => points.reduce((sum, point) => sum + point.amount, 0), [points]);
@@ -14,7 +14,7 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
   const chartCaption = period === "Daily" ? "Revenue by day" : period === "Weekly" ? "Revenue by week" : "Revenue by month";
   const activeSelection = selected?.period === period ? selected : null;
   const displayAmount = activeSelection?.amount ?? total;
-  const displayLabel = activeSelection ? `Selected ${period.toLowerCase()} · ${activeSelection.label}` : "All-time · Total revenue";
+  const displayLabel = activeSelection ? `Selected ${period.toLowerCase()} · ${activeSelection.fullLabel ?? activeSelection.label}` : "All-time · Total revenue";
   useEffect(() => {
     if (chartScrollRef.current) chartScrollRef.current.scrollLeft = chartScrollRef.current.scrollWidth;
   }, [period, points.length]);
@@ -53,7 +53,7 @@ export default function RevenueAnalytics({ daily, weekly, monthly }: Props) {
                     type="button"
                     aria-pressed={isSelected}
                     aria-label={`${point.label}: ${money(point.amount)}. ${isSelected ? "Selected." : "Select revenue."}`}
-                    onClick={() => setSelected(isSelected ? null : { period, index, label: point.label, amount: point.amount })}
+                    onClick={() => setSelected(isSelected ? null : { period, index, label: point.label, fullLabel: point.fullLabel, amount: point.amount })}
                   >
                     <span className="revenue-bar-track">
                       <span className={`revenue-bar${point.amount === 0 ? " revenue-bar-zero" : ""}`} style={{ height: point.amount === 0 ? "5px" : Math.max(3, point.amount / max * 100) + "%" }} />
