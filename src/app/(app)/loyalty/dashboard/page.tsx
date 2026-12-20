@@ -47,7 +47,7 @@ export default async function LoyaltyDashboard() {
         .r-loyalty-dashboard .ld-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
         .r-loyalty-dashboard .ld-section-head h2{font-size:19px;font-weight:850;margin:0}
         .r-loyalty-dashboard .ld-plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-        .r-loyalty-dashboard .ld-plan{border:1px solid #e9e9e9;border-radius:14px;padding:16px;background:#fafafa}
+        .r-loyalty-dashboard .ld-plan{border:1px solid #e9e9e9;border-radius:14px;padding:16px;background:#fafafa;min-width:0;min-height:150px}
         .r-loyalty-dashboard .ld-plan-name{font-size:13px;font-weight:800;color:#666;text-transform:uppercase;letter-spacing:.7px}
         .r-loyalty-dashboard .ld-plan-count{font-size:26px;font-weight:850;margin:7px 0 2px}
         .r-loyalty-dashboard .ld-plan-foot{font-size:12px;color:#777}
@@ -63,7 +63,7 @@ export default async function LoyaltyDashboard() {
         .r-loyalty-dashboard .ld-detail-label{font-size:10px;font-weight:800;letter-spacing:.5px;color:#999;text-transform:uppercase}
         .r-loyalty-dashboard .ld-detail-value{font-size:13px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
         .r-loyalty-dashboard .ld-empty{padding:24px;text-align:center;color:#888;background:#fafafa;border:1px dashed #ddd;border-radius:12px}
-        @media(max-width:680px){.r-loyalty-dashboard .ld-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-stat{padding:13px}.r-loyalty-dashboard .ld-stat-value{font-size:26px}.r-loyalty-dashboard .ld-plan-grid{grid-template-columns:1fr}.r-loyalty-dashboard .ld-visit-details{grid-template-columns:1fr 1fr}.r-loyalty-dashboard .ld-visit-details>div:last-child{grid-column:1/-1}}
+        @media(max-width:680px){.r-loyalty-dashboard .ld-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-stat{padding:13px}.r-loyalty-dashboard .ld-stat-value{font-size:26px}.r-loyalty-dashboard .ld-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-plan{padding:13px;min-height:142px}.r-loyalty-dashboard .ld-plan-count{font-size:24px}.r-loyalty-dashboard .ld-credit{font-size:11px}.r-loyalty-dashboard .ld-visit-details{grid-template-columns:1fr 1fr}.r-loyalty-dashboard .ld-visit-details>div:last-child{grid-column:1/-1}}
       `}</style>
 
       <header className="ld-head">
@@ -103,10 +103,16 @@ export default async function LoyaltyDashboard() {
             <div className="ld-credit"><span>Credits remaining</span><strong>{creditsRemaining}</strong></div>
           </div>
         </div>
-        <div className="r-info" style={{ marginTop: 12 }}>
-          <div className="r-info-item"><span className="r-info-label">Expired cards</span><span className="r-info-value">{expired.length}</span></div>
-          <div className="r-info-item"><span className="r-info-label">Completed cards</span><span className="r-info-value">{completed.length}</span></div>
-        </div>
+        <div className="ld-plan">
+            <div className="ld-plan-name">Expired cards</div>
+            <div className="ld-plan-count">{expired.length}</div>
+            <div className="ld-plan-foot">Memberships past expiry</div>
+          </div>
+          <div className="ld-plan">
+            <div className="ld-plan-name">Completed cards</div>
+            <div className="ld-plan-count">{completed.length}</div>
+            <div className="ld-plan-foot">Reward cycle completed</div>
+          </div>
       </section>
 
       <section className="r-panel ld-section">
