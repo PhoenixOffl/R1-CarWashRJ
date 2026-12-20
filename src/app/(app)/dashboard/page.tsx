@@ -48,7 +48,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const overview = selectedStats ?? s;
   return <main className="dashboard-page">
     <section className="dash-section today-overview-section">
-      <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Today Overview</h2><p>Today's business at a glance</p></div></div>
+      <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Daily Overview</h2><p>Today's business at a glance</p></div></div>
       <div className="dash-detail-panel today-overview-panel"><DateNavigator selectedDate={selectedDate} today={today} /><div className="dash-metrics-grid today-main-grid">
         <Metric label="Today's sales" value={inr(overview.todaySales)} icon="sales" accent />
         <Metric label="Collected" value={inr(overview.todayReceived)} icon="wallet" />
