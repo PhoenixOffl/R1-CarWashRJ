@@ -31,17 +31,20 @@ export default async function DashboardPage() {
     <RevenueAnalytics daily={s.daily} weekly={s.weekly} monthly={s.monthly} />
     <section className="dash-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">03 / ALL-TIME</span><h2>Business Total Overview</h2><p>Overall performance since the beginning</p></div></div>
-      <div className="dash-detail-panel"><div className="dash-total-hero"><span>Total Revenue</span><strong>{inr(s.totalSales)}</strong><small>All recorded sales, including historical paid washes</small></div>
-      <div className="dash-metrics-grid dash-total-grid">
+      <div className="dash-detail-panel"><div className="dash-total-hero"><span>Total Revenue</span><strong>{inr(s.totalSales)}</strong><small>Total billed sales, including historical paid washes</small></div>
+      <div className="dash-total-money-grid">
         <Metric label="Amount collected" value={inr(s.totalReceived)} icon="↗" />
         <Metric label="Outstanding" value={inr(s.totalPending)} icon="◷" />
-        <Metric label="Total invoices" value={String(s.totalInvoices)} icon="▤" />
-        <Metric label="Total washes" value={String(s.totalSalesCount)} icon="✦" />
       </div>
-      <div className="dash-vehicle-grid">
-        <Metric label="Cars washed" value={String(s.totalCars)} icon="🚗" />
-        <Metric label="Bikes washed" value={String(s.totalBikes)} icon="🏍" />
+      <div className="dash-service-summary">
+        <h3>Total Service Summary</h3>
+        <div className="dash-vehicle-grid">
+          <Metric label="Cars washed" value={String(s.totalCars)} icon="🚗" />
+          <Metric label="Bikes washed" value={String(s.totalBikes)} icon="🏍" />
+        </div>
+        <div className="dash-total-washes"><span>Total washes</span><strong>{String(s.totalSalesCount)}</strong></div>
       </div>
+      <div className="dash-invoice-count"><Metric label="Total invoices (including cancelled)" value={String(s.totalInvoices)} icon="▤" /></div>
       <p className="dash-footnote">Historical paid washes are included using their recorded price-list estimates. Cancelled invoices and cancelled historical washes are excluded.</p></div>
     </section>
   </main>;
