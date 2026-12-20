@@ -1319,3 +1319,69 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .dash-total-money-grid { gap:8px; }
   .revenue-panel { padding:12px; }
 }
+
+
+/* Dashboard spacing and alignment polish */
+.dashboard-page { gap:30px; }
+.dash-section-heading { margin-bottom:16px; }
+.dash-section-heading h2 { line-height:1.18; letter-spacing:-.35px; }
+.dash-section-heading p { margin-top:7px; line-height:1.45; }
+.dash-detail-panel { padding:18px; }
+.dash-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.dash-detail-panel .dash-metric {
+  min-height:100px;
+  grid-template-columns:34px minmax(0,1fr);
+  column-gap:10px;
+  row-gap:7px;
+  align-content:center;
+}
+.dash-detail-panel .dash-metric-icon { grid-row:1 / span 2; align-self:center; }
+.dash-detail-panel .dash-metric-label { line-height:1.25; }
+.dash-detail-panel .dash-metric strong { line-height:1.2; }
+.dash-detail-panel .dash-vehicle-grid .dash-metric {
+  min-height:112px;
+  border:2px solid #e5e5e5;
+  background:transparent;
+}
+.dash-detail-panel .dash-vehicle-grid .dash-metric-icon {
+  background:transparent;
+}
+.revenue-panel { padding:18px; }
+.revenue-top { gap:16px; }
+.revenue-top strong { line-height:1.15; }
+.revenue-tabs { min-height:44px; align-items:center; }
+.revenue-tabs button { min-height:36px; }
+.revenue-chart-heading { margin-top:20px; }
+.revenue-chart { min-height:200px; gap:12px; }
+.revenue-bar-wrap { height:178px; }
+.revenue-bar-track { height:150px; }
+.dash-total-money-grid .dash-metric { min-height:104px; }
+.dash-service-summary { margin-top:20px; padding-top:19px; }
+.dash-service-summary h3 { margin-bottom:14px; }
+.dash-total-washes { min-height:68px; }
+@media(max-width:760px) {
+  .dashboard-page { gap:27px; }
+  .dash-section-heading { margin-bottom:13px; }
+  .dash-section-heading h2 { font-size:23px; }
+  .dash-detail-panel { padding:14px; }
+  .dash-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .dash-detail-panel .dash-metric { min-height:91px; padding:12px 10px; }
+  .dash-detail-panel .dash-vehicle-grid { gap:10px; }
+  .dash-detail-panel .dash-vehicle-grid .dash-metric { min-height:102px; }
+  .revenue-panel { padding:15px; }
+  .revenue-top { gap:13px; }
+  .revenue-tabs { min-height:42px; }
+  .revenue-tabs button { min-height:34px; }
+  .revenue-chart { min-height:185px; gap:5px; }
+  .revenue-bar-wrap { height:164px; }
+  .revenue-bar-track { height:138px; }
+  .dash-total-money-grid { gap:10px; }
+}
+@media(max-width:390px) {
+  .dash-detail-panel { padding:12px; }
+  .dash-detail-panel .dash-metric { min-height:86px; padding:10px 8px; column-gap:7px; }
+  .dash-detail-panel .dash-metric-icon { width:28px; height:28px; }
+  .dash-detail-panel .dash-vehicle-grid .dash-metric { min-height:96px; }
+  .revenue-panel { padding:12px; }
+  .revenue-chart { gap:3px; }
+}
