@@ -55,15 +55,15 @@ export default async function LoyaltyDashboard() {
         .r-loyalty-dashboard .ld-credit{margin-top:5px;border-top:1px solid #e7e7e7;padding-top:6px;display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#777}
         .r-loyalty-dashboard .ld-list{display:grid;gap:10px}
         .r-loyalty-dashboard .ld-visit{border:1px solid #e8e8e8;border-top:3px solid #c91d2b;border-radius:13px;padding:12px;background:#fff}.r-loyalty-dashboard .ld-service-box{margin-top:10px;padding:10px 11px;border-radius:9px;background:#f7f7f7}.r-loyalty-dashboard .ld-service-name{font-size:11px;color:#777;margin-top:2px}.r-loyalty-dashboard .ld-visit-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #eee;font-size:11px;color:#888}.r-loyalty-dashboard .ld-visit-footer a{color:#c91d2b;text-decoration:none;font-weight:800}
-        .r-loyalty-dashboard .ld-visit-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+        .r-loyalty-dashboard .ld-visit-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.r-loyalty-dashboard .ld-visit-identity{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}.r-loyalty-dashboard .ld-phone{font-size:12px;color:#888;overflow-wrap:anywhere}
         .r-loyalty-dashboard .ld-cardno{font-size:16px;font-weight:850;color:#171717;text-decoration:none}
         .r-loyalty-dashboard .ld-status{font-size:10px;font-weight:850;letter-spacing:.4px;text-transform:uppercase;padding:6px 10px;border-radius:30px;background:#e8f6ee;color:#187b48}
         .r-loyalty-dashboard .ld-status.cancelled{background:#f1f1f1;color:#777}
         .r-loyalty-dashboard .ld-date{font-size:12px;color:#888;margin-top:7px}
         .r-loyalty-dashboard .ld-visit-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid #eee;margin-top:12px;padding-top:12px}
         .r-loyalty-dashboard .ld-detail-label{font-size:10px;font-weight:800;letter-spacing:.5px;color:#999;text-transform:uppercase}
-        .r-loyalty-dashboard .ld-detail-value{font-size:13px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
-        .r-loyalty-dashboard .ld-empty{padding:24px;text-align:center;color:#888;background:#fafafa;border:1px dashed #ddd;border-radius:12px}
+        .r-loyalty-dashboard .ld-detail-value{font-size:13px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}.r-loyalty-dashboard .ld-service-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:11px;padding-top:10px;border-top:1px solid #eee}.r-loyalty-dashboard .ld-service-row strong{font-size:12px;text-align:right;overflow-wrap:anywhere}
+        .r-loyalty-dashboard .ld-visit-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding-top:9px;border-top:1px solid #eee}.r-loyalty-dashboard .ld-visit-footer .ld-date{margin:0}.r-loyalty-dashboard .ld-visit-footer a{font-size:11px;font-weight:800;color:#c91d2b;text-decoration:none}.r-loyalty-dashboard .ld-empty{padding:24px;text-align:center;color:#888;background:#fafafa;border:1px dashed #ddd;border-radius:12px}
         @media(max-width:680px){.r-loyalty-dashboard .ld-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-stat{padding:13px}.r-loyalty-dashboard .ld-stat-value{font-size:26px}.r-loyalty-dashboard .ld-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.r-loyalty-dashboard .ld-plan{padding:11px;height:148px}.r-loyalty-dashboard .ld-plan-count{font-size:24px}.r-loyalty-dashboard .ld-credit{font-size:11px}.r-loyalty-dashboard .ld-visit-details{grid-template-columns:1fr 1fr}.r-loyalty-dashboard .ld-visit-details>div:last-child{grid-column:1/-1}}
       `}</style>
 
@@ -117,9 +117,9 @@ export default async function LoyaltyDashboard() {
         <div className="ld-list">
           {recent.map(({ visit, card }) => <article className="ld-visit" key={visit.id}>
             <div className="ld-visit-top">
-              <div>
+              <div className="ld-visit-identity">
                 <Link className="ld-cardno" href={`/loyalty/customer/${card.cardNumber}`}>{card.cardNumber}</Link>
-                <div className="ld-date">{visit.visitDate}</div>
+                <span className="ld-phone">{card.customerPhone || "—"}</span>
               </div>
               <span className={`ld-status${visit.isCancelled ? " cancelled" : ""}`}>{visit.isCancelled ? "Cancelled" : "Recorded"}</span>
             </div>
@@ -127,13 +127,12 @@ export default async function LoyaltyDashboard() {
               <div><div className="ld-detail-label">Customer</div><div className="ld-detail-value">{card.customerName}</div></div>
               <div><div className="ld-detail-label">Vehicle Number</div><div className="ld-detail-value">{card.vehicleNumber || "—"}</div></div>
             </div>
-            <div className="ld-service-box">
-              <div className="ld-detail-label">Visit Type</div>
-              <div className="ld-detail-value">{visit.visitType.replaceAll("_", " ")}</div>
-              <div className="ld-service-name">{visit.serviceName}</div>
+            <div className="ld-service-row">
+              <span className="ld-detail-label">Visit / Service</span>
+              <strong>{visit.visitType.replaceAll("_", " ")} · {visit.serviceName}</strong>
             </div>
             <div className="ld-visit-footer">
-              <span>Loyalty visit record</span>
+              <span className="ld-date">{visit.visitDate}</span>
               <Link href={`/loyalty/customer/${card.cardNumber}`}>View customer →</Link>
             </div>
           </article>)}
