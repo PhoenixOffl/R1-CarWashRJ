@@ -33,6 +33,11 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
   ].sort((a, b) => b.date.localeCompare(a.date) || b.ref.localeCompare(a.ref)).slice(0, 300);
   return (
     <>
+      <div className="invoice-history-summary">
+        <div className="invoice-history-summary-card"><strong>{summary.total}</strong><span>Invoices</span></div>
+        <div className="invoice-history-summary-card is-paid"><strong>{summary.paid}</strong><span>Paid</span></div>
+        <div className="invoice-history-summary-card is-cancelled"><strong>{summary.cancelled}</strong><span>Cancelled</span></div>
+      </div>
       <form className="r-search" style={{ display: "flex", gap: 8 }}>
         <input name="q" defaultValue={q} placeholder="Search invoice, customer, phone or vehicle..." className="r-input" />
         <button className="r-btn" type="submit">Search</button>
