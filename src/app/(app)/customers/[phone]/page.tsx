@@ -82,6 +82,29 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
         </div>
       </section>
 
+      <section className="customer-detail-section">
+        <div className="customer-detail-section-heading"><div><h2>Invoice History</h2><p>Previous services and payments</p></div><span>{inv.length} {inv.length === 1 ? "invoice" : "invoices"}</span></div>
+        {inv.length === 0 ? <p className="r-muted">No invoice history found for this customer.</p> : <div className="customer-invoice-list">
+          {inv.map((i) => (
+            <article className="customer-invoice-card" key={i.id}>
+              <div className="customer-invoice-top">
+                <div><small>INVOICE</small><strong>{i.invoiceNumber}</strong></div>
+                <span className={i.paymentStatus === "CANCELLED" ? "customer-invoice-status is-cancelled" : i.paymentStatus === "PAID" ? "customer-invoice-status is-paid" : "customer-invoice-status"}>{i.paymentStatus}</span>
+              </div>
+              <div className="customer-invoice-meta">
+                <div><small>DATE</small><strong>{i.invoiceDate}</strong></div>
+                <div><small>VEHICLE</small><strong>{i.vehicleNumber || "—"}</strong></div>
+                <div><small>SERVICE</small><strong>{i.service}</strong></div>
+              </div>
+              <div className="customer-invoice-footer">
+                <strong>₹{i.grandTotal.toFixed(2)}</strong>
+                <Link href={`/invoices/${encodeURIComponent(i.invoiceNumber)}`}>View invoice →</Link>
+              </div>
+            </article>
+          ))}
+        </div>}
+      </section>
+
       <div className="customer-detail-back"><Link href="/customers" className="r-btn">← Back to Customers</Link></div>
     </div>
   );
