@@ -47,7 +47,7 @@ export default function DateNavigator({ selectedDate, today }: { selectedDate: s
       <label className="today-date-picker">
         <span className="today-date-current">
           <span className="today-date-value">{selectedDate === today ? "Today" : displayDate(selectedDate)}</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          <svg className="today-date-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </span>
         <span className="today-date-weekday">{displayWeekday(selectedDate)}</span>
         <input
