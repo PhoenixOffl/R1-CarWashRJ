@@ -2371,3 +2371,36 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .r-billing-service-fields { grid-template-columns: minmax(0, 1fr) 94px; }
   .r-billing-payment-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+
+/* Billing page: remove the extra outer card layer.
+   The app header and the four billing sections now share the page's main surface. */
+.r-billing-studio{
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#171717;
+  box-shadow:none;
+}
+.r-billing-studio > .r-billing-section:first-of-type{
+  margin-top:0;
+}
+@media(max-width:760px){
+  .r-billing-studio{
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  .r-billing-studio > .r-billing-section,
+  .r-billing-studio > .r-billing-summary{
+    margin-left:0;
+    margin-right:0;
+    width:100%;
+  }
+}
