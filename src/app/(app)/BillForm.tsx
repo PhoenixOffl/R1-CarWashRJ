@@ -149,15 +149,15 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         </div>
       </section>
 
-      <section className="r-billing-block" aria-label="Invoice summary" style={{ marginTop: 12 }}>
+      <section className="r-billing-block" aria-label="Invoice summary">
+        <h2 className="r-billing-top-heading"><span className="r-billing-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h5M8 12h8M8 16h5"/></svg></span><span>Invoice Summary</span></h2>
         <div className="r-billing-section" style={{ padding: 14 }}>
-          <h3 style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 700 }}>Invoice Summary</h3>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 16px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px 16px" }}>
             <div><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Subtotal</div><strong>₹{subtotal.toFixed(2)}</strong></div>
-            <div><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Discount</div><strong>₹{disc.toFixed(2)}</strong></div>
+            <div><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Discount</div><strong>−₹{disc.toFixed(2)}</strong></div>
             <div style={{ gridColumn: "1 / -1" }}><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Payment Breakdown</div><strong style={{ fontSize: 13 }}>{paymentSummary}</strong></div>
           </div>
-          <div style={{ borderTop: "1px solid var(--border, #e5e5e5)", marginTop: 12, paddingTop: 10, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ borderTop: "1px solid var(--border, #e5e5e5)", marginTop: 10, paddingTop: 10, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <strong>Total Amount</strong>
             <strong style={{ color: "#DC2626", fontSize: 21 }}>₹{(free ? 0 : total).toFixed(2)}</strong>
           </div>
