@@ -2448,3 +2448,38 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 /* Invoice Summary heading belongs to the page layer, not the tinted summary card */
 .r-billing-block > .r-billing-summary{margin-top:0}
 .r-billing-block > .r-billing-top-heading{margin-bottom:12px}
+
+
+/* Compact total row: neutral surface with a restrained R1 red accent */
+.r-billing-total-line{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:100%;
+  box-sizing:border-box;
+  margin:0 0 14px;
+  padding:17px 18px;
+  border:1px solid #e5e5e5;
+  border-left:4px solid #d71920;
+  border-radius:12px;
+  background:#fff;
+  color:#171717;
+}
+.r-billing-total-line>span{
+  color:#171717;
+  font-size:16px;
+  font-weight:800;
+}
+.r-billing-total-line>strong{
+  color:#d71920;
+  font-size:25px;
+  line-height:1.2;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:640px){
+  .r-billing-total-line{padding:15px 14px}
+  .r-billing-total-line>span{font-size:15px}
+  .r-billing-total-line>strong{font-size:23px}
+}
