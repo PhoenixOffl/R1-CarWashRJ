@@ -72,7 +72,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   }
 
   return (
-    <div className="r-narrow r-billing-studio" style={{ margin: "0 auto" }}><header className="r-billing-header"><strong><i>R1</i> CAR WASH</strong><span>NEW INVOICE · BILLING STUDIO</span></header>
+    <div className="r-narrow r-billing-studio" style={{ margin: "0 auto" }}>
       {indicator && (
         <div className="r-notice">
           <span data-testid="lc-indicator" className="lc-badge" style={{ marginLeft: 0, marginRight: 8 }}>LC</span>
