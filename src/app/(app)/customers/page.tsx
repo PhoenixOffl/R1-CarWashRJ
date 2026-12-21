@@ -49,7 +49,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       <div className="customers-grid">
         {rows.map((r) => (
           <article key={r.id} className="customer-card">
-            <Link className="customer-card-overlay-link" href={r.phone ? `/customers/${encodeURIComponent(r.phone)}` : `/customers/id-${r.id}`} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
+            <Link className="customer-card-overlay-link" href={profileUrl(r.id)} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
             <div className="customer-card-accent" />
             <div className="customer-card-body">
               <div className="customer-card-heading">
