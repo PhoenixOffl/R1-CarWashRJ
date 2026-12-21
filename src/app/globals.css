@@ -2524,3 +2524,26 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   stroke:#d71920!important;
   stroke-width:1.8!important;
 }
+
+
+/* Align billing heading icons and text on the same visual centre line */
+.r-billing-top-heading{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  line-height:1.2!important;
+  margin-top:0!important;
+}
+.r-billing-top-heading .r-billing-heading-icon{
+  align-self:center!important;
+  vertical-align:middle!important;
+  margin:0!important;
+  transform:none!important;
+}
+.r-billing-top-heading>span:last-child{
+  display:block;
+  line-height:1.2!important;
+  margin:0!important;
+}
