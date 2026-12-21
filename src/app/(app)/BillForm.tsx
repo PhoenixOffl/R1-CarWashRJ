@@ -146,12 +146,9 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         </div>
       </section>
 
-      <section className="r-billing-block">
-        <h2 className="r-billing-top-heading">Invoice Summary</h2>
-        <div className="r-billing-summary">
-          <span className="r-billing-summary-label">TOTAL AMOUNT</span>
-          <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
-        </div>
+      <section className="r-billing-total-line" aria-label="Invoice total">
+        <span>Total Amount</span>
+        <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
       </section>
       <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit">{pending ? "Saving…" : "Generate Invoice"}</button>
       {msg && <p role="status" className={msg.ok ? "r-ok" : "r-bad"} style={{ marginTop: 16 }}>{msg.text}{done && <> · <button type="button" style={{ textDecoration: "underline", background: "none", border: 0, cursor: "pointer", font: "inherit", color: "inherit" }} onClick={() => window.location.reload()}>New bill</button></>}</p>}
