@@ -2415,3 +2415,31 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   letter-spacing:-.35px;
   opacity:1 !important;
 }
+
+
+/* Compact split payment: three methods in one row, then received + discount */
+.r-billing-split-methods{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:2px 0 14px;
+}
+.r-billing-split-row{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+  margin:0;
+}
+.r-billing-split-row>span{
+  color:#333;
+  font-size:13px;
+  font-weight:750;
+}
+.r-billing-split-row .r-input{width:100%;min-width:0;min-height:48px}
+.r-billing-readonly{background:#f3f3f3!important;color:#171717!important;font-weight:750}
+@media(max-width:390px){
+  .r-billing-split-methods{gap:6px}
+  .r-billing-split-row>span{font-size:12px}
+  .r-billing-split-row .r-input{padding:10px 7px;font-size:13px}
+}
