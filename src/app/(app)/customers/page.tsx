@@ -13,7 +13,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const q = ((await searchParams).q ?? "").trim();
   const like = `%${q.replace(/[%_\\\\]/g, "\\\\$&")}%`;
   const rows = await db.select({
-      phone: customers.customerPhone,\n      id: customers.id,
+      phone: customers.customerPhone,
+      id: customers.id,
       name: customers.customerName,
       visits: sql<number>`count(${invoices.id}) filter (where ${invoices.paymentStatus} <> 'CANCELLED')`.mapWith(Number),
       spent: sql<number>`coalesce(sum(${invoices.paymentReceived}) filter (where ${invoices.paymentStatus} <> 'CANCELLED'), 0)`.mapWith(Number),
@@ -47,8 +48,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
       <div className="customers-grid">
         {rows.map((r) => (
-          <article key={r.phone} className="customer-card">
-            <Link className="customer-card-overlay-link" href={`/customers/${encodeURIComponent(r.phone)}`} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
+          <article key={r.id} className="customer-card">
+            {r.phone && <Link className="customer-card-overlay-link" href={`/customers/${encodeURIComponent(r.phone)}`} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>}
             <div className="customer-card-accent" />
             <div className="customer-card-body">
               <div className="customer-card-heading">
@@ -86,9 +87,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               </div>
 
               <div className="customer-card-footer">
-                <Link href={`/customers/${encodeURIComponent(r.phone)}`}>
-                  View full profile <span aria-hidden="true"><ArrowRight size={19} color="currentColor" /></span>
-                </Link>
+                {r.phone ? <Link href={`/customers/${encodeURIComponent(r.phone)}`}>View full profile <span aria-hidden="true"><ArrowRight size={19} color="currentColor" /></span></Link> : <span>Walk-in profile</span>}
               </div>
             </div>
           </article>
