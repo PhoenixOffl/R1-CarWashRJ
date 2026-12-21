@@ -2443,3 +2443,8 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .r-billing-split-row>span{font-size:12px}
   .r-billing-split-row .r-input{padding:10px 7px;font-size:13px}
 }
+
+
+/* Invoice Summary heading belongs to the page layer, not the tinted summary card */
+.r-billing-block > .r-billing-summary{margin-top:0}
+.r-billing-block > .r-billing-top-heading{margin-bottom:12px}
