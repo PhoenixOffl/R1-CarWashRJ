@@ -2303,3 +2303,71 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .r-billing-split-grid{grid-template-columns:1fr;gap:0}
   .r-billing-studio .r-billing-submit{position:relative}
 }
+
+
+/* Billing mobile layout corrections */
+@media (max-width: 760px) {
+  .r-container:has(.r-billing-studio) {
+    padding-bottom: calc(160px + env(safe-area-inset-bottom));
+  }
+  .r-container:has(.r-billing-studio) > .r-header {
+    margin-bottom: 18px;
+  }
+  .r-billing-studio {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 16px 14px;
+    overflow: visible;
+  }
+  .r-billing-vehicle-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .r-billing-vehicle-grid .r-field {
+    width: 100%;
+    min-width: 0;
+  }
+  .r-billing-service-fields {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 7px;
+  }
+  .r-billing-service-fields > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .r-billing-remove {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .r-billing-section,
+  .r-billing-summary {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .r-billing-summary .r-billing-section-heading,
+  .r-billing-summary .r-billing-section-heading span {
+    color: #171717 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .r-billing-summary-label {
+    color: #8d353a !important;
+    opacity: 1 !important;
+  }
+  .r-billing-studio .r-billing-submit {
+    display: flex;
+    position: static;
+    width: 100%;
+    min-height: 58px;
+    margin: 0 0 12px;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (max-width: 390px) {
+  .r-billing-studio { padding-right: 12px; padding-left: 12px; }
+  .r-billing-section { padding: 13px; }
+  .r-billing-service-fields { grid-template-columns: minmax(0, 1fr) 94px; }
+  .r-billing-payment-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
