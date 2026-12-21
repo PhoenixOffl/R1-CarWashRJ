@@ -79,7 +79,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           Card {indicator.cardNumber}: {free ? "this wash is FREE (6th wash)" : prepaid ? `1 prepaid credit will be used (${indicator.creditsRemaining} left)` : `${indicator.paidVisits} of 5 paid washes. Pay in full to count this wash`}
         </div>)}
       <section className="r-billing-block">
-        <h2 className="r-billing-top-heading" style={{ margin: "0 0 10px", padding: "0 2px", color: "#171717", fontSize: "17px", lineHeight: 1.3, fontWeight: 850 }}>01 — Customer Details</h2>
+        <h2 className="r-billing-top-heading">01 — Customer Details</h2>
         <div className="r-billing-section">
         <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
         <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
