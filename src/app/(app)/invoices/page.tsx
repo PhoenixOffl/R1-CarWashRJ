@@ -19,7 +19,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "CANCELLED")),
   ]);
   const summary = { total: allCount[0]?.value ?? 0, paid: paidCount[0]?.value ?? 0, cancelled: cancelledCount[0]?.value ?? 0 };
-  const inv = await db.select().from(invoices)
+  const inv = await db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, vehicleNumber: invoices.vehicleNumber, service: invoices.service, grandTotal: invoices.grandTotal, paymentStatus: invoices.paymentStatus }).from(invoices)
     .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
     .orderBy(desc(invoices.id)).limit(300);
   const hist = await db.select({ v: loyaltyVisits, c: loyaltyCards }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
