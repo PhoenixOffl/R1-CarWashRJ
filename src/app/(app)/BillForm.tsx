@@ -163,7 +163,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           </div>
         </div>
       </section>
-      <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit" style={{ background: "linear-gradient(110deg, #DC171F 0%, #A91018 65%, #171717 100%)" }}>{pending ? "Saving…" : "Generate Invoice"}</button>
+      <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit" style={{ background: "linear-gradient(180deg, #DC171F 0%, #A91018 65%, #171717 100%)" }}>{pending ? "Saving…" : "Generate Invoice"}</button>
       {msg && <p role="status" className={msg.ok ? "r-ok" : "r-bad"} style={{ marginTop: 16 }}>{msg.text}{done && <> · <button type="button" style={{ textDecoration: "underline", background: "none", border: 0, cursor: "pointer", font: "inherit", color: "inherit" }} onClick={() => window.location.reload()}>New bill</button></>}</p>}
     </div>
   );
