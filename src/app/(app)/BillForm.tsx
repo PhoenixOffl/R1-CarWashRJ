@@ -147,7 +147,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       </section>
 
       <section className="r-billing-total-line" aria-label="Invoice total">
-        <span className="r-billing-total-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6.5H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg><span>Total Amount</span></span>
+        <span className="r-billing-total-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12M6 8h12M6 4c5 0 8 2 8 5s-3 5-8 5h3l7 7"/></svg><span>Total Amount</span></span>
         <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
       </section>
       <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit">{pending ? "Saving…" : "Generate Invoice"}</button>
