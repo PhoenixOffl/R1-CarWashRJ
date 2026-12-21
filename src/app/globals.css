@@ -2404,3 +2404,14 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     width:100%;
   }
 }
+
+
+/* Make every top-level billing section heading consistently bold */
+.r-billing-top-heading{
+  color:#171717 !important;
+  font-size:20px !important;
+  font-weight:850 !important;
+  line-height:1.3;
+  letter-spacing:-.35px;
+  opacity:1 !important;
+}
