@@ -33,6 +33,9 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   const free = indicator?.next === "free", prepaid = indicator?.next === "prepaid";
   const splitTotal = (Number(cash)||0)+(Number(upi)||0)+(Number(cardPay)||0);
   const payments = ([["CASH",cash],["UPI",upi],["CARD",cardPay]] as const).filter(([,v])=>Number(v)>0).map(([method,v])=>({method,amount:Number(v)}));
+  const paymentSummary = free ? "Loyalty reward" : prepaid ? "Prepaid credit" : paymentMode === "split"
+    ? ([["Cash", cash], ["UPI", upi], ["Card", cardPay]] as const).filter(([, value]) => Number(value) > 0).map(([label, value]) => `${label} ₹${Number(value).toFixed(2)}`).join(" · ") || "No payment entered"
+    : `${method === "CASH" ? "Cash" : method === "UPI" ? "UPI" : "Card"} · ₹${(Number(received) || 0).toFixed(2)}`;
 
   // Flask pre-fills the received amount with the current total whenever services or discount change.
   useEffect(() => { if (!free && !prepaid) setReceived(total.toFixed(2)); }, [total, free, prepaid]);
@@ -146,9 +149,19 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         </div>
       </section>
 
-      <section className="r-billing-total-line" aria-label="Invoice total">
-        <span className="r-billing-total-label"><span>Total Amount</span></span>
-        <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
+      <section className="r-billing-block" aria-label="Invoice summary" style={{ marginTop: 12 }}>
+        <div className="r-billing-section" style={{ padding: 14 }}>
+          <h3 style={{ margin: "0 0 12px", fontSize: 15, fontWeight: 700 }}>Invoice Summary</h3>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 16px" }}>
+            <div><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Subtotal</div><strong>₹{subtotal.toFixed(2)}</strong></div>
+            <div><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Discount</div><strong>₹{disc.toFixed(2)}</strong></div>
+            <div style={{ gridColumn: "1 / -1" }}><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Payment Breakdown</div><strong style={{ fontSize: 13 }}>{paymentSummary}</strong></div>
+          </div>
+          <div style={{ borderTop: "1px solid var(--border, #e5e5e5)", marginTop: 12, paddingTop: 10, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <strong>Total Amount</strong>
+            <strong style={{ color: "#DC2626", fontSize: 21 }}>₹{(free ? 0 : total).toFixed(2)}</strong>
+          </div>
+        </div>
       </section>
       <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit">{pending ? "Saving…" : "Generate Invoice"}</button>
       {msg && <p role="status" className={msg.ok ? "r-ok" : "r-bad"} style={{ marginTop: 16 }}>{msg.text}{done && <> · <button type="button" style={{ textDecoration: "underline", background: "none", border: 0, cursor: "pointer", font: "inherit", color: "inherit" }} onClick={() => window.location.reload()}>New bill</button></>}</p>}
