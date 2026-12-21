@@ -79,7 +79,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           Card {indicator.cardNumber}: {free ? "this wash is FREE (6th wash)" : prepaid ? `1 prepaid credit will be used (${indicator.creditsRemaining} left)` : `${indicator.paidVisits} of 5 paid washes. Pay in full to count this wash`}
         </div>)}
       <section className="r-billing-block">
-        <h2 className="r-billing-top-heading">01 — Customer Details</h2>
+        <h2 className="r-billing-top-heading">Customer Details</h2>
         <div className="r-billing-section">
         <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
         <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
@@ -91,7 +91,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       </section>
 
       <section className="r-billing-block">
-        <h2 className="r-billing-top-heading">02 — Services</h2>
+        <h2 className="r-billing-top-heading">Services</h2>
         <div className="r-billing-section">
         <div className="r-billing-services">
           {items.map((it, i) => (
@@ -114,7 +114,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       </section>
 
       <section className="r-billing-block">
-        <h2 className="r-billing-top-heading">03 — Payment Details</h2>
+        <h2 className="r-billing-top-heading">Payment Details</h2>
         <div className="r-billing-section r-billing-payment">
         <div className="r-billing-toggle">
           <button type="button" className={paymentMode === "single" ? "is-active" : ""} onClick={() => setPaymentMode("single")}>Single Payment</button>
@@ -148,7 +148,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
 
       <section className="r-billing-block">
         <div className="r-billing-summary">
-        <h2 className="r-billing-top-heading">04 — Invoice Summary</h2>
+        <h2 className="r-billing-top-heading">Invoice Summary</h2>
         <span className="r-billing-summary-label">TOTAL AMOUNT</span>
         <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
         </div>
