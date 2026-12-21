@@ -2492,3 +2492,35 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .r-billing-total-line>span{font-size:17px}
   .r-billing-total-line>strong{font-size:26px}
 }
+
+
+/* Keep the new billing icons small, outlined and R1 red */
+.r-billing-top-heading .r-billing-heading-icon{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  flex:0 0 24px!important;
+  color:#d71920!important;
+}
+.r-billing-top-heading .r-billing-heading-icon svg{
+  display:block!important;
+  width:22px!important;
+  height:22px!important;
+  max-width:22px!important;
+  max-height:22px!important;
+  fill:none!important;
+  stroke:#d71920!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.r-billing-total-line .r-billing-total-label svg{
+  width:20px!important;
+  height:20px!important;
+  fill:none!important;
+  stroke:#d71920!important;
+  stroke-width:1.8!important;
+}
