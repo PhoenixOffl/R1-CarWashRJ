@@ -22,6 +22,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       .leftJoin(invoices, eq(invoices.customerId, customers.id))
       .where(q ? or(ilike(customers.customerName, like), ilike(customers.customerPhone, like)) : undefined)
       .groupBy(customers.id).orderBy(desc(customers.id)).limit(200);
+  const profileUrl = (id: number) => `/customers/CUST-${String(id).padStart(4, "0")}`;
   // Keep the existing active-card rule: only cards that currently show the LC indicator qualify.
   const active = new Set((await loadCards(db, rows.map((r) => r.phone).filter((phone): phone is string => phone !== null)))
     .filter(showsIndicator).map((c) => c.customerPhone));
@@ -87,7 +88,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               </div>
 
               <div className="customer-card-footer">
-                <Link href={r.phone ? `/customers/${encodeURIComponent(r.phone)}` : `/customers/id-${r.id}`}>View full profile <span aria-hidden="true"><ArrowRight size={19} color="currentColor" /></span></Link>
+                <Link href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowRight size={19} color="currentColor" /></span></Link>
               </div>
             </div>
           </article>
