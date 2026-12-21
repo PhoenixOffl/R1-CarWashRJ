@@ -2,7 +2,7 @@ import { and, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import {
-  customers, invoiceAudit, invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits,
+  customerVehicles, customers, invoiceAudit, invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits,
 } from "@/db/schema";
 import { decideBilling, normalizePlate, type LoyaltyCard } from "@/lib/loyalty/rules";
 import { isoToday, loadCards, showsIndicator } from "@/lib/loyalty/queries";
@@ -11,9 +11,9 @@ import { CATEGORIES } from "./categories";
 export { CATEGORIES };
 
 export const billInput = z.object({
-  customerName: z.string().trim().min(1, "Customer name is required"),
+  customerName: z.string().trim().optional().default(""),
   customerPhone: z.string().trim().regex(/^\d{10}$/, "Enter a valid 10-digit mobile number").optional().or(z.literal("")),
-  vehicleNumber: z.string().trim().default(""),
+  vehicleNumber: z.string().trim().min(1, "Vehicle number is required"),
   vehicleCategory: z.enum(CATEGORIES),
   items: z.array(z.object({
     name: z.string().trim().min(1),
