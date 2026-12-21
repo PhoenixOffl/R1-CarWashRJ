@@ -125,11 +125,16 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
             <label className="r-field"><span>Amount Received (₹)</span><input value={prepaid || free ? "0" : received} placeholder={String(total)} disabled={prepaid || free} onChange={(e) => setReceived(e.target.value)} inputMode="decimal" className="r-input" /></label>
           </div>
         </> : <>
-          <div className="r-billing-split-grid">
-            {([["Cash", cash, setCash], ["UPI", upi, setUpi], ["Card", cardPay, setCardPay]] as const).map(([label, value, setter]) => <label className="r-field" key={label}><span>{label} (₹)</span><input type="number" min="0" step="0.01" inputMode="decimal" value={value} onChange={(e) => setter(e.target.value)} className="r-input" placeholder="0.00" /></label>)}
+          <div className="r-billing-split-methods">
+            {([["Cash", cash, setCash], ["UPI", upi, setUpi], ["Card", cardPay, setCardPay]] as const).map(([label, value, setter]) => (
+              <label className="r-billing-split-row" key={label}>
+                <span>{label}</span>
+                <input type="number" min="0" step="0.01" inputMode="decimal" value={value} onChange={(e) => setter(e.target.value)} className="r-input" placeholder="0.00" aria-label={label + " amount"} />
+              </label>
+            ))}
           </div>
           <div className="r-billing-payment-fields">
-            <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount amount" className="r-input" /></label>
+            <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount" className="r-input" /></label>
             <div className="r-billing-total-received"><span>Total Received</span><strong>₹{splitTotal.toFixed(2)}</strong></div>
           </div>
         </>}
