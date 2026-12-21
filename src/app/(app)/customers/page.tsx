@@ -13,7 +13,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const q = ((await searchParams).q ?? "").trim();
   const like = `%${q.replace(/[%_\\\\]/g, "\\\\$&")}%`;
   const rows = await db.select({
-      phone: customers.customerPhone,
+      phone: customers.customerPhone,\n      id: customers.id,
       name: customers.customerName,
       visits: sql<number>`count(${invoices.id}) filter (where ${invoices.paymentStatus} <> 'CANCELLED')`.mapWith(Number),
       spent: sql<number>`coalesce(sum(${invoices.paymentReceived}) filter (where ${invoices.paymentStatus} <> 'CANCELLED'), 0)`.mapWith(Number),
@@ -22,7 +22,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       .where(q ? or(ilike(customers.customerName, like), ilike(customers.customerPhone, like)) : undefined)
       .groupBy(customers.id).orderBy(desc(customers.id)).limit(200);
   // Keep the existing active-card rule: only cards that currently show the LC indicator qualify.
-  const active = new Set((await loadCards(db, rows.map((r) => r.phone)))
+  const active = new Set((await loadCards(db, rows.map((r) => r.phone).filter((phone): phone is string => phone !== null)))
     .filter(showsIndicator).map((c) => c.customerPhone));
 
   return (
@@ -56,7 +56,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                   <h3>{r.name}</h3>
                   <span>Customer</span>
                 </div>
-                {active.has(r.phone) && (
+                {r.phone && active.has(r.phone) && (
                   <span data-testid="lc-indicator" className="customer-lc-badge" title="Active loyalty card">
                     <CircleCheck size={14} color="currentColor" aria-hidden="true" /> LC Active
                   </span>
@@ -67,9 +67,9 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                 <span className="customer-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
                 <div className="customer-phone-copy">
                   <span>PHONE NUMBER</span>
-                  <strong>{r.phone}</strong>
+                  <strong>{r.phone ?? "Not provided"}</strong>
                 </div>
-                <a className="customer-call-button" href={`tel:${r.phone}`} aria-label={`Call ${r.name}`} title="Call customer"><PhoneCall size={20} color="currentColor" /></a>
+                {r.phone && <a className="customer-call-button" href={`tel:${r.phone}`} aria-label={`Call ${r.name}`} title="Call customer"><PhoneCall size={20} color="currentColor" /></a>}
               </div>
 
               <div className="customer-stats">
