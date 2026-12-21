@@ -81,6 +81,50 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
   const plate = normalizePlate(input.vehicleNumber);
   const recordDate = existing?.invoiceDate ?? today;
 
+  // Resolve a permanent profile by phone first, then by vehicle for walk-in customers.
+  let profile: typeof customers.$inferSelect | undefined;
+  if (phone) {
+    [profile] = await tx.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
+  }
+  if (!profile) {
+    const [match] = await tx.select({ customer: customers }).from(customerVehicles)
+      .innerJoin(customers, eq(customers.id, customerVehicles.customerId))
+      .where(eq(customerVehicles.vehicleNumber, plate)).limit(1);
+    profile = match?.customer;
+  }
+  if (!profile) {
+    const [created] = await tx.insert(customers).values({
+      customerPhone: phone,
+      customerName: input.customerName || "Walk-in Customer",
+    }).returning();
+    profile = created;
+  } else if (phone && !profile.customerPhone) {
+    const [phoneOwner] = await tx.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
+    if (phoneOwner && phoneOwner.id !== profile.id) profile = phoneOwner;
+    else {
+      await tx.update(customers).set({
+        customerPhone: phone,
+        ...(input.customerName ? { customerName: input.customerName } : {}),
+      }).where(eq(customers.id, profile.id));
+      profile = { ...profile, customerPhone: phone, ...(input.customerName ? { customerName: input.customerName } : {}) };
+    }
+  } else if (input.customerName && input.customerName !== "Walk-in Customer") {
+    await tx.update(customers).set({ customerName: input.customerName }).where(eq(customers.id, profile.id));
+    profile = { ...profile, customerName: input.customerName };
+  }
+
+  const [existingVehicle] = await tx.select().from(customerVehicles)
+    .where(and(eq(customerVehicles.customerId, profile.id), eq(customerVehicles.vehicleNumber, plate))).limit(1);
+  let vehicleId = existingVehicle?.id;
+  if (!vehicleId) {
+    const [createdVehicle] = await tx.insert(customerVehicles).values({
+      customerId: profile.id, vehicleNumber: plate, vehicleCategory: input.vehicleCategory,
+    }).returning();
+    vehicleId = createdVehicle.id;
+  } else if (existingVehicle.vehicleCategory !== input.vehicleCategory) {
+    await tx.update(customerVehicles).set({ vehicleCategory: input.vehicleCategory }).where(eq(customerVehicles.id, vehicleId));
+  }
+
   const lines: { name: string; price: number }[] = [];
   for (const it of input.items) {
     let price = it.price ?? null;
@@ -129,7 +173,7 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
 
   let invoiceNumber: string;
   const values = {
-    customerName: input.customerName, customerPhone: phone, vehicleNumber: input.vehicleNumber.toUpperCase(),
+    customerName: profile.customerName || "Walk-in Customer", customerPhone: profile.customerPhone, customerId: profile.id, vehicleId, vehicleNumber: input.vehicleNumber.toUpperCase(),
     vehicleCategory: input.vehicleCategory, service: serviceText, price: free ? 0 : subtotal, discount: free ? 0 : discount,
     grandTotal: total, paymentReceived: received, balanceDue: balance, paymentMethod: method, paymentStatus: status, loyaltyCredit: credit,
   };
@@ -146,9 +190,6 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
   if (allocations.length && !settled) await tx.insert(invoicePayments).values(allocations.map((p) => ({ invoiceNumber, method: p.method, amount: p.amount })));
   await tx.insert(invoiceItems).values(free ? [{ invoiceNumber, serviceName: serviceText, price: 0, quantity: 1 }]
     : lines.map((l) => ({ invoiceNumber, serviceName: l.name, price: l.price, quantity: 1 })));
-  if (phone) await tx.insert(customers).values({ customerPhone: phone, customerName: input.customerName })
-    .onConflictDoUpdate({ target: customers.customerPhone, set: { customerName: input.customerName } });
-
   if (card) {
     const visit = (type: string) => tx.insert(loyaltyVisits).values({ loyaltyCardId: card!.id, invoiceNumber, visitDate: recordDate,
       visitType: type, serviceName: serviceText, vehicleCategory: input.vehicleCategory });
