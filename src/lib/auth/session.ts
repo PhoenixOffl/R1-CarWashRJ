@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -23,7 +24,12 @@ export async function createSession(s: Session) {
 }
 export async function destroySession() { (await cookies()).delete(COOKIE); }
 
-export async function getSession(): Promise<Session | null> {
+/**
+ * React request cache deduplicates this DB-backed session lookup when both
+ * the shared app layout and a page call requireSession during one render.
+ * It is request-scoped, not a cross-request user/session cache.
+ */
+export const getSession = cache(async (): Promise<Session | null> => {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
   try {
@@ -33,7 +39,7 @@ export async function getSession(): Promise<Session | null> {
     if (!u || !u.isActive) return null;
     return { userId: u.id, name: u.displayName, role: u.role as Role };
   } catch { return null; }
-}
+});
 
 /** Use at the top of every page, action and API route. Never rely on the proxy alone. */
 export async function requireSession(role?: Role): Promise<Session> {
