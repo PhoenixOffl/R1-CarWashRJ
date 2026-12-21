@@ -2483,3 +2483,12 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .r-billing-total-line>span{font-size:15px}
   .r-billing-total-line>strong{font-size:23px}
 }
+
+
+/* Slightly stronger Total Amount hierarchy */
+.r-billing-total-line>span{font-size:18px}
+.r-billing-total-line>strong{font-size:26px}
+@media(max-width:640px){
+  .r-billing-total-line>span{font-size:17px}
+  .r-billing-total-line>strong{font-size:26px}
+}
