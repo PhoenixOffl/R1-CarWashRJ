@@ -12,20 +12,22 @@ interface Row { key: string; ref: string; href: string; date: string; customer: 
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireSession();
   const q = ((await searchParams).q ?? "").trim();
-  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
-  const [allCount, paidCount, cancelledCount] = await Promise.all([
+  const like = `%${q.replace(/[%_\\\\]/g, "\\\\$&")}%`;
+
+  // These reads are independent. Run them concurrently to avoid serial DB round trips.
+  const [allCount, paidCount, cancelledCount, inv, hist] = await Promise.all([
     db.select({ value: count() }).from(invoices),
     db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "PAID")),
     db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "CANCELLED")),
+    db.select().from(invoices)
+      .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
+      .orderBy(desc(invoices.id)).limit(300),
+    db.select({ v: loyaltyVisits, c: loyaltyCards }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
+      .where(and(eq(loyaltyVisits.visitType, "historical_paid"),
+        q ? or(ilike(loyaltyVisits.historicalReference, like), ilike(loyaltyCards.customerName, like), ilike(loyaltyCards.customerPhone, like), ilike(loyaltyCards.vehicleNumber, like)) : undefined))
+      .orderBy(desc(loyaltyVisits.id)).limit(300),
   ]);
   const summary = { total: allCount[0]?.value ?? 0, paid: paidCount[0]?.value ?? 0, cancelled: cancelledCount[0]?.value ?? 0 };
-  const inv = await db.select().from(invoices)
-    .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
-    .orderBy(desc(invoices.id)).limit(300);
-  const hist = await db.select({ v: loyaltyVisits, c: loyaltyCards }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
-    .where(and(eq(loyaltyVisits.visitType, "historical_paid"),
-      q ? or(ilike(loyaltyVisits.historicalReference, like), ilike(loyaltyCards.customerName, like), ilike(loyaltyCards.customerPhone, like), ilike(loyaltyCards.vehicleNumber, like)) : undefined))
-    .orderBy(desc(loyaltyVisits.id)).limit(300);
   const rows: Row[] = [
     ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: i.invoiceDate, customer: i.customerName, vehicle: i.vehicleNumber,
       service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: false, cancelled: i.paymentStatus === "CANCELLED" })),
