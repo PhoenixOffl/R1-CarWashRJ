@@ -126,8 +126,8 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
             {(["CASH", "UPI", "CARD"] as const).map((m) => <button key={m} type="button" disabled={prepaid || free} className={method === m ? "is-selected" : ""} onClick={() => setMethod(m)}>{m === "CASH" ? "Cash" : m === "UPI" ? "UPI" : "Card"}</button>)}
           </div>
           <div className="r-billing-payment-fields">
-            <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount amount" className="r-input" /></label>
             <label className="r-field"><span>Amount Received (₹)</span><input value={prepaid || free ? "0" : received} placeholder={String(total)} disabled={prepaid || free} onChange={(e) => setReceived(e.target.value)} inputMode="decimal" className="r-input" /></label>
+            <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount amount" className="r-input" /></label>
           </div>
         </> : <>
           <div className="r-billing-split-methods">
@@ -147,10 +147,10 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       </section>
 
       <section className="r-billing-block">
-        <div className="r-billing-summary">
         <h2 className="r-billing-top-heading">Invoice Summary</h2>
-        <span className="r-billing-summary-label">TOTAL AMOUNT</span>
-        <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
+        <div className="r-billing-summary">
+          <span className="r-billing-summary-label">TOTAL AMOUNT</span>
+          <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
         </div>
       </section>
       <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit">{pending ? "Saving…" : "Generate Invoice"}</button>
