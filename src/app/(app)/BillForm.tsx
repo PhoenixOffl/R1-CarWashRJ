@@ -79,7 +79,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           Card {indicator.cardNumber}: {free ? "this wash is FREE (6th wash)" : prepaid ? `1 prepaid credit will be used (${indicator.creditsRemaining} left)` : `${indicator.paidVisits} of 5 paid washes. Pay in full to count this wash`}
         </div>)}
       <section className="r-billing-block">
-        <h2 className="r-billing-top-heading">Customer Details</h2>
+        <h2 className="r-billing-top-heading"><span className="r-billing-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.4 3.1-5.5 7-5.5s6.5 2.1 7 5.5"/></svg></span><span>Customer Details</span></h2>
         <div className="r-billing-section">
         <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
         <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
@@ -91,7 +91,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       </section>
 
       <section className="r-billing-block">
-        <h2 className="r-billing-top-heading">Services</h2>
+        <h2 className="r-billing-top-heading"><span className="r-billing-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5 4.5 10h15l1.5 6.5v3h-3v-2H6v2H3z"/><path d="m6 10 2-4h8l2 4M7 13h.01M17 13h.01"/></svg></span><span>Services</span></h2>
         <div className="r-billing-section">
         <div className="r-billing-services">
           {items.map((it, i) => (
@@ -114,7 +114,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       </section>
 
       <section className="r-billing-block">
-        <h2 className="r-billing-top-heading">Payment Details</h2>
+        <h2 className="r-billing-top-heading"><span className="r-billing-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span>Payment Details</span></h2>
         <div className="r-billing-section r-billing-payment">
         <div className="r-billing-toggle">
           <button type="button" className={paymentMode === "single" ? "is-active" : ""} onClick={() => setPaymentMode("single")}>Single Payment</button>
@@ -147,7 +147,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       </section>
 
       <section className="r-billing-total-line" aria-label="Invoice total">
-        <span>Total Amount</span>
+        <span className="r-billing-total-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6.5H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg><span>Total Amount</span></span>
         <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
       </section>
       <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit">{pending ? "Saving…" : "Generate Invoice"}</button>
