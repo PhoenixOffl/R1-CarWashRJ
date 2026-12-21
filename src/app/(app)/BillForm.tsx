@@ -139,8 +139,8 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
             ))}
           </div>
           <div className="r-billing-payment-fields">
+            <label className="r-field"><span>Amount Received (₹)</span><input value={splitTotal.toFixed(2)} readOnly className="r-input r-billing-readonly" aria-label="Total amount received" /></label>
             <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount" className="r-input" /></label>
-            <div className="r-billing-total-received"><span>Total Received</span><strong>₹{splitTotal.toFixed(2)}</strong></div>
           </div>
         </>}
         </div>
