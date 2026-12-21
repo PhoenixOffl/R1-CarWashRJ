@@ -127,7 +127,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           </div>
           <div className="r-billing-payment-fields">
             <label className="r-field"><span>Amount Received (₹)</span><input value={prepaid || free ? "0" : received} placeholder={String(total)} disabled={prepaid || free} onChange={(e) => setReceived(e.target.value)} inputMode="decimal" className="r-input" /></label>
-            <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount amount" className="r-input" /></label>
+            <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" placeholder="Enter discount" className="r-input" /></label>
           </div>
         </> : <>
           <div className="r-billing-split-methods">
