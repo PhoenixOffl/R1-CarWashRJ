@@ -78,18 +78,21 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           <span data-testid="lc-indicator" className="lc-badge" style={{ marginLeft: 0, marginRight: 8 }}>LC</span>
           Card {indicator.cardNumber}: {free ? "this wash is FREE (6th wash)" : prepaid ? `1 prepaid credit will be used (${indicator.creditsRemaining} left)` : `${indicator.paidVisits} of 5 paid washes. Pay in full to count this wash`}
         </div>)}
-      <section className="r-billing-section">
-        <div className="r-billing-section-heading"><span>01 — Customer Details</span></div>
+      <section className="r-billing-block">
+        <h2 className="r-billing-top-heading">01 — Customer Details</h2>
+        <div className="r-billing-section">
         <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
         <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
         <div className="r-billing-vehicle-grid">
           <label className="r-field"><span>Vehicle Number</span><input value={plate} onChange={(e) => { autoPlate.current = null; setPlate(e.target.value.toUpperCase()); }} placeholder="Example: TN 70 AB 1234" autoCapitalize="characters" spellCheck={false} autoComplete="off" className="r-input" /></label>
           <label className="r-field"><span>Category</span><select value={category} onChange={(e) => { autoCat.current = null; setCategory(e.target.value); }} className="r-input"><option value="">Select Category</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c === "Sedan/LUV" ? "Sedan / LUV" : c}</option>)}</select></label>
         </div>
+        </div>
       </section>
 
-      <section className="r-billing-section">
-        <div className="r-billing-section-heading"><span>02 — Services</span></div>
+      <section className="r-billing-block">
+        <h2 className="r-billing-top-heading">02 — Services</h2>
+        <div className="r-billing-section">
         <div className="r-billing-services">
           {items.map((it, i) => (
             <div key={i} className="r-billing-service-card">
@@ -107,10 +110,12 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           ))}
         </div>
         <button type="button" onClick={() => setItems([...items, { name: "", price: "" }])} className="r-btn r-add">+ Add Service</button>
+        </div>
       </section>
 
-      <section className="r-billing-section r-billing-payment">
-        <div className="r-billing-section-heading"><span>03 — Payment Details</span></div>
+      <section className="r-billing-block">
+        <h2 className="r-billing-top-heading">03 — Payment Details</h2>
+        <div className="r-billing-section r-billing-payment">
         <div className="r-billing-toggle">
           <button type="button" className={paymentMode === "single" ? "is-active" : ""} onClick={() => setPaymentMode("single")}>Single Payment</button>
           <button type="button" className={paymentMode === "split" ? "is-active" : ""} onClick={() => setPaymentMode("split")}>Split Payment</button>
@@ -138,12 +143,15 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
             <div className="r-billing-total-received"><span>Total Received</span><strong>₹{splitTotal.toFixed(2)}</strong></div>
           </div>
         </>}
+        </div>
       </section>
 
-      <section className="r-billing-summary">
-        <div className="r-billing-section-heading"><span>04 — Invoice Summary</span></div>
+      <section className="r-billing-block">
+        <div className="r-billing-summary">
+        <h2 className="r-billing-top-heading">04 — Invoice Summary</h2>
         <span className="r-billing-summary-label">TOTAL AMOUNT</span>
         <strong>₹{(free ? 0 : total).toFixed(2)}</strong>
+        </div>
       </section>
       <button onClick={save} disabled={pending || !!done || (!free && !prepaid && paymentMode === "split" && (splitTotal > total || splitTotal <= 0))} className="r-btn r-btn-red r-btn-block r-billing-submit">{pending ? "Saving…" : "Generate Invoice"}</button>
       {msg && <p role="status" className={msg.ok ? "r-ok" : "r-bad"} style={{ marginTop: 16 }}>{msg.text}{done && <> · <button type="button" style={{ textDecoration: "underline", background: "none", border: 0, cursor: "pointer", font: "inherit", color: "inherit" }} onClick={() => window.location.reload()}>New bill</button></>}</p>}
