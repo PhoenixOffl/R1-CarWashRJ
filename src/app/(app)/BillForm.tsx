@@ -157,9 +157,9 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
             <div><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Discount</div><strong>−₹{disc.toFixed(2)}</strong></div>
             <div style={{ gridColumn: "1 / -1" }}><div style={{ color: "var(--muted-foreground, #777)", fontSize: 12 }}>Payment Breakdown</div><strong style={{ fontSize: 13 }}>{paymentSummary}</strong></div>
           </div>
-          <div style={{ borderTop: "1px solid var(--border, #e5e5e5)", marginTop: 10, paddingTop: 10, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <strong>Total Amount</strong>
-            <strong style={{ color: "#DC2626", fontSize: 21 }}>₹{(free ? 0 : total).toFixed(2)}</strong>
+          <div style={{ background: "var(--surface, #fff)", borderRadius: 10, padding: "12px 14px", marginTop: 10, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+            <strong style={{ fontSize: 16 }}>Total Amount</strong>
+            <strong style={{ color: "#DC2626", fontSize: 24, lineHeight: 1.2, whiteSpace: "nowrap" }}>₹{(free ? 0 : total).toFixed(2)}</strong>
           </div>
         </div>
       </section>
