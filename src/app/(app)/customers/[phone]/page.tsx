@@ -40,10 +40,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
   }
   if (!c) notFound();
 
-  let inv = await db.select().from(invoices).where(eq(invoices.customerId, c.id)).orderBy(desc(invoices.id));
-  if (inv.length === 0 && c.customerPhone) {
-    inv = await db.select().from(invoices).where(eq(invoices.customerPhone, c.customerPhone)).orderBy(desc(invoices.id));
-  }
+  const inv = c.customerPhone ? await db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber, vehicleCategory: invoices.vehicleCategory, service: invoices.service, grandTotal: invoices.grandTotal, paymentReceived: invoices.paymentReceived, paymentStatus: invoices.paymentStatus }).from(invoices).where(eq(invoices.customerPhone, c.customerPhone)).orderBy(desc(invoices.id)) : [];
   const cards = c.customerPhone ? await loadCards(db, [c.customerPhone]) : [];
   const anyActive = cards.some(showsIndicator);
   const paidInvoices = inv.filter((i) => i.paymentStatus !== "CANCELLED");
