@@ -166,7 +166,12 @@ try {
 
     // Named sequences continue from the source database's last issued values.
     for (const sequence of ["r1_invoice_number_seq", "r1_historical_reference_seq"]) {
-      if (!(await tableExists(from, sequence))) {
+      const sequenceExists = await from`
+        SELECT 1 FROM pg_class c
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE n.nspname = 'public' AND c.relname = ${sequence} AND c.relkind = 'S'
+      `;
+      if (!sequenceExists.length) {
         report.push(`  ${sequence}: source sequence not present; left at target default`);
         continue;
       }
