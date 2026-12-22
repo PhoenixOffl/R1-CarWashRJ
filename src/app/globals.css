@@ -2707,5 +2707,5 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-info-icon.inv-location-icon circle { fill:#fff !important; stroke:none !important; }
 
 /* Keep the business address on one line using a compact, readable typeface. */
-.inv-address-text { font-family: "Montserrat", Arial, sans-serif; font-size: 0.92em; font-weight: 500; letter-spacing: -0.2px; white-space: nowrap; }
-@media (max-width: 600px) { .inv-address-text { font-size: 10.5px; letter-spacing: -0.25px; } }
+.inv-address-text { display:-webkit-box; flex:1 1 0; min-width:0; font-family:"Montserrat",Arial,sans-serif; font-size:0.92em; font-weight:500; letter-spacing:-0.2px; line-height:1.4; white-space:normal; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+@media (max-width:600px) { .inv-address-text { font-size:11px; letter-spacing:-0.15px; } }
