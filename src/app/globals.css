@@ -2636,3 +2636,23 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+/* Remove tap/focus rectangles from menu icon artwork without changing icon animation. */
+.r-menu a,
+.r-menu button,
+.r-menu a *,
+.r-menu button *,
+.r-menu a *::before,
+.r-menu a *::after,
+.r-menu button *::before,
+.r-menu button *::after,
+.r-mobile-nav a,
+.r-mobile-nav a *,
+.r-mobile-nav a *::before,
+.r-mobile-nav a *::after {
+  outline: 0 !important;
+  border-color: transparent;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-focus-ring-color: transparent !important;
+}
