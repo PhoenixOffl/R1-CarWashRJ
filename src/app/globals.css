@@ -2613,3 +2613,26 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   box-shadow: none !important;
   -webkit-tap-highlight-color: transparent;
 }
+
+
+/* Mobile browsers can paint the tap/focus ring on the SVG child itself.
+   Suppress it across the complete hamburger and bottom-nav control trees. */
+.r-menu-button,
+.r-menu-button *,
+.r-mobile-nav a,
+.r-mobile-nav a * {
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-focus-ring-color: transparent !important;
+}
+.r-menu-button:focus,
+.r-menu-button:focus-visible,
+.r-menu-button:active,
+.r-mobile-nav a:focus,
+.r-mobile-nav a:focus-visible,
+.r-mobile-nav a:active,
+.r-mobile-nav a:focus-within {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
