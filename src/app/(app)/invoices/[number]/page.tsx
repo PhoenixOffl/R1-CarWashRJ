@@ -114,20 +114,15 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       <article className="inv">
         <div className="inv-header">
           <div className="inv-brand">
-            <Image src="/r1-logo-cropped.png" width={140} height={169} alt="R1 Car Wash emblem" className="inv-logo" priority unoptimized />
+            <Image src="/r1-logo-cropped.png" width={140} height={169} alt="R1 Car Wash logo" className="inv-logo" priority unoptimized />
             <div className="inv-brand-copy">
-              <Image src="/r1-wordmark-transparent.png" width={1359} height={211} alt="R1 Car Wash" className="inv-wordmark" priority unoptimized />
+              <h1 className="inv-name"><span className="brand-r">R1</span> CAR WASH</h1>
               <div className="inv-sub">PREMIUM CARE, PERFECT FINISH</div>
-              <div className="inv-contact-row">
-                <span className="inv-contact-item"><span className="inv-contact-icon" aria-hidden="true">☎</span><strong>9500651089</strong></span>
-                <span className="inv-contact-divider" aria-hidden="true" />
-                <span className="inv-contact-item"><span className="inv-contact-icon inv-instagram" aria-hidden="true">◎</span><span>@r1carwash_official</span></span>
+              <div className="inv-company">
+                <strong>9500651089</strong> &nbsp;•&nbsp; @r1carwash_official &nbsp;•&nbsp; <span style={{ whiteSpace: "nowrap" }}>8:00 AM – 9:00 PM</span><br />
+                85/2 DINNUR, Denkanikottai Rd, Amman Nagar, Hosur, Tamil Nadu – 635 110
               </div>
             </div>
-          </div>
-          <div className="inv-business-meta">
-            <div className="inv-address-row"><span className="inv-meta-icon" aria-hidden="true">●</span><span>85/2 Dinnur, Denkanikottai Road, Amman Nagar, Hosur, Tamil Nadu – 635110</span></div>
-            <div className="inv-hours-row"><span className="inv-meta-icon inv-clock" aria-hidden="true">◷</span><strong>8:00 AM – 9:00 PM</strong><span className="inv-hours-note">Open Daily</span></div>
           </div>
           <div className="inv-title">
             <h2>INVOICE</h2>
