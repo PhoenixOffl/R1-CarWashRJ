@@ -2974,3 +2974,99 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-contact-item { gap: 1px !important; }
   .inv-address-row { font-size: 6.5px !important; }
 }
+
+
+/* R1 invoice brand lockup: actual transparent wordmark + round emblem */
+.inv-brand {
+  display: grid !important;
+  grid-template-columns: 76px minmax(0, 1fr) !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  width: 100%;
+  min-width: 0;
+}
+.inv-logo {
+  display: block !important;
+  width: 76px !important;
+  height: 76px !important;
+  flex: none !important;
+  object-fit: contain !important;
+}
+.inv-brand-copy {
+  display: block !important;
+  width: auto !important;
+  min-width: 0 !important;
+  flex: none !important;
+  padding: 0 0 0 8px !important;
+  border-left: 1px solid #d2d2d2;
+}
+.inv-wordmark {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  /* Converts the white lettering to black and keeps the red R1 red. */
+  filter: invert(1) hue-rotate(180deg);
+}
+.inv-brand-copy .inv-sub {
+  margin-top: 4px !important;
+  font-size: clamp(7px, 1.65vw, 10px) !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  letter-spacing: 0 !important;
+}
+.inv-contact-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  font-size: clamp(7px, 1.65vw, 10px) !important;
+}
+.inv-contact-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex: 0 0 auto !important;
+  gap: 3px !important;
+  min-width: 0;
+  white-space: nowrap !important;
+}
+.inv-contact-divider {
+  display: block !important;
+  flex: 0 0 1px !important;
+  height: 16px !important;
+  background: #d2d2d2 !important;
+}
+.inv-contact-icon { flex: 0 0 auto !important; }
+.inv-address-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 7px !important;
+  white-space: nowrap !important;
+  font-size: clamp(7px, 1.7vw, 10px) !important;
+  line-height: 1.2 !important;
+}
+.inv-address-row > span:last-child {
+  white-space: nowrap !important;
+  overflow: visible !important;
+  letter-spacing: -.2px !important;
+}
+@media (max-width: 380px) {
+  .inv-brand {
+    grid-template-columns: 68px minmax(0, 1fr) !important;
+    column-gap: 5px !important;
+  }
+  .inv-logo { width: 68px !important; height: 68px !important; }
+  .inv-brand-copy { padding-left: 5px !important; }
+  .inv-contact-row { gap: 3px !important; font-size: 6.5px !important; }
+  .inv-contact-item { gap: 2px !important; }
+  .inv-brand-copy .inv-sub { font-size: 6.5px !important; }
+  .inv-address-row { font-size: 6.5px !important; }
+}
