@@ -2656,3 +2656,135 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   -webkit-tap-highlight-color: transparent !important;
   -webkit-focus-ring-color: transparent !important;
 }
+
+
+/* R1 invoice header — approved logo-led layout */
+.inv-header {
+  display: block;
+  padding: 26px 30px 22px;
+  border-bottom: 4px solid var(--red);
+}
+.inv-brand {
+  display: grid;
+  grid-template-columns: 142px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+}
+.inv-logo {
+  width: 142px;
+  height: 142px;
+  object-fit: contain;
+}
+.inv-brand-copy {
+  min-width: 0;
+  padding-left: 22px;
+  border-left: 1px solid #d7d7d7;
+}
+.inv-wordmark {
+  display: block;
+  width: min(100%, 470px);
+  height: auto;
+  max-height: 76px;
+  object-fit: contain;
+  object-position: left center;
+}
+.inv-brand-copy .inv-sub {
+  margin-top: 9px;
+  font-size: 11px;
+  letter-spacing: 1.05px;
+}
+.inv-contact-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 13px;
+  color: #222;
+  font-size: 12px;
+  font-weight: 650;
+}
+.inv-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.inv-contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 7px;
+  background: #fff0f0;
+  color: var(--red);
+  font-size: 17px;
+  line-height: 1;
+}
+.inv-instagram { background: transparent; font-size: 23px; }
+.inv-contact-divider {
+  width: 1px;
+  height: 22px;
+  background: #d7d7d7;
+}
+.inv-business-meta {
+  display: grid;
+  gap: 9px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #dedede;
+}
+.inv-address-row, .inv-hours-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #252525;
+  font-size: 12px;
+  line-height: 1.55;
+}
+.inv-meta-icon {
+  flex: 0 0 18px;
+  color: var(--red);
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.inv-clock { font-size: 21px; }
+.inv-hours-row { align-items: center; }
+.inv-hours-note {
+  margin-left: 10px;
+  padding-left: 12px;
+  border-left: 1px solid #d7d7d7;
+  color: #777;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .inv-header { padding: 18px 14px 16px; }
+  .inv-brand {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .inv-logo { width: 82px; height: 82px; }
+  .inv-brand-copy { padding-left: 12px; }
+  .inv-wordmark { width: 100%; max-height: 42px; }
+  .inv-brand-copy .inv-sub {
+    margin-top: 6px;
+    font-size: 8px;
+    letter-spacing: .35px;
+    line-height: 1.3;
+  }
+  .inv-contact-row {
+    gap: 7px;
+    margin-top: 9px;
+    font-size: 10px;
+  }
+  .inv-contact-item { gap: 4px; }
+  .inv-contact-icon { width: 18px; height: 18px; font-size: 13px; }
+  .inv-instagram { font-size: 18px; }
+  .inv-contact-divider { height: 17px; }
+  .inv-business-meta { gap: 7px; margin-top: 14px; padding-top: 11px; }
+  .inv-address-row, .inv-hours-row { gap: 7px; font-size: 10px; }
+  .inv-meta-icon { flex-basis: 15px; font-size: 14px; }
+  .inv-clock { font-size: 18px; }
+  .inv-hours-note { margin-left: 4px; padding-left: 8px; }
+}
