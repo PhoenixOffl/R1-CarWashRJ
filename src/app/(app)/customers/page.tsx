@@ -1,6 +1,6 @@
 import { desc, eq, ilike, or, sql } from "drizzle-orm";
 import Link from "next/link";
-import { ContactRound, Phone, PhoneCall, Footprints, Banknote, CircleCheck, ArrowRight } from "kubai-icons-react/line";
+import { ContactRound, Phone, PhoneCall, Footprints, Banknote, CircleCheck, ArrowUpRight } from "kubai-icons-react/line";
 import { db } from "@/db/client";
 import { customers, invoices } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
@@ -76,19 +76,21 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
               <div className="customer-stats">
                 <div className="customer-stat">
-                  <span className="customer-stat-icon" aria-hidden="true"><Footprints size={19} color="currentColor" /></span>
-                  <span className="customer-stat-label">TOTAL VISITS</span>
-                  <strong>{r.visits}</strong>
-                </div>
-                <div className="customer-stat">
-                  <span className="customer-stat-icon" aria-hidden="true"><Banknote size={19} color="currentColor" /></span>
-                  <span className="customer-stat-label">TOTAL SPENT</span>
-                  <strong>₹{r.spent.toFixed(2)}</strong>
+                  <div className="customer-stat-item">
+                    <span className="customer-stat-icon" aria-hidden="true"><Footprints size={19} color="currentColor" /></span>
+                    <span className="customer-stat-label">TOTAL VISITS</span>
+                    <strong>{r.visits}</strong>
+                  </div>
+                  <div className="customer-stat-item">
+                    <span className="customer-stat-icon" aria-hidden="true"><Banknote size={19} color="currentColor" /></span>
+                    <span className="customer-stat-label">TOTAL SPENT</span>
+                    <strong>₹{r.spent.toFixed(2)}</strong>
+                  </div>
                 </div>
               </div>
 
               <div className="customer-card-footer">
-                <Link href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowRight size={19} color="currentColor" /></span></Link>
+                <Link href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowUpRight size={19} color="currentColor" /></span></Link>
               </div>
             </div>
           </article>
