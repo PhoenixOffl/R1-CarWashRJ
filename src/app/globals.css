@@ -2664,8 +2664,8 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-logo { width: 150px; height: 150px; flex: 0 0 150px; object-fit: contain; padding-right: 20px; border-right: 1px solid #ccc; margin-right: 24px; }
 .inv-brand-main { flex: 1; min-width: 0; text-align: center; }
 .inv-name { display: block; margin: 0 auto; width: 100%; font-size: clamp(24px, 3.3vw, 34px); line-height: 1.1; font-weight: 900; font-style: italic; letter-spacing: .2px; white-space: nowrap; text-align: center; }
-.inv-name .brand-r { color: #e10d13; }
-.inv-name .brand-word { color: #111; }
+.inv-name .inv-wordmark-mark { display: inline-block; width: 74px; height: 46px; flex: 0 0 auto; object-fit: contain; padding: 0; margin: 0; border: 0; }
+.inv-name .brand-word { color: #111; font-family: "Montserrat", Arial, sans-serif; font-weight: 900; font-style: italic; letter-spacing: -1.1px; }
 .inv-sub { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 560px; margin: 10px auto; color: #e10d13; font-size: 13px; font-weight: 800; letter-spacing: 1.4px; white-space: nowrap; }
 .inv-sub::before, .inv-sub::after { content: ""; flex: 1; height: 2px; background: #e10d13; }
 .inv-contact-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 22px; font-size: 14px; font-weight: 700; }
@@ -2682,7 +2682,8 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media (max-width: 600px) {
   .inv-header { padding: 16px 14px 14px; }
   .inv-logo { width: 29%; height: auto; flex: 0 0 29%; padding-right: 9px; margin-right: 10px; }
-  .inv-name { font-size: clamp(19px, 5.3vw, 25px); letter-spacing: 0; }
+  .inv-name { font-size: clamp(19px, 5.3vw, 25px); letter-spacing: 0; gap: 2px; }
+  .inv-name .inv-wordmark-mark { width: 52px; height: 33px; }
   .inv-sub { font-size: 2.2vw; letter-spacing: .35px; gap: 5px; margin: 7px auto; }
   .inv-contact-row { flex-direction: column; align-items: center; gap: 4px; font-size: 11px; }
   .inv-contact-icon { font-size: 14px; }
