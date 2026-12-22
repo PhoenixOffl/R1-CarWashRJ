@@ -1534,6 +1534,35 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 }
 
 
+/* Keep tapped SVG icons free of browser focus/active boxes while preserving icon effects. */
+.dash-metric-icon,
+.dash-metric-icon svg,
+.customer-detail-phone-icon,
+.customer-detail-phone-icon svg,
+.customer-detail-stat > span,
+.customer-detail-stat > span svg,
+.customer-vehicle-icon,
+.customer-vehicle-icon svg {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.dash-metric-icon:focus,
+.dash-metric-icon:focus-visible,
+.dash-metric-icon:active,
+.dash-metric-icon svg:focus,
+.dash-metric-icon svg:focus-visible,
+.dash-metric-icon svg:active,
+.customer-vehicle-icon:focus,
+.customer-vehicle-icon:focus-visible,
+.customer-vehicle-icon:active,
+.customer-vehicle-icon svg:focus,
+.customer-vehicle-icon svg:focus-visible,
+.customer-vehicle-icon svg:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 /* Prevent the browser's dark tap-highlight box on dashboard metric icons. */
 .today-overview-panel .dash-metric,
 .today-overview-panel .dash-metric-icon,
