@@ -119,14 +119,26 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               <h1 className="inv-name"><Image src="/r1-wordmark.png" width={1163} height={177} alt="R1 Car Wash" className="inv-wordmark-image" priority unoptimized /></h1>
               <div className="inv-sub"><span>PREMIUM CARE, PERFECT FINISH</span></div>
               <div className="inv-contact-row">
-                <span className="inv-contact-item"><span className="inv-contact-icon" aria-hidden="true">☎</span>9500651089</span>
-                <span className="inv-contact-item"><span className="inv-contact-icon inv-instagram" aria-hidden="true">◎</span>@r1carwash_official</span>
+                <span className="inv-contact-item">
+                  <svg className="inv-contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 1.5a14 14 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z" /></svg>
+                  9500651089
+                </span>
+                <span className="inv-contact-item">
+                  <svg className="inv-contact-icon inv-instagram" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" className="inv-instagram-dot" /></svg>
+                  @r1carwash_official
+                </span>
               </div>
             </div>
           </div>
           <div className="inv-business-info">
-            <div className="inv-info-line"><span className="inv-info-icon" aria-hidden="true">●</span><span>85/2 Dinnur, Denkanikottai Road, Amman Nagar, Hosur, Tamil Nadu – 635110</span></div>
-            <div className="inv-info-line"><span className="inv-info-icon" aria-hidden="true">◷</span><strong>8:00 AM – 9:00 PM</strong><span className="inv-open-daily">Open Daily</span></div>
+            <div className="inv-info-line">
+              <svg className="inv-info-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              <span>85/2 Dinnur, Denkanikottai Road, Amman Nagar, Hosur, Tamil Nadu – 635110</span>
+            </div>
+            <div className="inv-info-line">
+              <svg className="inv-info-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l4 2" /></svg>
+              <strong>8:00 AM – 9:00 PM</strong><span className="inv-open-daily">Open Daily</span>
+            </div>
           </div>
         </div>
         <div className="inv-title">
