@@ -3123,3 +3123,32 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-brand-copy { padding-left: 6px !important; }
   .inv-contact-row { gap: 3px !important; }
 }
+
+
+/* Prevent the wordmark artwork from being clipped at its lower edge. */
+.inv-brand-copy {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  align-self: center !important;
+}
+.inv-wordmark {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 0 3px !important;
+  box-sizing: content-box !important;
+  filter: none !important;
+}
+.inv-brand-copy .inv-sub {
+  margin-top: 5px !important;
+  line-height: 1.2 !important;
+}
