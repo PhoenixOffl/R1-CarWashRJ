@@ -2700,3 +2700,8 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
  .inv-title h2 { font-size:20px; }
  .inv-meta { text-align:right; font-size:11px; }
 }
+
+/* Invoice address: solid R1-red location pin with a white centre. */
+.inv-info-icon.inv-location-icon { fill:#ee0a10 !important; stroke:none !important; }
+.inv-info-icon.inv-location-icon path { fill:#ee0a10 !important; stroke:none !important; }
+.inv-info-icon.inv-location-icon circle { fill:#fff !important; stroke:none !important; }
