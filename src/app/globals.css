@@ -2598,3 +2598,18 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   line-height:1.2!important;
   margin:0!important;
 }
+
+
+/* Prevent browser tap/focus outlines on navigation controls and their icons. */
+.r-menu-button:focus,
+.r-menu-button:focus-visible,
+.r-menu a:focus,
+.r-menu a:focus-visible,
+.r-menu button:focus,
+.r-menu button:focus-visible,
+.r-mobile-nav a:focus,
+.r-mobile-nav a:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
