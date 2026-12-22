@@ -3007,8 +3007,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   height: auto !important;
   max-height: none !important;
   object-fit: contain !important;
-  /* Converts the white lettering to black and keeps the red R1 red. */
-  filter: invert(1) hue-rotate(180deg);
+  filter: none !important;
 }
 .inv-brand-copy .inv-sub {
   margin-top: 4px !important;
