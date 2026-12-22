@@ -77,6 +77,7 @@ export function PageHeader({ links, who, logout }: { links: NavLink[]; who: stri
     return () => { document.removeEventListener("click", click); document.removeEventListener("keydown", key); };
   }, [open]);
   const title = titleFor(path);
+  if (/^\/invoices\/[^/]+$/.test(path)) return null;
   return (
     <header className="r-header">
       <h1 className="r-brand"><span className="brand-r">R</span><span className="brand-one">1</span> <span className="brand-name">CAR WASH</span>{title && <> — {title}</>}</h1>
