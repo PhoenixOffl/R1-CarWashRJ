@@ -68,18 +68,13 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
           </div>
           {anyActive && <span data-testid="lc-indicator" className="customer-detail-lc" title="Active loyalty card">✓ LC ACTIVE</span>}
         </div>
-        {c.customerPhone ? (
-          <a className="customer-detail-phone" href={`tel:${c.customerPhone}`}>
-            <span className="customer-detail-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
-            <span><small>PHONE NUMBER</small><strong>{c.customerPhone}</strong></span>
-            <span className="customer-detail-call-label">Call</span>
-          </a>
-        ) : (
-          <div className="customer-detail-phone">
-            <span className="customer-detail-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
-            <span><small>PHONE NUMBER</small><strong>Not provided</strong></span>
-          </div>
-        )}
+        <div className="customer-detail-phone">
+          <span className="customer-detail-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
+          <span><small>PHONE NUMBER</small><strong>{c.customerPhone || "Not provided"}</strong></span>
+          {c.customerPhone && (
+            <a className="customer-detail-call-label" href={`tel:${c.customerPhone}`} aria-label={`Call ${c.customerPhone}`}>Call</a>
+          )}
+        </div>
         <div className="customer-detail-stats">
           <div className="customer-detail-stat"><span aria-hidden="true"><Footprints size={19} color="currentColor" /></span><strong>{paidInvoices.length}</strong><small>TOTAL VISITS</small></div>
           <div className="customer-detail-stat"><span aria-hidden="true"><Banknote size={19} color="currentColor" /></span><strong>₹{spent.toFixed(2)}</strong><small>TOTAL SPENT</small></div>
