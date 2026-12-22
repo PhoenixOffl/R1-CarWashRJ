@@ -129,7 +129,6 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             <div className="inv-address-row"><span className="inv-meta-icon" aria-hidden="true">●</span><span>85/2 Dinnur, Denkanikottai Road, Amman Nagar, Hosur, Tamil Nadu – 635110</span></div>
             <div className="inv-hours-row"><span className="inv-meta-icon inv-clock" aria-hidden="true">◷</span><strong>8:00 AM – 9:00 PM</strong><span className="inv-hours-note">Open Daily</span></div>
           </div>
-          </div>
           <div className="inv-title">
             <h2>INVOICE</h2>
             <div className="inv-meta">
