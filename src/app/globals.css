@@ -2892,3 +2892,85 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-contact-item { gap: 2px; }
   .inv-address-row { font-size: 7px; letter-spacing: -.2px; }
 }
+
+
+/* Final mobile header correction: reserve real space for each contact item. */
+.inv-wordmark {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  max-width: 470px;
+  height: auto !important;
+  object-fit: contain;
+}
+.inv-contact-row {
+  display: grid !important;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  justify-content: start;
+  column-gap: 10px;
+  row-gap: 0;
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+}
+.inv-contact-divider { display: block; }
+.inv-contact-item {
+  min-width: 0;
+  white-space: nowrap;
+  gap: 4px;
+}
+@media (max-width: 600px) {
+  .inv-brand {
+    grid-template-columns: 72px minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  .inv-brand-copy {
+    min-width: 0;
+    padding-left: 10px !important;
+  }
+  .inv-wordmark {
+    width: 100% !important;
+    max-height: none !important;
+  }
+  .inv-brand-copy .inv-sub {
+    white-space: nowrap !important;
+    font-size: clamp(6px, 1.5vw, 9px) !important;
+    letter-spacing: 0 !important;
+  }
+  .inv-contact-row {
+    grid-template-columns: minmax(0, auto) 1px minmax(0, 1fr);
+    column-gap: 5px !important;
+    font-size: clamp(6px, 1.45vw, 9px) !important;
+    overflow: hidden;
+  }
+  .inv-contact-item {
+    font-size: inherit !important;
+    gap: 2px !important;
+  }
+  .inv-contact-icon {
+    width: 13px !important;
+    height: 13px !important;
+    font-size: 9px !important;
+    flex: 0 0 13px;
+  }
+  .inv-instagram { font-size: 13px !important; }
+  .inv-contact-divider { height: 15px; }
+  .inv-address-row {
+    white-space: nowrap !important;
+    font-size: clamp(7px, 1.55vw, 9px) !important;
+    gap: 5px !important;
+  }
+  .inv-address-row > span:last-child {
+    white-space: nowrap !important;
+    overflow: visible;
+    letter-spacing: -.25px;
+  }
+}
+@media (max-width: 380px) {
+  .inv-brand { grid-template-columns: 62px minmax(0, 1fr) !important; gap: 7px !important; }
+  .inv-contact-row { font-size: 6px !important; column-gap: 3px !important; }
+  .inv-contact-item { gap: 1px !important; }
+  .inv-address-row { font-size: 6.5px !important; }
+}
