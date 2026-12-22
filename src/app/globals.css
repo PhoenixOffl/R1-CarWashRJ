@@ -3154,25 +3154,45 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 }
 
 
-/* Render the complete natural-height wordmark; do not crop its lower edge. */
-.inv-brand-copy {
-  overflow: visible !important;
-  line-height: normal !important;
-}
-.inv-wordmark,
-.inv-brand-copy img.inv-wordmark {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  aspect-ratio: 1359 / 211 !important;
-  object-fit: fill !important;
-  object-position: center !important;
-  overflow: visible !important;
-  clip-path: none !important;
-  transform: none !important;
-  vertical-align: top !important;
-  margin: 0 !important;
-  padding: 0 !important;
+/* Mobile invoice brand: give the wordmark a real flexible box and preserve full image bounds. */
+@media (max-width: 600px) {
+  body:has(.inv) .inv-brand {
+    display: grid !important;
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: visible !important;
+  }
+  body:has(.inv) .inv-logo {
+    width: 88px !important;
+    height: 106px !important;
+    flex: none !important;
+    object-fit: contain !important;
+  }
+  body:has(.inv) .inv-brand-copy {
+    display: block !important;
+    width: auto !important;
+    min-width: 0 !important;
+    flex: none !important;
+    padding: 0 0 2px 10px !important;
+    margin: 0 !important;
+    border-left: 1px solid #d7d7d7 !important;
+    overflow: visible !important;
+    align-self: center !important;
+  }
+  body:has(.inv) .inv-wordmark {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    aspect-ratio: 1359 / 211 !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    overflow: visible !important;
+    clip-path: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
 }
