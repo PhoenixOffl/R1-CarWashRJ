@@ -141,28 +141,49 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             </div>
           </div>
         </div>
-        <div className="inv-title">
-          <h2>INVOICE</h2>
-          <div className="inv-meta">
-            <div><strong>{historical ? "Reference" : "Invoice"}</strong> {inv.invoiceNumber}</div>
-            <div><strong>Date</strong> {inv.invoiceDate}</div>
+        <section className="inv-identity-section" aria-label="Invoice and customer details">
+          <div className="inv-title">
+            <div className="inv-title-copy">
+              <span className="inv-copy-label">CUSTOMER COPY</span>
+              <h2>INVOICE</h2>
+              <span className="inv-title-caption">SERVICE INVOICE</span>
+            </div>
+            <div className="inv-meta-panel">
+              <span className="inv-meta-label">{historical ? "REFERENCE" : "INVOICE REFERENCE"}</span>
+              <strong className="inv-number">{inv.invoiceNumber}</strong>
+              <span className="inv-meta-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{inv.invoiceDate}</span>
+            </div>
           </div>
-        </div>
 
-        <div className="inv-details">
-          <div className="inv-card">
-            <div className="inv-card-title">Bill To</div>
-            <div className="inv-row"><span className="l">Customer</span><span className="v">{inv.customerName}</span></div>
-            <div className="inv-row"><span className="l">Phone</span><span className="v">{inv.customerPhone || "—"}</span></div>
-            <div className="inv-row"><span className="l">Vehicle</span><span className="v">{inv.vehicleCategory}</span></div>
-            <div className="inv-row"><span className="l">Vehicle No.</span><span className="v">{inv.vehicleNumber || "—"}</span></div>
+          <div className="inv-customer-profile">
+            <div className="inv-customer-hero">
+              <div className="inv-profile-heading">
+                <span className="inv-profile-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+                <div><strong>CUSTOMER PROFILE</strong><small>01 / BILL TO</small></div>
+                <span className="inv-customer-type">{historical ? "HISTORICAL" : "CUSTOMER"}</span>
+              </div>
+              <h3>{inv.customerName}</h3>
+              <div className="inv-profile-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 1.5a14 14 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>{inv.customerPhone || "Phone number unavailable"}</div>
+            </div>
+            <div className="inv-vehicle-details">
+              <div className="inv-vehicle-category">
+                <span>VEHICLE CATEGORY</span>
+                <strong>{inv.vehicleCategory}</strong>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+              </div>
+              <div className="inv-registration">
+                <div><span>REGISTRATION NUMBER</span><small>VEHICLE ID</small></div>
+                <strong>{inv.vehicleNumber || "—"}</strong>
+              </div>
+            </div>
           </div>
-          <div className="inv-card">
-            <div className="inv-card-title">Payment Status</div>
-            <div className="inv-row"><span className="l">Pay Mode</span><span className="v">{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</span></div>
-            <div className="inv-row"><span className="l">Paid</span><span className="v">{rs(inv.paymentReceived)}</span></div>
-            <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
-          </div>
+        </section>
+
+        <div className="inv-payment-card">
+          <div className="inv-card-title">Payment Status</div>
+          <div className="inv-row"><span className="l">Pay Mode</span><span className="v">{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</span></div>
+          <div className="inv-row"><span className="l">Paid</span><span className="v">{rs(inv.paymentReceived)}</span></div>
+          <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
         </div>
 
         <div className="inv-table-wrap">
