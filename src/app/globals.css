@@ -2661,7 +2661,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 /* ---------- supplied R1 invoice header layout ---------- */
 .inv-header { display: block; padding: 22px 30px 18px; border-bottom: 7px solid #e10d13; }
 .inv-brand-top { display: flex; align-items: center; min-width: 0; }
-.inv-logo { width: 150px; height: 150px; flex: 0 0 150px; object-fit: contain; padding-right: 20px; border-right: 1px solid #ccc; margin-right: 24px; }
+.inv-logo { width: 180px; height: 180px; flex: 0 0 180px; object-fit: contain; padding-right: 20px; border-right: 1px solid #ccc; margin-right: 24px; }
 .inv-brand-main { flex: 1; min-width: 0; text-align: center; }
 .inv-name { display: block; margin: 0 auto; width: 100%; font-size: clamp(24px, 3.3vw, 34px); line-height: 1.1; font-weight: 900; font-style: italic; letter-spacing: .2px; white-space: nowrap; text-align: center; }
 .inv-name .inv-wordmark-image { display: block; width: min(100%, 430px); height: auto; max-height: 66px; object-fit: contain; object-position: center; padding: 0; margin: 0 auto; border: 0; }
@@ -2680,7 +2680,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-meta { text-align: right; }
 @media (max-width: 600px) {
   .inv-header { padding: 16px 14px 14px; }
-  .inv-logo { width: 29%; height: auto; flex: 0 0 29%; padding-right: 9px; margin-right: 10px; }
+  .inv-logo { width: 35%; height: auto; flex: 0 0 35%; padding-right: 9px; margin-right: 10px; }
   .inv-name { font-size: clamp(19px, 5.3vw, 25px); letter-spacing: 0; gap: 2px; }
   .inv-name .inv-wordmark-image { width: min(100%, 310px); max-height: 48px; }
   .inv-sub { font-size: 2.2vw; letter-spacing: .35px; gap: 5px; margin: 7px auto; }
