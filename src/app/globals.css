@@ -3152,3 +3152,27 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   margin-top: 5px !important;
   line-height: 1.2 !important;
 }
+
+
+/* Render the complete natural-height wordmark; do not crop its lower edge. */
+.inv-brand-copy {
+  overflow: visible !important;
+  line-height: normal !important;
+}
+.inv-wordmark,
+.inv-brand-copy img.inv-wordmark {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 1359 / 211 !important;
+  object-fit: fill !important;
+  object-position: center !important;
+  overflow: visible !important;
+  clip-path: none !important;
+  transform: none !important;
+  vertical-align: top !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
