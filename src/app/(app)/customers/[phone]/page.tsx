@@ -1,5 +1,6 @@
 import { desc, eq } from "drizzle-orm";
 import Link from "next/link";
+import { Phone, Footprints, Banknote, CarFront } from "kubai-icons-react/line";
 import { notFound } from "next/navigation";
 import { db } from "@/db/client";
 import { customers, invoices } from "@/db/schema";
@@ -69,7 +70,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
         </div>
         {c.customerPhone ? (
           <a className="customer-detail-phone" href={`tel:${c.customerPhone}`}>
-            <span className="customer-detail-phone-icon" aria-hidden="true">☎</span>
+            <span className="customer-detail-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
             <span><small>PHONE NUMBER</small><strong>{c.customerPhone}</strong></span>
             <span className="customer-detail-call-label">Call</span>
           </a>
@@ -80,9 +81,9 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
           </div>
         )}
         <div className="customer-detail-stats">
-          <div className="customer-detail-stat"><span aria-hidden="true">♧</span><strong>{paidInvoices.length}</strong><small>TOTAL VISITS</small></div>
-          <div className="customer-detail-stat"><span aria-hidden="true">₹</span><strong>₹{spent.toFixed(2)}</strong><small>TOTAL SPENT</small></div>
-          <div className="customer-detail-stat"><span aria-hidden="true">▣</span><strong>{plates.size}</strong><small>VEHICLES</small></div>
+          <div className="customer-detail-stat"><span aria-hidden="true"><Footprints size={19} color="currentColor" /></span><strong>{paidInvoices.length}</strong><small>TOTAL VISITS</small></div>
+          <div className="customer-detail-stat"><span aria-hidden="true"><Banknote size={19} color="currentColor" /></span><strong>₹{spent.toFixed(2)}</strong><small>TOTAL SPENT</small></div>
+          <div className="customer-detail-stat"><span aria-hidden="true"><CarFront size={19} color="currentColor" /></span><strong>{plates.size}</strong><small>VEHICLES</small></div>
         </div>
       </section>
 
