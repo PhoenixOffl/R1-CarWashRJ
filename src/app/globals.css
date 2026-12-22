@@ -213,7 +213,7 @@ body {
 }
 
 /* ---------- invoice sheet (print view) ---------- */
-.inv { max-width: 850px; margin: 0 auto; background: #fff; border: 1px solid #e5e5e5; }
+.inv { max-width: 850px; margin: 0 auto; background: transparent; border: 0; }
 .inv-header { margin:16px; padding:18px 30px 14px; border:1px solid #e8e8e8; border-bottom:7px solid #ee0a10; border-radius:16px; box-shadow:0 3px 10px rgba(0,0,0,.06); background:#fff; display:block; overflow:hidden; }
 .inv-name { margin: 0; font-size: 28px; font-weight: 900; font-style: italic; letter-spacing: .5px; text-transform: uppercase; }
 .inv-name .brand-r { color: var(--red); }
