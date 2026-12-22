@@ -1534,6 +1534,14 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 }
 
 
+/* Prevent the browser's dark tap-highlight box on dashboard metric icons. */
+.today-overview-panel .dash-metric,
+.today-overview-panel .dash-metric-icon,
+.today-overview-panel .dash-metric-icon svg {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+}
+
 /* Today Overview: keep metric labels and currency values on one line where possible */
 .today-overview-panel .today-main-grid .dash-metric {
   grid-template-columns:38px minmax(0,1fr);
