@@ -2661,7 +2661,8 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 /* ---------- SVG-reference invoice header layout ---------- */
 .inv-header { display:block; padding:22px 30px 18px; border-bottom:7px solid #ee0a10; }
 .inv-brand-top { display:flex; align-items:center; min-width:0; }
-.inv-logo { width: min(24%, 388px); height:auto; aspect-ratio:1; flex:0 0 24%; object-fit:contain; padding-right:20px; border-right:1px solid #c9c9c9; margin-right:24px; }
+.inv-logo-wrap { width:min(24%, 388px); flex:0 0 24%; display:flex; align-items:center; justify-content:center; padding-right:20px; border-right:1px solid #c9c9c9; margin-right:24px; box-sizing:border-box; }
+.inv-logo { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:contain; transform:scale(1.12); transform-origin:center; }
 .inv-brand-main { flex:1; min-width:0; text-align:center; }
 .inv-name { display:block; width:100%; margin:0 auto; text-align:center; line-height:1; }
 .inv-name .inv-wordmark-image { display:block; width:100%; max-width:560px; height:auto; max-height:none; object-fit:contain; object-position:center; padding:0; margin:0 auto; border:0; }
@@ -2680,7 +2681,8 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-meta { text-align:right; }
 @media (max-width:600px) {
  .inv-header { padding:16px 14px 14px; }
- .inv-logo { width:29%; flex-basis:29%; padding-right:9px; margin-right:10px; transform:scale(1.24); transform-origin:center; }
+ .inv-logo-wrap { width:29%; flex:0 0 29%; padding-right:9px; margin-right:10px; }
+ .inv-logo { width:100%; transform:scale(1.24); transform-origin:center; }
  .inv-name .inv-wordmark-image { width:100%; }
  .inv-sub { gap:5px; margin:8px auto 12px; font-size:clamp(8px,2.2vw,12px); letter-spacing:.35px; }
  .inv-contact-row { flex-direction:column; align-items:center; gap:7px; font-size:11px; }
