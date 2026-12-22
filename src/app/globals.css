@@ -2788,3 +2788,107 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-clock { font-size: 18px; }
   .inv-hours-note { margin-left: 4px; padding-left: 8px; }
 }
+
+
+/* R1 invoice header: preserve the real wordmark and compact single-line details */
+.inv-brand {
+  grid-template-columns: 142px minmax(0, 1fr);
+  gap: 22px;
+}
+.inv-brand-copy {
+  border-left: 1px solid #d7d7d7;
+  padding-left: 22px;
+}
+.inv-wordmark {
+  width: min(100%, 470px);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: left center;
+}
+.inv-contact-row {
+  display: flex;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: clamp(6px, 1.2vw, 14px);
+}
+.inv-contact-item { white-space: nowrap; }
+.inv-address-row {
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.inv-address-row > span:last-child {
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  .inv-header { padding: 18px 14px 16px; }
+  .inv-brand {
+    grid-template-columns: clamp(64px, 18vw, 82px) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .inv-logo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+  .inv-brand-copy {
+    padding-left: 10px;
+    border-left: 1px solid #d7d7d7;
+  }
+  .inv-wordmark {
+    width: 100%;
+    max-height: none;
+    height: auto;
+  }
+  .inv-brand-copy .inv-sub {
+    margin-top: 5px;
+    font-size: clamp(6px, 1.65vw, 9px);
+    letter-spacing: .15px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .inv-contact-row {
+    gap: clamp(3px, 1vw, 7px);
+    margin-top: 8px;
+    font-size: clamp(7px, 1.8vw, 10px);
+  }
+  .inv-contact-item { gap: 3px; }
+  .inv-contact-icon {
+    width: clamp(13px, 3.8vw, 18px);
+    height: clamp(13px, 3.8vw, 18px);
+    font-size: clamp(9px, 2.7vw, 13px);
+  }
+  .inv-instagram { font-size: clamp(12px, 3.5vw, 18px); }
+  .inv-contact-divider { height: 15px; }
+  .inv-business-meta {
+    gap: 7px;
+    margin-top: 14px;
+    padding-top: 11px;
+  }
+  .inv-address-row {
+    gap: 5px;
+    font-size: clamp(7px, 1.85vw, 10px);
+    line-height: 1.25;
+  }
+  .inv-address-row > span:last-child {
+    letter-spacing: -.18px;
+  }
+  .inv-hours-row {
+    gap: 7px;
+    font-size: clamp(9px, 2.2vw, 11px);
+    white-space: nowrap;
+  }
+  .inv-meta-icon { flex-basis: 14px; font-size: 14px; }
+  .inv-clock { font-size: 18px; }
+  .inv-hours-note { margin-left: 3px; padding-left: 7px; }
+}
+@media (max-width: 380px) {
+  .inv-header { padding-left: 10px; padding-right: 10px; }
+  .inv-brand { grid-template-columns: 60px minmax(0, 1fr); gap: 7px; }
+  .inv-brand-copy { padding-left: 7px; }
+  .inv-contact-row { gap: 3px; font-size: 7px; }
+  .inv-contact-item { gap: 2px; }
+  .inv-address-row { font-size: 7px; letter-spacing: -.2px; }
+}
