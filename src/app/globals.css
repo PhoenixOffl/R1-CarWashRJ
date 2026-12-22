@@ -215,8 +215,9 @@ body {
 /* ---------- invoice sheet (print view) ---------- */
 .inv { max-width: 850px; margin: 0 auto; background: #fff; border: 1px solid #e5e5e5; }
 .inv-header { padding: 28px 35px 22px; border-bottom: 3px solid var(--red); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
-.inv-name { margin: 0; font-size: 28px; font-weight: 900; font-style: italic; letter-spacing: .5px; text-transform: uppercase; }
-.inv-name .brand-r { color: var(--red); }
+.inv-name { display: flex; align-items: baseline; gap: 5px; margin: 0; font-family: "Arial Black", Impact, sans-serif; font-size: 28px; font-weight: 1000; font-style: italic; letter-spacing: -1.2px; line-height: 1.08; text-transform: uppercase; white-space: nowrap; color: #050505; }
+.inv-name .brand-r { color: var(--red-bright); font-weight: 1000; }
+.inv-name .brand-word { color: #050505; font-weight: 1000; }
 .inv-sub { margin-top: 5px; font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: 1.1px; text-transform: uppercase; }
 .inv-company { margin-top: 13px; font-size: 11px; line-height: 1.8; color: #666; }
 .inv-title { text-align: right; min-width: 175px; }
@@ -338,7 +339,7 @@ body {
   .inv-brand { display: flex; width: 100%; align-items: center; gap: 0; }
   .inv-logo { width: 88px; height: 106px; flex: 0 0 88px; }
   .inv-brand-copy { flex: 1 1 0; width: 0; min-width: 0; padding-left: 0; }
-  .inv-name { width: 100%; font-size: 24px; line-height: 1.1; letter-spacing: 0; white-space: nowrap; }
+  .inv-name { width: 100%; font-size: clamp(20px, 5.8vw, 26px); line-height: 1.1; letter-spacing: -1px; white-space: nowrap; gap: 4px; }
   .inv-sub { margin-top: 5px; font-size: 11px; letter-spacing: .2px; line-height: 1.25; }
   .inv-company { width: 100%; margin-top: 9px; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
 
