@@ -3069,3 +3069,57 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-brand-copy .inv-sub { font-size: 6.5px !important; }
   .inv-address-row { font-size: 6.5px !important; }
 }
+
+
+/* Match the approved R1 invoice header proportions: spacing only. */
+.inv-brand {
+  display: grid !important;
+  grid-template-columns: 31% minmax(0, 1fr) !important;
+  column-gap: 0 !important;
+  align-items: center !important;
+}
+.inv-logo {
+  width: 88% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  object-fit: contain !important;
+  justify-self: center !important;
+}
+.inv-brand-copy {
+  min-width: 0 !important;
+  padding-left: 8px !important;
+  margin-left: 0 !important;
+  border-left: 1px solid #d2d2d2 !important;
+}
+.inv-wordmark {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  filter: none !important;
+}
+.inv-brand-copy .inv-sub {
+  margin-top: 5px !important;
+  white-space: nowrap !important;
+}
+.inv-contact-row {
+  margin-top: 10px !important;
+  gap: clamp(5px, 1.2vw, 12px) !important;
+}
+@media (max-width: 600px) {
+  .inv-brand {
+    grid-template-columns: 31% minmax(0, 1fr) !important;
+    column-gap: 0 !important;
+  }
+  .inv-logo { width: 88% !important; }
+  .inv-brand-copy { padding-left: 8px !important; }
+}
+@media (max-width: 380px) {
+  .inv-brand {
+    grid-template-columns: 29% minmax(0, 1fr) !important;
+  }
+  .inv-logo { width: 92% !important; }
+  .inv-brand-copy { padding-left: 6px !important; }
+  .inv-contact-row { gap: 3px !important; }
+}
