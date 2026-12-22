@@ -77,7 +77,20 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
     }];
   } else {
     const [regularInvoice] = await db
-      .select()
+      .select({
+        invoiceNumber: invoices.invoiceNumber,
+        invoiceDate: invoices.invoiceDate,
+        customerName: invoices.customerName,
+        customerPhone: invoices.customerPhone,
+        vehicleNumber: invoices.vehicleNumber,
+        vehicleCategory: invoices.vehicleCategory,
+        paymentMethod: invoices.paymentMethod,
+        paymentReceived: invoices.paymentReceived,
+        paymentStatus: invoices.paymentStatus,
+        discount: invoices.discount,
+        grandTotal: invoices.grandTotal,
+        balanceDue: invoices.balanceDue,
+      })
       .from(invoices)
       .where(eq(invoices.invoiceNumber, number))
       .limit(1);

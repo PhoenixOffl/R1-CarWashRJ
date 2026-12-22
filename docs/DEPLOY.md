@@ -1,46 +1,99 @@
-# Deploying the new R1 app (and switching over from Flask)
+# Deploying the Next.js R1 app with the existing PostgreSQL data
 
-Keep the Flask app running for real billing until the last step. Nothing below changes it.
+The original Flask/Render application and its PostgreSQL database must remain available
+until the new app has been rehearsed and explicitly cut over. Do not point the new app
+at the live Flask database and run the new Drizzle migrations against it.
 
-## 1. Create a NEW Neon database (do not reuse the Flask one)
-Neon dashboard > create a new project or a new branch/database called `r1-new`. You will have two connection strings:
-- **Direct** (no `-pooler` in the host): use for migrations and the import.
-- **Pooled** (`-pooler` in the host): use for the running app.
+## 1. Preserve the existing database
 
-## 2. Create the tables
+Keep the existing Flask database as the source of truth while preparing the new app.
+In Neon, create a **separate branch from the existing Flask database** (or a separate
+database copy) for the Next.js app. This gives the new app a safe, isolated target while
+reusing the same PostgreSQL provider and starting with a copy of the existing data.
+
+Use two different connection strings:
+
+- `SOURCE_DATABASE_URL`: the existing Flask PostgreSQL database, direct connection.
+- `DATABASE_URL`: the new isolated target branch, direct connection for migrations/import.
+
+Never use the same database for source and target. The import script refuses identical
+source/target database identities and refuses to import into a target containing business
+records.
+
+## 2. Create the new schema on the target branch
+
+Run migrations against the target branch's **direct** connection string:
+
+```bash
+DATABASE_URL="<target direct connection string>" npx drizzle-kit migrate
 ```
-DATABASE_URL="<direct string>" npx drizzle-kit migrate
-```
-(applies `drizzle/0000_init.sql`, `0001_invoice_audit.sql`, `0002_login_failures.sql`)
 
-## 3. First admin
-```
-DATABASE_URL="<direct string>" npx tsx scripts/create-user.mts admin "<a strong password, 8+ chars>" admin "Your Name"
+This repository currently contains migrations `0000` through `0004`. They create the
+Next.js schema, audit/payment tables, and stable customer/vehicle relationships. Do not
+run these migrations against the live Flask database: the initial migration creates
+tables that already exist there.
+
+## 3. Rehearse the Flask data import
+
+Set both URLs locally (for example in an untracked `.env.local` file), then run:
+
+```bash
+npx tsx scripts/import-from-flask.mts
 ```
 
-## 4. Rehearse the data import on a COPY
-In Neon, make a branch of your live Flask database (a copy, never the live one). Then:
+This is a dry run. It reads from the source and checks invoice totals, loyalty history,
+and target emptiness. It also creates stable customer/vehicle links in the target from
+the imported invoice history. Review every `CHECK`, `MATCH`, and skipped-column note.
+
+Only after the dry run is clean, run:
+
+```bash
+npx tsx scripts/import-from-flask.mts --apply
 ```
-SOURCE_DATABASE_URL="<copy of old>" DATABASE_URL="<direct new>" npx tsx scripts/import-from-flask.mts
+
+The import writes to the target in one transaction. It does not write to the source.
+Keep a database backup before applying.
+
+## 4. Configure the deployed app
+
+For the running Next.js app, set these Production environment variables:
+
+- `DATABASE_URL`: the target branch's **pooled** Neon connection string (host contains
+  `-pooler`, with `sslmode=require`).
+- `SESSION_SECRET`: a random secret of at least 32 characters.
+
+Do not set `SOURCE_DATABASE_URL` in Vercel/production. It is only for the one-time
+local import. The runtime uses a small reusable PostgreSQL connection pool and
+`prepare: false` for PgBouncer compatibility.
+
+Build/start commands:
+
+```bash
+npm run build
+npm start
 ```
-Read the CHECK lines (cards already given a free wash, vehicles with two active cards, mismatched visit counts) and fix the data in the
-OLD copy or decide what to do, then repeat. When it looks right it is safe to run with `--apply` against the empty new database.
-To redo a rehearsal, reset the new database (drop and recreate the branch, re-run steps 2 and 3).
 
-## 5. Host the app (Vercel is the simplest; any Node host works)
-Environment variables (Production):
-- `DATABASE_URL` = the **pooled** Neon string
-- `SESSION_SECRET` = a random string, 32+ characters (`openssl rand -base64 48`). Changing it signs everyone out.
-Build command `npm run build`, start `npm start`. Put it behind HTTPS (Vercel does this).
+After deployment, open `/api/health`. A successful response reports
+`{"status":"ok","database":"connected"}`. A failure returns HTTP 503 without exposing
+database credentials or internal error details.
 
-## 6. Cut over (do this when the shop is closed)
-1. Stop billing in Flask. Note the last invoice number.
-2. Fresh new database (steps 2 and 3), then final import: `... import-from-flask.mts --apply` using the **live** Flask database as the source.
-3. Check: invoice count and totals match (the script prints MATCH), open a few customers and cards, bill one test wash and cancel it.
-4. Share the new address with staff and create their logins in Users. Keep Flask read-only for a week as a fallback.
-Invoice numbers continue from where Flask stopped (R1-00000N+1).
+## 5. Cutover checklist
 
-## Backups and safety
-- Neon keeps point-in-time history; also export a copy regularly (`pg_dump "<direct string>" > backup.sql`).
-- Never commit `.env*` files. Rotate the database password and SESSION_SECRET if either was ever shared.
-- Do not run the automated tests against real data: they TRUNCATE tables. Only use `TEST_DATABASE_URL` with a throwaway database.
+Do not switch staff to the Next.js app until all checks pass:
+
+1. Compare invoice counts and totals with the Flask app.
+2. Check customers, vehicles, invoice history, loyalty cards, visits, packages, and
+   redemptions.
+3. Verify customer IDs and vehicle IDs have been backfilled for matching historical
+   invoices.
+4. Test normal billing, split/partial payments, loyalty billing, prepaid redemption,
+   free-wash redemption, edits, and cancellations.
+5. Keep the Flask app available as a read-only fallback.
+6. Cut over only when the shop is closed and the owner approves.
+
+## Backups and secrets
+
+- Take a database backup before import and before cutover.
+- Never commit `.env`, `.env.local`, or real connection strings.
+- Rotate any credential that has been exposed.
+- Never run integration tests against production; tests may truncate tables.

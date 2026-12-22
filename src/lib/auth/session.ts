@@ -1,8 +1,8 @@
 import "server-only";
-import { cache } from "react";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { eq } from "drizzle-orm";
 import { db } from "@/db/client";
 import { users } from "@/db/schema";
@@ -24,11 +24,8 @@ export async function createSession(s: Session) {
 }
 export async function destroySession() { (await cookies()).delete(COOKIE); }
 
-/**
- * React request cache deduplicates this DB-backed session lookup when both
- * the shared app layout and a page call requireSession during one render.
- * It is request-scoped, not a cross-request user/session cache.
- */
+// Reuse the verified session within one server render. The app layout and page
+// both call requireSession; without request-scoped memoization this hits users twice.
 export const getSession = cache(async (): Promise<Session | null> => {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;

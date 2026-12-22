@@ -1,4 +1,4 @@
-import { desc, ilike, or, sql } from "drizzle-orm";
+import { desc, eq, ilike, or, sql } from "drizzle-orm";
 import Link from "next/link";
 import { ContactRound, Phone, PhoneCall, Footprints, Banknote, CircleCheck, ArrowRight } from "kubai-icons-react/line";
 import { db } from "@/db/client";
@@ -14,15 +14,17 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
   const like = `%${q.replace(/[%_\\\\]/g, "\\\\$&")}%`;
   const rows = await db.select({
       phone: customers.customerPhone,
+      id: customers.id,
       name: customers.customerName,
       visits: sql<number>`count(${invoices.id}) filter (where ${invoices.paymentStatus} <> 'CANCELLED')`.mapWith(Number),
       spent: sql<number>`coalesce(sum(${invoices.paymentReceived}) filter (where ${invoices.paymentStatus} <> 'CANCELLED'), 0)`.mapWith(Number),
     }).from(customers)
-      .leftJoin(invoices, sql`${invoices.customerPhone} = ${customers.customerPhone}`)
+      .leftJoin(invoices, eq(invoices.customerPhone, customers.customerPhone))
       .where(q ? or(ilike(customers.customerName, like), ilike(customers.customerPhone, like)) : undefined)
       .groupBy(customers.id).orderBy(desc(customers.id)).limit(200);
+  const profileUrl = (id: number) => `/customers/CUST-${String(id).padStart(4, "0")}`;
   // Keep the existing active-card rule: only cards that currently show the LC indicator qualify.
-  const active = new Set((await loadCards(db, rows.map((r) => r.phone)))
+  const active = new Set((await loadCards(db, rows.map((r) => r.phone).filter((phone): phone is string => phone !== null)))
     .filter(showsIndicator).map((c) => c.customerPhone));
 
   return (
@@ -47,8 +49,8 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
 
       <div className="customers-grid">
         {rows.map((r) => (
-          <article key={r.phone} className="customer-card">
-            <Link className="customer-card-overlay-link" href={`/customers/${encodeURIComponent(r.phone)}`} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
+          <article key={r.id} className="customer-card">
+            <Link className="customer-card-overlay-link" href={profileUrl(r.id)} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
             <div className="customer-card-accent" />
             <div className="customer-card-body">
               <div className="customer-card-heading">
@@ -56,7 +58,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                   <h3>{r.name}</h3>
                   <span>Customer</span>
                 </div>
-                {active.has(r.phone) && (
+                {r.phone && active.has(r.phone) && (
                   <span data-testid="lc-indicator" className="customer-lc-badge" title="Active loyalty card">
                     <CircleCheck size={14} color="currentColor" aria-hidden="true" /> LC Active
                   </span>
@@ -67,9 +69,9 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                 <span className="customer-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
                 <div className="customer-phone-copy">
                   <span>PHONE NUMBER</span>
-                  <strong>{r.phone}</strong>
+                  <strong>{r.phone ?? "Not provided"}</strong>
                 </div>
-                <a className="customer-call-button" href={`tel:${r.phone}`} aria-label={`Call ${r.name}`} title="Call customer"><PhoneCall size={20} color="currentColor" /></a>
+                {r.phone && <a className="customer-call-button" href={`tel:${r.phone}`} aria-label={`Call ${r.name}`} title="Call customer"><PhoneCall size={20} color="currentColor" /></a>}
               </div>
 
               <div className="customer-stats">
@@ -86,9 +88,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               </div>
 
               <div className="customer-card-footer">
-                <Link href={`/customers/${encodeURIComponent(r.phone)}`}>
-                  View full profile <span aria-hidden="true"><ArrowRight size={19} color="currentColor" /></span>
-                </Link>
+                <Link href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowRight size={19} color="currentColor" /></span></Link>
               </div>
             </div>
           </article>

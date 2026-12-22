@@ -25,6 +25,8 @@ export const invoices = pgTable("invoices", {
   invoiceDate: text("invoice_date").notNull(),
   customerName: text("customer_name").notNull(),
   customerPhone: text("customer_phone"),
+  customerId: bigint("customer_id", { mode: "number" }).references(() => customers.id),
+  vehicleId: bigint("vehicle_id", { mode: "number" }).references(() => customerVehicles.id),
   vehicleNumber: text("vehicle_number").notNull(),
   vehicleCategory: text("vehicle_category").notNull(),
   service: text("service").notNull(),
@@ -45,9 +47,21 @@ export const invoices = pgTable("invoices", {
 
 export const customers = pgTable("customers", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
-  customerPhone: text("customer_phone").notNull().unique(),
-  customerName: text("customer_name").notNull(),
+  customerPhone: text("customer_phone").unique(),
+  customerName: text("customer_name").notNull().default("Walk-in Customer"),
 });
+
+export const customerVehicles = pgTable("customer_vehicles", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  customerId: bigint("customer_id", { mode: "number" }).notNull().references(() => customers.id, { onDelete: "cascade" }),
+  vehicleNumber: text("vehicle_number").notNull(),
+  vehicleCategory: text("vehicle_category").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+}, (t) => [
+  unique().on(t.customerId, t.vehicleNumber),
+  index("idx_customer_vehicles_plate").on(t.vehicleNumber),
+  index("idx_customer_vehicles_customer").on(t.customerId),
+]);
 
 export const invoiceItems = pgTable("invoice_items", {
   id: bigserial("id", { mode: "number" }).primaryKey(),

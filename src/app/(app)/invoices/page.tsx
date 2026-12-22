@@ -12,14 +12,12 @@ interface Row { key: string; ref: string; href: string; date: string; customer: 
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireSession();
   const q = ((await searchParams).q ?? "").trim();
-  const like = `%${q.replace(/[%_\\\\]/g, "\\\\$&")}%`;
-
-  // These reads are independent. Run them concurrently to avoid serial DB round trips.
+  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
   const [allCount, paidCount, cancelledCount, inv, hist] = await Promise.all([
     db.select({ value: count() }).from(invoices),
     db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "PAID")),
     db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "CANCELLED")),
-    db.select().from(invoices)
+    db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, vehicleNumber: invoices.vehicleNumber, service: invoices.service, grandTotal: invoices.grandTotal, paymentStatus: invoices.paymentStatus }).from(invoices)
       .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
       .orderBy(desc(invoices.id)).limit(300),
     db.select({ v: loyaltyVisits, c: loyaltyCards }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
