@@ -2,6 +2,7 @@ import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import { eq } from "drizzle-orm";
 import { db } from "@/db/client";
 import { users } from "@/db/schema";
@@ -23,7 +24,9 @@ export async function createSession(s: Session) {
 }
 export async function destroySession() { (await cookies()).delete(COOKIE); }
 
-export async function getSession(): Promise<Session | null> {
+// Reuse the verified session within one server render. The app layout and page
+// both call requireSession; without request-scoped memoization this hits users twice.
+export const getSession = cache(async (): Promise<Session | null> => {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
   try {
@@ -33,7 +36,7 @@ export async function getSession(): Promise<Session | null> {
     if (!u || !u.isActive) return null;
     return { userId: u.id, name: u.displayName, role: u.role as Role };
   } catch { return null; }
-}
+});
 
 /** Use at the top of every page, action and API route. Never rely on the proxy alone. */
 export async function requireSession(role?: Role): Promise<Session> {

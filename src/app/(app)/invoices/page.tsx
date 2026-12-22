@@ -1,5 +1,6 @@
-import { and, desc, eq, ilike, or } from "drizzle-orm";
+import { and, count, desc, eq, ilike, or } from "drizzle-orm";
 import Link from "next/link";
+import { Invoice, ContactRound, CalendarDays, CarFront, Droplets, ArrowUpRight } from "kubai-icons-react/line";
 import { db } from "@/db/client";
 import { invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
@@ -12,13 +13,19 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
   await requireSession();
   const q = ((await searchParams).q ?? "").trim();
   const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
-  const inv = await db.select().from(invoices)
-    .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
-    .orderBy(desc(invoices.id)).limit(300);
-  const hist = await db.select({ v: loyaltyVisits, c: loyaltyCards }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
-    .where(and(eq(loyaltyVisits.visitType, "historical_paid"),
-      q ? or(ilike(loyaltyVisits.historicalReference, like), ilike(loyaltyCards.customerName, like), ilike(loyaltyCards.customerPhone, like), ilike(loyaltyCards.vehicleNumber, like)) : undefined))
-    .orderBy(desc(loyaltyVisits.id)).limit(300);
+  const [allCount, paidCount, cancelledCount, inv, hist] = await Promise.all([
+    db.select({ value: count() }).from(invoices),
+    db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "PAID")),
+    db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "CANCELLED")),
+    db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, vehicleNumber: invoices.vehicleNumber, service: invoices.service, grandTotal: invoices.grandTotal, paymentStatus: invoices.paymentStatus }).from(invoices)
+      .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
+      .orderBy(desc(invoices.id)).limit(300),
+    db.select({ v: loyaltyVisits, c: loyaltyCards }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
+      .where(and(eq(loyaltyVisits.visitType, "historical_paid"),
+        q ? or(ilike(loyaltyVisits.historicalReference, like), ilike(loyaltyCards.customerName, like), ilike(loyaltyCards.customerPhone, like), ilike(loyaltyCards.vehicleNumber, like)) : undefined))
+      .orderBy(desc(loyaltyVisits.id)).limit(300),
+  ]);
+  const summary = { total: allCount[0]?.value ?? 0, paid: paidCount[0]?.value ?? 0, cancelled: cancelledCount[0]?.value ?? 0 };
   const rows: Row[] = [
     ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: i.invoiceDate, customer: i.customerName, vehicle: i.vehicleNumber,
       service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: false, cancelled: i.paymentStatus === "CANCELLED" })),
@@ -27,24 +34,43 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
   ].sort((a, b) => b.date.localeCompare(a.date) || b.ref.localeCompare(a.ref)).slice(0, 300);
   return (
     <>
+      <div className="invoice-history-summary">
+        <div className="invoice-history-summary-card"><strong>{summary.total}</strong><span>Invoices</span></div>
+        <div className="invoice-history-summary-card is-paid"><strong>{summary.paid}</strong><span>Paid</span></div>
+        <div className="invoice-history-summary-card is-cancelled"><strong>{summary.cancelled}</strong><span>Cancelled</span></div>
+      </div>
       <form className="r-search" style={{ display: "flex", gap: 8 }}>
         <input name="q" defaultValue={q} placeholder="Search invoice, customer, phone or vehicle..." className="r-input" />
-        <button className="r-btn">Search</button>
+        <button className="r-btn" type="submit">Search</button>
+        {q && <Link href="/invoices" className="r-btn r-btn-ghost">Clear</Link>}
       </form>
-      <div className="r-table-wrap">
-        <table className="r-table">
-          <thead><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Vehicle</th><th>Service</th><th className="amount">Total</th><th>Status</th></tr></thead>
-          <tbody>{rows.map((r) => (
-            <tr key={r.key} className="r-clickable-row" data-historical={r.historical}>
-              <td data-label="Invoice">
-                <Link className="r-row-main-link" href={r.href} aria-label={`Open invoice ${r.ref}`}>{r.ref}</Link>
-                {r.historical && <span className="r-hist">HISTORICAL</span>}
-              </td>
-              <td data-label="Date">{r.date}</td><td data-label="Customer">{r.customer}</td><td data-label="Vehicle">{r.vehicle}</td><td data-label="Service">{r.service}</td>
-              <td data-label="Total" className="amount">₹{r.total.toFixed(2)}{r.historical && <small style={{ display: "block", color: "#815600" }}>Estimated historical amount</small>}</td>
-              <td data-label="Status" className="r-status">{r.cancelled ? <span className="r-bad">CANCELLED</span> : r.status}</td></tr>))}
-            {rows.length === 0 && <tr className="r-empty"><td colSpan={7}>No invoices found.</td></tr>}</tbody>
-        </table>
+      <div className="invoice-history-grid">
+        {rows.map((r) => (
+          <Link className="invoice-history-card" href={r.href} key={r.key} data-historical={r.historical}>
+            <div className="invoice-history-head">
+              <div className="invoice-history-ref">
+                <span className="invoice-history-icon"><Invoice size={22} color="currentColor" /></span>
+                <div><small>R1 INVOICE</small><strong>#{r.ref}</strong>{r.historical && <em>HISTORICAL</em>}</div>
+              </div>
+              <span className={`invoice-history-status ${r.cancelled ? "is-cancelled" : r.status === "PAID" ? "is-paid" : ""}`}>{r.status}</span>
+            </div>
+            <div className="invoice-history-customer">
+              <span className="invoice-history-avatar"><ContactRound size={20} color="currentColor" /></span>
+              <div><strong>{r.customer}</strong><small>Customer</small></div>
+              <div className="invoice-history-date"><CalendarDays size={16} color="var(--red)" /><strong>{r.date}</strong></div>
+            </div>
+            <div className="invoice-history-details">
+              <div><span><CarFront size={14} color="currentColor" /></span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong></div>
+              <div><span><Droplets size={14} color="currentColor" /></span><small>SERVICE</small><strong>{r.service}</strong></div>
+            </div>
+            <div className="invoice-history-total">
+              <div><small>INVOICE TOTAL</small><strong>₹{r.total.toFixed(2)}</strong>{r.historical && <em>Estimated historical amount</em>}</div>
+              <span className="invoice-history-open">View invoice <b><ArrowUpRight size={16} color="currentColor" /></b></span>
+            </div>
+            <div className="invoice-history-bottom-accent"/>
+          </Link>
+        ))}
+        {rows.length === 0 && <div className="invoice-history-empty">No invoices found.</div>}
       </div>
     </>
   );

@@ -2,8 +2,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, Menu, LogOut } from "kubai-icons-react/line";
 
 export interface NavLink { href: string; label: string; icon: string; short?: string }
+
+const navIcons: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
+  "＋": FilePlus, "⌂": LayoutDashboard, "▤": Invoice, "♙": UserGroup, "★": Gift,
+  "₹": Banknote, "⚙": LayoutDashboard, "📋": Invoice,
+};
+function NavIcon({ name, size = 20, color = "currentColor" }: { name: string; size?: number; color?: string }) {
+  const Icon = navIcons[name];
+  return Icon ? <Icon size={size} color={color} /> : <span>{name}</span>;
+}
 
 function isActive(path: string, href: string) {
   if (href === "/") return path === "/";
@@ -46,7 +56,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
     <nav className="r-mobile-nav" aria-label={inLoyalty ? "Loyalty navigation" : "Main navigation"}>
       {visibleLinks.map((l) => (
         <Link key={l.href} href={l.href} className={isActive(path, l.href) ? "active" : ""}>
-          <span className="nav-icon" aria-hidden="true">{l.icon}</span><span className="nav-label">{l.short ?? l.label}</span>
+          <span className="nav-icon" aria-hidden="true"><NavIcon name={l.icon} size={24} /></span><span className="nav-label">{l.short ?? l.label}</span>
         </Link>))}
     </nav>
   );
@@ -72,14 +82,14 @@ export function PageHeader({ links, who, logout }: { links: NavLink[]; who: stri
       <h1 className="r-brand"><span className="brand-r">R</span><span className="brand-one">1</span> <span className="brand-name">CAR WASH</span>{title && <> — {title}</>}</h1>
       <div className="r-menu-wrap" ref={wrap}>
         <button ref={btn} type="button" className="r-menu-button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="r1-menu" onClick={() => setOpen((o) => !o)}>
-          <span className="menu-line" /><span className="menu-line" /><span className="menu-line" />
+          <Menu size={22} color="#ffffff" />
         </button>
         <div className={"r-menu" + (open ? " open" : "")} id="r1-menu">
           <div className="menu-who">{who}</div>
-          {links.map((l) => <Link key={l.href} href={l.href}><span className="menu-item-icon" aria-hidden="true">{l.icon}</span><span>{l.label}</span></Link>)}
+          {links.map((l) => <Link key={l.href} href={l.href}><span className="menu-item-icon" aria-hidden="true"><NavIcon name={l.icon} size={18} color="currentColor" /></span><span>{l.label}</span></Link>)}
           <div className="r-menu-divider" />
           <form action={logout} style={{ margin: 0 }}>
-            <button type="submit" className="logout-option"><span className="menu-item-icon" aria-hidden="true">➜</span><span>Logout</span></button>
+            <button type="submit" className="logout-option"><span className="menu-item-icon" aria-hidden="true"><LogOut size={18} color="currentColor" /></span><span>Logout</span></button>
           </form>
         </div>
       </div>

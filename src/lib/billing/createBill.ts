@@ -2,7 +2,7 @@ import { and, eq, ne, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Db } from "@/db/client";
 import {
-  customers, invoiceAudit, invoiceItems, invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits,
+  customerVehicles, customers, invoiceAudit, invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyPackages, loyaltyRedemptions, loyaltyVisits,
 } from "@/db/schema";
 import { decideBilling, normalizePlate, type LoyaltyCard } from "@/lib/loyalty/rules";
 import { isoToday, loadCards, showsIndicator } from "@/lib/loyalty/queries";
@@ -11,9 +11,9 @@ import { CATEGORIES } from "./categories";
 export { CATEGORIES };
 
 export const billInput = z.object({
-  customerName: z.string().trim().min(1, "Customer name is required"),
+  customerName: z.string().trim().optional().default(""),
   customerPhone: z.string().trim().regex(/^\d{10}$/, "Enter a valid 10-digit mobile number").optional().or(z.literal("")),
-  vehicleNumber: z.string().trim().default(""),
+  vehicleNumber: z.string().trim().min(1, "Vehicle number is required"),
   vehicleCategory: z.enum(CATEGORIES),
   items: z.array(z.object({
     name: z.string().trim().min(1),
@@ -22,6 +22,7 @@ export const billInput = z.object({
   discount: z.number().nonnegative().default(0),
   paymentReceived: z.number().nonnegative().default(0),
   paymentMethod: z.string().trim().min(1, "Payment method is required"),
+  payments: z.array(z.object({ method: z.enum(["CASH", "UPI", "CARD"]), amount: z.number().positive() })).max(3).optional(),
   billToken: z.string().trim().min(8).optional(),
 });
 export type BillInput = z.infer<typeof billInput>;
@@ -80,6 +81,50 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
   const plate = normalizePlate(input.vehicleNumber);
   const recordDate = existing?.invoiceDate ?? today;
 
+  // Resolve a permanent profile by phone first, then by vehicle for walk-in customers.
+  let profile: typeof customers.$inferSelect | undefined;
+  if (phone) {
+    [profile] = await tx.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
+  }
+  if (!profile) {
+    const [match] = await tx.select({ customer: customers }).from(customerVehicles)
+      .innerJoin(customers, eq(customers.id, customerVehicles.customerId))
+      .where(eq(customerVehicles.vehicleNumber, plate)).limit(1);
+    profile = match?.customer;
+  }
+  if (!profile) {
+    const [created] = await tx.insert(customers).values({
+      customerPhone: phone,
+      customerName: input.customerName || "Walk-in Customer",
+    }).returning();
+    profile = created;
+  } else if (phone && !profile.customerPhone) {
+    const [phoneOwner] = await tx.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
+    if (phoneOwner && phoneOwner.id !== profile.id) profile = phoneOwner;
+    else {
+      await tx.update(customers).set({
+        customerPhone: phone,
+        ...(input.customerName ? { customerName: input.customerName } : {}),
+      }).where(eq(customers.id, profile.id));
+      profile = { ...profile, customerPhone: phone, ...(input.customerName ? { customerName: input.customerName } : {}) };
+    }
+  } else if (input.customerName && input.customerName !== "Walk-in Customer") {
+    await tx.update(customers).set({ customerName: input.customerName }).where(eq(customers.id, profile.id));
+    profile = { ...profile, customerName: input.customerName };
+  }
+
+  const [existingVehicle] = await tx.select().from(customerVehicles)
+    .where(and(eq(customerVehicles.customerId, profile.id), eq(customerVehicles.vehicleNumber, plate))).limit(1);
+  let vehicleId = existingVehicle?.id;
+  if (!vehicleId) {
+    const [createdVehicle] = await tx.insert(customerVehicles).values({
+      customerId: profile.id, vehicleNumber: plate, vehicleCategory: input.vehicleCategory,
+    }).returning();
+    vehicleId = createdVehicle.id;
+  } else if (existingVehicle.vehicleCategory !== input.vehicleCategory) {
+    await tx.update(customerVehicles).set({ vehicleCategory: input.vehicleCategory }).where(eq(customerVehicles.id, vehicleId));
+  }
+
   const lines: { name: string; price: number }[] = [];
   for (const it of input.items) {
     let price = it.price ?? null;
@@ -91,7 +136,13 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
   const subtotal = round2(lines.reduce((s, l) => s + l.price, 0));
   const discount = Math.min(input.discount, subtotal);
   let total = round2(subtotal - discount);
-  let received = Math.min(input.paymentReceived, total);
+  const allocations = input.payments?.length ? input.payments : [];
+  if (allocations.length && new Set(allocations.map((p) => p.method)).size !== allocations.length)
+    throw new BillError("Each payment method can be added only once.");
+  const allocationTotal = round2(allocations.reduce((sum, p) => sum + p.amount, 0));
+  if (allocations.length && allocationTotal > total)
+    throw new BillError("Payment amounts cannot exceed the invoice total.");
+  let received = Math.min(allocations.length ? allocationTotal : input.paymentReceived, total);
 
   let decision: ReturnType<typeof decideBilling> = { kind: "normal" };
   let card: typeof loyaltyCards.$inferSelect | undefined;
@@ -110,7 +161,7 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
     if ("cardId" in decision) { const id = decision.cardId; card = mine.find((r) => r.id === id); }
   }
 
-  let method = input.paymentMethod;
+  let method = allocations.length ? allocations.map((p) => p.method).join(' + ') : input.paymentMethod;
   let credit = 0;
   if (decision.kind === "free_reward") { total = 0; received = 0; method = "LOYALTY REWARD"; }
   if (decision.kind === "prepaid_credit") { credit = total; received = 0; method = "PREPAID"; }
@@ -122,7 +173,7 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
 
   let invoiceNumber: string;
   const values = {
-    customerName: input.customerName, customerPhone: phone, vehicleNumber: input.vehicleNumber.toUpperCase(),
+    customerName: profile.customerName || "Walk-in Customer", customerPhone: profile.customerPhone, customerId: profile.id, vehicleId, vehicleNumber: input.vehicleNumber.toUpperCase(),
     vehicleCategory: input.vehicleCategory, service: serviceText, price: free ? 0 : subtotal, discount: free ? 0 : discount,
     grandTotal: total, paymentReceived: received, balanceDue: balance, paymentMethod: method, paymentStatus: status, loyaltyCredit: credit,
   };
@@ -130,16 +181,15 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
     invoiceNumber = existing.invoiceNumber;
     await tx.update(invoices).set(values).where(eq(invoices.invoiceNumber, invoiceNumber));
     await tx.delete(invoiceItems).where(eq(invoiceItems.invoiceNumber, invoiceNumber));
+    await tx.delete(invoicePayments).where(eq(invoicePayments.invoiceNumber, invoiceNumber));
   } else {
     const seq = await tx.execute(sql`SELECT nextval('r1_invoice_number_seq') AS n`);
     invoiceNumber = `R1-${String(Number((seq as unknown as { n: string }[])[0].n)).padStart(6, "0")}`;
     await tx.insert(invoices).values({ ...values, invoiceNumber, invoiceDate: today, billToken: input.billToken ?? null, createdBy: userId });
   }
+  if (allocations.length && !settled) await tx.insert(invoicePayments).values(allocations.map((p) => ({ invoiceNumber, method: p.method, amount: p.amount })));
   await tx.insert(invoiceItems).values(free ? [{ invoiceNumber, serviceName: serviceText, price: 0, quantity: 1 }]
     : lines.map((l) => ({ invoiceNumber, serviceName: l.name, price: l.price, quantity: 1 })));
-  if (phone) await tx.insert(customers).values({ customerPhone: phone, customerName: input.customerName })
-    .onConflictDoUpdate({ target: customers.customerPhone, set: { customerName: input.customerName } });
-
   if (card) {
     const visit = (type: string) => tx.insert(loyaltyVisits).values({ loyaltyCardId: card!.id, invoiceNumber, visitDate: recordDate,
       visitType: type, serviceName: serviceText, vehicleCategory: input.vehicleCategory });
@@ -182,7 +232,7 @@ export async function createBill(db: Db, raw: BillInput, userId: number | null, 
 }
 
 /** Editable fields only. Phone, vehicle and category stay fixed so the loyalty link cannot be broken by a typo. */
-export const editInput = billInput.pick({ customerName: true, items: true, discount: true, paymentReceived: true, paymentMethod: true });
+export const editInput = billInput.pick({ customerName: true, items: true, discount: true, paymentReceived: true, paymentMethod: true, payments: true });
 export type EditInput = z.infer<typeof editInput>;
 
 export async function updateBill(db: Db, invoiceNumber: string, raw: EditInput, userId: number | null, today = isoToday()): Promise<BillResult> {

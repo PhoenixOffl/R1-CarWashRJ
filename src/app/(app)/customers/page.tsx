@@ -1,5 +1,6 @@
-import { desc, ilike, or, sql } from "drizzle-orm";
+import { desc, eq, ilike, or, sql } from "drizzle-orm";
 import Link from "next/link";
+import { ContactRound, Phone, PhoneCall, Footprints, Banknote, CircleCheck, ArrowUpRight } from "kubai-icons-react/line";
 import { db } from "@/db/client";
 import { customers, invoices } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
@@ -10,33 +11,100 @@ export const dynamic = "force-dynamic";
 export default async function CustomersPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireSession();
   const q = ((await searchParams).q ?? "").trim();
-  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
+  const like = `%${q.replace(/[%_\\\\]/g, "\\\\$&")}%`;
   const rows = await db.select({
-    phone: customers.customerPhone, name: customers.customerName,
-    visits: sql<number>`count(${invoices.id}) filter (where ${invoices.paymentStatus} <> 'CANCELLED')`.mapWith(Number),
-    spent: sql<number>`coalesce(sum(${invoices.paymentReceived}) filter (where ${invoices.paymentStatus} <> 'CANCELLED'), 0)`.mapWith(Number),
-  }).from(customers).leftJoin(invoices, sql`${invoices.customerPhone} = ${customers.customerPhone}`)
-    .where(q ? or(ilike(customers.customerName, like), ilike(customers.customerPhone, like)) : undefined)
-    .groupBy(customers.id).orderBy(desc(customers.id)).limit(200);
-  // LC badge only for customers with at least one ACTIVE card.
-  const active = new Set((await loadCards(db, rows.map((r) => r.phone))).filter(showsIndicator).map((c) => c.customerPhone));
+      phone: customers.customerPhone,
+      id: customers.id,
+      name: customers.customerName,
+      visits: sql<number>`count(${invoices.id}) filter (where ${invoices.paymentStatus} <> 'CANCELLED')`.mapWith(Number),
+      spent: sql<number>`coalesce(sum(${invoices.paymentReceived}) filter (where ${invoices.paymentStatus} <> 'CANCELLED'), 0)`.mapWith(Number),
+    }).from(customers)
+      .leftJoin(invoices, eq(invoices.customerId, customers.id))
+      .where(q ? or(ilike(customers.customerName, like), ilike(customers.customerPhone, like)) : undefined)
+      .groupBy(customers.id).orderBy(desc(customers.id)).limit(200);
+  const profileUrl = (id: number) => `/customers/CUST-${String(id).padStart(4, "0")}`;
+  // Keep the existing active-card rule: only cards that currently show the LC indicator qualify.
+  const active = new Set((await loadCards(db, rows.map((r) => r.phone).filter((phone): phone is string => phone !== null)))
+    .filter(showsIndicator).map((c) => c.customerPhone));
+
   return (
-    <>
-      <form className="r-search" style={{ display: "flex", gap: 8 }}>
-        <input name="q" defaultValue={q} placeholder="Search customer name or phone..." className="r-input" />
-        <button className="r-btn">Search</button>
+    <section className="customers-page">
+      <form className="customers-search" role="search">
+        <label className="customers-search-field">
+          <span className="sr-only">Search customers</span>
+          <span className="customers-search-icon" aria-hidden="true">⌕</span>
+          <input name="q" defaultValue={q} placeholder="Search customer name or phone..." />
+        </label>
+        <button type="submit">Search</button>
+        {q && <Link href="/customers" className="r-btn r-btn-ghost">Clear</Link>}
       </form>
-      <div className="r-table-wrap">
-        <table className="r-table">
-          <thead><tr><th>Customer Name</th><th>Phone</th><th>Total Visits</th><th>Total Spent</th></tr></thead>
-          <tbody>{rows.map((r) => (
-            <tr key={r.phone} className="r-clickable-row">
-              <td data-label="Customer"><Link className="r-row-main-link" href={`/customers/${r.phone}`} aria-label={`Open customer ${r.name}`}>{r.name}</Link>
-                {active.has(r.phone) && <span data-testid="lc-indicator" className="lc-badge" title="Active loyalty card">LC</span>}</td>
-              <td data-label="Phone">{r.phone}</td><td data-label="Total Visits">{r.visits}</td><td data-label="Total Spent">₹{r.spent.toFixed(2)}</td></tr>))}
-            {rows.length === 0 && <tr className="r-empty"><td colSpan={4}>No customers found.</td></tr>}</tbody>
-        </table>
+
+      <div className="customers-list-heading">
+        <div>
+          <h2>Customer list</h2>
+          <p>{q ? `Search results for “${q}”` : "Your customer records"}</p>
+        </div>
+        <span className="customers-result-count">{rows.length}{rows.length === 200 ? "+" : ""} customers</span>
       </div>
-    </>
+
+      <div className="customers-grid">
+        {rows.map((r) => (
+          <article key={r.id} className="customer-card">
+            <Link className="customer-card-overlay-link" href={profileUrl(r.id)} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
+            <div className="customer-card-accent" />
+            <div className="customer-card-body">
+              <div className="customer-card-heading">
+                <div className="customer-identity">
+                  <h3>{r.name}</h3>
+                  <span>Customer</span>
+                </div>
+                {r.phone && active.has(r.phone) && (
+                  <span data-testid="lc-indicator" className="customer-lc-badge" title="Active loyalty card">
+                    <CircleCheck size={14} color="currentColor" aria-hidden="true" /> LC Active
+                  </span>
+                )}
+              </div>
+
+              <div className="customer-phone-row">
+                <span className="customer-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
+                <div className="customer-phone-copy">
+                  <span>PHONE NUMBER</span>
+                  <strong>{r.phone ?? "Not provided"}</strong>
+                </div>
+                {r.phone && <a className="customer-call-button" href={`tel:${r.phone}`} aria-label={`Call ${r.name}`} title="Call customer"><PhoneCall size={20} color="currentColor" /></a>}
+              </div>
+
+              <div className="customer-stats">
+                <div className="customer-stat">
+                  <div className="customer-stat-item">
+                    <span className="customer-stat-icon" aria-hidden="true"><Footprints size={19} color="currentColor" /></span>
+                    <span className="customer-stat-label">TOTAL VISITS</span>
+                    <strong>{r.visits}</strong>
+                  </div>
+                  <div className="customer-stat-item">
+                    <span className="customer-stat-icon" aria-hidden="true"><Banknote size={19} color="currentColor" /></span>
+                    <span className="customer-stat-label">TOTAL SPENT</span>
+                    <strong>₹{r.spent.toFixed(2)}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="customer-card-footer">
+                <Link href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowUpRight size={19} color="currentColor" /></span></Link>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {rows.length === 0 && (
+        <div className="customers-empty">
+          <span aria-hidden="true"><ContactRound size={32} color="currentColor" /></span>
+          <strong>No customers found</strong>
+          <p>Try searching with a different name or phone number.</p>
+          {q && <Link href="/customers">Clear search</Link>}
+        </div>
+      )}
+    </section>
   );
 }

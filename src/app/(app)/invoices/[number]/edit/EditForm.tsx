@@ -3,18 +3,22 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { editInvoice } from "../../actions";
 
-export default function EditForm(p: { number: string; name: string; method: string; received: number; discount: number; items: { name: string; price: string }[]; loyalty: boolean }) {
+export default function EditForm(p: { number: string; name: string; method: string; received: number; discount: number; items: { name: string; price: string }[]; payments: { method: string; amount: number }[]; loyalty: boolean }) {
   const router = useRouter();
   const [name, setName] = useState(p.name);
   const [items, setItems] = useState(p.items);
   const [discount, setDiscount] = useState(String(p.discount));
   const [received, setReceived] = useState(String(p.received));
   const [method, setMethod] = useState(["CASH", "UPI", "CARD"].includes(p.method) ? p.method : "CASH");
+  const [paymentMode, setPaymentMode] = useState<"single" | "split">(p.payments.length > 0 ? "split" : "single");
+  const [cash, setCash] = useState(String(p.payments.find(x => x.method === "CASH")?.amount ?? ""));
+  const [upi, setUpi] = useState(String(p.payments.find(x => x.method === "UPI")?.amount ?? ""));
+  const [cardPay, setCardPay] = useState(String(p.payments.find(x => x.method === "CARD")?.amount ?? ""));
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
   const save = () => start(async () => {
     const r = await editInvoice(p.number, { customerName: name, discount: parseFloat(discount) || 0, paymentReceived: parseFloat(received) || 0,
-      paymentMethod: method, items: items.filter((i) => i.name.trim()).map((i) => ({ name: i.name, price: i.price === "" ? null : parseFloat(i.price) })) });
+      paymentMethod: method, payments: paymentMode === "split" ? ([["CASH",cash],["UPI",upi],["CARD",cardPay]] as const).filter(([,v]) => Number(v) > 0).map(([method,v]) => ({method,amount:Number(v)})) : undefined, items: items.filter((i) => i.name.trim()).map((i) => ({ name: i.name, price: i.price === "" ? null : parseFloat(i.price) })) });
     setMsg({ ok: r.ok, text: r.ok ? r.message : r.error });
     if (r.ok) router.push(`/invoices/${p.number}`);
   });
@@ -32,8 +36,8 @@ export default function EditForm(p: { number: string; name: string; method: stri
           </div>))}
         <button type="button" onClick={() => setItems([...items, { name: "", price: "" }])} className="r-btn r-add">+ Add service</button></div>
       <label className="r-field"><span>Discount (₹)</span><input value={discount} onChange={(e) => setDiscount(e.target.value)} inputMode="decimal" className="r-input" /></label>
-      <label className="r-field"><span>Payment Received (₹)</span><input value={received} onChange={(e) => setReceived(e.target.value)} inputMode="decimal" className="r-input" /></label>
-      <label className="r-field"><span>Payment Method</span><select value={method} onChange={(e) => setMethod(e.target.value)} className="r-input">{["CASH", "UPI", "CARD"].map((m) => <option key={m}>{m}</option>)}</select></label>
+      <div className="r-billing-payment"><h2>Payment Details</h2><div className="r-billing-toggle"><button type="button" className={paymentMode==="single"?"is-active":""} onClick={()=>setPaymentMode("single")}>Single Payment</button><button type="button" className={paymentMode==="split"?"is-active":""} onClick={()=>setPaymentMode("split")}>Split Payment</button></div>
+        {paymentMode==="single"?<><label className="r-field"><span>Payment Received (₹)</span><input value={received} onChange={e=>setReceived(e.target.value)} inputMode="decimal" className="r-input"/></label><label className="r-field"><span>Payment Method</span><select value={method} onChange={e=>setMethod(e.target.value)} className="r-input">{["CASH","UPI","CARD"].map(m=><option key={m}>{m}</option>)}</select></label></>:<div className="r-billing-split-grid">{([["Cash",cash,setCash],["UPI",upi,setUpi],["Card",cardPay,setCardPay]] as const).map(([label,value,setter])=><label className="r-field" key={label}><span>{label} (₹)</span><input type="number" min="0" step="0.01" inputMode="decimal" value={value} onChange={e=>setter(e.target.value)} className="r-input"/></label>)}</div>}</div>
       {msg && !msg.ok && <div role="alert" className="r-error">{msg.text}</div>}
       <div className="r-grid2" style={{ gap: 12 }}>
         <button onClick={save} disabled={pending} className="r-btn r-btn-red r-btn-block">{pending ? "Saving…" : "Save Changes"}</button>

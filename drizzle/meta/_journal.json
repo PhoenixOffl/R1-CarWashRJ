@@ -22,6 +22,20 @@
       "when": 1793583296818,
       "tag": "0002_login_failures",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797859200000,
+      "tag": "0003_invoice_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797859200001,
+      "tag": "0004_customer_vehicle_profiles",
+      "breakpoints": true
     }
   ]
 }

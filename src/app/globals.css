@@ -911,3 +911,1748 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
  .loyalty-wash-total { padding:12px; }
  .loyalty-wash-total strong { font-size:19px; }
 }
+
+/* ---------- refreshed customer directory ---------- */
+.customers-page { width:100%; }
+.customers-summary { display:flex; align-items:center; gap:16px; margin:0 0 22px; padding:19px 22px; background:#f5f5f5; border:1px solid #ededed; border-radius:12px; }
+.customers-summary-icon { display:grid; place-items:center; flex:0 0 48px; width:48px; height:48px; border-radius:12px; background:#fff; color:var(--red); font-size:27px; font-weight:800; }
+.customers-summary>div:last-child { display:grid; gap:2px; }
+.customers-eyebrow,.customer-stat-label { color:#777; font-size:10px; font-weight:800; letter-spacing:.65px; }
+.customers-summary strong { color:#111; font-size:27px; line-height:1.15; font-weight:900; }
+.customers-summary-label { color:#777; font-size:12px; font-weight:600; }
+.customers-search { display:flex; gap:10px; margin-bottom:26px; }
+.customers-search-field { display:flex; align-items:center; flex:1; min-width:0; gap:9px; padding:0 13px; border:1px solid #d8d8d8; border-radius:10px; background:#fff; }
+.customers-search-field:focus-within { border-color:var(--red); box-shadow:0 0 0 3px rgba(215,25,32,.08); }
+.customers-search-icon { color:#777; font-size:25px; line-height:1; }
+.customers-search-field input { width:100%; min-width:0; height:49px; padding:0; border:0; outline:0; background:transparent; color:#171717; font:inherit; font-size:14px; }
+.customers-search>button { min-width:100px; padding:0 20px; border:0; border-radius:10px; background:#111; color:#fff; font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+.customers-search>button:hover { background:var(--red); }
+.customers-clear { color:#777; font-size:22px; text-decoration:none; }
+.customers-list-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:0 0 14px; }
+.customers-list-heading h2 { margin:0; font-size:18px; font-weight:900; }
+.customers-list-heading p { margin:4px 0 0; color:#777; font-size:12px; }
+.customers-result-count { flex-shrink:0; color:#777; font-size:11px; font-weight:700; }
+.customers-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.customer-card { min-width:0; overflow:hidden; border:1px solid #e5e5e5; border-top:5px solid var(--red); border-radius:14px; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.06); transition:transform .15s ease,box-shadow .15s ease; }
+.customer-card:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.09); }
+.customer-card-body { padding:19px; }
+.customer-card-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:48px; padding-bottom:16px; border-bottom:1px solid #eee; }
+.customer-identity { min-width:0; }
+.customer-identity h3 { margin:0; overflow-wrap:anywhere; color:#171717; font-size:19px; line-height:1.25; font-weight:900; }
+.customer-identity>span { display:block; margin-top:5px; color:#888; font-size:11px; font-weight:600; }
+.customer-lc-badge { display:inline-flex; align-items:center; flex-shrink:0; gap:5px; padding:7px 9px; border-radius:8px; background:var(--lc-bg); color:var(--lc-fg); font-size:11px; font-weight:800; white-space:nowrap; }
+.customer-phone-row { display:flex; align-items:center; gap:11px; padding:17px 0; }
+.customer-phone-icon { color:#777; font-size:23px; }
+.customer-phone-copy { display:grid; flex:1; gap:4px; min-width:0; }
+.customer-phone-copy>span { color:#777; font-size:10px; font-weight:800; letter-spacing:.5px; }
+.customer-phone-copy strong { color:#171717; font-size:15px; font-weight:800; overflow-wrap:anywhere; }
+.customer-call-button { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:12px; background:#f3f3f3; color:#171717; font-size:20px; text-decoration:none; }
+.customer-call-button:hover { background:var(--lc-bg); color:var(--lc-fg); }
+.customer-stats { display:grid; grid-template-columns:minmax(0,1fr); }
+.customer-stat { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; min-width:0; padding:15px; border-radius:12px; background:#f5f5f5; }
+.customer-stat-item { display:grid; align-content:start; gap:7px; min-width:0; }
+.customer-stat-icon { color:#777; font-size:19px; line-height:1; }
+.customer-stat strong { color:#171717; font-size:clamp(19px,2vw,24px); line-height:1.2; font-weight:900; overflow-wrap:anywhere; }
+.customer-card-footer { display:flex; justify-content:flex-end; margin-top:15px; padding-top:13px; border-top:1px solid #eee; }
+.customer-card-footer a { display:inline-flex; align-items:center; gap:9px; color:#555; font-size:12px; font-weight:800; text-decoration:none; }
+.customer-card-footer a:hover { color:var(--red); }
+.customer-card-footer a span { font-size:19px; }
+.customers-empty { display:grid; justify-items:center; gap:8px; padding:45px 18px; border:1px dashed #d7d7d7; border-radius:12px; text-align:center; }
+.customers-empty>span { color:#aaa; font-size:32px; }
+.customers-empty strong { font-size:16px; }
+.customers-empty p { margin:0; color:#777; font-size:13px; }
+.customers-empty a { color:var(--red); font-size:13px; font-weight:800; text-decoration:none; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:700px){.customers-grid{grid-template-columns:1fr;gap:14px;}}
+@media(max-width:600px){
+.customers-summary{margin-bottom:18px;padding:16px;}
+.customers-search{gap:8px;margin-bottom:22px;}
+.customers-search-field{gap:6px;padding:0 10px;}
+.customers-search-field input{height:48px;font-size:13px;}
+.customers-search>button{min-width:82px;padding:0 13px;}
+.customers-list-heading h2{font-size:16px;}
+.customer-card-body{padding:17px;}
+.customer-stat{min-height:105px;padding:12px;}
+}
+
+/* Customer card is a full-surface profile link; keep the call action above it. */
+.customer-card { position:relative; cursor:pointer; }
+.customer-card-overlay-link { position:absolute; inset:6px 0 0; z-index:1; border-radius:0 0 14px 14px; }
+.customer-card-overlay-link:focus-visible { outline:3px solid var(--red); outline-offset:-4px; }
+.customer-call-button { position:relative; z-index:2; }
+.customer-card-footer { pointer-events:none; }
+.customer-card-footer>span { display:inline-flex; align-items:center; gap:9px; color:#555; font-size:12px; font-weight:800; }
+.customer-card-footer>span span { font-size:19px; }
+@media(hover:hover) {
+ .customer-card:hover .customer-card-footer>span { color:var(--red); }
+}
+
+/* Compact registered-customer count summary */
+.customers-summary { gap:13px; padding:13px 17px; margin-bottom:18px; }
+.customers-summary-icon { flex-basis:44px; width:44px; height:44px; font-size:24px; }
+.customers-summary>div:last-child { display:block; }
+.customers-summary-line { display:flex; align-items:baseline; flex-wrap:wrap; gap:9px; }
+.customers-summary-line strong { font-size:27px; line-height:1; }
+.customers-summary-label { color:#555; font-size:14px; font-weight:750; }
+.customer-card-overlay-link { inset:0; }
+
+
+/* Customer details profile redesign */
+.customer-detail-page { display:grid; gap:20px; }
+.customer-detail-hero,.customer-detail-section { min-width:0; padding:22px; background:#fff; border:1px solid #e5e5e5; border-radius:14px; box-shadow:0 4px 14px rgba(0,0,0,.055); }
+.customer-detail-hero { border-top:5px solid var(--red); }
+.customer-detail-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px; }
+.customer-detail-kicker,.customer-detail-phone small,.customer-detail-stat small,.customer-loyalty-card small { display:block; color:#777; font-size:10px; font-weight:800; letter-spacing:.55px; }
+.customer-detail-heading h2 { margin:3px 0 0; color:#171717; font-size:26px; font-weight:900; overflow-wrap:anywhere; }
+.customer-detail-lc { flex-shrink:0; padding:7px 10px; border-radius:8px; background:var(--lc-bg); color:var(--lc-fg); font-size:11px; font-weight:900; }
+.customer-detail-phone { display:flex; align-items:center; gap:12px; padding:13px; border:1px solid #eee; border-radius:10px; color:#171717; text-decoration:none; }
+.customer-detail-phone-icon { display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px; border-radius:9px; background:#f5f5f5; font-size:19px; }
+.customer-detail-phone strong { display:block; margin-top:3px; font-size:17px; font-weight:850; }
+.customer-detail-call-label { margin-left:auto; padding:7px 12px; border-radius:7px; background:#f5f5f5; font-size:12px; font-weight:800; }
+.customer-detail-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:13px; }
+.customer-detail-stat { display:flex; min-width:0; flex-direction:column; gap:5px; padding:13px; border-radius:10px; background:#f6f6f6; }
+.customer-detail-stat>span { color:var(--red); font-size:17px; font-weight:900; }
+.customer-detail-stat strong { color:#171717; font-size:clamp(16px,3vw,21px); font-weight:900; overflow-wrap:anywhere; }
+.customer-detail-section { padding:20px; }
+.customer-detail-section-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:15px; }
+.customer-detail-section-heading h2 { margin:0; font-size:20px; font-weight:900; }
+.customer-detail-section-heading p { margin:4px 0 0; color:#777; font-size:12px; }
+.customer-detail-section-heading>span { flex-shrink:0; color:#777; font-size:11px; font-weight:800; }
+.customer-vehicle-grid,.customer-loyalty-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.customer-vehicle-card { display:flex; align-items:center; gap:12px; min-width:0; padding:13px; border:1px solid #e8e8e8; border-radius:10px; background:#fafafa; }
+.customer-vehicle-icon { display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px; border-radius:9px; background:#f0f0f0; font-size:20px; }
+.customer-vehicle-card strong,.customer-vehicle-card small { display:block; overflow-wrap:anywhere; }
+.customer-vehicle-card strong { font-size:14px; }
+.customer-vehicle-card small { margin-top:3px; color:#777; font-size:11px; }
+.customer-loyalty-card { min-width:0; padding:15px; border:1px solid #e5e5e5; border-top:4px solid var(--red); border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,.04); }
+.customer-loyalty-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.customer-loyalty-top h3 { margin:3px 0 0; font-size:18px; font-weight:900; }
+.customer-loyalty-status { padding:6px 9px; border-radius:7px; background:#f1f1f1; color:#555; font-size:10px; font-weight:850; }
+.customer-loyalty-status.status-active { background:var(--lc-bg); color:var(--lc-fg); }
+.customer-loyalty-meta,.customer-loyalty-progress { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:15px; }
+.customer-loyalty-meta strong,.customer-loyalty-meta span,.customer-loyalty-progress strong { display:block; margin-top:4px; font-size:13px; overflow-wrap:anywhere; }
+.customer-loyalty-meta span { color:#777; font-size:11px; }
+.customer-loyalty-progress { padding-top:12px; border-top:1px solid #eee; }
+.customer-detail-link { display:flex; justify-content:space-between; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid #eee; color:#444; font-size:12px; font-weight:850; text-decoration:none; }
+.customer-detail-link span { color:var(--red); font-size:17px; }
+.customer-detail-back { text-align:center; margin:3px 0 8px; }
+@media(max-width:650px) {
+ .customer-detail-page { gap:14px; }
+ .customer-detail-hero,.customer-detail-section { padding:16px; }
+ .customer-detail-heading h2 { font-size:23px; }
+ .customer-detail-stats { gap:7px; }
+ .customer-detail-stat { padding:10px 8px; }
+ .customer-detail-stat strong { font-size:16px; }
+ .customer-detail-stat small { font-size:9px; letter-spacing:.25px; }
+ .customer-vehicle-grid,.customer-loyalty-grid { grid-template-columns:1fr; }
+}
+
+/* Customer invoice history cards */
+.customer-invoice-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.customer-invoice-card { min-width:0; padding:15px; border:1px solid #e5e5e5; border-radius:12px; background:#fff; box-shadow:0 3px 10px rgba(0,0,0,.04); }
+.customer-invoice-top,.customer-invoice-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.customer-invoice-top small,.customer-invoice-meta small { display:block; color:#777; font-size:10px; font-weight:800; letter-spacing:.5px; }
+.customer-invoice-top strong { display:block; margin-top:3px; color:#171717; font-size:16px; font-weight:900; overflow-wrap:anywhere; }
+.customer-invoice-status { flex-shrink:0; padding:6px 9px; border-radius:7px; background:#f1f1f1; color:#555; font-size:10px; font-weight:850; }
+.customer-invoice-status.is-paid { background:var(--lc-bg); color:var(--lc-fg); }
+.customer-invoice-status.is-cancelled { background:#f4eaea; color:#a33; }
+.customer-invoice-meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:15px; }
+.customer-invoice-meta strong { display:block; margin-top:4px; color:#222; font-size:12px; font-weight:750; overflow-wrap:anywhere; }
+.customer-invoice-meta>div:last-child { grid-column:1/-1; }
+.customer-invoice-footer { margin-top:14px; padding-top:12px; border-top:1px solid #eee; }
+.customer-invoice-footer>strong { color:#171717; font-size:18px; font-weight:900; }
+.customer-invoice-footer a { color:#444; font-size:12px; font-weight:850; text-decoration:none; }
+.customer-invoice-footer a:hover { color:var(--red); }
+@media(max-width:650px) {
+ .customer-invoice-list { grid-template-columns:1fr; }
+ .customer-invoice-card { padding:14px; }
+}
+
+/* Clickable invoice cards with R1 red action accent */
+.customer-invoice-card { display:block; color:inherit; text-decoration:none; cursor:pointer; transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease; }
+.customer-invoice-card:hover,.customer-invoice-card:focus-visible { border-color:var(--red); box-shadow:0 5px 16px rgba(0,0,0,.08); }
+.customer-invoice-card:focus-visible { outline:3px solid var(--red); outline-offset:2px; }
+.customer-invoice-view { color:var(--red); font-size:12px; font-weight:900; text-decoration:none; }
+
+/* Main invoice history — R1 premium automotive cards */
+.invoice-history-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px; }
+.invoice-history-card { position:relative; display:block; min-width:0; overflow:hidden; padding:17px; border:1px solid #e5e5e5; border-top:5px solid var(--red); border-radius:14px; background:#fff; color:inherit; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.06); transition:transform .15s ease,box-shadow .15s ease; }
+.invoice-history-card:hover,.invoice-history-card:focus-visible { transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,0,0,.09); }
+.invoice-history-card:focus-visible { outline:none; }
+.invoice-history-card,
+.invoice-history-card *,
+.invoice-history-card svg {
+  -webkit-tap-highlight-color: transparent;
+}
+.invoice-history-icon,
+.invoice-history-icon svg,
+.invoice-history-card svg:focus,
+.invoice-history-card svg:focus-visible,
+.invoice-history-card svg:active {
+  outline:none !important;
+  box-shadow:none !important;
+}
+.invoice-history-head,.invoice-history-ref,.invoice-history-customer,.invoice-history-details,.invoice-history-total { display:flex; align-items:center; }
+.invoice-history-head,.invoice-history-total { justify-content:space-between; gap:10px; }
+.invoice-history-ref { gap:10px; min-width:0; }
+.invoice-history-icon,.invoice-history-avatar { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:11px; background:#f5f5f5; color:var(--red); font-size:21px; font-weight:900; }
+.invoice-history-ref small,.invoice-history-date span,.invoice-history-details small,.invoice-history-total small { display:block; color:#888; font-size:9px; font-weight:850; letter-spacing:.55px; }
+.invoice-history-ref strong { display:block; margin-top:3px; font-size:17px; font-weight:950; overflow-wrap:anywhere; }
+.invoice-history-ref em,.invoice-history-total em { display:block; margin-top:3px; color:#916400; font-size:9px; font-style:normal; font-weight:800; }
+.invoice-history-status { flex-shrink:0; padding:6px 9px; border-radius:7px; background:#f2f2f2; color:#555; font-size:9px; font-weight:900; text-transform:uppercase; }
+.invoice-history-status.is-paid { background:var(--lc-bg); color:var(--lc-fg); }
+.invoice-history-status.is-cancelled { background:#f8eaea; color:#b3261e; }
+.invoice-history-customer { gap:10px; margin-top:17px; }
+.invoice-history-avatar { background:#f4f4f4; color:#555; font-size:20px; }
+.invoice-history-customer>div:nth-child(2) { min-width:0; }
+.invoice-history-customer>div:nth-child(2) strong,.invoice-history-customer>div:nth-child(2) small { display:block; }
+.invoice-history-customer>div:nth-child(2) strong { font-size:14px; font-weight:850; }
+.invoice-history-customer>div:nth-child(2) small { margin-top:2px; color:#888; font-size:10px; }
+.invoice-history-date { display:flex; align-items:center; gap:6px; margin-left:auto; color:#555; font-size:11px; }
+.invoice-history-date span { color:var(--red); font-size:16px; }
+.invoice-history-details { gap:10px; margin-top:15px; padding:12px; border-radius:10px; background:#f7f7f7; }
+.invoice-history-details>div { flex:1; min-width:0; }
+.invoice-history-details>div>span { display:block; margin-bottom:4px; color:#777; font-size:14px; }
+.invoice-history-details strong { display:block; margin-top:4px; color:#222; font-size:11px; font-weight:800; overflow-wrap:anywhere; }
+.invoice-history-total { margin-top:15px; padding-top:13px; border-top:1px solid #eee; }
+.invoice-history-total>div>strong { display:block; margin-top:3px; color:#171717; font-size:23px; font-weight:950; }
+.invoice-history-open { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; color:var(--red); font-size:11px; font-weight:900; }
+.invoice-history-open b { display:inline-flex; align-items:center; justify-content:center; margin:0; line-height:1; }
+.invoice-history-bottom-accent { display:none; }
+.invoice-history-empty { grid-column:1/-1; padding:28px; border:1px dashed #ddd; border-radius:12px; color:#777; text-align:center; }
+@media(max-width:700px) { .invoice-history-grid { grid-template-columns:1fr; gap:11px; } .invoice-history-card { padding:15px; } }
+
+.invoice-history-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0 22px; }
+.invoice-history-summary-card { display:flex; flex-direction:column; justify-content:space-between; gap:10px; min-width:0; min-height:96px; padding:16px; border:1px solid #e7e7e7; border-radius:14px; background:#f5f5f5; }
+.invoice-history-summary-card strong { color:#171717; font-size:clamp(23px,3vw,30px); line-height:1; font-weight:950; }
+.invoice-history-summary-card span { color:#777; font-size:12px; font-weight:750; }
+.invoice-history-summary-card.is-paid strong { color:#16803c; }
+.invoice-history-summary-card.is-cancelled strong { color:#c62828; }
+@media(max-width:520px) { .invoice-history-summary { gap:8px; margin:14px 0 18px; } .invoice-history-summary-card { min-height:82px; padding:12px; } .invoice-history-summary-card span { font-size:11px; } }
+
+
+/* Customer detail invoice cards — match main invoice card accent and hover */
+.customer-invoice-card {
+  display:block;
+  min-width:0;
+  overflow:hidden;
+  border:1px solid #e5e5e5;
+  border-top:5px solid var(--red);
+  border-radius:14px;
+  background:#fff;
+  color:inherit;
+  text-decoration:none;
+  cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.customer-invoice-card:hover,
+.customer-invoice-card:focus-visible {
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(0,0,0,.09);
+}
+.customer-invoice-card:focus-visible {
+  outline:2px solid #999;
+  outline-offset:2px;
+}
+
+
+/* Keep customer invoice cards' red top accent; hover uses the loyalty-card interaction */
+.customer-invoice-card:hover,
+.customer-invoice-card:focus-visible {
+  border-color:#e5e5e5;
+  border-top-color:var(--red);
+  transform:translateY(-2px);
+  box-shadow:0 8px 22px rgba(0,0,0,.09);
+}
+.customer-invoice-card:focus-visible {
+  outline:none;
+}
+
+
+/* Customer page red accents: count and profile action */
+.customers-result-count {
+  color:var(--red);
+}
+.customer-card-footer a,
+.customer-card-footer a:hover,
+.customer-card-footer a:focus,
+.customer-card-footer a:focus-visible {
+  color:var(--red);
+}
+.customer-card-overlay-link:focus-visible {
+  outline:none;
+}
+
+
+/* R1 dashboard — responsive business overview */
+.dashboard-page{display:grid;gap:22px;padding-bottom:24px}
+.dash-section{min-width:0;padding:22px;border:1px solid #e9e9e9;border-radius:16px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.045)}
+.dash-section-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+.dash-kicker{display:block;margin-bottom:7px;color:var(--red);font-size:10px;font-weight:900;letter-spacing:1.15px}
+.dash-section-heading h2{margin:0;color:#171717;font-size:23px;line-height:1.2;font-weight:900}
+.dash-section-heading p{margin:6px 0 0;color:#777;font-size:13px}
+.dash-metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dash-vehicle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.dash-metric{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;column-gap:10px;row-gap:5px;min-width:0;padding:15px;border:1px solid #e9e9e9;border-radius:12px;background:#fafafa;transition:transform .16s ease,box-shadow .16s ease}
+.dash-metric:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.dash-metric-icon{display:grid;place-items:center;grid-row:span 2;width:36px;height:36px;border-radius:10px;background:#f1f1f1;color:var(--red);font-size:18px;font-weight:900}
+.dash-metric-label{min-width:0;color:#777;font-size:11px;font-weight:750}
+.dash-metric strong{min-width:0;color:#171717;font-size:clamp(16px,2vw,21px);font-weight:950;overflow-wrap:anywhere}
+.dash-metric strong.is-red{color:var(--red)}
+.dash-total-hero{display:flex;flex-direction:column;gap:5px;margin-bottom:13px;padding:20px;border-radius:13px;background:#171717;color:#fff}
+.dash-total-hero span{color:#c8c8c8;font-size:12px;font-weight:750}
+.dash-total-hero strong{color:#fff;font-size:clamp(27px,4vw,38px);line-height:1.15;font-weight:950}
+.dash-total-hero small{color:#aaa;font-size:11px}
+.dash-footnote{margin:14px 0 0;color:#888;font-size:11px;line-height:1.5}
+.revenue-panel{padding:18px;border:1px solid #e9e9e9;border-radius:13px;background:#fafafa}
+.revenue-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.revenue-top>div:first-child{display:flex;flex-direction:column;gap:5px}
+.dash-muted{color:#777;font-size:11px;font-weight:750}
+.revenue-top strong{color:#171717;font-size:clamp(22px,3vw,29px);font-weight:950}
+.revenue-tabs{display:flex;gap:4px;padding:4px;border:1px solid #e8e8e8;border-radius:9px;background:#fff}
+.revenue-tabs button{padding:8px 11px;border:0;border-radius:6px;background:transparent;color:#666;font-size:11px;font-weight:800;cursor:pointer}
+.revenue-tabs button.active{background:#171717;color:#fff}
+.revenue-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:10px;min-height:180px;margin-top:22px;padding-top:10px;border-bottom:1px solid #e5e5e5}
+.revenue-bar-wrap{display:flex;min-width:0;height:160px;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px}
+.revenue-bar-track{display:flex;align-items:flex-end;justify-content:center;width:100%;height:135px}
+.revenue-bar{width:min(34px,70%);min-height:3px;border-radius:6px 6px 2px 2px;background:var(--red)}
+.revenue-bar-wrap>span{color:#777;font-size:10px;font-weight:750;white-space:nowrap}
+.dash-empty{padding:18px 0;color:#888;font-size:12px;text-align:center}
+@media(max-width:760px){.dashboard-page{gap:15px}.dash-section{padding:17px;border-radius:13px}.dash-section-heading h2{font-size:20px}.dash-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.dash-vehicle-grid{gap:9px}.dash-metric{padding:12px;grid-template-columns:30px minmax(0,1fr);column-gap:8px}.dash-metric-icon{width:30px;height:30px;font-size:16px}.dash-metric-label{font-size:10px}.revenue-panel{padding:13px}.revenue-top{align-items:flex-start;flex-direction:column}.revenue-tabs{width:100%}.revenue-tabs button{flex:1;padding:9px 5px}.revenue-chart{gap:5px}.revenue-bar-wrap>span{font-size:9px}}
+@media(max-width:390px){.dash-section{padding:14px}.dash-metric{padding:10px 8px}.dash-metric strong{font-size:15px}.revenue-chart{gap:3px}}
+
+
+
+/* Dashboard hierarchy refinement: section headings sit on the common page surface */
+.dashboard-page { gap:24px; }
+.dash-section {
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.dash-section-heading { margin-bottom:15px; }
+.dash-total-hero {
+  margin:0 0 15px;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:#171717;
+}
+.dash-total-hero span { color:#777; }
+.dash-total-hero strong { color:#171717; }
+.dash-total-hero small { color:#888; }
+@media(max-width:760px) {
+  .dashboard-page { gap:22px; }
+  .dash-section { padding:0; border:0; border-radius:0; }
+}
+
+
+/* Dashboard detail cards — match the approved reference layout */
+.dashboard-page { gap:28px; }
+.dash-section { padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.dash-section-heading { margin-bottom:18px; }
+.dash-section-heading h2 { font-size:clamp(22px,3vw,30px); }
+.dash-section-heading p { font-size:14px; }
+.dash-detail-panel {
+  padding:18px;
+  border:1px solid #e8e8e8;
+  border-radius:17px;
+  background:#fafafa;
+  box-shadow:0 2px 8px rgba(0,0,0,.035);
+}
+.dash-detail-panel .dash-metric {
+  min-height:94px;
+  padding:15px;
+  border:1px solid #e8e8e8;
+  border-radius:14px;
+  background:#fff;
+}
+.dash-detail-panel .dash-metric:hover { border-color:#e8e8e8; }
+.dash-detail-panel .dash-vehicle-grid { margin-top:12px; }
+.dash-detail-panel .dash-vehicle-grid .dash-metric {
+  min-height:108px;
+  border:1px solid #e5e5e5;
+  background:#fff;
+}
+.dash-total-hero {
+  margin:0 0 13px;
+  padding:18px;
+  border-radius:13px;
+  background:#242424;
+  color:#fff;
+}
+.dash-total-hero span { color:#c9c9c9; }
+.dash-total-hero strong { color:#fff; }
+.dash-total-hero small { color:#aaa; }
+.dash-total-money-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.dash-service-summary { margin-top:18px; padding-top:18px; border-top:1px solid #e5e5e5; }
+.dash-service-summary h3 { margin:0 0 12px; color:#222; font-size:16px; font-weight:850; }
+.dash-service-summary .dash-vehicle-grid { margin-top:0; }
+.dash-total-washes {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin-top:12px; padding:17px; border:1px solid #e8e8e8; border-radius:13px;
+  background:#fff; color:#222; font-size:14px; font-weight:800;
+}
+.dash-total-washes strong { font-size:24px; font-weight:950; }
+.dash-invoice-count { margin-top:12px; }
+.dash-invoice-count .dash-metric { min-height:76px; }
+.revenue-panel { padding:18px; }
+.revenue-top { align-items:center; }
+.revenue-top>div:first-child { gap:7px; }
+.revenue-top strong { font-size:clamp(26px,4vw,34px); }
+.revenue-tabs { min-width:260px; }
+.revenue-tabs button { flex:1; padding:10px 14px; }
+.revenue-chart-heading { margin-top:22px; color:#777; font-size:12px; font-weight:750; }
+.revenue-chart { grid-template-columns:repeat(7,minmax(0,1fr)); min-height:190px; margin-top:12px; }
+.revenue-bar-wrap { height:170px; }
+.revenue-bar-track { height:145px; }
+@media(max-width:760px) {
+  .dashboard-page { gap:25px; }
+  .dash-section { padding:0; }
+  .dash-section-heading { margin-bottom:14px; }
+  .dash-section-heading h2 { font-size:23px; }
+  .dash-detail-panel { padding:14px; border-radius:15px; }
+  .dash-detail-panel .dash-metric { min-height:88px; padding:12px; }
+  .dash-detail-panel .dash-vehicle-grid .dash-metric { min-height:100px; }
+  .dash-total-money-grid { gap:9px; }
+  .dash-total-hero { padding:16px; }
+  .dash-service-summary { margin-top:15px; padding-top:15px; }
+  .revenue-panel { padding:15px; }
+  .revenue-top { align-items:flex-start; flex-direction:column; }
+  .revenue-tabs { width:100%; min-width:0; }
+  .revenue-tabs button { padding:11px 5px; }
+  .revenue-chart { gap:5px; }
+  .revenue-bar-wrap>span { font-size:9px; }
+}
+@media(max-width:390px) {
+  .dash-detail-panel { padding:11px; }
+  .dash-detail-panel .dash-metric { padding:10px 8px; }
+  .dash-total-money-grid { gap:8px; }
+  .revenue-panel { padding:12px; }
+}
+
+
+/* Dashboard spacing and alignment polish */
+.dashboard-page { gap:30px; }
+.dash-section-heading { margin-bottom:16px; }
+.dash-section-heading h2 { line-height:1.18; letter-spacing:-.35px; }
+.dash-section-heading p { margin-top:7px; line-height:1.45; }
+.dash-detail-panel { padding:18px; }
+.dash-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.dash-detail-panel .dash-metric {
+  min-height:100px;
+  grid-template-columns:34px minmax(0,1fr);
+  column-gap:10px;
+  row-gap:7px;
+  align-content:center;
+}
+.dash-detail-panel .dash-metric-icon { grid-row:1 / span 2; align-self:center; }
+.dash-detail-panel .dash-metric-label { line-height:1.25; }
+.dash-detail-panel .dash-metric strong { line-height:1.2; }
+.dash-detail-panel .dash-vehicle-grid .dash-metric {
+  min-height:112px;
+  border:2px solid #e5e5e5;
+  background:transparent;
+}
+.dash-detail-panel .dash-vehicle-grid .dash-metric-icon {
+  background:transparent;
+}
+.revenue-panel { padding:18px; }
+.revenue-top { gap:16px; }
+.revenue-top strong { line-height:1.15; }
+.revenue-tabs { min-height:44px; align-items:center; }
+.revenue-tabs button { min-height:36px; }
+.revenue-chart-heading { margin-top:20px; }
+.revenue-chart { min-height:200px; gap:12px; }
+.revenue-bar-wrap { height:178px; }
+.revenue-bar-track { height:150px; }
+.dash-total-money-grid .dash-metric { min-height:104px; }
+.dash-service-summary { margin-top:20px; padding-top:19px; }
+.dash-service-summary h3 { margin-bottom:14px; }
+.dash-total-washes { min-height:68px; }
+@media(max-width:760px) {
+  .dashboard-page { gap:27px; }
+  .dash-section-heading { margin-bottom:13px; }
+  .dash-section-heading h2 { font-size:23px; }
+  .dash-detail-panel { padding:14px; }
+  .dash-metrics-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .dash-detail-panel .dash-metric { min-height:91px; padding:12px 10px; }
+  .dash-detail-panel .dash-vehicle-grid { gap:10px; }
+  .dash-detail-panel .dash-vehicle-grid .dash-metric { min-height:102px; }
+  .revenue-panel { padding:15px; }
+  .revenue-top { gap:13px; }
+  .revenue-tabs { min-height:42px; }
+  .revenue-tabs button { min-height:34px; }
+  .revenue-chart { min-height:185px; gap:5px; }
+  .revenue-bar-wrap { height:164px; }
+  .revenue-bar-track { height:138px; }
+  .dash-total-money-grid { gap:10px; }
+}
+@media(max-width:390px) {
+  .dash-detail-panel { padding:12px; }
+  .dash-detail-panel .dash-metric { min-height:86px; padding:10px 8px; column-gap:7px; }
+  .dash-detail-panel .dash-metric-icon { width:28px; height:28px; }
+  .dash-detail-panel .dash-vehicle-grid .dash-metric { min-height:96px; }
+  .revenue-panel { padding:12px; }
+  .revenue-chart { gap:3px; }
+}
+
+
+/* Today Overview only — refined to the approved card proportions */
+.today-overview-section .dash-section-heading { margin-bottom:18px; }
+.today-overview-panel {
+  padding:20px;
+  border:1px solid #e8e8e8;
+  border-radius:18px;
+  background:#fafafa;
+  box-shadow:0 2px 8px rgba(0,0,0,.035);
+}
+.today-overview-panel .today-main-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.today-overview-panel .today-main-grid .dash-metric {
+  min-height:116px;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  align-items:center;
+  column-gap:14px;
+  row-gap:8px;
+  padding:18px;
+  border:1px solid #e7e7e7;
+  border-radius:17px;
+  background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.025);
+}
+.today-overview-panel .today-main-grid .dash-metric-icon {
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:48px;
+  height:48px;
+  border-radius:15px;
+  background:#f1f1f1;
+  font-size:21px;
+}
+.today-overview-panel .today-main-grid .dash-metric-label {
+  align-self:end;
+  font-size:13px;
+  line-height:1.25;
+}
+.today-overview-panel .today-main-grid .dash-metric strong {
+  align-self:start;
+  font-size:clamp(19px,2.2vw,25px);
+  line-height:1.2;
+}
+.today-overview-panel .today-vehicle-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:14px;
+}
+.today-overview-panel .today-vehicle-metric {
+  min-height:116px;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  grid-template-rows:auto auto;
+  align-content:center;
+  align-items:center;
+  column-gap:14px;
+  row-gap:8px;
+  padding:18px;
+  border:2px solid #e4e4e4;
+  border-radius:17px;
+  background:transparent;
+}
+.today-overview-panel .today-vehicle-metric .dash-metric-icon {
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:48px;
+  height:48px;
+  background:transparent;
+  color:var(--red);
+  font-size:23px;
+}
+.today-overview-panel .today-vehicle-metric .dash-metric-label {
+  align-self:end;
+  font-size:13px;
+  line-height:1.25;
+}
+.today-overview-panel .today-vehicle-metric strong {
+  align-self:start;
+  font-size:clamp(20px,2.2vw,25px);
+  line-height:1.2;
+}
+.today-overview-panel .dash-metric:hover {
+  transform:translateY(-2px);
+  box-shadow:0 7px 18px rgba(0,0,0,.07);
+}
+.today-overview-panel .dash-metric:focus,
+.today-overview-panel .dash-metric:focus-visible {
+  outline:none;
+}
+@media(max-width:760px) {
+  .today-overview-section .dash-section-heading { margin-bottom:15px; }
+  .today-overview-panel { padding:17px; border-radius:17px; }
+  .today-overview-panel .today-main-grid,
+  .today-overview-panel .today-vehicle-grid { gap:12px; }
+  .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-panel .today-vehicle-metric {
+    min-height:108px;
+    grid-template-columns:40px minmax(0,1fr);
+    column-gap:11px;
+    row-gap:7px;
+    padding:15px;
+    border-radius:15px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-icon,
+  .today-overview-panel .today-vehicle-metric .dash-metric-icon {
+    width:40px;
+    height:40px;
+    border-radius:13px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-label,
+  .today-overview-panel .today-vehicle-metric .dash-metric-label { font-size:12px; }
+  .today-overview-panel .today-main-grid .dash-metric strong,
+  .today-overview-panel .today-vehicle-metric strong { font-size:20px; }
+}
+@media(max-width:390px) {
+  .today-overview-panel { padding:13px; }
+  .today-overview-panel .today-main-grid,
+  .today-overview-panel .today-vehicle-grid { gap:10px; }
+  .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-panel .today-vehicle-metric {
+    min-height:100px;
+    grid-template-columns:32px minmax(0,1fr);
+    column-gap:8px;
+    padding:11px 9px;
+    border-radius:13px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-icon,
+  .today-overview-panel .today-vehicle-metric .dash-metric-icon {
+    width:32px;
+    height:32px;
+    border-radius:10px;
+    font-size:17px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-label,
+  .today-overview-panel .today-vehicle-metric .dash-metric-label { font-size:10px; }
+  .today-overview-panel .today-main-grid .dash-metric strong,
+  .today-overview-panel .today-vehicle-metric strong { font-size:17px; }
+}
+
+
+/* Keep tapped SVG icons free of browser focus/active boxes while preserving icon effects. */
+.dash-metric-icon,
+.dash-metric-icon svg,
+.customer-detail-phone-icon,
+.customer-detail-phone-icon svg,
+.customer-detail-stat > span,
+.customer-detail-stat > span svg,
+.customer-vehicle-icon,
+.customer-vehicle-icon svg {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.dash-metric-icon:focus,
+.dash-metric-icon:focus-visible,
+.dash-metric-icon:active,
+.dash-metric-icon svg:focus,
+.dash-metric-icon svg:focus-visible,
+.dash-metric-icon svg:active,
+.customer-vehicle-icon:focus,
+.customer-vehicle-icon:focus-visible,
+.customer-vehicle-icon:active,
+.customer-vehicle-icon svg:focus,
+.customer-vehicle-icon svg:focus-visible,
+.customer-vehicle-icon svg:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Prevent the browser's dark tap-highlight box on dashboard metric icons. */
+.today-overview-panel .dash-metric,
+.today-overview-panel .dash-metric-icon,
+.today-overview-panel .dash-metric-icon svg {
+  -webkit-tap-highlight-color: transparent;
+  tap-highlight-color: transparent;
+}
+
+/* Today Overview: keep metric labels and currency values on one line where possible */
+.today-overview-panel .today-main-grid .dash-metric {
+  grid-template-columns:38px minmax(0,1fr);
+  column-gap:10px;
+  padding:15px 13px;
+}
+.today-overview-panel .today-main-grid .dash-metric-icon {
+  width:38px;
+  height:38px;
+}
+.today-overview-panel .today-main-grid .dash-metric-label {
+  white-space:nowrap;
+  font-size:clamp(10px,1.65vw,13px);
+  letter-spacing:-.2px;
+}
+.today-overview-panel .today-main-grid .dash-metric strong {
+  white-space:nowrap;
+  overflow-wrap:normal;
+  font-size:clamp(15px,2.05vw,22px);
+  letter-spacing:-.45px;
+}
+@media(max-width:760px) {
+  .today-overview-panel .today-main-grid .dash-metric {
+    grid-template-columns:34px minmax(0,1fr);
+    column-gap:8px;
+    padding:13px 10px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-icon {
+    width:34px;
+    height:34px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-label { font-size:11px; }
+  .today-overview-panel .today-main-grid .dash-metric strong { font-size:clamp(15px,2.7vw,19px); }
+}
+@media(max-width:390px) {
+  .today-overview-panel .today-main-grid .dash-metric {
+    grid-template-columns:28px minmax(0,1fr);
+    column-gap:6px;
+    padding:11px 8px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-icon {
+    width:28px;
+    height:28px;
+    font-size:15px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-label { font-size:9px; }
+  .today-overview-panel .today-main-grid .dash-metric strong { font-size:14px; letter-spacing:-.5px; }
+}
+
+
+/* Today Overview reference layout: icon, value, then label */
+.today-overview-panel .today-main-grid .dash-metric,
+.today-overview-panel .today-vehicle-grid .dash-metric {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:12px;
+  min-width:0;
+  min-height:174px;
+  padding:20px;
+}
+.today-overview-panel .today-main-grid .dash-metric-icon,
+.today-overview-panel .today-vehicle-grid .dash-metric-icon {
+  order:0;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  margin:0;
+}
+.today-overview-panel .today-main-grid .dash-metric strong,
+.today-overview-panel .today-vehicle-grid .dash-metric strong {
+  order:1;
+  display:block;
+  width:100%;
+  min-width:0;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  font-size:clamp(19px,2.2vw,25px);
+  line-height:1.15;
+  letter-spacing:-.45px;
+}
+.today-overview-panel .today-main-grid .dash-metric-label,
+.today-overview-panel .today-vehicle-grid .dash-metric-label {
+  order:2;
+  display:block;
+  width:100%;
+  font-size:13px;
+  line-height:1.25;
+  white-space:normal;
+}
+.today-overview-panel .today-vehicle-grid .dash-metric {
+  border:2px solid #e4e4e4;
+  background:transparent;
+}
+.today-overview-panel .today-vehicle-grid .dash-metric-icon { background:transparent; }
+@media(max-width:760px) {
+  .today-overview-panel { padding:17px; }
+  .today-overview-panel .today-main-grid,
+  .today-overview-panel .today-vehicle-grid { gap:12px; }
+  .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:154px; padding:15px; gap:10px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-icon,
+  .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+    flex-basis:36px; width:36px; height:36px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric strong,
+  .today-overview-panel .today-vehicle-grid .dash-metric strong {
+    font-size:clamp(17px,2.6vw,21px);
+  }
+}
+@media(max-width:390px) {
+  .today-overview-panel { padding:13px; }
+  .today-overview-panel .today-main-grid,
+  .today-overview-panel .today-vehicle-grid { gap:10px; }
+  .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:142px; padding:12px; gap:9px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-icon,
+  .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+    flex-basis:32px; width:32px; height:32px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric strong,
+  .today-overview-panel .today-vehicle-grid .dash-metric strong { font-size:17px; }
+  .today-overview-panel .today-main-grid .dash-metric-label,
+  .today-overview-panel .today-vehicle-grid .dash-metric-label { font-size:11px; }
+}
+
+
+/* Final Today Overview alignment correction */
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+  align-items:flex-start;
+  justify-content:flex-start;
+  min-height:164px;
+  padding:17px;
+  gap:11px;
+  text-align:left;
+}
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+  align-self:flex-start;
+  margin:0;
+}
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric strong,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric strong,
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-label,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-label {
+  text-align:left;
+}
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:154px;
+    padding:14px;
+    gap:10px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:144px;
+    padding:12px;
+    gap:9px;
+  }
+}
+
+
+/* Today Overview: remove the separate icon tile background */
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  width:auto;
+  height:auto;
+  min-width:0;
+  min-height:0;
+  flex:0 0 auto;
+  padding:0;
+}
+
+
+/* Verified Today Overview icon sizing and brand accents */
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  width:28px !important;
+  height:28px !important;
+  min-width:28px !important;
+  min-height:28px !important;
+  flex:0 0 28px !important;
+  font-size:24px !important;
+  line-height:1 !important;
+  padding:0 !important;
+  margin:0 !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon svg,
+.today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon svg {
+  display:block !important;
+  width:24px !important;
+  height:24px !important;
+  min-width:24px !important;
+  min-height:24px !important;
+  flex:none !important;
+  stroke-width:2.2;
+}
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon { color:var(--red) !important; }
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric:first-child strong { color:var(--red) !important; }
+.today-overview-section .today-overview-panel .today-main-grid .dash-metric:not(:first-child) strong { color:#171717 !important; }
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon {
+    width:26px !important;height:26px !important;min-width:26px !important;
+    min-height:26px !important;flex-basis:26px !important;font-size:22px !important;
+  }
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric-icon svg,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric-icon svg {
+    width:22px !important;height:22px !important;min-width:22px !important;min-height:22px !important;
+  }
+}
+
+
+/* Today Overview: tighten only the six-card spacing; preserve card sizes and icons */
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid,
+  .today-overview-section .today-overview-panel .today-vehicle-grid {
+    column-gap:10px;
+    row-gap:10px;
+  }
+  .today-overview-section .today-overview-panel .today-vehicle-grid {
+    margin-top:10px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-section .today-overview-panel .today-main-grid,
+  .today-overview-section .today-overview-panel .today-vehicle-grid {
+    column-gap:8px;
+    row-gap:8px;
+  }
+  .today-overview-section .today-overview-panel .today-vehicle-grid {
+    margin-top:8px;
+  }
+}
+
+
+/* Today Overview: fit the six metric cards to their content on mobile */
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:120px;
+    padding:12px;
+    gap:7px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:116px;
+    padding:10px;
+    gap:6px;
+  }
+}
+
+
+/* Today Overview: enforce a compact mobile card height, not just a minimum */
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    box-sizing:border-box;
+    height:150px;
+    min-height:0;
+    padding:12px;
+    gap:7px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    height:142px;
+    padding:10px;
+    gap:6px;
+  }
+}
+
+
+/* Today Overview: reduce the actual mobile card height further */
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    height:112px;
+    min-height:112px;
+    padding:9px 11px;
+    gap:5px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    height:108px;
+    min-height:108px;
+    padding:8px 9px;
+    gap:4px;
+  }
+}
+
+
+/* Today Overview: final content-fit card height refinement */
+@media(max-width:760px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    height:96px;
+    min-height:96px;
+    padding:7px 10px;
+    gap:3px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-section .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-section .today-overview-panel .today-vehicle-grid .dash-metric {
+    height:92px;
+    min-height:92px;
+    padding:6px 8px;
+    gap:2px;
+  }
+}
+
+
+/* Today Overview date navigation */
+.today-date-navigator {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  min-height:36px;
+  margin:0 0 14px;
+}
+.today-date-arrow {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  padding:0;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#222;
+  cursor:pointer;
+  transition:background .15s ease, transform .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.today-date-arrow:hover:not(:disabled) { background:#f0f0f0; }
+.today-date-arrow:active:not(:disabled) { transform:scale(.94); }
+.today-date-arrow:disabled { opacity:.28; cursor:not-allowed; }
+.today-date-arrow svg,
+.today-date-picker svg {
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.today-date-picker {
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-width:112px;
+  min-height:34px;
+  color:#171717;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.today-date-picker svg { width:15px; height:15px; }
+.today-date-picker input {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+}
+@media(max-width:760px) {
+  .today-date-navigator { gap:16px; margin-bottom:12px; }
+}
+
+
+/* Dashboard date navigator — larger touch targets and weekday */
+.today-date-navigator {
+  gap:22px;
+  min-height:54px;
+  margin-bottom:16px;
+}
+.today-date-arrow {
+  width:44px;
+  height:44px;
+  border-radius:11px;
+}
+.today-date-arrow svg { width:22px; height:22px; }
+.today-date-picker {
+  min-width:150px;
+  min-height:48px;
+  flex-direction:column;
+  gap:2px;
+}
+.today-date-current {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:26px;
+  font-size:15px;
+  font-weight:800;
+  line-height:1.2;
+}
+.today-date-picker .today-date-current svg { width:16px; height:16px; }
+.today-date-weekday {
+  color:#777;
+  font-size:11px;
+  font-weight:500;
+  line-height:1.2;
+}
+@media(max-width:760px) {
+  .today-date-navigator { gap:20px; min-height:52px; margin-bottom:14px; }
+  .today-date-arrow { width:44px; height:44px; }
+  .today-date-picker { min-width:150px; min-height:48px; }
+  .today-date-current { font-size:15px; }
+}
+
+
+/* Date navigator: R1 red arrows and dropdown; shared date/weekday centre */
+.today-date-arrow,
+.today-date-picker .today-date-chevron {
+  color:var(--red) !important;
+}
+.today-date-picker .today-date-chevron {
+  stroke:var(--red);
+}
+.today-date-picker .today-date-current {
+  display:grid;
+  grid-template-columns:1fr 16px;
+  align-items:center;
+  justify-items:center;
+  width:100%;
+  position:relative;
+}
+.today-date-picker .today-date-value {
+  grid-column:1;
+  justify-self:center;
+  text-align:center;
+}
+.today-date-picker .today-date-chevron {
+  grid-column:2;
+  justify-self:end;
+}
+.today-date-weekday {
+  width:100%;
+  text-align:center;
+}
+.today-date-arrow:hover:not(:disabled) {
+  background:transparent;
+}
+
+
+/* Force R1 red on date navigator icon strokes, including the disabled next arrow */
+.today-date-navigator .today-date-arrow svg,
+.today-date-navigator .today-date-picker .today-date-chevron {
+  color:#d71920 !important;
+  stroke:#d71920 !important;
+}
+.today-date-navigator .today-date-arrow svg path,
+.today-date-navigator .today-date-picker .today-date-chevron path {
+  stroke:#d71920 !important;
+}
+.today-date-navigator .today-date-arrow:disabled {
+  opacity:.55;
+}
+
+
+/* Date navigator: shift only the date text to align with the weekday centre */
+.today-date-picker .today-date-value {
+  transform:translateX(13px);
+}
+
+
+/* Revenue Analytics: selectable bars, scale guides and zero-value markers */
+.revenue-total-display { display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-width:0; }
+.revenue-total-display strong { color:#171717; font-size:clamp(26px,4vw,34px); font-weight:950; line-height:1.15; }
+.revenue-reset {
+  width:max-content; margin-top:2px; padding:4px 0; border:0; background:transparent;
+  color:var(--red); font:inherit; font-size:11px; font-weight:800; cursor:pointer;
+}
+.revenue-chart {
+  position:relative;
+  background:repeating-linear-gradient(to bottom, transparent 0, transparent 36px, #e9e9e9 37px, transparent 38px);
+  border-bottom:1px solid #dedede;
+}
+.revenue-bar-wrap {
+  position:relative; z-index:1; display:flex; flex-direction:column; align-items:center;
+  justify-content:flex-end; gap:9px; width:100%; min-width:0; height:178px;
+  padding:0 2px 7px; border:0; border-radius:8px 8px 0 0; background:transparent;
+  color:inherit; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;
+}
+.revenue-bar-wrap:focus { outline:none; }
+.revenue-bar-wrap:focus-visible { outline:2px solid rgba(215,25,32,.45); outline-offset:2px; }
+.revenue-bar-track { flex:1; display:flex; align-items:flex-end; justify-content:center; width:100%; min-height:0; }
+.revenue-bar {
+  display:block; width:min(34px,70%); min-height:3px; border-radius:6px 6px 2px 2px;
+  background:var(--red); transition:height .2s ease, background .15s ease, opacity .15s ease;
+}
+.revenue-bar-wrap:hover .revenue-bar { background:#a9141a; }
+.revenue-bar-wrap.selected .revenue-bar { background:#f05a60; box-shadow:0 0 0 3px rgba(215,25,32,.12); }
+.revenue-bar-wrap.is-zero .revenue-bar,
+.revenue-bar-wrap.is-zero:hover .revenue-bar { width:9px; height:9px !important; min-height:9px; border-radius:50%; background:#a8a8a8; box-shadow:none; }
+.revenue-bar-label { display:block; width:100%; overflow-wrap:anywhere; color:#777; font-size:10px; line-height:1.2; text-align:center; }
+.revenue-bar-wrap.selected .revenue-bar-label { color:#171717; font-weight:800; }
+.revenue-chart-weekly .revenue-bar-label { font-size:9px; }
+@media(max-width:760px) {
+  .revenue-total-display strong { font-size:clamp(24px,6vw,30px); }
+  .revenue-bar-wrap { height:170px; gap:7px; }
+  .revenue-bar-label { font-size:9px; }
+  .revenue-chart-weekly .revenue-bar-label { font-size:8px; letter-spacing:-.25px; }
+}
+@media(max-width:390px) {
+  .revenue-bar-wrap { padding-left:0; padding-right:0; }
+  .revenue-chart-weekly .revenue-bar-label { font-size:7px; letter-spacing:-.35px; }
+}
+
+
+/* All-time Revenue Analytics history: daily, weekly and monthly horizontal scrolling */
+.revenue-chart-scroll {
+  width:100%; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch; scrollbar-width:thin; scrollbar-color:#c8c8c8 transparent;
+  touch-action:pan-x pan-y;
+}
+.revenue-chart-scroll .revenue-chart { min-height:190px; margin-top:0; gap:0; }
+.revenue-chart-scroll .revenue-bar-wrap { box-sizing:border-box; padding-left:5px; padding-right:5px; }
+.revenue-chart-scroll .revenue-bar { width:28px; }
+.revenue-chart-scroll .revenue-bar-label { white-space:nowrap; overflow-wrap:normal; font-size:9px; }
+.revenue-chart-scroll::-webkit-scrollbar { height:5px; }
+.revenue-chart-scroll::-webkit-scrollbar-thumb { background:#c8c8c8; border-radius:8px; }
+.revenue-chart-weekly .revenue-bar-label { font-size:8px; }
+
+
+/* Revenue chart spacing for readable weekly ranges and the full Jan–Dec view */
+.revenue-chart-weekly .revenue-bar-wrap { padding-left:8px; padding-right:8px; }
+.revenue-chart-weekly .revenue-bar-label {
+  font-size:10px; line-height:1.25; white-space:normal; overflow-wrap:normal; text-align:center;
+}
+.revenue-chart-monthly .revenue-bar-wrap { padding-left:8px; padding-right:8px; }
+.revenue-chart-monthly .revenue-bar-label { font-size:11px; line-height:1.25; white-space:nowrap; }
+@media(max-width:760px) {
+  .revenue-chart-weekly .revenue-bar-label { font-size:9px; letter-spacing:-.1px; }
+  .revenue-chart-monthly .revenue-bar-label { font-size:10px; }
+}
+
+/* Business Total Overview: light revenue hero and unboxed red icons */
+.business-total-panel .dash-total-hero {
+  background:#fff;
+  border:1px solid #e8e8e8;
+  color:#171717;
+}
+.business-total-panel .dash-total-hero span {
+  color:#555;
+}
+.business-total-panel .dash-total-hero strong {
+  color:#d71920;
+}
+.business-total-panel .dash-total-hero small {
+  color:#888;
+}
+.business-total-panel .dash-metric-icon {
+  background:transparent;
+  color:#d71920;
+}
+
+/* Business Total Overview metrics: icon, label and value stacked in three rows */
+.business-total-panel .dash-total-money-grid .dash-metric,
+.business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-align:center;
+}
+.business-total-panel .dash-total-money-grid .dash-metric-icon,
+.business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric-icon {
+  display:grid;
+  grid-row:auto;
+  flex:none;
+  width:34px;
+  height:34px;
+  margin:0;
+}
+.business-total-panel .dash-total-money-grid .dash-metric-label,
+.business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric-label {
+  color:#171717;
+  font-weight:850;
+  line-height:1.25;
+  text-align:center;
+}
+.business-total-panel .dash-total-money-grid .dash-metric strong,
+.business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric strong {
+  text-align:center;
+}
+.business-total-panel .dash-total-washes .dash-metric-label {
+  color:#171717;
+  font-weight:850;
+}
+
+/* Daily Overview: match the approved centered icon, label and value layout */
+.today-overview-panel .today-main-grid .dash-metric,
+.today-overview-panel .today-vehicle-grid .dash-metric {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-width:0;
+  min-height:142px;
+  padding:14px 10px;
+  text-align:center;
+  background:#fff;
+  border:1px solid #e7e7e7;
+  border-radius:16px;
+  box-shadow:0 1px 3px rgba(0,0,0,.025);
+}
+.today-overview-panel .today-main-grid .dash-metric-icon,
+.today-overview-panel .today-vehicle-grid .dash-metric-icon {
+  display:grid;
+  grid-row:auto;
+  flex:none;
+  width:36px;
+  height:36px;
+  margin:0;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:#d71920;
+  font-size:22px;
+}
+.today-overview-panel .today-main-grid .dash-metric-label,
+.today-overview-panel .today-vehicle-grid .dash-metric-label {
+  align-self:center;
+  color:#171717;
+  font-size:12px;
+  font-weight:850;
+  line-height:1.25;
+  text-align:center;
+  white-space:normal;
+}
+.today-overview-panel .today-main-grid .dash-metric strong,
+.today-overview-panel .today-vehicle-grid .dash-metric strong {
+  align-self:center;
+  color:#171717;
+  font-size:clamp(17px,2.2vw,22px);
+  line-height:1.2;
+  text-align:center;
+}
+.today-overview-panel .today-main-grid .dash-metric strong.is-red {
+  color:#d71920;
+}
+@media(max-width:760px) {
+  .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:132px;
+    padding:12px 8px;
+    gap:7px;
+  }
+}
+@media(max-width:390px) {
+  .today-overview-panel .today-main-grid .dash-metric,
+  .today-overview-panel .today-vehicle-grid .dash-metric {
+    min-height:124px;
+    padding:10px 6px;
+    gap:6px;
+  }
+  .today-overview-panel .today-main-grid .dash-metric-label,
+  .today-overview-panel .today-vehicle-grid .dash-metric-label {
+    font-size:11px;
+  }
+}
+
+/* R1 billing studio */
+.r-billing-studio{max-width:760px;padding:24px;border:1px solid #292929;border-radius:18px;background:linear-gradient(145deg,#171717,#080808);color:#fff}
+.r-billing-header{display:flex;flex-direction:column;gap:4px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid #303030}.r-billing-header strong{font-size:25px;font-weight:900}.r-billing-header strong i{color:var(--red-bright)}.r-billing-header span{color:#aaa;font-size:11px;letter-spacing:1.2px}
+.r-billing-studio .r-field>span,.r-billing-studio .r-label{color:#eee}.r-billing-studio .r-input{border-color:#383838;background:#101010;color:#fff}
+.r-billing-payment{margin-top:28px;padding-top:20px;border-top:1px solid #303030}.r-billing-payment h2{margin:0 0 14px;font-size:19px}.r-billing-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;padding:5px;border-radius:12px;background:#242424}
+.r-billing-toggle button{min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:#ddd;font:inherit;font-weight:700;cursor:pointer}.r-billing-toggle button.is-active{border-color:var(--red-bright);background:var(--red);color:white}
+.r-billing-split-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.r-billing-received{grid-column:1/-1;display:flex;justify-content:space-between;padding:14px;border-radius:10px;background:#242424}
+.r-billing-summary{margin:24px 0;padding:20px;border:1px solid #5b171b;border-radius:14px;background:linear-gradient(120deg,#35090c,#160708)}.r-billing-summary>span{display:block;color:#ddd;font-size:13px;font-weight:700}.r-billing-summary>strong{display:block;margin:5px 0 18px;color:#fff;font-size:34px}.r-billing-summary>div{display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid #542226;color:#ddd;font-size:13px}
+@media(max-width:640px){body:has(.r-billing-studio){padding:12px}.r-billing-studio{padding:16px;border-radius:14px}.r-billing-split-grid{grid-template-columns:1fr;gap:0}.r-billing-received{grid-column:auto}}
+
+
+/* Approved light-theme invoice studio. Scoped to the new billing form only. */
+.r-billing-studio{
+  width:100%;max-width:760px;box-sizing:border-box;padding:24px;
+  border:1px solid #e5e5e5;border-radius:18px;background:#fff;color:#171717;
+  box-shadow:0 5px 22px rgba(0,0,0,.055)
+}
+.r-billing-header{display:flex;flex-direction:column;gap:5px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid #e8e8e8}
+.r-billing-header strong{font-size:25px;font-weight:900;letter-spacing:-.7px;color:#171717}
+.r-billing-header strong i{color:#d71920;font-style:italic}
+.r-billing-header span{font-size:11px;letter-spacing:1.1px;color:#777}
+.r-billing-studio .r-notice{margin-bottom:18px}
+.r-billing-section{margin:0 0 14px;padding:18px;border:1px solid #e9e9e9;border-radius:16px;background:#f8f8f8}
+.r-billing-section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;color:#171717;font-size:18px;font-weight:850;letter-spacing:-.25px}
+.r-billing-studio .r-field{display:block;margin-bottom:13px}
+.r-billing-studio .r-field>span,.r-billing-studio .r-label{display:block;margin-bottom:7px;color:#333;font-size:13px;font-weight:750}
+.r-billing-studio .r-input{width:100%;min-height:48px;box-sizing:border-box;padding:12px 13px;border:1px solid #dedede;border-radius:10px;background:#fff;color:#171717;font:inherit;box-shadow:none}
+.r-billing-studio .r-input::placeholder{color:#929292}
+.r-billing-studio .r-input:focus{outline:none;border-color:#d71920;box-shadow:0 0 0 3px rgba(215,25,32,.09)}
+.r-billing-vehicle-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r-billing-vehicle-grid .r-field{min-width:0}
+.r-billing-services{display:grid;gap:10px}
+.r-billing-service-card{padding:10px;border:1px solid #e1e1e1;border-radius:12px;background:#fff;transition:transform .16s ease,box-shadow .16s ease}
+.r-billing-service-card:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(0,0,0,.07)}
+.r-billing-service-fields{display:grid;grid-template-columns:minmax(0,1fr) 116px 34px;align-items:center;gap:8px}
+.r-billing-service-fields .r-input{min-width:0;margin:0}
+.r-billing-remove{width:34px;height:40px;border:0;border-radius:9px;background:#f1f1f1;color:#555;font-size:22px;cursor:pointer}
+.r-billing-studio .r-add{width:100%;min-height:44px;margin-top:10px;border:1px solid #d71920;border-radius:10px;background:#fff;color:#d71920;font-weight:800}
+.r-billing-studio .r-add:hover{background:#fff1f2}
+.r-billing-payment{margin-top:0;padding-top:18px;border-top:0}
+.r-billing-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:17px;padding:5px;border-radius:12px;background:#ededed}
+.r-billing-toggle button{min-height:46px;border:1px solid transparent;border-radius:9px;background:transparent;color:#333;font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.r-billing-toggle button.is-active{border-color:#d71920;background:#d71920;color:#fff;box-shadow:0 2px 5px rgba(215,25,32,.18)}
+.r-billing-method-label{margin-bottom:9px;color:#333;font-size:13px;font-weight:750}
+.r-billing-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.r-billing-methods button{min-height:48px;border:1px solid #dedede;border-radius:10px;background:#fff;color:#333;font:inherit;font-weight:750;cursor:pointer}
+.r-billing-methods button.is-selected{border:2px solid #d71920;background:#fff4f4;color:#c91620}
+.r-billing-methods button:disabled{opacity:.5;cursor:not-allowed}
+.r-billing-payment-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.r-billing-payment-fields .r-field{min-width:0}
+.r-billing-split-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.r-billing-total-received{align-self:start;min-height:70px;box-sizing:border-box;padding:12px;border:1px solid #e4e4e4;border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.r-billing-total-received span{color:#777;font-size:11px;font-weight:700}.r-billing-total-received strong{color:#171717;font-size:18px}
+.r-billing-summary{margin:0 0 14px;padding:18px;border:1px solid #d71920;border-radius:16px;background:#fff1f2;color:#171717}
+.r-billing-summary .r-billing-section-heading{margin-bottom:15px}
+.r-billing-summary-label{display:block;margin-bottom:7px;color:#8d353a;font-size:12px;font-weight:800;letter-spacing:.5px}
+.r-billing-summary>strong{display:block;color:#d71920;font-size:34px;font-weight:900;line-height:1.15}
+.r-billing-studio .r-billing-submit{min-height:54px;border-radius:12px;background:#d71920;color:#fff;font-size:17px;font-weight:850;box-shadow:0 4px 10px rgba(215,25,32,.16)}
+.r-billing-studio .r-billing-submit:hover{background:#b9151c;transform:translateY(-1px)}
+@media(max-width:640px){
+  .r-billing-studio{max-width:none;padding:16px;border:0;border-radius:0;box-shadow:none}
+  .r-billing-header{margin-bottom:16px}
+  .r-billing-section{padding:14px;border-radius:14px}
+  .r-billing-section-heading{font-size:16px}
+  .r-billing-service-fields{grid-template-columns:minmax(0,1fr) 92px 30px;gap:6px}
+  .r-billing-vehicle-grid{gap:8px}
+  .r-billing-payment-fields{gap:8px}
+  .r-billing-split-grid{grid-template-columns:1fr;gap:0}
+  .r-billing-studio .r-billing-submit{position:relative}
+}
+
+
+/* Billing mobile layout corrections */
+@media (max-width: 760px) {
+  .r-container:has(.r-billing-studio) {
+    padding-bottom: calc(160px + env(safe-area-inset-bottom));
+  }
+  .r-container:has(.r-billing-studio) > .r-header {
+    margin-bottom: 18px;
+  }
+  .r-billing-studio {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 16px 14px;
+    overflow: visible;
+  }
+  .r-billing-vehicle-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .r-billing-vehicle-grid .r-field {
+    width: 100%;
+    min-width: 0;
+  }
+  .r-billing-service-fields {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 7px;
+  }
+  .r-billing-service-fields > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .r-billing-remove {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .r-billing-section,
+  .r-billing-summary {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .r-billing-summary .r-billing-section-heading,
+  .r-billing-summary .r-billing-section-heading span {
+    color: #171717 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .r-billing-summary-label {
+    color: #8d353a !important;
+    opacity: 1 !important;
+  }
+  .r-billing-studio .r-billing-submit {
+    display: flex;
+    position: static;
+    width: 100%;
+    min-height: 58px;
+    margin: 0 0 12px;
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (max-width: 390px) {
+  .r-billing-studio { padding-right: 12px; padding-left: 12px; }
+  .r-billing-section { padding: 13px; }
+  .r-billing-service-fields { grid-template-columns: minmax(0, 1fr) 94px; }
+  .r-billing-payment-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+
+/* Billing page: remove the extra outer card layer.
+   The app header and the four billing sections now share the page's main surface. */
+.r-billing-studio{
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#171717;
+  box-shadow:none;
+}
+.r-billing-studio > .r-billing-section:first-of-type{
+  margin-top:0;
+}
+@media(max-width:760px){
+  .r-billing-studio{
+    padding:0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  .r-billing-studio > .r-billing-section,
+  .r-billing-studio > .r-billing-summary{
+    margin-left:0;
+    margin-right:0;
+    width:100%;
+  }
+}
+
+
+/* Make every top-level billing section heading consistently bold */
+.r-billing-top-heading{
+  color:#171717 !important;
+  font-size:20px !important;
+  font-weight:850 !important;
+  line-height:1.3;
+  letter-spacing:-.35px;
+  opacity:1 !important;
+}
+
+
+/* Compact split payment: three methods in one row, then received + discount */
+.r-billing-split-methods{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:2px 0 14px;
+}
+.r-billing-split-row{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0;
+  margin:0;
+}
+.r-billing-split-row>span{
+  color:#333;
+  font-size:13px;
+  font-weight:750;
+}
+.r-billing-split-row .r-input{width:100%;min-width:0;min-height:48px}
+.r-billing-readonly{background:#f3f3f3!important;color:#171717!important;font-weight:750}
+@media(max-width:390px){
+  .r-billing-split-methods{gap:6px}
+  .r-billing-split-row>span{font-size:12px}
+  .r-billing-split-row .r-input{padding:10px 7px;font-size:13px}
+}
+
+
+/* Invoice Summary heading belongs to the page layer, not the tinted summary card */
+.r-billing-block > .r-billing-summary{margin-top:0}
+.r-billing-block > .r-billing-top-heading{margin-bottom:12px}
+
+
+/* Compact total row: neutral surface with a restrained R1 red accent */
+.r-billing-total-line{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:100%;
+  box-sizing:border-box;
+  margin:0 0 14px;
+  padding:17px 18px;
+  border:1px solid #e5e5e5;
+  border-left:4px solid #d71920;
+  border-radius:12px;
+  background:#fff;
+  color:#171717;
+}
+.r-billing-total-line>span{
+  color:#171717;
+  font-size:16px;
+  font-weight:800;
+}
+.r-billing-total-line>strong{
+  color:#d71920;
+  font-size:25px;
+  line-height:1.2;
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:640px){
+  .r-billing-total-line{padding:15px 14px}
+  .r-billing-total-line>span{font-size:15px}
+  .r-billing-total-line>strong{font-size:23px}
+}
+
+
+/* Slightly stronger Total Amount hierarchy */
+.r-billing-total-line>span{font-size:18px}
+.r-billing-total-line>strong{font-size:26px}
+@media(max-width:640px){
+  .r-billing-total-line>span{font-size:17px}
+  .r-billing-total-line>strong{font-size:26px}
+}
+
+
+/* Keep the new billing icons small, outlined and R1 red */
+.r-billing-top-heading .r-billing-heading-icon{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:24px!important;
+  height:24px!important;
+  min-width:24px!important;
+  flex:0 0 24px!important;
+  color:#d71920!important;
+}
+.r-billing-top-heading .r-billing-heading-icon svg{
+  display:block!important;
+  width:22px!important;
+  height:22px!important;
+  max-width:22px!important;
+  max-height:22px!important;
+  fill:none!important;
+  stroke:#d71920!important;
+  stroke-width:1.8!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+}
+.r-billing-total-line .r-billing-total-label svg{
+  width:20px!important;
+  height:20px!important;
+  fill:none!important;
+  stroke:#d71920!important;
+  stroke-width:1.8!important;
+}
+
+
+/* Align billing heading icons and text on the same visual centre line */
+.r-billing-top-heading{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:8px!important;
+  line-height:1.2!important;
+  margin-top:0!important;
+}
+.r-billing-top-heading .r-billing-heading-icon{
+  align-self:center!important;
+  vertical-align:middle!important;
+  margin:0!important;
+  transform:none!important;
+}
+.r-billing-top-heading>span:last-child{
+  display:block;
+  line-height:1.2!important;
+  margin:0!important;
+}
+
+
+/* Prevent browser tap/focus outlines on navigation controls and their icons. */
+.r-menu-button:focus,
+.r-menu-button:focus-visible,
+.r-menu a:focus,
+.r-menu a:focus-visible,
+.r-menu button:focus,
+.r-menu button:focus-visible,
+.r-mobile-nav a:focus,
+.r-mobile-nav a:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* Mobile browsers can paint the tap/focus ring on the SVG child itself.
+   Suppress it across the complete hamburger and bottom-nav control trees. */
+.r-menu-button,
+.r-menu-button *,
+.r-mobile-nav a,
+.r-mobile-nav a * {
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-focus-ring-color: transparent !important;
+}
+.r-menu-button:focus,
+.r-menu-button:focus-visible,
+.r-menu-button:active,
+.r-mobile-nav a:focus,
+.r-mobile-nav a:focus-visible,
+.r-mobile-nav a:active,
+.r-mobile-nav a:focus-within {
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Remove tap/focus rectangles from menu icon artwork without changing icon animation. */
+.r-menu a,
+.r-menu button,
+.r-menu a *,
+.r-menu button *,
+.r-menu a *::before,
+.r-menu a *::after,
+.r-menu button *::before,
+.r-menu button *::after,
+.r-mobile-nav a,
+.r-mobile-nav a *,
+.r-mobile-nav a *::before,
+.r-mobile-nav a *::after {
+  outline: 0 !important;
+  border-color: transparent;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-focus-ring-color: transparent !important;
+}
