@@ -214,7 +214,7 @@ body {
 
 /* ---------- invoice sheet (print view) ---------- */
 .inv { max-width: 850px; margin: 0 auto; background: #fff; border: 1px solid #e5e5e5; }
-.inv-header { padding: 28px 35px 22px; border-bottom: 3px solid var(--red); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+.inv-header { margin:16px; padding:18px 30px 14px; border:1px solid #e8e8e8; border-bottom:7px solid #ee0a10; border-radius:16px; box-shadow:0 3px 10px rgba(0,0,0,.06); background:#fff; display:block; overflow:hidden; }
 .inv-name { margin: 0; font-size: 28px; font-weight: 900; font-style: italic; letter-spacing: .5px; text-transform: uppercase; }
 .inv-name .brand-r { color: var(--red); }
 .inv-sub { margin-top: 5px; font-size: 11px; font-weight: 800; color: var(--red); letter-spacing: 1.1px; text-transform: uppercase; }
@@ -2667,33 +2667,34 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-brand-main { flex:1; min-width:0; text-align:center; }
 .inv-name { display:block; width:100%; margin:0 auto; text-align:center; line-height:1; }
 .inv-name .inv-wordmark-image { display:block; width:100%; max-width:560px; height:auto; max-height:none; object-fit:contain; object-position:center; padding:0; margin:0 auto; border:0; }
-.inv-sub { display:flex; align-items:center; justify-content:center; gap:10px; max-width:560px; margin:14px auto 24px; color:#ee0a10; font-size:clamp(11px,1.7vw,18px); font-weight:800; letter-spacing:1.4px; white-space:nowrap; }
+.inv-sub { display:flex; align-items:center; justify-content:center; gap:10px; max-width:560px; margin:8px auto 12px; color:#ee0a10; font-size:clamp(11px,1.7vw,18px); font-weight:800; letter-spacing:1.4px; white-space:nowrap; }
 .inv-sub::before,.inv-sub::after { content:""; flex:1; height:2px; background:#ee0a10; }
 .inv-contact-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px 28px; font-size:clamp(12px,1.8vw,18px); font-weight:700; }
 .inv-contact-item { display:inline-flex; align-items:center; gap:10px; white-space:nowrap; }
-.inv-contact-icon { color:#ee0a10; font-size:22px; line-height:1; }
-.inv-instagram { font-size:26px; }
-.inv-business-info { border-top:1px solid #c9c9c9; margin-top:22px; padding-top:18px; font-size:clamp(12px,1.65vw,17px); line-height:1.5; }
-.inv-info-line { display:flex; align-items:center; gap:14px; margin-top:8px; }
-.inv-info-icon { width:24px; flex:0 0 24px; color:#ee0a10; font-size:22px; font-weight:900; line-height:1.2; text-align:center; }
+.inv-contact-icon { display:block; width:18px; height:18px; flex:0 0 18px; color:#ee0a10 !important; fill:none !important; stroke:#ee0a10 !important; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.inv-instagram { width:20px; height:20px; }
+.inv-instagram-dot { fill:#ee0a10 !important; stroke:none !important; }
+.inv-business-info { border-top:1px solid #c9c9c9; margin-top:14px; padding-top:10px; font-size:clamp(12px,1.65vw,17px); line-height:1.5; }
+.inv-info-line { display:flex; align-items:center; gap:14px; margin-top:4px; }
+.inv-info-icon { display:block; width:20px; height:20px; flex:0 0 20px; color:#ee0a10 !important; fill:none !important; stroke:#ee0a10 !important; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 .inv-open-daily { color:#555; border-left:1px solid #c9c9c9; padding-left:16px; margin-left:8px; }
 .inv-title { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px 16px; min-width:0; padding:14px 30px; border-bottom:1px solid #e1e1e1; text-align:left; }
 .inv-title h2 { margin:0; font-size:24px; }
 .inv-meta { text-align:right; }
 @media (max-width:600px) {
- .inv-header { padding:16px 14px 14px; }
+ .inv-header { margin:10px; padding:14px 14px 11px; }
  .inv-logo-wrap { width:29%; flex:0 0 29%; padding-right:9px; margin-right:7px; }
  .inv-logo-wrap::after { right:4px; }
  .inv-logo { width:100%; transform:translateX(8px) scale(1.50); transform-origin:center; }
  .inv-name .inv-wordmark-image { width:100%; }
- .inv-sub { gap:5px; margin:8px auto 12px; font-size:clamp(8px,2.2vw,12px); letter-spacing:.35px; }
+ .inv-sub { gap:5px; margin:6px auto 8px; font-size:clamp(8px,2.2vw,12px); letter-spacing:.35px; }
  .inv-contact-row { flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:center; gap:0; font-size:clamp(8px,2.35vw,11px); white-space:nowrap; }
  .inv-contact-item { gap:4px; padding:0 4px; }
- .inv-contact-icon { font-size:13px; }
- .inv-instagram { font-size:15px; }
- .inv-business-info { margin-top:14px; padding-top:10px; font-size:11px; }
- .inv-info-line { align-items:flex-start; gap:7px; }
- .inv-info-icon { width:16px; flex-basis:16px; font-size:15px; }
+ .inv-contact-icon { width:13px; height:13px; flex-basis:13px; }
+ .inv-instagram { width:15px; height:15px; }
+ .inv-business-info { margin-top:10px; padding-top:7px; font-size:11px; }
+ .inv-info-line { align-items:flex-start; gap:7px; margin-top:3px; }
+ .inv-info-icon { width:16px; height:16px; flex-basis:16px; }
  .inv-open-daily { padding-left:9px; margin-left:2px; }
  .inv-title { padding:12px 18px; font-size:11px; }
  .inv-title h2 { font-size:20px; }
