@@ -132,7 +132,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
           <div className="inv-business-info">
             <div className="inv-info-line">
-              <svg className="inv-info-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+              <svg className="inv-info-icon inv-location-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Z" /><circle cx="12" cy="9" r="3" /></svg>
               <span>85/2 Dinnur, Denkanikottai Road, Amman Nagar, Hosur, Tamil Nadu – 635110</span>
             </div>
             <div className="inv-info-line">
