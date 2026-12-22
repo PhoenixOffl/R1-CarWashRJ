@@ -19,7 +19,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       visits: sql<number>`count(${invoices.id}) filter (where ${invoices.paymentStatus} <> 'CANCELLED')`.mapWith(Number),
       spent: sql<number>`coalesce(sum(${invoices.paymentReceived}) filter (where ${invoices.paymentStatus} <> 'CANCELLED'), 0)`.mapWith(Number),
     }).from(customers)
-      .leftJoin(invoices, eq(invoices.customerPhone, customers.customerPhone))
+      .leftJoin(invoices, eq(invoices.customerId, customers.id))
       .where(q ? or(ilike(customers.customerName, like), ilike(customers.customerPhone, like)) : undefined)
       .groupBy(customers.id).orderBy(desc(customers.id)).limit(200);
   const profileUrl = (id: number) => `/customers/CUST-${String(id).padStart(4, "0")}`;
