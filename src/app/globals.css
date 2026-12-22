@@ -2684,7 +2684,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
  .inv-header { padding:16px 14px 14px; }
  .inv-logo-wrap { width:29%; flex:0 0 29%; padding-right:9px; margin-right:7px; }
  .inv-logo-wrap::after { right:4px; }
- .inv-logo { width:100%; transform:scale(1.24); transform-origin:center; }
+ .inv-logo { width:100%; transform:scale(1.30); transform-origin:center; }
  .inv-name .inv-wordmark-image { width:100%; }
  .inv-sub { gap:5px; margin:8px auto 12px; font-size:clamp(8px,2.2vw,12px); letter-spacing:.35px; }
  .inv-contact-row { flex-direction:row; flex-wrap:nowrap; align-items:center; justify-content:center; gap:0; font-size:clamp(8px,2.35vw,11px); white-space:nowrap; }
