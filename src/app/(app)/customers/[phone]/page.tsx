@@ -76,7 +76,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
           </a>
         ) : (
           <div className="customer-detail-phone">
-            <span className="customer-detail-phone-icon" aria-hidden="true">☎</span>
+            <span className="customer-detail-phone-icon" aria-hidden="true"><Phone size={23} color="currentColor" /></span>
             <span><small>PHONE NUMBER</small><strong>Not provided</strong></span>
           </div>
         )}
@@ -90,7 +90,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
       <section className="customer-detail-section">
         <div className="customer-detail-section-heading"><div><h2>Vehicles</h2><p>Vehicles registered under this customer</p></div><span>{plates.size} {plates.size === 1 ? "vehicle" : "vehicles"}</span></div>
         {plates.size ? <div className="customer-vehicle-grid">{[...plates.values()].map((vehicle) => (
-          <div className="customer-vehicle-card" key={normalizePlate(vehicle.display)}><span className="customer-vehicle-icon" aria-hidden="true">🚘</span><div><strong>{vehicle.display}</strong><small>{vehicle.category}</small></div></div>
+          <div className="customer-vehicle-card" key={normalizePlate(vehicle.display)}><span className="customer-vehicle-icon" aria-hidden="true"><CarFront size={23} color="currentColor" /></span><div><strong>{vehicle.display}</strong><small>{vehicle.category}</small></div></div>
         ))}</div> : <p className="r-muted">No vehicles registered.</p>}
       </section>
 
