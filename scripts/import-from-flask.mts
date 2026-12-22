@@ -84,7 +84,11 @@ try {
 
   await to.begin(async (tx) => {
     for (const table of TARGET_EMPTY_TABLES) {
-      if (!(await tableExists(tx as postgres.Sql, table))) continue;
+      const targetTable = await tx`
+        SELECT 1 FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = ${table}
+      `;
+      if (!targetTable.length) continue;
       const [{ count }] = await tx`SELECT count(*)::int AS count FROM ${tx(table)}`;
       if (Number(count) > 0) {
         throw new Error(`Target table ${table} already has ${count} rows. Import into an empty target only.`);
