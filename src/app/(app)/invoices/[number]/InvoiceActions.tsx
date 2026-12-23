@@ -72,7 +72,7 @@ export default function InvoiceActions({
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM18 11h.01"/></svg>
           Print
         </button>
-        <button onClick={sharePdf} disabled={sharing} className="r-btn" style={{ ...actionStyle, background: "#171717", color: "#fff", borderColor: "#171717" }}>
+        <button onClick={sharePdf} className="r-btn" style={{ ...actionStyle, background: "#171717", color: "#fff", borderColor: "#171717" }}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg>
           Share
         </button>
