@@ -2751,7 +2751,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-payment-card .inv-card-title { margin-bottom:10px; }
 @media (max-width:600px) {
  .inv-identity-section { padding:0 2px 18px; }
- .inv-identity-section .inv-title { gap:10px; padding:14px 0 6px; }
+ .inv-identity-section .inv-title { gap:10px; padding:14px 0 6px; transform:translateY(-12px); }
  .inv-title-copy h2 { font-size:27px; }
  .inv-meta-panel { min-width:145px; padding:10px 11px; }
  .inv-number { font-size:15px; }
