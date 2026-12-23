@@ -10,7 +10,7 @@ import InvoiceActions from "./InvoiceActions";
 export const dynamic = "force-dynamic";
 const rs = (n: number) => `₹${Math.round(n)}`;
 const formatInvoiceDate = (value: string) => {
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value);
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return value;
   const [, year, month, day] = match;
   const monthName = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][Number(month) - 1];
