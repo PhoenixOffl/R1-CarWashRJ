@@ -2852,3 +2852,13 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media print {
  .inv-services-panel,.inv-service-card { break-inside:avoid; }
 }
+
+/* Full-width R1 red divider beneath Services heading */
+.inv-services-accent {
+  display:block;
+  width:100%;
+  height:3px;
+  margin:0 0 12px;
+  border-radius:2px;
+  background:#d71920;
+}
