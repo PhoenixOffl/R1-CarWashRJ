@@ -112,6 +112,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
 
   const cancelled = inv.paymentStatus === "CANCELLED";
   const subtotal = items.reduce((total, item) => total + item.price, 0);
+  const serviceTotal = items.reduce((total, item) => total + item.price * item.quantity, 0);
   const statusClass = inv.paymentStatus === "PAID" ? "paid"
     : inv.paymentStatus === "UNPAID" ? "unpaid"
     : cancelled ? "cancelled" : "partial";
@@ -187,27 +188,32 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
         </section>
 
         <section className="inv-services" aria-label="Service breakdown">
-          <div className="inv-services-heading">
-            <div>
+          <div className="inv-services-panel">
+            <div className="inv-services-heading">
               <h3>Service Breakdown</h3>
+              <span className="inv-services-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+              </span>
             </div>
-            <span className="inv-services-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
-            </span>
-          </div>
-          <div className="inv-service-list">
-            {items.map((item, index) => (
-              <article className="inv-service-card" key={item.id}>
-                <div className="inv-service-main">
-                  <span className="inv-service-number">{String(index + 1).padStart(2, "0")}</span>
-                  <strong className="inv-service-name">{item.serviceName}</strong>
-                  <strong className="inv-service-amount">{rs(item.price * item.quantity)}</strong>
-                </div>
-                {item.quantity > 1 && (
-                  <div className="inv-service-calculation">{rs(item.price)} × {item.quantity}</div>
-                )}
-              </article>
-            ))}
+            <div className="inv-services-accent" />
+            <div className="inv-service-list">
+              {items.map((item, index) => (
+                <article className="inv-service-card" key={item.id}>
+                  <div className="inv-service-main">
+                    <span className="inv-service-number">{String(index + 1).padStart(2, "0")}</span>
+                    <strong className="inv-service-name">{item.serviceName}</strong>
+                    <strong className="inv-service-amount">{rs(item.price * item.quantity)}</strong>
+                  </div>
+                  {item.quantity > 1 && (
+                    <div className="inv-service-calculation">{rs(item.price)} × {item.quantity}</div>
+                  )}
+                </article>
+              ))}
+            </div>
+            <div className="inv-services-total">
+              <strong>Service Total</strong>
+              <strong>{rs(serviceTotal)}</strong>
+            </div>
           </div>
         </section>
 
