@@ -46,7 +46,7 @@ export default function InvoiceActions({
 
     // A second, fresh tap invokes the native share sheet synchronously while
     // the browser still considers the action a user gesture.
-    if (preparedPdf?.mode === mode && navigator.share && navigator.canShare?.({ files: [preparedPdf.file] })) {
+    if (preparedPdf?.mode === mode && navigator.canShare?.({ files: [preparedPdf.file] })) {
       try {
         const sharePromise = navigator.share({
           files: [preparedPdf.file],
@@ -79,7 +79,7 @@ export default function InvoiceActions({
       const filename = invoice.invoiceNumber + ".pdf";
       const file = new File([blob], filename, { type: "application/pdf" });
 
-      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+      if (navigator.canShare?.({ files: [file] })) {
         setPreparedPdf({ mode, file });
         setMsg({ ok: true, text: "PDF ready. Tap Share " + (mode === "mobile" ? "Mob" : "A4") + " again to open your share options." });
       } else {
