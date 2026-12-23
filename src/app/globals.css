@@ -2804,3 +2804,51 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media print {
  .inv-service-card { break-inside:avoid; background:#fff; }
 }
+
+/* Complete R1 service breakdown panel: heading, items and total */
+.inv-services {
+  margin:0 30px 22px;
+  padding:0;
+  border:0;
+  background:transparent;
+}
+.inv-services-panel {
+  padding:17px;
+  border:1px solid #e7e7e7;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(0,0,0,.025);
+}
+.inv-services-heading { display:flex; align-items:center; justify-content:space-between; margin:0 0 12px; }
+.inv-services-heading h3 { margin:0; color:#171717; font-size:17px; font-weight:850; letter-spacing:-.25px; }
+.inv-services-icon { display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:#fcebec; }
+.inv-services-icon svg { width:19px; height:19px; fill:none; stroke:#d71920; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.inv-services-accent { height:3px; margin-bottom:12px; border-radius:3px; background:#d71920; }
+.inv-service-list { display:flex; flex-direction:column; gap:8px; }
+.inv-service-card { padding:11px 12px; border:1px solid #ededed; border-radius:11px; background:#f8f8f8; }
+.inv-service-main { display:flex; align-items:center; gap:9px; min-width:0; }
+.inv-service-number { flex:0 0 29px; display:grid; place-items:center; height:29px; border-radius:8px; background:#fcebec; color:#d71920; font-size:11px; font-weight:850; }
+.inv-service-name { flex:1; min-width:0; color:#171717; font-size:13px; line-height:1.35; font-weight:750; overflow-wrap:anywhere; }
+.inv-service-amount { flex:0 0 auto; color:#171717; font-size:15px; font-weight:850; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.inv-service-calculation { margin:4px 0 0 38px; color:#888; font-size:10px; font-weight:600; font-variant-numeric:tabular-nums; }
+.inv-services-total { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:13px; padding-top:13px; border-top:1px solid #e8e8e8; color:#171717; font-size:14px; font-weight:800; }
+.inv-services-total strong:last-child { color:#d71920; font-size:21px; font-variant-numeric:tabular-nums; }
+@media (max-width:600px) {
+ .inv-services { margin:0 18px 18px; }
+ .inv-services-panel { padding:13px; border-radius:14px; }
+ .inv-services-heading { margin-bottom:10px; }
+ .inv-services-heading h3 { font-size:16px; }
+ .inv-services-accent { margin-bottom:10px; }
+ .inv-service-list { gap:7px; }
+ .inv-service-card { padding:10px; border-radius:10px; }
+ .inv-service-main { gap:8px; }
+ .inv-service-number { flex-basis:27px; height:27px; }
+ .inv-service-name { font-size:12px; }
+ .inv-service-amount { font-size:14px; }
+ .inv-service-calculation { margin-left:35px; }
+ .inv-services-total { margin-top:11px; padding-top:11px; }
+ .inv-services-total strong:last-child { font-size:19px; }
+}
+@media print {
+ .inv-services-panel,.inv-service-card { break-inside:avoid; }
+}
