@@ -262,7 +262,15 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             <span className="inv-payment-total-label">TOTAL AMOUNT</span>
             <strong>{rs(inv.grandTotal)}</strong>
           </div>
-          {paymentAllocations.length > 1 ? (
+          {cancelled ? (
+            <div className="inv-payment-cancelled-card" role="status">
+              <span className="inv-payment-cancelled-mark" aria-hidden="true">×</span>
+              <div className="inv-payment-cancelled-copy">
+                <strong>INVOICE CANCELLED</strong>
+                <span>This invoice is no longer valid.</span>
+              </div>
+            </div>
+          ) : paymentAllocations.length > 1 ? (
             <div className="inv-payment-split-methods" aria-label="Split payment methods">
               {paymentAllocations.map((payment, index) => (
                 <div className="inv-payment-split-card" key={`${payment.method}-${index}`}>
