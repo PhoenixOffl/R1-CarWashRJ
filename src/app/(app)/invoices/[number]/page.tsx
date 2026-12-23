@@ -192,17 +192,17 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               <h3 style={{ marginTop: 17 }}>{inv.customerName}</h3>
               <div className="inv-profile-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 1.5a14 14 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>{inv.customerPhone || "Phone number unavailable"}</div>
             </div>
-            <div className="inv-vehicle-details" style={{ display: "grid", gridTemplateColumns: "minmax(0, .85fr) minmax(0, 1.15fr)", gap: 10, padding: "14px 14px 16px" }}>
+            <div className="inv-vehicle-details" style={{ display: "grid", gridTemplateColumns: "minmax(0, .9fr) minmax(0, 1.1fr)", gap: 10, padding: "14px 10px 16px" }}>
               <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 13, minWidth: 0, padding: "13px 12px", border: "1px solid #e9e9e9", borderRadius: 12, background: "#f8f8f8" }}>
                 <span style={{ color: "#777", fontSize: 9, lineHeight: 1.25, fontWeight: 850, letterSpacing: .65 }}>VEHICLE CATEGORY</span>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 9, minWidth: 0 }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 7, minWidth: 0 }}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: 27, height: 27, flex: "0 0 27px", fill: "none", stroke: "#d71920", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M5 11 6.8 6.5A2.2 2.2 0 0 1 8.9 5h6.2a2.2 2.2 0 0 1 2.1 1.5L19 11"/><path d="M3.5 11h17v7h-17zM5.5 18v2M18.5 18v2M3.5 14h17M7 15.5h.01M17 15.5h.01"/></svg>
-                  <strong style={{ minWidth: 0, color: "#171717", fontSize: 14, lineHeight: 1.2, fontWeight: 850, overflowWrap: "anywhere" }}>{inv.vehicleCategory}</strong>
+                  <strong style={{ minWidth: 0, color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 850, whiteSpace: "nowrap" }}>{inv.vehicleCategory}</strong>
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 13, minWidth: 0, padding: "13px 12px", border: "1px solid #e9e9e9", borderRadius: 12, background: "#f8f8f8" }}>
                 <span style={{ color: "#777", fontSize: 9, lineHeight: 1.25, fontWeight: 850, letterSpacing: .65 }}>REG NO. / VEHICLE ID</span>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 9, minWidth: 0 }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 9, minWidth: 0 }}>
                   <svg viewBox="0 0 32 24" aria-hidden="true" style={{ width: 30, height: 24, flex: "0 0 30px", fill: "none", stroke: "#d71920", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }}><rect x="1.5" y="2" width="29" height="20" rx="3"/><path d="M6 7h20M7 17h18"/><circle cx="5" cy="12" r=".7" fill="#d71920" stroke="none"/><circle cx="27" cy="12" r=".7" fill="#d71920" stroke="none"/></svg>
                   <strong style={{ minWidth: 0, color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 900, letterSpacing: .1, whiteSpace: "nowrap" }}>{inv.vehicleNumber || "—"}</strong>
                 </div>
