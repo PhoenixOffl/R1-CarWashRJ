@@ -1,7 +1,6 @@
 "use client";
 
-import type { Variants } from "motion/react";
-import { motion, useAnimation } from "motion/react";
+import { useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
 import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
 
@@ -15,23 +14,6 @@ export interface SprayCanIconHandle {
 interface SprayCanIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
 }
-
-const SPRAY_DOT_VARIANTS: Variants = {
-  normal: {
-    opacity: 1,
-    transition: { duration: 0.2 },
-  },
-  animate: (index: number) => ({
-    opacity: [0, 1, 0],
-    transition: {
-      delay: index * 0.07,
-      duration: 1.05 + index * 0.06,
-      repeat: Number.POSITIVE_INFINITY,
-      ease: "easeInOut",
-      times: [0, 0.45, 1],
-    },
-  }),
-};
 
 const SprayCanIcon = forwardRef<SprayCanIconHandle, SprayCanIconProps>(
   ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
