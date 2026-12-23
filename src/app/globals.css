@@ -3040,3 +3040,37 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-notes-after-payment{margin:0 30px 22px;padding:0}
 @media(max-width:600px){.inv-payment-overview{margin:0 18px 18px;padding:15px;border-radius:16px}.inv-payment-overview-head{margin-bottom:13px}.inv-payment-eyebrow{font-size:9px}.inv-payment-status{padding:7px 10px;font-size:9px}.inv-payment-breakdown,.inv-payment-settlement{gap:8px}.inv-payment-mini-card,.inv-payment-detail-card{padding:11px;border-radius:11px}.inv-payment-label,.inv-payment-detail-label{font-size:9px}.inv-payment-total{margin:9px 0;padding:13px}.inv-payment-detail-card{min-height:86px}.inv-payment-detail-card strong{font-size:16px}.inv-payment-balance strong{font-size:21px}.inv-notes-after-payment{margin:0 18px 18px}}
 @media print{.inv-payment-overview{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Light invoice variant of the approved R1 Payment Overview */
+.inv-payment-overview{
+  background:#fff;
+  color:#171717;
+  border:1px solid #e5e5e5;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);
+}
+.inv-payment-overview-head h3{color:#171717}
+.inv-payment-mini-card,.inv-payment-detail-card{
+  background:#f7f7f7;
+  border:1px solid #e8e8e8;
+}
+.inv-payment-label,.inv-payment-detail-label{color:#858585}
+.inv-payment-mini-card strong,.inv-payment-detail-card strong{color:#171717}
+.inv-payment-mini-card strong.is-discount{color:#16803c}
+.inv-payment-total{
+  background:linear-gradient(105deg,#fff5f5,#fffafa 58%,#fff3f4);
+  border:1px solid #ed1c24;
+  box-shadow:inset 0 0 18px rgba(237,28,36,.045);
+}
+.inv-payment-total-label,.inv-payment-total strong{color:#171717}
+.inv-payment-result{
+  border:0;
+  background:#e5f6eb;
+  color:#176b36;
+}
+.inv-payment-result.unpaid,.inv-payment-result.cancelled{
+  background:#fdebed;
+  color:#b9151b;
+}
+.inv-payment-result.partial{background:#fff3df;color:#94600a}
+.inv-payment-balance strong,.inv-payment-balance-note{color:#16803c}
+.inv-payment-balance-note{color:#777}
