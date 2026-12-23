@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -3550,4 +3551,73 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-payment-overview-head h3{font-size:clamp(15px,4.1vw,20px);letter-spacing:-.7px}
   .inv-payment-status{padding:6px 8px;font-size:8px;letter-spacing:.25px}
   .inv-payment-cancelled-card{padding:13px;gap:9px}
+}
+
+
+/* Compact inline invoice notes — approved R1 design */
+.inv-notes-after-payment:not(.inv-notes-historical) {
+  display: block;
+  box-sizing: border-box;
+  margin: 0 30px 18px;
+  padding: 11px 13px;
+  border: 1px solid #ececec;
+  border-radius: 10px;
+  background: #fff;
+  color: #333;
+  font-family: "DM Sans", Arial, sans-serif;
+  line-height: 1.35;
+}
+.inv-note-inline {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.inv-note-icon {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #d71920;
+  background: #fcebed;
+}
+.inv-note-icon svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.inv-note-divider {
+  align-self: stretch;
+  flex: 0 0 2px;
+  min-height: 34px;
+  border-radius: 2px;
+  background: #d71920;
+}
+.inv-note-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  letter-spacing: -0.12px;
+}
+.inv-note-primary { color: #292929; font-size: 12.5px; font-weight: 600; }
+.inv-note-secondary { color: #858585; font-size: 11.5px; font-weight: 400; }
+@media (max-width: 600px) {
+  .inv-notes-after-payment:not(.inv-notes-historical) { margin: 0 18px 15px; padding: 10px 11px; }
+  .inv-note-inline { gap: 9px; }
+  .inv-note-primary { font-size: 12px; }
+  .inv-note-secondary { font-size: 11px; }
+}
+@media print {
+  .inv-notes-after-payment:not(.inv-notes-historical) { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
