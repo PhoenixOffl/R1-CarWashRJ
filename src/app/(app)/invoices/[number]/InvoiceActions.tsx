@@ -67,9 +67,10 @@ export default function InvoiceActions({
             windowHeight: Math.max(document.documentElement.clientHeight, element.scrollHeight),
           },
         })
-        .from(element)
-        .toCanvas();
-      const canvas = await worker.get("canvas") as HTMLCanvasElement;
+        .from(element) as any;
+      // html2pdf.js exposes toCanvas at runtime; its published TypeScript
+      // declaration omits this worker method.
+      const canvas = await worker.toCanvas().get("canvas") as HTMLCanvasElement;
       if (!canvas.width || !canvas.height) throw new Error("Invoice capture returned an empty image");
 
       const { jsPDF } = pdfModule;
