@@ -3074,3 +3074,10 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-payment-result.partial{background:#fff3df;color:#94600a}
 .inv-payment-balance strong,.inv-payment-balance-note{color:#16803c}
 .inv-payment-balance-note{color:#777}
+
+/* R1 red top accent on the Payment Overview outer card */
+.inv-payment-overview{
+  border:1px solid #e5e5e5;
+  border-top:5px solid #ee0a10;
+  border-radius:16px;
+}
