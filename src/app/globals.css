@@ -2906,3 +2906,17 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   border-radius:0;
   background:#e5e5e5;
 }
+
+/* Round the red top accent to follow the Services card corners */
+.inv-services-panel::before {
+  left:0;
+  right:0;
+  top:0;
+  height:4px;
+  border-radius:16px 16px 0 0;
+}
+@media (max-width:600px) {
+  .inv-services-panel::before {
+    border-radius:14px 14px 0 0;
+  }
+}
