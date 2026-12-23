@@ -195,7 +195,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               <div className="inv-vehicle-category">
                 <span>VEHICLE CATEGORY</span>
                 <strong>{inv.vehicleCategory}</strong>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11 6.8 6.5A2.2 2.2 0 0 1 8.9 5h6.2a2.2 2.2 0 0 1 2.1 1.5L19 11"/><path d="M3.5 11h17v7h-17zM5.5 18v2M18.5 18v2M3.5 14h17M7 15.5h.01M17 15.5h.01"/></svg>
               </div>
               <div className="inv-registration">
                 <div><span>REGISTRATION NUMBER</span><small>VEHICLE ID</small></div>
@@ -233,7 +233,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                           <path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5" />
                         </svg>
                       ) : (
-                        <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M5 11 6.8 6.5A2.2 2.2 0 0 1 8.9 5h6.2a2.2 2.2 0 0 1 2.1 1.5L19 11"/><path d="M3.5 11h17v7h-17zM5.5 18v2M18.5 18v2M3.5 14h17M7 15.5h.01M17 15.5h.01"/></svg>
                       )}
                     </span>
                     <span className="inv-service-card-divider" aria-hidden="true" />
