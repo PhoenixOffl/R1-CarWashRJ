@@ -29,6 +29,9 @@ export async function GET(
 ) {
   let page: Awaited<ReturnType<PdfBrowser["newPage"]>> | undefined;
   const startedAt = Date.now();
+  const timings: Record<string, number> = {};
+  let stageAt = startedAt;
+  const mark = (stage: string) => { const now = Date.now(); timings[stage] = now - stageAt; stageAt = now; };
   try {
     const session = await getSession();
     if (!session) return NextResponse.json({ error: "Your session has expired. Please sign in again." }, { status: 401 });
@@ -46,16 +49,18 @@ export async function GET(
     if (!cookie) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
     const browser = await getSharedBrowser();
+    mark("browser-ready");
     page = await browser.newPage({
       viewport: { width: mode === "a4" ? 900 : 430, height: 1100 },
       deviceScaleFactor: 1,
     });
     page.setDefaultTimeout(10000);
     await page.setExtraHTTPHeaders({ cookie });
-    await page.emulateMedia({ media: "print" });
+    await page.emulateMedia({ media: "screen" });
 
     const invoiceUrl = new URL(`/invoices/${encodeURIComponent(number)}`, origin).toString();
     const response = await page.goto(invoiceUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
+    mark("invoice-navigation");
     if (!response || !response.ok()) {
       return NextResponse.json({ error: "Could not load invoice for PDF export" }, { status: 502 });
     }
@@ -68,6 +73,21 @@ export async function GET(
       await Promise.race([Promise.all([fonts, decoded]), new Promise((resolve) => setTimeout(resolve, 5000))]);
     });
 
+    mark("invoice-assets");
+    await page.evaluate(async () => {
+      const invoice = document.querySelector<HTMLElement>(".inv");
+      if (!invoice) throw new Error("Invoice element not found");
+      document.body.replaceChildren(invoice);
+      const style = document.createElement("style");
+      style.textContent = `
+        @page { margin: 0 !important; }
+        html, body { margin: 0 !important; padding: 0 !important; min-height: 0 !important; background: #fff !important; }
+        .inv { display: flow-root !important; width: 430px !important; max-width: none !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; box-shadow: none !important; overflow: visible !important; }
+        .inv, .inv * { break-inside: auto !important; }
+      `;
+      document.head.appendChild(style);
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    });
     await page.addStyleTag({
       content: `
         @page { margin: 0; }
@@ -108,7 +128,7 @@ export async function GET(
       const pageWidthMm = 100;
       // Measure after print media is active; use the whole document height so
       // Chromium cannot silently split the receipt into an extra page.
-      const pageHeightMm = Math.max(145, dimensions.height * 25.4 / 96 * pageWidthMm / dimensions.width);
+      const pageHeightMm = Math.max(145, (dimensions.height + 16) * 25.4 / 96 * pageWidthMm / dimensions.width);
       pdf = await page.pdf({
         width: `${pageWidthMm}mm`,
         height: `${pageHeightMm}mm`,
@@ -119,7 +139,8 @@ export async function GET(
       });
     }
 
-    console.info(`Invoice PDF generated in ${Date.now() - startedAt}ms (mode=${mode})`);
+    mark("pdf-render");
+    console.info(`Invoice PDF timings (mode=${mode}): ${JSON.stringify({ ...timings, total: Date.now() - startedAt })}`);
     return new NextResponse(new Uint8Array(pdf), {
       headers: {
         "Content-Type": "application/pdf",
