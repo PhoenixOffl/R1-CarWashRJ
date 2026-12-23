@@ -84,7 +84,7 @@ export default function InvoiceActions({
       const pale: [number, number, number] = [247, 247, 247];
       const green: [number, number, number] = [22, 128, 60];
       const moneyText = (value: number) => `Rs. ${Math.round(value).toLocaleString("en-IN")}`;
-      const safe = (value: string | number) => String(value ?? "—").replace(/[₹]/g, "Rs. ").replace(/[^\\x20-\\x7E]/g, " ");
+      const safe = (value: string | number) => String(value ?? "—").replace(/[₹]/g, "Rs. ").replace(/[^\x20-\x7E]/g, " ");
       const roundedCard = (x: number, y: number, w: number, h: number, accent = true) => {
         pdf.setDrawColor(...line);
         pdf.setFillColor(255, 255, 255);
@@ -205,8 +205,8 @@ export default function InvoiceActions({
       });
 
       // Payment overview
-      y = Math.max(y + 5, 151);
-      const paymentHeight = 58;
+      y += 6;
+      const paymentHeight = 64;
       roundedCard(left, y, contentWidth, paymentHeight);
       label("R1 / BILLING", left + 5, y + 8);
       pdf.setTextColor(...ink);
