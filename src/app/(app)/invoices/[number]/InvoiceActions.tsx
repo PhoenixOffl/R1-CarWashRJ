@@ -113,7 +113,7 @@ async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
     const paperWidthPt = (MOBILE_PAPER_WIDTH_MM * 72) / 25.4;
     // A small white inset keeps the invoice away from the paper edges on all
     // four sides, without changing the invoice's internal layout.
-    const pageInsetPt = 4;
+    const pageInsetPt = 6;
     const contentWidthPt = paperWidthPt - pageInsetPt * 2;
     const contentHeightPt = (canvas.height / canvas.width) * contentWidthPt;
     const paperHeightPt = contentHeightPt + pageInsetPt * 2;
