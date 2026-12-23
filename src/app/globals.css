@@ -3081,3 +3081,21 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   border-top:5px solid #ee0a10;
   border-radius:16px;
 }
+
+/* Final total treatment: neutral surface, R1 red amount */
+.inv-payment-total{
+  background:#fff;
+  border:1px solid #e5e5e5;
+  box-shadow:none;
+}
+.inv-payment-total-label{color:#171717}
+.inv-payment-total strong{color:#d71920}
+.inv-payment-total::before{
+  content:"";
+  align-self:stretch;
+  width:4px;
+  flex:0 0 4px;
+  margin-right:2px;
+  border-radius:4px;
+  background:#d71920;
+}
