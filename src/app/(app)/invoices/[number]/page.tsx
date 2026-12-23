@@ -245,8 +245,6 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                     </div>
                   </article>
                   <article className="inv-service-card inv-service-price-card">
-                    <span className="inv-service-card-icon inv-service-price-icon" aria-hidden="true">₹</span>
-                    <span className="inv-service-card-divider" aria-hidden="true" />
                     <strong className="inv-service-amount">{rs(item.price * item.quantity)}</strong>
                   </article>
                 </div>
