@@ -19,6 +19,9 @@ type PdfInvoice = {
   grandTotal: number;
   balanceDue: number;
   subtotal: number;
+  paymentAllocations?: { method: string; amount: number }[];
+  historical?: boolean;
+  historicalNotes?: string;
   items: PdfItem[];
 };
 
