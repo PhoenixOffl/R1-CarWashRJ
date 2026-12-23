@@ -9,6 +9,13 @@ import InvoiceActions from "./InvoiceActions";
 
 export const dynamic = "force-dynamic";
 const rs = (n: number) => `₹${Math.round(n)}`;
+const formatInvoiceDate = (value: string) => {
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value);
+  if (!match) return value;
+  const [, year, month, day] = match;
+  const monthName = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][Number(month) - 1];
+  return monthName ? `${day} ${monthName} ${year}` : value;
+};
 
 type InvoiceView = {
   invoiceNumber: string;
@@ -151,7 +158,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             <div className="inv-meta-panel">
               <span className="inv-meta-label">{historical ? "REFERENCE" : "INVOICE REFERENCE"}</span>
               <strong className="inv-number">{inv.invoiceNumber}</strong>
-              <span className="inv-meta-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{inv.invoiceDate}</span>
+              <span className="inv-meta-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>{formatInvoiceDate(inv.invoiceDate)}</span>
             </div>
           </div>
 
