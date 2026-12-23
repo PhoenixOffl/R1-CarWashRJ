@@ -188,7 +188,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <strong style={{ color: "#171717", fontSize: 17, lineHeight: 1.2, fontWeight: 900, letterSpacing: .15 }}>CUSTOMER PROFILE</strong>
                 <span className="inv-customer-type" style={{ marginLeft: "auto", whiteSpace: "nowrap", background: "#f1f1f1", borderColor: "#e5e5e5", color: "#555" }}>{inv.customerId ? `CUST-${String(inv.customerId).padStart(4, "0")}` : "WALK-IN"}</span>
               </div>
-              <div aria-hidden="true" style={{ height: 1, background: "#e5e5e5", margin: "13px -19px 15px" }} />
+              <div aria-hidden="true" style={{ height: 1, background: "#e5e5e5", margin: "13px 0 15px" }} />
               <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
                 <span className="inv-profile-symbol" style={{ flex: "0 0 50px", width: 50, height: 50 }}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
                 <span aria-hidden="true" style={{ width: 1, height: 48, flex: "0 0 1px", background: "#d8d8d8" }} />
