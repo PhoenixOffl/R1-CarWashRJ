@@ -66,6 +66,7 @@ export default function InvoiceActions({
         pdf.setFont("helvetica",bold?"bold":"normal"); pdf.setFontSize(size); pdf.setTextColor(...color); pdf.text(s,x,top,{align});
       };
       const lab = (s:string,x:number,top:number,size=mobile?5:6) => t(s.toUpperCase(),x,top,size,grey,true);
+      const labRight = (s:string,x:number,top:number,size=mobile?5:6) => t(s.toUpperCase(),x,top,size,grey,true,"right");
       const box = (x:number,top:number,w:number,h:number,fill: [number,number,number]=[255,255,255]) => {
         pdf.setDrawColor(...stroke); pdf.setFillColor(...fill); pdf.roundedRect(x,top,w,h,2,2,"FD");
       };
@@ -90,7 +91,7 @@ export default function InvoiceActions({
       y+=mobile?9:11; line(y,red); y+=mobile?6:8;
       lab("CUSTOMER COPY",margin,y,mobile?5.5:6.5); y+=mobile?6:7;
       t("INVOICE",margin,y+4,mobile?18:24,red,true);
-      lab("INVOICE REFERENCE",right,y-1,mobile?4.5:5.5);
+      labRight("INVOICE REFERENCE",right,y-1,mobile?4.5:5.5);
       t(clean(invoice.invoiceNumber),right,y+(mobile?4:5),mobile?6.5:8,ink,true,"right");
       t(clean(invoice.invoiceDate),right,y+(mobile?9:11),mobile?5.5:7,grey,false,"right");
       y+=mobile?18:22;
@@ -99,7 +100,7 @@ export default function InvoiceActions({
       box(margin,y,inner,mobile?35:39);
       lab("R1 / BILL TO",margin+3,y+5);
       t("CUSTOMER PROFILE",margin+3,y+11,mobile?7:8.5,ink,true);
-      lab("VEHICLE DETAILS",right-3,y+11,mobile?4.5:5.5);
+      labRight("VEHICLE DETAILS",right-3,y+11,mobile?4.5:5.5);
       line(y+14);
       const gap=3, col=(inner-gap)/2;
       const fields=[["CUSTOMER",invoice.customerName],["PHONE",invoice.customerPhone||"Phone number unavailable"],["VEHICLE",invoice.vehicleCategory],["REG NO.",invoice.vehicleNumber||"—"]];
@@ -151,7 +152,7 @@ export default function InvoiceActions({
       } else {
         box(margin,y,inner,mobile?18:21,[248,252,249]);
         lab("PAYMENT METHOD",margin+3,y+5); t(clean(invoice.paymentMethod),margin+3,y+12,mobile?6:7.5,ink,true);
-        lab("BALANCE DUE",right-3,y+5,mobile?4.8:5.8); t(money(invoice.balanceDue),right-3,y+12,mobile?6:7.5,invoice.balanceDue>0?red:green,true,"right");
+        labRight("BALANCE DUE",right-3,y+5,mobile?4.8:5.8); t(money(invoice.balanceDue),right-3,y+12,mobile?6:7.5,invoice.balanceDue>0?red:green,true,"right");
         y+=mobile?22:25;
       }
       if(status==="CANCELLED"){box(margin,y,inner,13,[255,241,241]);t("INVOICE CANCELLED — THIS INVOICE IS NO LONGER VALID.",margin+3,y+8,mobile?5:6.3,red,true);y+=16;}
