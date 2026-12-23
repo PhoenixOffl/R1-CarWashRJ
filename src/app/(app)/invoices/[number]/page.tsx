@@ -190,7 +190,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <span className="inv-customer-type" style={{ marginLeft: "auto", whiteSpace: "nowrap" }}>{inv.customerId ? `CUST-${String(inv.customerId).padStart(4, "0")}` : "WALK-IN"}</span>
               </div>
               <h3 style={{ marginTop: 17 }}>{inv.customerName}</h3>
-              <div className="inv-profile-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 1.5a14 14 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>{inv.customerPhone || "Phone number unavailable"}</div>
+              <div className="inv-profile-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 1.5a14 14 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span aria-hidden="true" style={{ width: 1, height: 18, flex: "0 0 1px", background: "#d8d8d8", margin: "0 2px" }} /><span>{inv.customerPhone || "Phone number unavailable"}</span></div>
             </div>
             <div className="inv-vehicle-details" style={{ display: "grid", gridTemplateColumns: "minmax(0, .9fr) minmax(0, 1.1fr)", gap: 10, padding: "14px 10px 16px" }}>
               <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 13, minWidth: 0, padding: "13px 12px", border: "1px solid #e9e9e9", borderRadius: 12, background: "#f8f8f8" }}>
