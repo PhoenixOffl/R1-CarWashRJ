@@ -3869,3 +3869,20 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media(max-width:600px){
   .inv-services-gears-icon{width:32px;height:32px;flex-basis:32px}
 }
+
+
+/* Service cards: secondary labels follow the Payment Overview detail-card hierarchy */
+.inv-service-meta{
+  display:block;
+  margin-top:2px;
+  color:#858585;
+  font-size:9px;
+  line-height:1.2;
+  font-weight:800;
+  letter-spacing:.65px;
+  text-transform:uppercase;
+}
+.inv-service-price-copy{align-items:center;text-align:center}
+@media(max-width:600px){
+  .inv-service-meta{font-size:8px;letter-spacing:.5px;margin-top:2px}
+}
