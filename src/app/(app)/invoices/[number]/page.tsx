@@ -213,7 +213,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <h3>Services</h3>
               </div>
               <span className="inv-services-icon" aria-hidden="true">
-                <SprayCanIcon size={27} className="inv-services-spray-icon" />
+                <SprayCanIcon size={32} className="inv-services-spray-icon" />
               </span>
             </div>
             <div className="inv-services-accent" />
