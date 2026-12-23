@@ -22,7 +22,8 @@
     "server-only": "^0.0.1",
     "zod": "^4.6.7",
     "kubai-icons-react": "^0.28.2",
-    "motion": "^12.23.24"
+    "motion": "^12.23.24",
+    "react-icons": "^5.5.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
