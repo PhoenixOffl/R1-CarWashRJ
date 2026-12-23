@@ -3856,3 +3856,16 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media(max-width:600px){
   .inv-services-gears-icon{width:44px;height:44px;flex-basis:44px}
 }
+
+/* Use the clean GrServices mark in the invoice header */
+.inv-services-gears-icon{
+  display:block;
+  width:32px;
+  height:32px;
+  flex:0 0 32px;
+  color:#d71920;
+  fill:currentColor;
+}
+@media(max-width:600px){
+  .inv-services-gears-icon{width:32px;height:32px;flex-basis:32px}
+}
