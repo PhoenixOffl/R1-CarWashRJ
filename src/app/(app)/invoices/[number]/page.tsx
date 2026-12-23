@@ -9,6 +9,19 @@ import InvoiceActions from "./InvoiceActions";
 
 export const dynamic = "force-dynamic";
 const rs = (n: number) => `₹${Math.round(n)}`;
+
+function PaymentOverviewIcon({ type, className = "" }: { type: "receipt" | "tag" | "card" | "wallet"; className?: string }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...common}>
+      {type === "receipt" && <><path d="M4 3.5h16v17l-3-2-3 2-2-2-2 2-3-2-3 2z" /><path d="M8 8h8M8 12h8" /></>}
+      {type === "tag" && <><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3.4 13.4a2 2 0 0 1 0-2.8l7.2-7.2A2 2 0 0 1 12 2.8h6a3.2 3.2 0 0 1 3.2 3.2v6a2 2 0 0 1-.6 1.4Z" /><circle cx="16.2" cy="7.8" r="1.1" /></>}
+      {type === "card" && <><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="2.2" /><path d="M3 9h18M7 14h4" /></>}
+      {type === "wallet" && <><path d="M4 6.5h14a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" /><path d="M3.5 7 16 3.5a2 2 0 0 1 2.5 1.9v1.1" /><path d="M20 11h-5a2 2 0 0 0 0 4h5z" /><circle cx="15.5" cy="13" r=".5" /></>}
+    </svg>
+  );
+}
+
 const formatInvoiceDate = (value: string) => {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
   if (!match) return value;
@@ -225,12 +238,14 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
           <div className="inv-payment-breakdown">
             <div className="inv-payment-mini-card">
-              <span className="inv-payment-label">Subtotal</span>
+              <PaymentOverviewIcon type="receipt" className="inv-payment-card-icon inv-payment-card-icon-red" />
               <strong>{rs(subtotal)}</strong>
+              <span className="inv-payment-label">Subtotal</span>
             </div>
             <div className="inv-payment-mini-card">
-              <span className="inv-payment-label">Discount</span>
+              <PaymentOverviewIcon type="tag" className="inv-payment-card-icon inv-payment-card-icon-red" />
               <strong className={inv.discount > 0 ? "is-discount" : ""}>{inv.discount > 0 ? "− " : ""}{rs(inv.discount)}</strong>
+              <span className="inv-payment-label">Discount</span>
             </div>
           </div>
           <div className="inv-payment-total">
@@ -240,13 +255,19 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           <div className="inv-payment-settlement">
             <div className="inv-payment-detail-card">
               <span className="inv-payment-detail-label">PAYMENT METHOD</span>
-              <strong>{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</strong>
+              <div className="inv-payment-inline-value">
+                <PaymentOverviewIcon type="card" className="inv-payment-card-icon inv-payment-card-icon-green" />
+                <strong>{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</strong>
+              </div>
               {inv.paymentStatus !== "PAID" && <span className="inv-payment-received">{rs(inv.paymentReceived)} received</span>}
               <span className={`inv-payment-result ${statusClass}`}>{cancelled ? "Cancelled" : inv.paymentStatus === "PAID" ? "Successful" : inv.paymentStatus === "UNPAID" ? "Awaiting payment" : "Partially paid"}</span>
             </div>
             <div className="inv-payment-detail-card inv-payment-balance">
               <span className="inv-payment-detail-label">BALANCE DUE</span>
-              <strong>{rs(inv.balanceDue)}</strong>
+              <div className="inv-payment-inline-value">
+                <PaymentOverviewIcon type="wallet" className="inv-payment-card-icon inv-payment-card-icon-green" />
+                <strong>{rs(inv.balanceDue)}</strong>
+              </div>
               <span className="inv-payment-balance-note">{inv.balanceDue <= 0 ? "Settled" : "Remaining"}</span>
             </div>
           </div>
