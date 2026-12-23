@@ -20,7 +20,17 @@ export async function GET(
     }
 
     const mode = request.nextUrl.searchParams.get("mode") === "a4" ? "a4" : "mobile";
-    const origin = request.nextUrl.origin;
+    // Render terminates public HTTPS at its proxy; the app process itself
+    // listens on plain HTTP (localhost:10000). Never build the browser URL
+    // from request.nextUrl.origin, which can expose that internal origin.
+    const publicOrigin = process.env.RENDER_EXTERNAL_URL;
+    const forwardedHost = request.headers.get("x-forwarded-host");
+    const host = forwardedHost || request.headers.get("host");
+    const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() || "https";
+    const origin = publicOrigin || (host ? `${forwardedProto}://${host}` : "");
+    if (!origin || new URL(origin).hostname === "localhost") {
+      return NextResponse.json({ error: "Could not determine the public website URL for PDF generation." }, { status: 500 });
+    }
     const cookie = request.headers.get("cookie");
     if (!cookie) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
