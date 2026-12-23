@@ -3180,3 +3180,21 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-payment-inline-value{gap:7px}
   .inv-payment-inline-value .inv-payment-card-icon{width:18px;height:18px;flex-basis:18px}
 }
+
+
+/* Keep subtotal/discount icon inline with the amount */
+.inv-payment-mini-value{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  order:2;
+  min-width:0;
+}
+.inv-payment-mini-value strong{display:block}
+.inv-payment-mini-value .inv-payment-card-icon{width:20px;height:20px;flex:0 0 20px}
+.inv-payment-mini-card > .inv-payment-label{order:3}
+@media(max-width:600px){
+  .inv-payment-mini-value{gap:7px}
+  .inv-payment-mini-value .inv-payment-card-icon{width:18px;height:18px;flex-basis:18px}
+}
