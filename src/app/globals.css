@@ -3425,3 +3425,19 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     padding:11px !important;
   }
 }
+
+
+/* Exact equal dimensions for all four payment summary cards */
+.inv-payment-breakdown .inv-payment-mini-card,
+.inv-payment-settlement .inv-payment-detail-card{
+  box-sizing:border-box !important;
+  height:96px !important;
+  min-height:96px !important;
+}
+@media(max-width:600px){
+  .inv-payment-breakdown .inv-payment-mini-card,
+  .inv-payment-settlement .inv-payment-detail-card{
+    height:96px !important;
+    min-height:96px !important;
+  }
+}
