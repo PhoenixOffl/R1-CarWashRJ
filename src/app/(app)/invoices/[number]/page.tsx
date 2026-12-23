@@ -6,6 +6,7 @@ import { db } from "@/db/client";
 import { invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import InvoiceActions from "./InvoiceActions";
+import { SprayCanIcon } from "@/components/icons/spray-can";
 
 export const dynamic = "force-dynamic";
 const rs = (n: number) => `₹${Math.round(n)}`;
@@ -212,7 +213,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <h3>Services</h3>
               </div>
               <span className="inv-services-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+                <SprayCanIcon size={27} className="inv-services-spray-icon" />
               </span>
             </div>
             <div className="inv-services-accent" />
