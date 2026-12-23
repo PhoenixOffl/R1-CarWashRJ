@@ -3832,3 +3832,16 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     height:32px;
   }
 }
+
+/* Final Services refinements */
+.inv-services-icon{
+  transform:translateX(-8px);
+}
+@media(max-width:600px){
+  .inv-services-icon{transform:translateX(-8px)}
+  .inv-service-name{
+    font-size:16px !important;
+    font-weight:850 !important;
+    line-height:1.15 !important;
+  }
+}
