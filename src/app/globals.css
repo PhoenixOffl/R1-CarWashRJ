@@ -3796,3 +3796,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media (max-width:600px) {
   .inv-services-title-group { gap:5px; }
 }
+
+/* Services header: standalone Lucide Animated spray-can icon */
+.inv-services-icon{display:flex;align-items:center;justify-content:center;width:auto;height:auto;padding:0;background:transparent;border:0;border-radius:0;color:#d71920}
+.inv-services-spray-icon{color:#d71920}
