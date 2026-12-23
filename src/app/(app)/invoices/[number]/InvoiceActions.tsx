@@ -39,10 +39,31 @@ export default function InvoiceActions({
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
   const [sharing, setSharing] = useState<"mobile" | "a4" | null>(null);
+  const [preparedPdf, setPreparedPdf] = useState<{ mode: "mobile" | "a4"; file: File } | null>(null);
 
   async function sharePdf(mode: "mobile" | "a4") {
-    setSharing(mode);
     setMsg(null);
+
+    // A second, fresh tap invokes the native share sheet synchronously while
+    // the browser still considers the action a user gesture.
+    if (preparedPdf?.mode === mode && navigator.share && navigator.canShare?.({ files: [preparedPdf.file] })) {
+      try {
+        const sharePromise = navigator.share({
+          files: [preparedPdf.file],
+          title: "Invoice " + invoice.invoiceNumber,
+          text: "R1 Car Wash invoice",
+        });
+        await sharePromise;
+        setPreparedPdf(null);
+        setMsg({ ok: true, text: "Invoice shared successfully." });
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") return;
+        setMsg({ ok: false, text: error instanceof Error ? error.message : "Could not open the share sheet." });
+      }
+      return;
+    }
+
+    setSharing(mode);
     try {
       const response = await fetch(`/api/invoices/${encodeURIComponent(number)}/pdf?mode=${mode}`, {
         method: "GET",
@@ -50,32 +71,30 @@ export default function InvoiceActions({
         cache: "no-store",
       });
       if (!response.ok) {
-        const detail = await response.json().catch(() => null) as { error?: string } | null;
-        throw new Error(detail?.error || "Could not generate invoice PDF");
+        const detail = await response.json().catch(() => null) as { error?: string; detail?: string } | null;
+        throw new Error([detail?.error, detail?.detail].filter(Boolean).join(": ") || "Could not generate invoice PDF");
       }
 
       const blob = await response.blob();
       const filename = invoice.invoiceNumber + ".pdf";
       const file = new File([blob], filename, { type: "application/pdf" });
-      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-        await navigator.share({
-          files: [file],
-          title: "Invoice " + invoice.invoiceNumber,
-          text: "R1 Car Wash invoice",
-        });
+
+      if (navigator.share && navigator.canShare?.({ files: [file] })) {
+        setPreparedPdf({ mode, file });
+        setMsg({ ok: true, text: "PDF ready. Tap Share " + (mode === "mobile" ? "Mob" : "A4") + " again to open your share options." });
       } else {
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
         link.download = filename;
         link.click();
-        URL.revokeObjectURL(url);
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setPreparedPdf(null);
         setMsg({ ok: true, text: "PDF downloaded. Open your Downloads folder to share it." });
       }
     } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") return;
       console.error("Invoice PDF export failed:", error);
-      setMsg({ ok: false, text: error instanceof Error ? error.message : "Could not create or share the PDF. Please try again." });
+      setMsg({ ok: false, text: error instanceof Error ? error.message : "Could not create the PDF. Please try again." });
     } finally {
       setSharing(null);
     }
@@ -110,11 +129,11 @@ export default function InvoiceActions({
         </button>
         <button onClick={() => sharePdf("mobile")} disabled={sharing !== null} className="r-btn" style={{ ...actionStyle, background: "#171717", color: "#fff", borderColor: "#171717", opacity: sharing && sharing !== "mobile" ? .65 : 1 }}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 18.5h4"/></svg>
-          {sharing === "mobile" ? "Preparing..." : "Share Mob"}
+          {sharing === "mobile" ? "Preparing..." : preparedPdf?.mode === "mobile" ? "Tap to share" : "Share Mob"}
         </button>
         <button onClick={() => sharePdf("a4")} disabled={sharing !== null} className="r-btn" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5", opacity: sharing && sharing !== "a4" ? .65 : 1 }}>
           <svg viewBox="0 0 24 24" style={{ ...iconStyle, color: "#d71920" }} aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 16h7"/></svg>
-          {sharing === "a4" ? "Preparing..." : "Share A4"}
+          {sharing === "a4" ? "Preparing..." : preparedPdf?.mode === "a4" ? "Tap to share" : "Share A4"}
         </button>
         {canEdit && <Link href={`/invoices/${number}/edit`} className="r-btn" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8 4 20Z"/></svg>
