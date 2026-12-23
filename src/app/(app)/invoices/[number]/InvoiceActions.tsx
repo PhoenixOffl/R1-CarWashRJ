@@ -71,189 +71,217 @@ export default function InvoiceActions({
     setMsg(null);
     try {
       const { jsPDF } = await import("jspdf");
-      const pdf = new jsPDF({ unit: "mm", format: "a4" });
-      const left = 15;
-      const right = 195;
-      const width = right - left;
-      const pageBottom = 282;
-      let y = 17;
-
-      const drawPageHeader = async () => {
-        pdf.setFillColor(17, 17, 17);
-        pdf.rect(0, 0, 210, 4, "F");
-        const logo = await loadLogoDataUrl();
-        if (logo) pdf.addImage(logo, "PNG", left, 10, 19.5, 23.6);
-        pdf.setTextColor(20, 20, 20);
-        pdf.setFont("helvetica", "bolditalic");
-        pdf.setFontSize(20);
-        pdf.text("R1 CAR WASH", left + 22, 17);
-        pdf.setTextColor(215, 25, 32);
+      const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
+      const pageWidth = 210;
+      const left = 12;
+      const right = 198;
+      const contentWidth = right - left;
+      const logo = await loadLogoDataUrl();
+      const red: [number, number, number] = [215, 25, 32];
+      const ink: [number, number, number] = [25, 25, 25];
+      const muted: [number, number, number] = [125, 125, 125];
+      const line: [number, number, number] = [229, 229, 229];
+      const pale: [number, number, number] = [247, 247, 247];
+      const green: [number, number, number] = [22, 128, 60];
+      const moneyText = (value: number) => `Rs. ${Math.round(value).toLocaleString("en-IN")}`;
+      const safe = (value: string | number) => String(value ?? "—").replace(/[₹]/g, "Rs. ").replace(/[^\\x20-\\x7E]/g, " ");
+      const roundedCard = (x: number, y: number, w: number, h: number, accent = true) => {
+        pdf.setDrawColor(...line);
+        pdf.setFillColor(255, 255, 255);
+        pdf.roundedRect(x, y, w, h, 2.5, 2.5, "FD");
+        if (accent) {
+          pdf.setFillColor(...red);
+          pdf.roundedRect(x, y, w, 1.5, 1, 1, "F");
+        }
+      };
+      const label = (text: string, x: number, y: number) => {
         pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(8);
-        pdf.text("PREMIUM CARE, PERFECT FINISH", left + 22, 23);
-        pdf.setTextColor(215, 25, 32);
-        pdf.setFontSize(19);
-        pdf.text("INVOICE", right, 17, { align: "right" });
-        pdf.setTextColor(55, 55, 55);
-        pdf.setFont("helvetica", "normal");
-        pdf.setFontSize(8);
-        pdf.text(`Invoice: ${printable(invoice.invoiceNumber)}`, right, 23, { align: "right" });
-        pdf.text(`Date: ${printable(invoice.invoiceDate)}`, right, 28, { align: "right" });
-        pdf.setDrawColor(215, 25, 32);
-        pdf.setLineWidth(0.8);
-        pdf.line(left, 34, right, 34);
+        pdf.setFontSize(6.5);
+        pdf.setTextColor(...muted);
+        pdf.text(text.toUpperCase(), x, y);
       };
 
-      await drawPageHeader();
-      y = 41;
-      pdf.setTextColor(85, 85, 85);
-      pdf.setFont("helvetica", "normal");
+      // Brand header
+      pdf.setFillColor(...ink);
+      pdf.rect(0, 0, pageWidth, 3, "F");
+      if (logo) pdf.addImage(logo, "PNG", left, 8, 19, 22);
+      pdf.setTextColor(...red);
+      pdf.setFont("helvetica", "bolditalic");
+      pdf.setFontSize(22);
+      pdf.text("R1", 35, 17);
+      pdf.setTextColor(...ink);
+      pdf.setFontSize(17);
+      pdf.text("CAR WASH", 48, 17);
+      pdf.setTextColor(...red);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(6.5);
+      pdf.text("PREMIUM CARE  •  PERFECT FINISH", 48, 22);
+      pdf.setDrawColor(...red);
+      pdf.setLineWidth(0.7);
+      pdf.line(48, 25, 135, 25);
+      pdf.setTextColor(...ink);
+      pdf.setFont("helvetica", "bold");
       pdf.setFontSize(8);
-      pdf.text("9500651089  |  @r1carwash_official  |  8:00 AM - 9:00 PM", left, y);
-      y += 5;
-      pdf.text("85/2 DINNUR, Denkanikottai Rd, Amman Nagar, Hosur, Tamil Nadu - 635 110", left, y);
-      y += 10;
+      pdf.text("9500651089", right, 14, { align: "right" });
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(7);
+      pdf.text("@r1carwash_official", right, 19, { align: "right" });
+      pdf.text("8:00 AM – 9:00 PM  |  Open Daily", right, 24, { align: "right" });
+      pdf.setDrawColor(...line);
+      pdf.line(left, 32, right, 32);
+      pdf.setTextColor(...muted);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(6.5);
+      pdf.text("CUSTOMER COPY", left, 39);
+      pdf.setTextColor(...red);
+      pdf.setFontSize(17);
+      pdf.text("INVOICE", left, 47);
+      pdf.setTextColor(...ink);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(8);
+      pdf.text(safe(invoice.invoiceNumber), right, 41, { align: "right" });
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(7);
+      pdf.setTextColor(...muted);
+      pdf.text(safe(invoice.invoiceDate), right, 46, { align: "right" });
 
-      const cardY = y;
-      pdf.setDrawColor(225, 225, 225);
+      // Customer and vehicle profile
+      let y = 54;
+      const profileHeight = 37;
+      roundedCard(left, y, contentWidth, profileHeight);
+      label("R1 / BILL TO", left + 5, y + 7);
+      pdf.setTextColor(...ink);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(11);
+      pdf.text(safe(invoice.customerName), left + 5, y + 15);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(7.5);
+      pdf.setTextColor(...muted);
+      pdf.text(safe(invoice.customerPhone || "Phone not provided"), left + 5, y + 21);
+      pdf.setDrawColor(...line);
+      pdf.line(left + 5, y + 24, right - 5, y + 24);
+      const half = (contentWidth - 15) / 2;
+      label("VEHICLE CATEGORY", left + 5, y + 30);
+      label("REG. NO. / VEHICLE ID", left + half + 10, y + 30);
+      pdf.setTextColor(...ink);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(8);
+      pdf.text(safe(invoice.vehicleCategory), left + 5, y + 35);
+      pdf.text(safe(invoice.vehicleNumber || "—"), left + half + 10, y + 35);
+
+      // Service details — keep normal invoices on one A4 page.
+      y += profileHeight + 6;
+      label("R1 / SERVICE DETAILS", left, y + 3);
+      pdf.setTextColor(...ink);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(13);
+      pdf.text("Services", left, y + 10);
+      const servicesTop = y + 14;
+      const rows = invoice.items.length;
+      const availableForServices = Math.max(28, 145 - servicesTop);
+      const rowHeight = Math.max(7, Math.min(13, availableForServices / Math.max(rows, 1)));
+      const serviceFont = rows > 7 ? 7 : 8;
+      y = servicesTop;
+      invoice.items.forEach((item, index) => {
+        const h = rowHeight;
+        pdf.setFillColor(...pale);
+        pdf.setDrawColor(...line);
+        pdf.roundedRect(left, y, contentWidth, h - 1, 2, 2, "FD");
+        pdf.setTextColor(...red);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(7);
+        pdf.text(String(index + 1).padStart(2, "0"), left + 4, y + h / 2 + 1);
+        pdf.setTextColor(...ink);
+        pdf.setFontSize(serviceFont);
+        pdf.text(pdf.splitTextToSize(safe(item.serviceName), 105)[0] || "Service", left + 15, y + h / 2 + 1);
+        pdf.setTextColor(...muted);
+        pdf.setFontSize(6);
+        pdf.text("SERVICE", 139, y + h / 2 + 1);
+        pdf.setTextColor(...ink);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(serviceFont);
+        pdf.text(moneyText(item.price * Math.max(1, item.quantity || 1)), right - 4, y + h / 2 + 1, { align: "right" });
+        y += h;
+      });
+
+      // Payment overview
+      y = Math.max(y + 5, 151);
+      const paymentHeight = 58;
+      roundedCard(left, y, contentWidth, paymentHeight);
+      label("R1 / BILLING", left + 5, y + 8);
+      pdf.setTextColor(...ink);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(13);
+      pdf.text("Payment Overview", left + 5, y + 15);
+      const status = safe(invoice.paymentStatus).toUpperCase();
+      const statusColor = status === "PAID" ? green : status === "CANCELLED" || status === "UNPAID" ? red : [148, 96, 10] as [number, number, number];
+      pdf.setFillColor(statusColor[0], statusColor[1], statusColor[2]);
+      pdf.roundedRect(right - 25, y + 5, 20, 7, 2, 2, "F");
+      pdf.setTextColor(255, 255, 255);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(6);
+      pdf.text(status, right - 15, y + 9.7, { align: "center" });
+
+      const tileY = y + 20;
+      const tileW = (contentWidth - 16) / 2;
+      const paymentTile = (x: number, top: number, title: string, value: string, valueColor: [number, number, number] = ink) => {
+        pdf.setFillColor(...pale);
+        pdf.setDrawColor(...line);
+        pdf.roundedRect(x, top, tileW, 12, 2, 2, "FD");
+        pdf.setTextColor(...muted);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(5.8);
+        pdf.text(title.toUpperCase(), x + 4, top + 4.5);
+        pdf.setTextColor(...valueColor);
+        pdf.setFontSize(9);
+        pdf.text(value, x + tileW - 4, top + 8.8, { align: "right" });
+      };
+      paymentTile(left + 5, tileY, "Subtotal", moneyText(invoice.subtotal));
+      paymentTile(left + 11 + tileW, tileY, "Discount", moneyText(invoice.discount));
+      pdf.setDrawColor(...line);
+      pdf.roundedRect(left + 5, tileY + 15, contentWidth - 10, 10, 2, 2, "D");
+      pdf.setFillColor(...red);
+      pdf.roundedRect(left + 5, tileY + 15, 1.5, 10, .7, .7, "F");
+      pdf.setTextColor(...ink);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(7);
+      pdf.text("TOTAL AMOUNT", left + 11, tileY + 21.5);
+      pdf.setTextColor(...red);
+      pdf.setFontSize(12);
+      pdf.text(moneyText(invoice.grandTotal), right - 6, tileY + 22, { align: "right" });
+      paymentTile(left + 5, tileY + 28, "Payment Method", safe(invoice.paymentMethod));
+      paymentTile(left + 11 + tileW, tileY + 28, "Balance Due", moneyText(invoice.balanceDue), green);
+
+      // Notes and signature banner
+      y += paymentHeight + 5;
+      pdf.setDrawColor(...line);
       pdf.setFillColor(255, 255, 255);
-      pdf.roundedRect(left, cardY, 87, 41, 2, 2, "FD");
-      pdf.roundedRect(108, cardY, 87, 41, 2, 2, "FD");
-      pdf.setTextColor(215, 25, 32);
+      pdf.roundedRect(left, y, contentWidth, 13, 2, 2, "FD");
+      pdf.setFillColor(252, 235, 237);
+      pdf.roundedRect(left + 3, y + 2, 9, 9, 2, 2, "F");
+      pdf.setFillColor(...red);
+      pdf.rect(left + 13.5, y + 2, .8, 9, "F");
+      pdf.setTextColor(...ink);
+      pdf.setFont("helvetica", "bold");
+      pdf.setFontSize(7);
+      pdf.text("Please check your vehicle before leaving.", left + 18, y + 6);
+      pdf.setTextColor(...muted);
+      pdf.setFont("helvetica", "normal");
+      pdf.setFontSize(6.5);
+      pdf.text("Thank you for choosing R1 Car Wash.", left + 18, y + 10);
+      y += 17;
+      pdf.setFillColor(...ink);
+      pdf.roundedRect(left, y, contentWidth, 16, 2, 2, "F");
+      pdf.setFillColor(...red);
+      pdf.rect(left + 2, y + 3, 1, 10, "F");
+      pdf.rect(right - 3, y + 3, 1, 10, "F");
+      pdf.setTextColor(255, 255, 255);
       pdf.setFont("helvetica", "bold");
       pdf.setFontSize(9);
-      pdf.text("BILL TO", left + 4, cardY + 7);
-      pdf.text("PAYMENT STATUS", 112, cardY + 7);
-      pdf.setTextColor(35, 35, 35);
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(8);
-      const billRows = [
-        ["Customer", invoice.customerName],
-        ["Phone", invoice.customerPhone || "—"],
-        ["Vehicle", invoice.vehicleCategory],
-        ["Vehicle No.", invoice.vehicleNumber || "—"],
-      ];
-      billRows.forEach(([label, value], index) => {
-        pdf.setFont("helvetica", "normal");
-        pdf.text(label, left + 4, cardY + 14 + index * 7);
-        pdf.setFont("helvetica", "bold");
-        pdf.text(pdf.splitTextToSize(printable(value), 48), left + 29, cardY + 14 + index * 7);
-      });
-      pdf.setFont("helvetica", "normal");
-      pdf.text("Pay Mode", 112, cardY + 16);
-      pdf.setFont("helvetica", "bold");
-      pdf.text(printable(invoice.paymentMethod), 139, cardY + 16);
-      pdf.setFont("helvetica", "normal");
-      pdf.text("Paid", 112, cardY + 24);
-      pdf.setFont("helvetica", "bold");
-      pdf.text(money(invoice.paymentReceived), 139, cardY + 24);
-      const statusColor: [number, number, number] =
-        invoice.paymentStatus === "PAID" ? [22, 128, 60] :
-        invoice.paymentStatus === "UNPAID" || invoice.paymentStatus === "CANCELLED" ? [183, 0, 32] : [181, 107, 0];
-      pdf.setFillColor(...statusColor);
-      pdf.roundedRect(112, cardY + 29, 30, 7, 1, 1, "F");
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(7);
-      pdf.text(printable(invoice.paymentStatus), 127, cardY + 33.7, { align: "center" });
-
-      y = cardY + 51;
-      const drawTableHeader = () => {
-        pdf.setFillColor(17, 17, 17);
-        pdf.rect(left, y, width, 9, "F");
-        pdf.setTextColor(255, 255, 255);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(8);
-        pdf.text("#", left + 3, y + 6);
-        pdf.text("SERVICE", left + 14, y + 6);
-        pdf.text("RATE (Rs.)", 151, y + 6, { align: "right" });
-        pdf.text("QTY", 165, y + 6, { align: "center" });
-        pdf.text("AMOUNT (Rs.)", right - 3, y + 6, { align: "right" });
-        y += 9;
-      };
-      drawTableHeader();
-
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(8);
-      invoice.items.forEach((item, index) => {
-        const quantity = Math.max(1, item.quantity || 1);
-        const serviceLines = pdf.splitTextToSize(printable(item.serviceName), 78);
-        const rowHeight = Math.max(9, serviceLines.length * 4.5 + 4);
-        if (y + rowHeight > pageBottom) {
-          pdf.addPage();
-          y = 17;
-          drawTableHeader();
-        }
-        pdf.setTextColor(35, 35, 35);
-        pdf.text(String(index + 1), left + 3, y + 6);
-        pdf.text(serviceLines, left + 14, y + 5);
-        pdf.text(money(item.price), 151, y + 6, { align: "right" });
-        pdf.text(String(quantity), 165, y + 6, { align: "center" });
-        pdf.text(money(item.price * quantity), right - 3, y + 6, { align: "right" });
-        y += rowHeight;
-        pdf.setDrawColor(225, 225, 225);
-        pdf.line(left, y, right, y);
-      });
-
-      y += 12;
-      if (y > pageBottom - 65) {
-        pdf.addPage();
-        y = 20;
-      }
-      const summaryStartY = y;
-      pdf.setTextColor(215, 25, 32);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(8);
-      pdf.text("NOTES", left, summaryStartY);
-      pdf.setTextColor(95, 95, 95);
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(8);
-      pdf.text("Please check your vehicle before leaving.", left, summaryStartY + 8);
-      pdf.text("Thank you for choosing R1 Car Wash.", left, summaryStartY + 14);
-
-      const totalLine = (label: string, value: number, bold = false, color: [number, number, number] = [45, 45, 45]) => {
-        if (y > pageBottom - 34) {
-          pdf.addPage();
-          y = 20;
-        }
-        pdf.setTextColor(...color);
-        pdf.setFont("helvetica", bold ? "bold" : "normal");
-        pdf.setFontSize(bold ? 11 : 9);
-        pdf.text(label, 112, y);
-        pdf.text(money(value), right - 3, y, { align: "right" });
-        y += 8;
-      };
-      totalLine("Subtotal", invoice.subtotal);
-      totalLine("Discount", invoice.discount);
-      pdf.setFillColor(17, 17, 17);
-      pdf.rect(108, y - 5, 87, 13, "F");
-      pdf.setFillColor(215, 25, 32);
-      pdf.rect(108, y - 5, 1.5, 13, "F");
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(12);
-      pdf.text("TOTAL", 113, y + 4);
-      pdf.text(money(invoice.grandTotal), right - 3, y + 4, { align: "right" });
-      y += 16;
-      totalLine("Amount Paid", invoice.paymentReceived);
-      totalLine("BALANCE DUE", invoice.balanceDue, true, [215, 25, 32]);
-
-      if (y > pageBottom - 23) {
-        pdf.addPage();
-        y = 20;
-      }
-      y += 7;
-      pdf.setFillColor(17, 17, 17);
-      pdf.rect(left, y, width, 18, "F");
-      pdf.setFillColor(215, 25, 32);
-      pdf.rect(left, y, width, 1.2, "F");
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(10);
-      pdf.text("Thank you for choosing R1 Car Wash!", 105, y + 9, { align: "center" });
-      pdf.setTextColor(237, 28, 36);
-      pdf.setFontSize(7);
-      pdf.text("PREMIUM CARE - PERFECT FINISH", 105, y + 14, { align: "center" });
+      pdf.text("Thank you for choosing R1 Car Wash!", 105, y + 7, { align: "center" });
+      pdf.setTextColor(...red);
+      pdf.setFontSize(6);
+      pdf.text("PREMIUM CARE  •  PERFECT FINISH", 105, y + 12, { align: "center" });
 
       const blob = pdf.output("blob");
       const file = new File([blob], `${invoice.invoiceNumber}.pdf`, { type: "application/pdf" });
