@@ -199,7 +199,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               </div>
               <div aria-hidden="true" style={{ height: 1, background: "#e5e5e5", margin: "10px 0 0" }} />
             </div>
-            <div className="inv-vehicle-details" style={{ display: "grid", gridTemplateColumns: "minmax(0, .9fr) minmax(0, 1.1fr)", gap: 10, padding: "14px 10px 16px" }}>
+            <div className="inv-vehicle-details" style={{ display: "grid", gridTemplateColumns: "minmax(0, .9fr) minmax(0, 1.1fr)", gap: 10, padding: "8px 10px 12px" }}>
               <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 13, minWidth: 0, padding: "13px 12px", border: "1px solid #e9e9e9", borderRadius: 12, background: "#f8f8f8" }}>
                 <span style={{ color: "#777", fontSize: 9, lineHeight: 1.25, fontWeight: 850, letterSpacing: .65 }}>VEHICLE CATEGORY</span>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 7, minWidth: 0 }}>
