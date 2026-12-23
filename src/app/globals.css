@@ -2952,3 +2952,26 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media (max-width:600px) {
   .inv-customer-profile::before { border-radius:14px 14px 0 0; }
 }
+
+/* Services card: use the same rounded accent treatment as Customer Profile */
+.inv-services-panel {
+  position:relative;
+  overflow:hidden;
+  border-top:0;
+}
+.inv-services-panel::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  background:#ee0a10;
+  border-radius:15px 15px 0 0;
+}
+@media (max-width:600px) {
+  .inv-services-panel::before {
+    border-radius:14px 14px 0 0;
+  }
+}
