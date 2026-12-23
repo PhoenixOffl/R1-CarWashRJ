@@ -31,9 +31,24 @@ const CSS_PX_TO_PT = 72 / 96;
 const MOBILE_PAPER_WIDTH_MM = 90;
 
 async function waitForInvoiceAssets(node: HTMLElement) {
+  // Explicitly request the exact invoice font faces before cloning the DOM.
+  // Waiting for document.fonts.ready alone can finish before remote faces used
+  // only by the invoice/footer have been requested.
+  const fontRequests = [
+    document.fonts.load('400 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('500 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('600 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('700 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('800 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('900 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('500 12px "DM Sans"', "Thank you for choosing R1 Car Wash"),
+    document.fonts.load('700 14px "DM Sans"', "Thank you for choosing R1 Car Wash"),
+  ];
+
   await Promise.race([
     Promise.all([
       document.fonts?.ready ?? Promise.resolve(),
+      ...fontRequests,
       ...Array.from(node.querySelectorAll("img")).map((image) => {
         if (image.complete && image.naturalWidth > 0) return Promise.resolve();
         if (typeof image.decode === "function") return image.decode().catch(() => undefined);
@@ -43,20 +58,21 @@ async function waitForInvoiceAssets(node: HTMLElement) {
         });
       }),
     ]),
-    new Promise<void>((resolve) => window.setTimeout(resolve, 5000)),
+    new Promise<void>((resolve) => window.setTimeout(resolve, 7000)),
   ]);
 }
 
 async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
-  const [{ toCanvas }] = await Promise.all([import("html-to-image")]);
+  const [{ toCanvas, getFontEmbedCSS }] = await Promise.all([import("html-to-image")]);
   await waitForInvoiceAssets(node);
 
   const previousDisplay = node.style.display;
   node.style.display = "flow-root";
 
   try {
-    // A moderate pixel ratio keeps text crisp without creating an excessive
-    // canvas on mid-range Android devices.
+    // Embed the loaded Montserrat and DM Sans faces into the cloned capture.
+    // This avoids Android falling back to a visually different system font.
+    const fontEmbedCSS = await getFontEmbedCSS(node);
     const width = Math.ceil(node.getBoundingClientRect().width);
     const height = Math.ceil(node.scrollHeight);
     if (!width || !height) throw new Error("Invoice has no printable dimensions");
@@ -65,6 +81,7 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
       backgroundColor: "#ffffff",
       pixelRatio: 2,
       cacheBust: false,
+      fontEmbedCSS,
       width,
       height,
       style: {
@@ -73,6 +90,7 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
         width: `${width}px`,
         height: `${height}px`,
         transform: "none",
+        fontFamily: '"Montserrat", Arial, sans-serif',
       },
     });
   } finally {
