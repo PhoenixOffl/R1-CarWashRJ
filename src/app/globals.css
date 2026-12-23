@@ -3410,3 +3410,18 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     letter-spacing:.35px !important;
   }
 }
+
+
+/* Match bottom card height and padding to the subtotal/discount cards */
+.inv-payment-settlement .inv-payment-detail-card{
+  min-height:0 !important;
+  height:auto !important;
+  padding:13px 15px !important;
+}
+@media(max-width:600px){
+  .inv-payment-settlement .inv-payment-detail-card{
+    min-height:0 !important;
+    height:auto !important;
+    padding:11px !important;
+  }
+}
