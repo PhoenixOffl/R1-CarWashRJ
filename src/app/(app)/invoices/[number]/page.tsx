@@ -215,24 +215,44 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
         </section>
 
-        <div className="inv-payment-card">
-          <div className="inv-card-title">Payment Status</div>
-          <div className="inv-row"><span className="l">Pay Mode</span><span className="v">{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</span></div>
-          <div className="inv-row"><span className="l">Paid</span><span className="v">{rs(inv.paymentReceived)}</span></div>
-          <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
-        </div>
+        <section className="inv-payment-overview" aria-label="Payment overview">
+          <div className="inv-payment-overview-head">
+            <div>
+              <span className="inv-payment-eyebrow">R1 / BILLING</span>
+              <h3>Payment Overview</h3>
+            </div>
+            <span data-testid="invoice-status" className={`inv-payment-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
+          </div>
+          <div className="inv-payment-breakdown">
+            <div className="inv-payment-mini-card">
+              <span className="inv-payment-label">Subtotal</span>
+              <strong>{rs(subtotal)}</strong>
+            </div>
+            <div className="inv-payment-mini-card">
+              <span className="inv-payment-label">Discount</span>
+              <strong className={inv.discount > 0 ? "is-discount" : ""}>{inv.discount > 0 ? "− " : ""}{rs(inv.discount)}</strong>
+            </div>
+          </div>
+          <div className="inv-payment-total">
+            <span className="inv-payment-total-label">TOTAL AMOUNT</span>
+            <strong>{rs(inv.grandTotal)}</strong>
+          </div>
+          <div className="inv-payment-settlement">
+            <div className="inv-payment-detail-card">
+              <span className="inv-payment-detail-label">PAYMENT METHOD</span>
+              <strong>{paymentAllocations.length ? paymentAllocations.map((p) => p.method).join(" + ") : inv.paymentMethod}</strong>
+              <span className={`inv-payment-result ${statusClass}`}>{cancelled ? "Cancelled" : inv.paymentStatus === "PAID" ? "Successful" : inv.paymentStatus === "UNPAID" ? "Awaiting payment" : "Partially paid"}</span>
+            </div>
+            <div className="inv-payment-detail-card inv-payment-balance">
+              <span className="inv-payment-detail-label">BALANCE DUE</span>
+              <strong>{rs(inv.balanceDue)}</strong>
+              <span className="inv-payment-balance-note">{inv.balanceDue <= 0 ? "Settled" : "Remaining"}</span>
+            </div>
+          </div>
+        </section>
 
-        <div className="inv-bottom">
-          <div className="inv-notes"><b>{historical ? "Historical Notes" : "Notes"}</b>
-            {historical ? (historicalNotes || "No additional notes recorded.") : <>Please check your vehicle before leaving.<br />Thank you for choosing R1 Car Wash.</>}
-          </div>
-          <div className="inv-totals">
-            <div className="inv-tr"><span>Subtotal</span><strong>{rs(subtotal)}</strong></div>
-            <div className="inv-tr"><span>Discount</span><strong>{rs(inv.discount)}</strong></div>
-            <div className="inv-tr grand"><span>TOTAL</span><span>{rs(inv.grandTotal)}</span></div>
-            <div className="inv-tr"><span>Amount Paid</span><strong>{rs(inv.paymentReceived)}</strong></div>
-            <div className="inv-tr balance"><span>BALANCE DUE</span><span>{rs(inv.balanceDue)}</span></div>
-          </div>
+        <div className="inv-notes inv-notes-after-payment"><b>{historical ? "Historical Notes" : "Notes"}</b>
+          {historical ? (historicalNotes || "No additional notes recorded.") : <>Please check your vehicle before leaving.<br />Thank you for choosing R1 Car Wash.</>}
         </div>
 
         <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
