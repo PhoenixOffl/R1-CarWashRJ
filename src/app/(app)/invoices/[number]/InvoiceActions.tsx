@@ -117,8 +117,6 @@ export default function InvoiceActions({
           <svg viewBox="0 0 24 24" style={{ ...iconStyle, color: "#d71920" }} aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 16h7"/></svg>
           Share A4
         </button>
-      </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
         {canEdit && <Link href={`/invoices/${number}/edit`} className="r-btn" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8 4 20Z"/></svg>
           Edit
@@ -127,17 +125,17 @@ export default function InvoiceActions({
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
           All Invoices
         </Link>
+        {canCancel && <button disabled={pending} className="r-btn" style={{ ...actionStyle, background: "#fff1f1", color: "#c71920", border: "1px solid #e7a0a3" }} onClick={() => {
+          if (!confirm(`Cancel ${number}? The invoice is kept but marked CANCELLED, and any loyalty effect is reversed.`)) return;
+          start(async () => {
+            const result = await cancelInvoice(number);
+            setMsg({ ok: result.ok, text: result.ok ? result.message : result.error });
+          });
+        }}>
+          <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>
+          Cancel Invoice
+        </button>}
       </div>
-      {canCancel && <button disabled={pending} className="r-btn" style={{ ...actionStyle, width: "100%", background: "#fff1f1", color: "#c71920", border: "1px solid #e7a0a3" }} onClick={() => {
-        if (!confirm(`Cancel ${number}? The invoice is kept but marked CANCELLED, and any loyalty effect is reversed.`)) return;
-        start(async () => {
-          const result = await cancelInvoice(number);
-          setMsg({ ok: result.ok, text: result.ok ? result.message : result.error });
-        });
-      }}>
-        <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>
-        Cancel Invoice
-      </button>}
       {msg && <span role="status" className={msg.ok ? "r-ok" : "r-bad"}>{msg.text}</span>}
     </div>
   );
