@@ -167,7 +167,7 @@ export default function InvoiceActions({
       t("PREMIUM CARE • PERFECT FINISH",width/2,y+(mobile?13:15),mobile?4.7:5.5,red,true,"center");
       y+=mobile?22:25;
 
-      if(mobile) pdf.internal.pageSize.setHeight(Math.max(145,y+5));
+      if(mobile) pdf.internal.pageSize.height = Math.max(145,y+5);
       const blob=pdf.output("blob"), file=new File([blob],filename,{type:"application/pdf"});
       if(navigator.canShare?.({files:[file]})&&navigator.share){
         await navigator.share({files:[file],title:"Invoice "+invoice.invoiceNumber,text:"R1 Car Wash invoice"});
