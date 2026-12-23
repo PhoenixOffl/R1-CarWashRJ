@@ -3389,3 +3389,24 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     width:19px !important;height:19px !important;flex-basis:19px !important;padding-right:10px !important;
   }
 }
+
+
+/* Keep bottom-card labels on one line like the top cards */
+.inv-payment-settlement .inv-payment-detail-copy{
+  flex:0 1 auto !important;
+  min-width:0 !important;
+  white-space:nowrap !important;
+}
+.inv-payment-settlement .inv-payment-detail-copy > .inv-payment-detail-label{
+  white-space:nowrap !important;
+  word-break:normal !important;
+  overflow-wrap:normal !important;
+  font-size:9px !important;
+  letter-spacing:.45px !important;
+}
+@media(max-width:600px){
+  .inv-payment-settlement .inv-payment-detail-copy > .inv-payment-detail-label{
+    font-size:8px !important;
+    letter-spacing:.35px !important;
+  }
+}
