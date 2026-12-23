@@ -10,7 +10,7 @@ import InvoiceActions from "./InvoiceActions";
 export const dynamic = "force-dynamic";
 const rs = (n: number) => `₹${Math.round(n)}`;
 
-function PaymentOverviewIcon({ type, className = "" }: { type: "receipt" | "tag" | "card" | "wallet"; className?: string }) {
+function PaymentOverviewIcon({ type, className = "" }: { type: "receipt" | "tag" | "card" | "wallet" | "cash" | "upi"; className?: string }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...common}>
@@ -18,6 +18,8 @@ function PaymentOverviewIcon({ type, className = "" }: { type: "receipt" | "tag"
       {type === "tag" && <><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3.4 13.4a2 2 0 0 1 0-2.8l7.2-7.2A2 2 0 0 1 12 2.8h6a3.2 3.2 0 0 1 3.2 3.2v6a2 2 0 0 1-.6 1.4Z" /><circle cx="16.2" cy="7.8" r="1.1" /></>}
       {type === "card" && <><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="2.2" /><path d="M3 9h18M7 14h4" /></>}
       {type === "wallet" && <><path d="M4 6.5h14a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" /><path d="M3.5 7 16 3.5a2 2 0 0 1 2.5 1.9v1.1" /><path d="M20 11h-5a2 2 0 0 0 0 4h5z" /><circle cx="15.5" cy="13" r=".5" /></>}
+      {type === "cash" && <><rect x="2.5" y="5" width="19" height="14" rx="2" /><circle cx="12" cy="12" r="3" /><path d="M5.5 8h.01M18.5 16h.01" /></>}
+      {type === "upi" && <><rect x="6" y="2.5" width="12" height="19" rx="2.2" /><path d="M10 17.5h4M10 7l-2 5h3l-1 3 6-6h-4l1-2z" /></>}
     </svg>
   );
 }
@@ -260,27 +262,43 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             <span className="inv-payment-total-label">TOTAL AMOUNT</span>
             <strong>{rs(inv.grandTotal)}</strong>
           </div>
-          <div className="inv-payment-settlement">
-            <div className="inv-payment-detail-card">
-              <div className="inv-payment-inline-value">
-                <PaymentOverviewIcon type="card" className="inv-payment-card-icon inv-payment-card-icon-green" />
-                <div className="inv-payment-detail-copy">
-                  <strong>{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</strong>
-                  <span className="inv-payment-detail-label">PAYMENT METHOD</span>
+          {paymentAllocations.length > 1 ? (
+            <div className="inv-payment-split-methods" aria-label="Split payment methods">
+              {paymentAllocations.map((payment, index) => (
+                <div className="inv-payment-split-card" key={`${payment.method}-${index}`}>
+                  <div className="inv-payment-inline-value">
+                    <PaymentOverviewIcon type={/cash/i.test(payment.method) ? "cash" : "upi"} className="inv-payment-card-icon inv-payment-card-icon-green" />
+                    <div className="inv-payment-detail-copy">
+                      <strong>{rs(payment.amount)}</strong>
+                      <span className="inv-payment-detail-label">{payment.method}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="inv-payment-settlement">
+              <div className="inv-payment-detail-card">
+                <div className="inv-payment-inline-value">
+                  <PaymentOverviewIcon type="card" className="inv-payment-card-icon inv-payment-card-icon-green" />
+                  <div className="inv-payment-detail-copy">
+                    <strong>{inv.paymentMethod}</strong>
+                    <span className="inv-payment-detail-label">PAYMENT METHOD</span>
+                  </div>
+                </div>
+                {inv.paymentStatus !== "PAID" && <span className="inv-payment-received">{rs(inv.paymentReceived)} received</span>}
+              </div>
+              <div className="inv-payment-detail-card inv-payment-balance">
+                <div className="inv-payment-inline-value">
+                  <PaymentOverviewIcon type="wallet" className="inv-payment-card-icon inv-payment-card-icon-green" />
+                  <div className="inv-payment-detail-copy">
+                    <strong>{rs(inv.balanceDue)}</strong>
+                    <span className="inv-payment-detail-label">BALANCE DUE</span>
+                  </div>
                 </div>
               </div>
-              {inv.paymentStatus !== "PAID" && <span className="inv-payment-received">{rs(inv.paymentReceived)} received</span>}
             </div>
-            <div className="inv-payment-detail-card inv-payment-balance">
-              <div className="inv-payment-inline-value">
-                <PaymentOverviewIcon type="wallet" className="inv-payment-card-icon inv-payment-card-icon-green" />
-                <div className="inv-payment-detail-copy">
-                  <strong>{rs(inv.balanceDue)}</strong>
-                  <span className="inv-payment-detail-label">BALANCE DUE</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          )}
         </section>
 
         <div className="inv-notes inv-notes-after-payment"><b>{historical ? "Historical Notes" : "Notes"}</b>
