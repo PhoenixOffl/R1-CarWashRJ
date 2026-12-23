@@ -111,14 +111,28 @@ async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
 
   if (mode === "mobile") {
     const paperWidthPt = (MOBILE_PAPER_WIDTH_MM * 72) / 25.4;
-    const paperHeightPt = (canvas.height / canvas.width) * paperWidthPt;
+    // A small white inset keeps the invoice away from the paper edges on all
+    // four sides, without changing the invoice's internal layout.
+    const pageInsetPt = 4;
+    const contentWidthPt = paperWidthPt - pageInsetPt * 2;
+    const contentHeightPt = (canvas.height / canvas.width) * contentWidthPt;
+    const paperHeightPt = contentHeightPt + pageInsetPt * 2;
     const pdf = new jsPDF({
       orientation: "portrait",
       unit: "pt",
       format: [paperWidthPt, paperHeightPt],
       compress: true,
     });
-    pdf.addImage(canvas, "PNG", 0, 0, paperWidthPt, paperHeightPt, undefined, "FAST");
+    pdf.addImage(
+      canvas,
+      "PNG",
+      pageInsetPt,
+      pageInsetPt,
+      contentWidthPt,
+      contentHeightPt,
+      undefined,
+      "FAST",
+    );
     return pdf.output("blob");
   }
 
