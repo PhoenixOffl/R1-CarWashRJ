@@ -3300,3 +3300,17 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     padding:7px !important;
   }
 }
+
+
+/* Correct flex order: icon tile first, amount/label stack second */
+.inv-payment-breakdown .inv-payment-mini-value > .inv-payment-card-icon{
+  order:0 !important;
+  border-right:2px solid #dedede !important;
+  border-left:0 !important;
+  border-top:0 !important;
+  border-bottom:0 !important;
+  border-radius:10px 0 0 10px !important;
+}
+.inv-payment-breakdown .inv-payment-mini-value > .inv-payment-mini-copy{
+  order:1 !important;
+}
