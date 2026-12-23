@@ -10,19 +10,6 @@ import InvoiceActions from "./InvoiceActions";
 export const dynamic = "force-dynamic";
 const rs = (n: number) => `₹${Math.round(n)}`;
 
-function InvoiceIcon({ type, className = "" }: { type: "receipt" | "tag" | "card" | "wallet"; className?: string }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" {...common}>
-      {type === "receipt" && <><path d="M4 3.5h16v17l-3-2-3 2-2-2-2 2-3-2-3 2z" /><path d="M8 8h8M8 12h8" /></>}
-      {type === "tag" && <><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3.4 13.4a2 2 0 0 1 0-2.8l7.2-7.2A2 2 0 0 1 12 2.8h6a3.2 3.2 0 0 1 3.2 3.2v6a2 2 0 0 1-.6 1.4Z" /><circle cx="16.2" cy="7.8" r="1.1" /><path d="m8.5 15.5 3-3" /></>}
-      {type === "card" && <><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="2.2" /><path d="M3 9h18M7 14h4" /></>}
-      {type === "wallet" && <><path d="M4 6.5h14a2 2 0 0 1 2 2v11H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" /><path d="M3.5 7 16 3.5a2 2 0 0 1 2.5 1.9v1.1" /><path d="M20 11h-5a2 2 0 0 0 0 4h5z" /><circle cx="15.5" cy="13" r=".5" /></>}
-    </svg>
-  );
-}
-
-
 type InvoiceView = {
   invoiceNumber: string;
   invoiceDate: string;
@@ -181,56 +168,13 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           <div className="inv-notes"><b>{historical ? "Historical Notes" : "Notes"}</b>
             {historical ? (historicalNotes || "No additional notes recorded.") : <>Please check your vehicle before leaving.<br />Thank you for choosing R1 Car Wash.</>}
           </div>
-          <section className="inv-payment-overview" aria-label="Payment overview">
-            <div className="inv-payment-heading">
-              <div>
-                <span className="inv-payment-kicker">R1 / BILLING</span>
-                <h2>Payment Overview</h2>
-              </div>
-              <span data-testid="invoice-status" className={`inv-payment-paid ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
-            </div>
-
-            <div className="inv-payment-top-grid">
-              <div className="inv-payment-stat">
-                <InvoiceIcon type="receipt" className="inv-payment-icon inv-payment-icon-red" />
-                <div className="inv-payment-stat-copy">
-                  <span>SUBTOTAL</span>
-                  <strong>{rs(subtotal)}</strong>
-                </div>
-              </div>
-              <div className="inv-payment-stat">
-                <InvoiceIcon type="tag" className="inv-payment-icon inv-payment-icon-red" />
-                <div className="inv-payment-stat-copy">
-                  <span>DISCOUNT</span>
-                  <strong>{rs(inv.discount)}</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="inv-payment-total">
-              <span>TOTAL AMOUNT</span>
-              <strong>{rs(inv.grandTotal)}</strong>
-            </div>
-
-            <div className="inv-payment-bottom-grid">
-              <div className="inv-payment-bottom-card">
-                <span className="inv-payment-bottom-label">PAYMENT METHOD</span>
-                <div className="inv-payment-inline-value">
-                  <InvoiceIcon type="card" className="inv-payment-icon inv-payment-icon-green" />
-                  <strong>{paymentAllocations.length ? paymentAllocations.map((p) => p.method).join(" + ") : inv.paymentMethod}</strong>
-                </div>
-                <span className="inv-payment-success">{cancelled ? "Cancelled" : inv.paymentReceived > 0 ? "Successful" : "Pending"}</span>
-              </div>
-              <div className="inv-payment-bottom-card">
-                <span className="inv-payment-bottom-label">BALANCE DUE</span>
-                <div className="inv-payment-inline-value">
-                  <InvoiceIcon type="wallet" className="inv-payment-icon inv-payment-icon-green" />
-                  <strong className="inv-payment-balance-value">{rs(inv.balanceDue)}</strong>
-                </div>
-                <span className="inv-payment-settled">{inv.balanceDue <= 0 ? "Settled" : "Pending"}</span>
-              </div>
-            </div>
-          </section>
+          <div className="inv-totals">
+            <div className="inv-tr"><span>Subtotal</span><strong>{rs(subtotal)}</strong></div>
+            <div className="inv-tr"><span>Discount</span><strong>{rs(inv.discount)}</strong></div>
+            <div className="inv-tr grand"><span>TOTAL</span><span>{rs(inv.grandTotal)}</span></div>
+            <div className="inv-tr"><span>Amount Paid</span><strong>{rs(inv.paymentReceived)}</strong></div>
+            <div className="inv-tr balance"><span>BALANCE DUE</span><span>{rs(inv.balanceDue)}</span></div>
+          </div>
         </div>
 
         <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
