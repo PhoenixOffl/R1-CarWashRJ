@@ -207,7 +207,10 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
         <section className="inv-services" aria-label="Service breakdown">
           <div className="inv-services-panel">
             <div className="inv-services-heading">
-              <h3>Services</h3>
+              <div className="inv-services-title-group">
+                <span className="inv-services-eyebrow">R1 / SERVICE DETAILS</span>
+                <h3>Services</h3>
+              </div>
               <span className="inv-services-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
               </span>
