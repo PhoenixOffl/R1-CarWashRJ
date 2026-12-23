@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { cancelInvoice } from "../actions";
 
+type PdfMode = "mobile" | "a4";
 type PdfItem = { serviceName: string; price: number; quantity: number };
 type PdfInvoice = {
   invoiceNumber: string;
@@ -25,6 +26,151 @@ type PdfInvoice = {
   items: PdfItem[];
 };
 
+const A4_MARGIN_PT = 28;
+const CSS_PX_TO_PT = 72 / 96;
+const MOBILE_PAPER_WIDTH_MM = 90;
+
+async function waitForInvoiceAssets(node: HTMLElement) {
+  await Promise.race([
+    Promise.all([
+      document.fonts?.ready ?? Promise.resolve(),
+      ...Array.from(node.querySelectorAll("img")).map((image) => {
+        if (image.complete && image.naturalWidth > 0) return Promise.resolve();
+        if (typeof image.decode === "function") return image.decode().catch(() => undefined);
+        return new Promise<void>((resolve) => {
+          image.addEventListener("load", () => resolve(), { once: true });
+          image.addEventListener("error", () => resolve(), { once: true });
+        });
+      }),
+    ]),
+    new Promise<void>((resolve) => window.setTimeout(resolve, 5000)),
+  ]);
+}
+
+async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
+  const [{ toCanvas }] = await Promise.all([import("html-to-image")]);
+  await waitForInvoiceAssets(node);
+
+  const previousDisplay = node.style.display;
+  node.style.display = "flow-root";
+
+  try {
+    // A moderate pixel ratio keeps text crisp without creating an excessive
+    // canvas on mid-range Android devices.
+    const width = Math.ceil(node.getBoundingClientRect().width);
+    const height = Math.ceil(node.scrollHeight);
+    if (!width || !height) throw new Error("Invoice has no printable dimensions");
+
+    return await toCanvas(node, {
+      backgroundColor: "#ffffff",
+      pixelRatio: 2,
+      cacheBust: false,
+      width,
+      height,
+      style: {
+        display: "flow-root",
+        margin: "0",
+        width: `${width}px`,
+        height: `${height}px`,
+        transform: "none",
+      },
+    });
+  } finally {
+    node.style.display = previousDisplay;
+  }
+}
+
+async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
+  const node = document.querySelector<HTMLElement>(".inv");
+  if (!node) throw new Error("Invoice not found on this page");
+
+  const [{ jsPDF }, canvas] = await Promise.all([
+    import("jspdf"),
+    captureInvoice(node),
+  ]);
+
+  if (!canvas.width || !canvas.height) throw new Error("Could not capture the invoice");
+
+  if (mode === "mobile") {
+    const paperWidthPt = (MOBILE_PAPER_WIDTH_MM * 72) / 25.4;
+    const paperHeightPt = (canvas.height / canvas.width) * paperWidthPt;
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "pt",
+      format: [paperWidthPt, paperHeightPt],
+      compress: true,
+    });
+    pdf.addImage(canvas, "PNG", 0, 0, paperWidthPt, paperHeightPt, undefined, "FAST");
+    return pdf.output("blob");
+  }
+
+  // A4 is paginated instead of shrinking the complete invoice onto one sheet.
+  // This keeps text readable when an invoice contains many services or notes.
+  const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+  const contentWidth = pageWidth - A4_MARGIN_PT * 2;
+  const contentHeight = pageHeight - A4_MARGIN_PT * 2;
+  const scale = contentWidth / canvas.width;
+  const sourceSliceHeight = Math.max(1, Math.floor(contentHeight / scale));
+  const pageCount = Math.ceil(canvas.height / sourceSliceHeight);
+
+  for (let pageIndex = 0; pageIndex < pageCount; pageIndex += 1) {
+    const sourceY = pageIndex * sourceSliceHeight;
+    const sliceHeight = Math.min(sourceSliceHeight, canvas.height - sourceY);
+    const slice = document.createElement("canvas");
+    slice.width = canvas.width;
+    slice.height = sliceHeight;
+
+    const context = slice.getContext("2d");
+    if (!context) throw new Error("Could not prepare an A4 page");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, slice.width, slice.height);
+    context.drawImage(
+      canvas,
+      0,
+      sourceY,
+      canvas.width,
+      sliceHeight,
+      0,
+      0,
+      canvas.width,
+      sliceHeight,
+    );
+
+    if (pageIndex > 0) pdf.addPage("a4", "portrait");
+    pdf.addImage(
+      slice,
+      "PNG",
+      A4_MARGIN_PT,
+      A4_MARGIN_PT,
+      contentWidth,
+      sliceHeight * scale,
+      undefined,
+      "FAST",
+    );
+    slice.width = 1;
+    slice.height = 1;
+  }
+
+  canvas.width = 1;
+  canvas.height = 1;
+  return pdf.output("blob");
+}
+
+function downloadPdf(file: File) {
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = file.name;
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  // Give mobile browsers enough time to start the download before revoking it.
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+
 export default function InvoiceActions({
   number,
   canEdit,
@@ -38,58 +184,53 @@ export default function InvoiceActions({
 }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
-  const [sharing, setSharing] = useState<"mobile" | "a4" | null>(null);
-  const [preparedPdf, setPreparedPdf] = useState<{ mode: "mobile" | "a4"; file: File } | null>(null);
+  const [sharing, setSharing] = useState<PdfMode | null>(null);
+  const [preparedPdf, setPreparedPdf] = useState<{ mode: PdfMode; file: File } | null>(null);
+  const files = useRef<Partial<Record<PdfMode, File>>>({});
 
-  async function sharePdf(mode: "mobile" | "a4") {
+  async function sharePdf(mode: PdfMode) {
     setMsg(null);
 
-    // A second, fresh tap invokes the native share sheet synchronously while
-    // the browser still considers the action a user gesture.
-    if (preparedPdf?.mode === mode && navigator.canShare?.({ files: [preparedPdf.file] })) {
-      try {
-        const sharePromise = navigator.share({
-          files: [preparedPdf.file],
-          title: "Invoice " + invoice.invoiceNumber,
-          text: "R1 Car Wash invoice",
-        });
-        await sharePromise;
-        setPreparedPdf(null);
-        setMsg({ ok: true, text: "Invoice shared successfully." });
-      } catch (error) {
-        if (error instanceof Error && error.name === "AbortError") return;
-        setMsg({ ok: false, text: error instanceof Error ? error.message : "Could not open the share sheet." });
+    // The native share call must happen directly inside a fresh user gesture.
+    // The first tap prepares the PDF; the second tap opens Android's share sheet.
+    const readyFile = preparedPdf?.mode === mode ? preparedPdf.file : null;
+    if (readyFile) {
+      if (typeof navigator.share === "function" && navigator.canShare?.({ files: [readyFile] })) {
+        try {
+          await navigator.share({
+            files: [readyFile],
+            title: "Invoice " + invoice.invoiceNumber,
+            text: "R1 Car Wash invoice",
+          });
+          setPreparedPdf(null);
+          return;
+        } catch (error) {
+          if (error instanceof Error && error.name === "AbortError") return;
+          setMsg({ ok: false, text: "Could not open the share sheet. Please try downloading the PDF." });
+          return;
+        }
       }
+
+      downloadPdf(readyFile);
+      setPreparedPdf(null);
+      setMsg({ ok: true, text: "PDF downloaded. Open your Downloads folder to share it." });
       return;
     }
 
     setSharing(mode);
     try {
-      const response = await fetch(`/api/invoices/${encodeURIComponent(number)}/pdf?mode=${mode}`, {
-        method: "GET",
-        credentials: "same-origin",
-        cache: "no-store",
-      });
-      if (!response.ok) {
-        const detail = await response.json().catch(() => null) as { error?: string; detail?: string } | null;
-        throw new Error([detail?.error, detail?.detail].filter(Boolean).join(": ") || "Could not generate invoice PDF");
+      let file = files.current[mode];
+      if (!file) {
+        const blob = await makeInvoicePdf(mode);
+        file = new File([blob], invoice.invoiceNumber + ".pdf", { type: "application/pdf" });
+        files.current[mode] = file;
       }
 
-      const blob = await response.blob();
-      const filename = invoice.invoiceNumber + ".pdf";
-      const file = new File([blob], filename, { type: "application/pdf" });
-
-      if (navigator.canShare?.({ files: [file] })) {
+      if (typeof navigator.share === "function" && navigator.canShare?.({ files: [file] })) {
         setPreparedPdf({ mode, file });
         setMsg({ ok: true, text: "PDF ready. Tap Share " + (mode === "mobile" ? "Mob" : "A4") + " again to open your share options." });
       } else {
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = filename;
-        link.click();
-        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-        setPreparedPdf(null);
+        downloadPdf(file);
         setMsg({ ok: true, text: "PDF downloaded. Open your Downloads folder to share it." });
       }
     } catch (error) {
@@ -147,6 +288,8 @@ export default function InvoiceActions({
           if (!confirm(`Cancel ${number}? The invoice is kept but marked CANCELLED, and any loyalty effect is reversed.`)) return;
           start(async () => {
             const result = await cancelInvoice(number);
+            files.current = {};
+            setPreparedPdf(null);
             setMsg({ ok: result.ok, text: result.ok ? result.message : result.error });
           });
         }}>
