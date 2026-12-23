@@ -262,21 +262,23 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
           <div className="inv-payment-settlement">
             <div className="inv-payment-detail-card">
-              <span className="inv-payment-detail-label">PAYMENT METHOD</span>
               <div className="inv-payment-inline-value">
                 <PaymentOverviewIcon type="card" className="inv-payment-card-icon inv-payment-card-icon-green" />
-                <strong>{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</strong>
+                <div className="inv-payment-detail-copy">
+                  <strong>{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</strong>
+                  <span className="inv-payment-detail-label">PAYMENT METHOD</span>
+                </div>
               </div>
               {inv.paymentStatus !== "PAID" && <span className="inv-payment-received">{rs(inv.paymentReceived)} received</span>}
-              <span className={`inv-payment-result ${statusClass}`}>{cancelled ? "Cancelled" : inv.paymentStatus === "PAID" ? "Successful" : inv.paymentStatus === "UNPAID" ? "Awaiting payment" : "Partially paid"}</span>
             </div>
             <div className="inv-payment-detail-card inv-payment-balance">
-              <span className="inv-payment-detail-label">BALANCE DUE</span>
               <div className="inv-payment-inline-value">
                 <PaymentOverviewIcon type="wallet" className="inv-payment-card-icon inv-payment-card-icon-green" />
-                <strong>{rs(inv.balanceDue)}</strong>
+                <div className="inv-payment-detail-copy">
+                  <strong>{rs(inv.balanceDue)}</strong>
+                  <span className="inv-payment-detail-label">BALANCE DUE</span>
+                </div>
               </div>
-              <span className="inv-payment-balance-note">{inv.balanceDue <= 0 ? "Settled" : "Remaining"}</span>
             </div>
           </div>
         </section>
