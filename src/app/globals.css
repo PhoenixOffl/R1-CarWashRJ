@@ -3127,3 +3127,56 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   border:1px solid #8bd8a8;
   box-shadow:inset 0 0 0 1px rgba(22,113,58,.035);
 }
+
+
+/* Approved payment overview card icons and alignment */
+.inv-payment-mini-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-align:center;
+}
+.inv-payment-card-icon{
+  display:block;
+  width:21px;
+  height:21px;
+  flex:0 0 21px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  border:0;
+  background:transparent;
+  padding:0;
+  box-shadow:none;
+}
+.inv-payment-card-icon-red{color:#d71920}
+.inv-payment-card-icon-green{color:#16803c}
+.inv-payment-mini-card strong{order:2}
+.inv-payment-mini-card .inv-payment-label{
+  order:3;
+  margin:0;
+  text-align:center;
+}
+.inv-payment-mini-card .inv-payment-card-icon{order:1}
+.inv-payment-inline-value{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-width:0;
+}
+.inv-payment-inline-value .inv-payment-card-icon{width:20px;height:20px;flex-basis:20px}
+.inv-payment-inline-value strong{min-width:0}
+.inv-payment-detail-card{
+  align-items:center;
+  text-align:center;
+}
+@media(max-width:600px){
+  .inv-payment-card-icon{width:19px;height:19px;flex-basis:19px}
+  .inv-payment-inline-value{gap:7px}
+  .inv-payment-inline-value .inv-payment-card-icon{width:18px;height:18px;flex-basis:18px}
+}
