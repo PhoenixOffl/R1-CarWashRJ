@@ -240,7 +240,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           <div className="inv-payment-settlement">
             <div className="inv-payment-detail-card">
               <span className="inv-payment-detail-label">PAYMENT METHOD</span>
-              <strong>{paymentAllocations.length ? paymentAllocations.map((p) => p.method).join(" + ") : inv.paymentMethod}</strong>
+              <strong>{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</strong>
+              {inv.paymentStatus !== "PAID" && <span className="inv-payment-received">{rs(inv.paymentReceived)} received</span>}
               <span className={`inv-payment-result ${statusClass}`}>{cancelled ? "Cancelled" : inv.paymentStatus === "PAID" ? "Successful" : inv.paymentStatus === "UNPAID" ? "Awaiting payment" : "Partially paid"}</span>
             </div>
             <div className="inv-payment-detail-card inv-payment-balance">
