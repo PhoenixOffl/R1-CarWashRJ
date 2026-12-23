@@ -247,6 +247,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                     <span className="inv-service-card-divider" aria-hidden="true" />
                     <div className="inv-service-card-copy">
                       <strong className="inv-service-name">{item.serviceName}</strong>
+                      <span className="inv-service-meta">SERVICE</span>
                       {item.quantity > 1 && (
                         <span className="inv-service-calculation">{rs(item.price)} × {item.quantity}</span>
                       )}
@@ -255,7 +256,10 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                   <article className="inv-service-card inv-service-price-card">
                     <span className="inv-service-card-icon inv-service-price-icon" aria-hidden="true">₹</span>
                     <span className="inv-service-card-divider" aria-hidden="true" />
-                    <strong className="inv-service-amount">{Math.round(item.price * item.quantity)}</strong>
+                    <div className="inv-service-card-copy inv-service-price-copy">
+                      <strong className="inv-service-amount">{Math.round(item.price * item.quantity)}</strong>
+                      <span className="inv-service-meta">PRICE</span>
+                    </div>
                   </article>
                 </div>
               ))}
