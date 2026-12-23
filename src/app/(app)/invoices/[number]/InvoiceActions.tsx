@@ -98,13 +98,69 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
   }
 }
 
+async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement> {
+  // Render a detached copy at the same 850px desktop width used by the
+  // approved invoice sheet. The live mobile invoice is never resized.
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText = [
+    "position:fixed",
+    "left:-10000px",
+    "top:0",
+    "width:850px",
+    "z-index:-1",
+    "pointer-events:none",
+    "background:#fff",
+  ].join(";");
+
+  const clone = node.cloneNode(true) as HTMLElement;
+  clone.classList.add("inv-pdf-a4");
+  clone.style.setProperty("width", "850px", "important");
+  clone.style.setProperty("max-width", "850px", "important");
+  clone.style.setProperty("min-width", "850px", "important");
+  clone.style.setProperty("margin", "0", "important");
+  wrapper.appendChild(clone);
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .inv-pdf-a4 .inv-header { display:block !important; padding:18px 30px 14px !important; }
+    .inv-pdf-a4 .inv-brand { display:flex !important; width:auto !important; align-items:center !important; }
+    .inv-pdf-a4 .inv-logo { width:140px !important; height:169px !important; flex:0 0 140px !important; }
+    .inv-pdf-a4 .inv-brand-copy { flex:1 1 auto !important; width:auto !important; min-width:0 !important; padding-left:0 !important; }
+    .inv-pdf-a4 .inv-name { width:auto !important; font-size:28px !important; line-height:1.12 !important; letter-spacing:.5px !important; white-space:normal !important; }
+    .inv-pdf-a4 .inv-sub { margin-top:5px !important; font-size:11px !important; letter-spacing:1.1px !important; }
+    .inv-pdf-a4 .inv-company { width:auto !important; margin-top:13px !important; font-size:11px !important; line-height:1.8 !important; }
+    .inv-pdf-a4 .inv-title { text-align:right !important; margin-top:0 !important; padding-top:0 !important; border-top:0 !important; }
+    .inv-pdf-a4 .inv-title h2 { font-size:30px !important; margin-bottom:10px !important; }
+    .inv-pdf-a4 .inv-details { grid-template-columns:1fr 1fr !important; padding:24px 35px !important; }
+    .inv-pdf-a4 .inv-table-wrap { padding:0 35px !important; }
+    .inv-pdf-a4 .inv-table { font-size:13px !important; }
+    .inv-pdf-a4 .inv-table thead th { padding:12px 10px !important; font-size:10px !important; letter-spacing:.7px !important; }
+    .inv-pdf-a4 .inv-table tbody td { padding:14px 10px !important; }
+    .inv-pdf-a4 .inv-bottom { grid-template-columns:1fr 320px !important; gap:45px !important; padding:30px 35px 0 !important; }
+    .inv-pdf-a4 .inv-totals { order:initial !important; }
+    .inv-pdf-a4 .inv-notes { order:initial !important; }
+    .inv-pdf-a4 .inv-tr.grand { font-size:19px !important; }
+    .inv-pdf-a4 .inv-footer { margin-top:28px !important; padding:14px 22px !important; }
+  `;
+  document.head.appendChild(style);
+  document.body.appendChild(wrapper);
+
+  try {
+    await waitForInvoiceAssets(clone);
+    return await captureInvoice(clone);
+  } finally {
+    wrapper.remove();
+    style.remove();
+  }
+}
+
 async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
   const node = document.querySelector<HTMLElement>(".inv");
   if (!node) throw new Error("Invoice not found on this page");
 
   const [{ jsPDF }, canvas] = await Promise.all([
     import("jspdf"),
-    captureInvoice(node),
+    mode === "a4" ? captureInvoiceForA4(node) : captureInvoice(node),
   ]);
 
   if (!canvas.width || !canvas.height) throw new Error("Could not capture the invoice");
