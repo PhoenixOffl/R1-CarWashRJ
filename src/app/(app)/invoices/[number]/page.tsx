@@ -186,13 +186,6 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           </div>
         </section>
 
-        <div className="inv-payment-card">
-          <div className="inv-card-title">Payment Status</div>
-          <div className="inv-row"><span className="l">Pay Mode</span><span className="v">{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</span></div>
-          <div className="inv-row"><span className="l">Paid</span><span className="v">{rs(inv.paymentReceived)}</span></div>
-          <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
-        </div>
-
         <section className="inv-services" aria-label="Service breakdown">
           <div className="inv-services-heading">
             <div>
@@ -217,6 +210,13 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             ))}
           </div>
         </section>
+
+        <div className="inv-payment-card">
+          <div className="inv-card-title">Payment Status</div>
+          <div className="inv-row"><span className="l">Pay Mode</span><span className="v">{paymentAllocations.length ? paymentAllocations.map((p) => `${p.method} ${rs(p.amount)}`).join(" + ") : inv.paymentMethod}</span></div>
+          <div className="inv-row"><span className="l">Paid</span><span className="v">{rs(inv.paymentReceived)}</span></div>
+          <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
+        </div>
 
         <div className="inv-bottom">
           <div className="inv-notes"><b>{historical ? "Historical Notes" : "Notes"}</b>
