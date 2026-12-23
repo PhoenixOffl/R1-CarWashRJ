@@ -3886,3 +3886,148 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media(max-width:600px){
   .inv-service-meta{font-size:8px;letter-spacing:.5px;margin-top:2px}
 }
+
+
+/* R1 invoice: compact, single-page A4 print layout only.
+   Screen styles remain unchanged. */
+@page {
+  size: A4 portrait;
+  margin: 6mm;
+}
+@media print {
+  html, body {
+    width: auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  body {
+    font-size: 9px !important;
+  }
+  .r-container {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .inv {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .inv-header {
+    margin: 0 0 7px !important;
+    padding: 8px 13px 7px !important;
+    border-bottom-width: 4px !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .inv-logo-wrap { width: 20% !important; flex-basis: 20% !important; padding-right: 10px !important; margin-right: 10px !important; }
+  .inv-logo { transform: scale(1.05) !important; }
+  .inv-sub { margin: 4px auto 5px !important; font-size: 9px !important; letter-spacing: .7px !important; }
+  .inv-contact-row { gap: 5px 14px !important; font-size: 9px !important; }
+  .inv-contact-icon { width: 12px !important; height: 12px !important; flex-basis: 12px !important; }
+  .inv-instagram { width: 13px !important; height: 13px !important; }
+  .inv-business-info { margin-top: 7px !important; padding-top: 5px !important; font-size: 9px !important; line-height: 1.25 !important; }
+  .inv-info-line { gap: 7px !important; margin-top: 2px !important; }
+  .inv-info-icon { width: 13px !important; height: 13px !important; flex-basis: 13px !important; }
+  .inv-open-daily { padding-left: 8px !important; margin-left: 4px !important; }
+
+  .inv-identity-section { padding: 0 12px 7px !important; }
+  .inv-identity-section .inv-title { padding: 5px 0 7px !important; gap: 8px !important; }
+  .inv-copy-label, .inv-title-caption { font-size: 7px !important; }
+  .inv-title-copy h2 { font-size: 23px !important; }
+  .inv-meta-panel { min-width: 135px !important; gap: 3px !important; padding: 7px 9px !important; border-radius: 8px !important; }
+  .inv-meta-label { font-size: 7px !important; }
+  .inv-number { font-size: 13px !important; }
+  .inv-meta-date { font-size: 8px !important; }
+  .inv-meta-date svg { width: 10px !important; height: 10px !important; }
+
+  .inv-customer-profile { border-radius: 9px !important; box-shadow: none !important; break-inside: avoid; }
+  .inv-customer-hero { padding: 6px 10px 5px !important; }
+  .inv-customer-hero h3 { margin: 6px 0 3px !important; font-size: 14px !important; }
+  .inv-profile-symbol { width: 28px !important; height: 28px !important; }
+  .inv-profile-symbol svg { width: 15px !important; height: 15px !important; }
+  .inv-profile-phone { font-size: 9px !important; }
+  .inv-vehicle-details { gap: 6px !important; padding: 5px 8px 7px !important; }
+  .inv-vehicle-details > div { gap: 6px !important; padding: 7px 8px !important; border-radius: 7px !important; }
+  .inv-vehicle-details > div > span:first-child { font-size: 7px !important; }
+  .inv-vehicle-details strong { font-size: 9px !important; }
+
+  .inv-services { margin: 0 12px 7px !important; padding: 0 !important; break-inside: avoid; }
+  .inv-services-panel { padding: 9px !important; border-radius: 9px !important; box-shadow: none !important; }
+  .inv-services-heading { margin: 0 0 5px !important; }
+  .inv-services-title-group { gap: 2px !important; }
+  .inv-services-eyebrow { font-size: 7px !important; }
+  .inv-services-heading h3 { font-size: 13px !important; }
+  .inv-services-icon { width: 22px !important; height: 22px !important; }
+  .inv-services-gears-icon { width: 19px !important; height: 19px !important; }
+  .inv-service-list { gap: 5px !important; }
+  .inv-service-row { gap: 6px !important; break-inside: avoid; }
+  .inv-service-card { padding: 6px 8px !important; border-radius: 7px !important; break-inside: avoid; }
+  .inv-service-card-icon { width: 19px !important; height: 19px !important; flex-basis: 19px !important; }
+  .inv-service-card-icon svg { width: 17px !important; height: 17px !important; }
+  .inv-service-card-divider { height: 23px !important; }
+  .inv-service-name, .inv-service-amount { font-size: 11px !important; }
+  .inv-service-meta { font-size: 7px !important; margin-top: 1px !important; }
+  .inv-service-calculation { font-size: 7px !important; }
+
+  .inv-payment-overview {
+    margin: 0 12px 7px !important;
+    padding: 10px !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .inv-payment-overview-head { gap: 7px !important; margin-bottom: 7px !important; }
+  .inv-payment-eyebrow { margin-bottom: 2px !important; font-size: 7px !important; }
+  .inv-payment-overview-head h3 { font-size: 15px !important; }
+  .inv-payment-status { padding: 4px 7px !important; font-size: 7px !important; }
+  .inv-payment-breakdown, .inv-payment-settlement, .inv-payment-split-methods { gap: 6px !important; }
+  .inv-payment-mini-card, .inv-payment-detail-card, .inv-payment-split-card { padding: 7px 8px !important; border-radius: 7px !important; }
+  .inv-payment-mini-value, .inv-payment-inline-value { gap: 7px !important; }
+  .inv-payment-card-icon { width: 15px !important; height: 15px !important; flex-basis: 15px !important; }
+  .inv-payment-breakdown .inv-payment-mini-value > .inv-payment-card-icon,
+  .inv-payment-settlement .inv-payment-inline-value > .inv-payment-card-icon { padding-right: 7px !important; }
+  .inv-payment-mini-copy strong, .inv-payment-detail-copy strong { font-size: 12px !important; }
+  .inv-payment-label, .inv-payment-detail-label { font-size: 7px !important; letter-spacing: .2px !important; }
+  .inv-payment-total { margin: 6px 0 !important; padding: 7px 9px !important; border-radius: 7px !important; }
+  .inv-payment-total-label { font-size: 9px !important; }
+  .inv-payment-total strong { font-size: 18px !important; }
+  .inv-payment-detail-card { min-height: 0 !important; }
+  .inv-payment-result.paid { padding: 3px 6px !important; font-size: 7px !important; }
+
+  .inv-notes-after-payment:not(.inv-notes-historical) {
+    margin: 0 12px 7px !important;
+    padding: 6px 8px !important;
+    border-radius: 7px !important;
+    break-inside: avoid;
+  }
+  .inv-note-inline { gap: 7px !important; }
+  .inv-note-icon { width: 23px !important; height: 23px !important; flex-basis: 23px !important; }
+  .inv-note-icon svg { width: 13px !important; height: 13px !important; }
+  .inv-note-divider { min-height: 23px !important; }
+  .inv-note-copy { gap: 1px !important; }
+  .inv-note-primary { font-size: 9px !important; }
+  .inv-note-secondary { font-size: 8px !important; }
+
+  .inv-footer { margin: 5px 12px 0 !important; padding: 7px 12px !important; border-radius: 7px !important; break-inside: avoid; }
+  .inv-footer::before, .inv-footer::after { height: 22px !important; width: 2px !important; }
+  .inv-footer b { font-size: 10px !important; }
+  .inv-footer small { margin-top: 2px !important; font-size: 7px !important; }
+
+  .inv-actions, .inv-action-layout, .no-print { display: none !important; }
+  .inv-header, .inv-customer-profile, .inv-services, .inv-services-panel,
+  .inv-service-row, .inv-payment-overview, .inv-notes-after-payment, .inv-footer {
+    page-break-inside: avoid !important;
+  }
+}
