@@ -3442,7 +3442,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   padding:13px 10px !important;
   border:1px solid #e8e8e8 !important;
   border-radius:13px !important;
-  background:#fff !important;
+  background:#f7f7f7 !important;
 }
 .inv-payment-split-card .inv-payment-inline-value{
   display:flex !important;
