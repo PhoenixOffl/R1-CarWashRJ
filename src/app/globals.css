@@ -2686,7 +2686,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-title h2 { margin:0; font-size:24px; }
 .inv-meta { text-align:right; }
 @media (max-width:600px) {
- .inv-header { margin:10px; padding:14px 14px 11px; }
+ .inv-header { margin:10px 18px; padding:14px 14px 11px; }
  .inv-logo-wrap { width:29%; flex:0 0 29%; padding-right:9px; margin-right:7px; }
  .inv-logo-wrap::after { right:4px; }
  .inv-logo { width:100%; transform:translateX(8px) scale(1.50); transform-origin:center; }
