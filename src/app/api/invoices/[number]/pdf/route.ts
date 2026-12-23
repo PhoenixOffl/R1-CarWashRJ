@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import chromium from "@sparticuz/chromium";
 import { chromium as playwrightChromium } from "playwright-core";
-import { requireSession } from "@/lib/auth/session";
+import { getSession } from "@/lib/auth/session";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -12,7 +12,8 @@ export async function GET(
 ) {
   let browser: Awaited<ReturnType<typeof playwrightChromium.launch>> | undefined;
   try {
-    await requireSession();
+    const session = await getSession();
+    if (!session) return NextResponse.json({ error: "Your session has expired. Please sign in again." }, { status: 401 });
     const { number } = await params;
     if (!number || number.length > 100 || !/^[A-Za-z0-9_-]+$/.test(number)) {
       return NextResponse.json({ error: "Invalid invoice reference" }, { status: 400 });
@@ -97,8 +98,12 @@ export async function GET(
       },
     });
   } catch (error) {
+    const detail = error instanceof Error ? error.message : String(error);
     console.error("Chromium invoice PDF export failed:", error);
-    return NextResponse.json({ error: "Could not generate invoice PDF" }, { status: 500 });
+    return NextResponse.json(
+      { error: "PDF generation failed", detail: detail.slice(0, 500) },
+      { status: 500 },
+    );
   } finally {
     if (browser) await browser.close().catch(() => undefined);
   }
