@@ -2759,3 +2759,19 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
  .inv-registration strong { font-size:16px; }
  .inv-payment-card { margin:0 18px 18px; padding:14px; }
 }
+
+/* Light premium invoice identity variant */
+.inv-meta-panel { color:#171717; background:#f5f5f5; border:1px solid #e8e8e8; }
+.inv-meta-label { color:#888; }
+.inv-number { color:#171717; }
+.inv-meta-date { color:#555; }
+.inv-customer-hero { color:#171717; background:#fff; border-top:3px solid #d71920; border-bottom:1px solid #ededed; }
+.inv-profile-heading strong { color:#171717; }
+.inv-profile-heading small { color:#888; }
+.inv-customer-type { border-color:#dedede; color:#666; }
+.inv-customer-hero h3 { color:#171717; }
+.inv-profile-phone { color:#666; }
+@media (max-width:600px) {
+ .inv-meta-panel { background:#f5f5f5; }
+ .inv-customer-hero { background:#fff; }
+}
