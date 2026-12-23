@@ -3198,3 +3198,46 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-payment-mini-value{gap:7px}
   .inv-payment-mini-value .inv-payment-card-icon{width:18px;height:18px;flex-basis:18px}
 }
+
+
+/* Match approved subtotal/discount reference: icon left, amount and label stacked right */
+.inv-payment-mini-card{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:left;
+}
+.inv-payment-mini-value{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  width:100%;
+  order:initial;
+}
+.inv-payment-mini-copy{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:3px;
+  min-width:0;
+}
+.inv-payment-mini-copy strong{
+  line-height:1.12;
+}
+.inv-payment-mini-copy .inv-payment-label{
+  order:initial;
+  margin:0;
+  text-align:left;
+}
+.inv-payment-mini-value .inv-payment-card-icon{
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+}
+@media(max-width:600px){
+  .inv-payment-mini-value{gap:10px}
+  .inv-payment-mini-value .inv-payment-card-icon{width:20px;height:20px;flex-basis:20px}
+}
