@@ -21,6 +21,7 @@ type InvoiceView = {
   invoiceNumber: string;
   invoiceDate: string;
   customerName: string;
+  customerId: number | null;
   customerPhone: string | null;
   vehicleNumber: string | null;
   vehicleCategory: string;
@@ -66,6 +67,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       invoiceNumber: visit.historicalReference ?? number,
       invoiceDate: visit.visitDate,
       customerName: card.customerName,
+      customerId: null,
       customerPhone: card.customerPhone,
       vehicleNumber: card.vehicleNumber,
       vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
@@ -88,6 +90,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
         invoiceNumber: invoices.invoiceNumber,
         invoiceDate: invoices.invoiceDate,
         customerName: invoices.customerName,
+        customerId: invoices.customerId,
         customerPhone: invoices.customerPhone,
         vehicleNumber: invoices.vehicleNumber,
         vehicleCategory: invoices.vehicleCategory,
@@ -167,7 +170,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               <div className="inv-profile-heading">
                 <span className="inv-profile-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
                 <div><strong>CUSTOMER PROFILE</strong><small>01 / BILL TO</small></div>
-                <span className="inv-customer-type">{historical ? "HISTORICAL" : "CUSTOMER"}</span>
+                <span className="inv-customer-type">{inv.customerId ? `CUST-${String(inv.customerId).padStart(4, "0")}` : "WALK-IN"}</span>
               </div>
               <h3>{inv.customerName}</h3>
               <div className="inv-profile-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 1.5a14 14 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>{inv.customerPhone || "Phone number unavailable"}</div>
