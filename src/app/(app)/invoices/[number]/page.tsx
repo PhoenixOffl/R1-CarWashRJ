@@ -204,7 +204,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <span style={{ color: "#777", fontSize: 9, lineHeight: 1.25, fontWeight: 850, letterSpacing: .65 }}>REG NO. / VEHICLE ID</span>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 9, minWidth: 0 }}>
                   <svg viewBox="0 0 32 24" aria-hidden="true" style={{ width: 30, height: 24, flex: "0 0 30px", fill: "none", stroke: "#d71920", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }}><rect x="1.5" y="2" width="29" height="20" rx="3"/><path d="M6 7h20M7 17h18"/><circle cx="5" cy="12" r=".7" fill="#d71920" stroke="none"/><circle cx="27" cy="12" r=".7" fill="#d71920" stroke="none"/></svg>
-                  <strong style={{ minWidth: 0, color: "#171717", fontSize: 13, lineHeight: 1.2, fontWeight: 900, letterSpacing: .15, overflowWrap: "anywhere" }}>{inv.vehicleNumber || "—"}</strong>
+                  <strong style={{ minWidth: 0, color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 900, letterSpacing: .1, whiteSpace: "nowrap" }}>{inv.vehicleNumber || "—"}</strong>
                 </div>
               </div>
             </div>
