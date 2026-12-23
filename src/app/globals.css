@@ -2928,3 +2928,27 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-services-panel::before {
   content:none;
 }
+
+/* Customer profile card: full-width rounded R1 red top accent */
+.inv-customer-profile {
+  position:relative;
+  overflow:hidden;
+  border-top:0;
+}
+.inv-customer-profile::before {
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  background:#ee0a10;
+  border-radius:15px 15px 0 0;
+}
+.inv-customer-hero {
+  border-top:0;
+}
+@media (max-width:600px) {
+  .inv-customer-profile::before { border-radius:14px 14px 0 0; }
+}
