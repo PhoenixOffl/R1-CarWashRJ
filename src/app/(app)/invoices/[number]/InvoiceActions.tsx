@@ -58,7 +58,7 @@ export default function InvoiceActions({
       const isMobile = mode === "mobile";
       const targetWidth = isMobile ? Math.max(320, document.documentElement.clientWidth) : 718;
       const sourceHeight = invoiceElement.scrollHeight;
-      const mobileHeightMm = Math.max(100, Math.ceil((sourceHeight / targetWidth) * 100 * 1.08));
+      const mobileHeightMm = Math.max(100, Math.ceil((sourceHeight / targetWidth) * 100 * 1.2));
       const fileName = `${invoice.invoiceNumber}.pdf`;
 
       const options = {
@@ -80,12 +80,31 @@ export default function InvoiceActions({
             clonedInvoice.style.margin = "0 auto";
             clonedInvoice.style.boxSizing = "border-box";
             clonedInvoice.style.background = "#ffffff";
+            clonedInvoice.style.height = "auto";
+            clonedInvoice.style.minHeight = "0";
+            clonedInvoice.style.overflow = "visible";
+
+            // Mobile PDF is one continuous receipt-style page. Keep the
+            // address fully visible even when it wraps at the phone width.
+            if (isMobile) {
+              const header = clonedInvoice.querySelector<HTMLElement>(".inv-header");
+              if (header) header.style.overflow = "visible";
+              const address = clonedInvoice.querySelector<HTMLElement>(".inv-address-text");
+              if (address) {
+                address.style.display = "block";
+                address.style.overflow = "visible";
+                address.style.webkitLineClamp = "unset";
+                address.style.webkitBoxOrient = "initial";
+                address.style.height = "auto";
+              }
+            }
+
             clonedInvoice.querySelectorAll(".no-print, .inv-actions, .inv-action-layout").forEach((node) => {
               (node as HTMLElement).style.display = "none";
             });
           },
         },
-        pagebreak: { mode: ["css", "legacy"], avoid: [".inv-header", ".inv-footer", ".inv-payment-overview"] },
+        pagebreak: isMobile ? { mode: [] } : { mode: ["css", "legacy"], avoid: [".inv-header", ".inv-footer", ".inv-payment-overview"] },
         jsPDF: isMobile
           ? { unit: "mm", format: [100, mobileHeightMm], orientation: "portrait", compress: true }
           : { unit: "mm", format: "a4", orientation: "portrait", compress: true },
