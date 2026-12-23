@@ -33,15 +33,6 @@ const SPRAY_DOT_VARIANTS: Variants = {
   }),
 };
 
-const DOT_PATHS_RTL = [
-  { d: "M11 7h.01", key: "dot-3" },
-  { d: "M7 5h.01", key: "dot-2" },
-  { d: "M7 9h.01", key: "dot-5" },
-  { d: "M3 3h.01", key: "dot-1" },
-  { d: "M3 7h.01", key: "dot-4" },
-  { d: "M3 11h.01", key: "dot-6" },
-] as const;
-
 const SprayCanIcon = forwardRef<SprayCanIconHandle, SprayCanIconProps>(
   ({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
     const controls = useAnimation();
