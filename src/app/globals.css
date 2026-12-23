@@ -3504,3 +3504,50 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media print{
   .inv-payment-split-card{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+ 
+/* Keep Payment Overview title on one line alongside the status badge */
+.inv-payment-overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.inv-payment-overview-head > div{flex:1 1 auto;min-width:0}
+.inv-payment-overview-head h3{white-space:nowrap;font-size:clamp(16px,4vw,25px);letter-spacing:-.65px}
+.inv-payment-status{padding:7px 10px;font-size:9px;letter-spacing:.4px}
+.inv-payment-status.cancelled{
+  color:#b9151b;
+  background:#fdebed;
+  border:1px solid #f2aeb3;
+  box-shadow:inset 0 0 0 1px rgba(185,21,27,.035);
+}
+.inv-payment-cancelled-card{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-width:0;
+  padding:16px;
+  border:1px solid #f2c5c8;
+  border-radius:13px;
+  background:#fff5f5;
+}
+.inv-payment-cancelled-mark{
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  flex:0 0 32px;
+  border:1px solid #f0aeb3;
+  border-radius:50%;
+  background:#fdebed;
+  color:#b9151b;
+  font-size:23px;
+  font-weight:700;
+  line-height:1;
+}
+.inv-payment-cancelled-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.inv-payment-cancelled-copy strong{color:#b9151b;font-size:13px;font-weight:900;letter-spacing:.35px}
+.inv-payment-cancelled-copy span{color:#777;font-size:11px;font-weight:600}
+@media(max-width:600px){
+  .inv-payment-overview-head{gap:6px}
+  .inv-payment-overview-head h3{font-size:clamp(15px,4.1vw,20px);letter-spacing:-.7px}
+  .inv-payment-status{padding:6px 8px;font-size:8px;letter-spacing:.25px}
+  .inv-payment-cancelled-card{padding:13px;gap:9px}
+}
