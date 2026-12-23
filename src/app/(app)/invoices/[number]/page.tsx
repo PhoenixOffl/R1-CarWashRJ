@@ -240,16 +240,20 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             <div className="inv-payment-mini-card">
               <div className="inv-payment-mini-value">
                 <PaymentOverviewIcon type="receipt" className="inv-payment-card-icon inv-payment-card-icon-red" />
-                <strong>{rs(subtotal)}</strong>
+                <div className="inv-payment-mini-copy">
+                  <strong>{rs(subtotal)}</strong>
+                  <span className="inv-payment-label">Subtotal</span>
+                </div>
               </div>
-              <span className="inv-payment-label">Subtotal</span>
             </div>
             <div className="inv-payment-mini-card">
               <div className="inv-payment-mini-value">
                 <PaymentOverviewIcon type="tag" className="inv-payment-card-icon inv-payment-card-icon-red" />
-                <strong className={inv.discount > 0 ? "is-discount" : ""}>{inv.discount > 0 ? "− " : ""}{rs(inv.discount)}</strong>
+                <div className="inv-payment-mini-copy">
+                  <strong className={inv.discount > 0 ? "is-discount" : ""}>{inv.discount > 0 ? "− " : ""}{rs(inv.discount)}</strong>
+                  <span className="inv-payment-label">Discount</span>
+                </div>
               </div>
-              <span className="inv-payment-label">Discount</span>
             </div>
           </div>
           <div className="inv-payment-total">
