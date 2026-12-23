@@ -47,41 +47,75 @@ export default function InvoiceActions({
       const element = document.querySelector<HTMLElement>(".inv");
       if (!element) throw new Error("Invoice content is not available");
 
-      // Render the existing invoice DOM and its loaded CSS. This keeps the PDF
-      // tied to the same design as the page instead of drawing a second layout.
-      const html2pdfModule = await import("html2pdf.js");
+      // Load capture and PDF libraries only when the user requests an export.
+      const [html2pdfModule, pdfModule] = await Promise.all([
+        import("html2pdf.js"),
+        import("jspdf"),
+      ]);
       const html2pdf = html2pdfModule.default;
-      const mobile = mode === "mobile";
-      const elementWidth = element.getBoundingClientRect().width;
-      const pxToMm = 25.4 / 96;
-      const contentHeightMm = Math.max(145, element.scrollHeight * pxToMm + 8);
-      const options = {
-        margin: mobile ? 0 : [10, 10, 10, 10],
-        filename: invoice.invoiceNumber + ".pdf",
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "#ffffff",
-          logging: false,
-          scrollX: 0,
-          scrollY: 0,
-          windowWidth: Math.max(document.documentElement.clientWidth, Math.ceil(elementWidth)),
-        },
-        jsPDF: {
-          unit: "mm",
-          format: mobile ? [Math.max(80, Math.min(120, elementWidth * pxToMm)), contentHeightMm] : "a4",
-          orientation: "portrait",
-          compress: true,
-        },
-        pagebreak: {
-          mode: ["css", "legacy"],
-          avoid: [".inv-header", ".inv-customer-profile", ".inv-footer", ".inv-tr", ".inv-table tr"],
-        },
-      };
+      const scale = 2;
+      const worker = html2pdf()
+        .set({
+          html2canvas: {
+            scale,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            logging: false,
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: Math.max(document.documentElement.clientWidth, element.scrollWidth),
+            windowHeight: Math.max(document.documentElement.clientHeight, element.scrollHeight),
+          },
+        })
+        .from(element)
+        .toCanvas();
+      const canvas = await worker.get("canvas") as HTMLCanvasElement;
+      if (!canvas.width || !canvas.height) throw new Error("Invoice capture returned an empty image");
 
-      const blob = await html2pdf().set(options).from(element).outputPdf("blob");
-      const file = new File([blob], invoice.invoiceNumber + ".pdf", { type: "application/pdf" });
+      const { jsPDF } = pdfModule;
+      const filename = invoice.invoiceNumber + ".pdf";
+      const cssWidthPx = canvas.width / scale;
+      const cssHeightPx = canvas.height / scale;
+      const pxToMm = 25.4 / 96;
+
+      let pdf: InstanceType<typeof jsPDF>;
+      if (mode === "mobile") {
+        // One continuous receipt page: never split or reflow the captured invoice.
+        const pageWidth = Math.max(80, Math.min(120, cssWidthPx * pxToMm));
+        const pageHeight = Math.max(145, pageWidth * canvas.height / canvas.width);
+        pdf = new jsPDF({ unit: "mm", format: [pageWidth, pageHeight], orientation: "portrait", compress: true });
+        pdf.addImage(canvas.toDataURL("JPEG", 0.98), "JPEG", 0, 0, pageWidth, pageHeight, undefined, "FAST");
+      } else {
+        // A4 pages are made from exact slices of the same full-page capture.
+        const margin = 8;
+        const pageWidth = 210 - margin * 2;
+        const pageHeight = 297 - margin * 2;
+        const sliceHeightPx = Math.max(1, Math.floor(canvas.width * pageHeight / pageWidth));
+        pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
+
+        let sourceY = 0;
+        let pageIndex = 0;
+        while (sourceY < canvas.height) {
+          if (pageIndex > 0) pdf.addPage();
+          const currentSliceHeight = Math.min(sliceHeightPx, canvas.height - sourceY);
+          const pageCanvas = document.createElement("canvas");
+          pageCanvas.width = canvas.width;
+          pageCanvas.height = currentSliceHeight;
+          const context = pageCanvas.getContext("2d");
+          if (!context) throw new Error("Could not prepare an A4 page");
+          context.fillStyle = "#ffffff";
+          context.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+          context.drawImage(canvas, 0, sourceY, canvas.width, currentSliceHeight, 0, 0, canvas.width, currentSliceHeight);
+
+          const renderedHeight = currentSliceHeight * pageWidth / canvas.width;
+          pdf.addImage(pageCanvas.toDataURL("JPEG", 0.98), "JPEG", margin, margin, pageWidth, renderedHeight, undefined, "FAST");
+          sourceY += currentSliceHeight;
+          pageIndex += 1;
+        }
+      }
+
+      const blob = pdf.output("blob");
+      const file = new File([blob], filename, { type: "application/pdf" });
       if (navigator.canShare?.({ files: [file] }) && navigator.share) {
         await navigator.share({
           files: [file],
@@ -89,12 +123,7 @@ export default function InvoiceActions({
           text: "R1 Car Wash invoice",
         });
       } else {
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = file.name;
-        link.click();
-        URL.revokeObjectURL(url);
+        pdf.save(filename);
         setMsg({ ok: true, text: "PDF downloaded. Open your Downloads folder to share it." });
       }
     } catch (error) {
