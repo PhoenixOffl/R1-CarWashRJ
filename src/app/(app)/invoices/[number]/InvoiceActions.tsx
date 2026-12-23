@@ -51,7 +51,8 @@ export default function InvoiceActions({
       const right = width - margin;
       const inner = width - margin * 2;
       const filename = invoice.invoiceNumber + ".pdf";
-      const pdf = new jsPDF({ unit: "mm", format: mobile ? [width, 1000] : "a4", orientation: "portrait", compress: true });
+      const mobilePageHeight = 280 + invoice.items.reduce((total, item) => total + 14 + Math.max(0, Math.ceil(item.serviceName.length / 28) - 1) * 4, 0);
+      const pdf = new jsPDF({ unit: "mm", format: mobile ? [width, mobilePageHeight] : "a4", orientation: "portrait", compress: true });
       const ink: [number,number,number] = [20,20,20];
       const red: [number,number,number] = [215,25,32];
       const grey: [number,number,number] = [110,110,110];
@@ -167,7 +168,6 @@ export default function InvoiceActions({
       t("PREMIUM CARE • PERFECT FINISH",width/2,y+(mobile?13:15),mobile?4.7:5.5,red,true,"center");
       y+=mobile?22:25;
 
-      if(mobile) pdf.internal.pageSize.height = Math.max(145,y+5);
       const blob=pdf.output("blob"), file=new File([blob],filename,{type:"application/pdf"});
       if(navigator.canShare?.({files:[file]})&&navigator.share){
         await navigator.share({files:[file],title:"Invoice "+invoice.invoiceNumber,text:"R1 Car Wash invoice"});
