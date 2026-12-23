@@ -254,7 +254,7 @@ body {
 .inv-footer::before { left: 6px; }
 .inv-footer::after { right: 6px; }
 .inv-footer b { display: block; font-family: "DM Sans", sans-serif; font-size: 14px; line-height: 1.35; font-weight: 700; text-align: center; }
-.inv-footer small { display: block; margin-top: 5px; color: #b8b8b8; font-family: "DM Sans", sans-serif; font-size: 9px; line-height: 1.3; font-weight: 500; letter-spacing: 1px; text-align: center; text-transform: uppercase; }
+.inv-footer small { display: block; margin-top: 5px; color: var(--red); font-family: "DM Sans", sans-serif; font-size: 9px; line-height: 1.3; font-weight: 500; letter-spacing: 1px; text-align: center; text-transform: uppercase; }
 .inv-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; padding: 25px; }
 @media (max-width: 600px) {
   .inv-header { display: block; padding: 22px 18px 20px; }
