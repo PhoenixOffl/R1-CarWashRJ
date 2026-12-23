@@ -222,7 +222,19 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <div className="inv-service-row" key={item.id}>
                   <article className="inv-service-card inv-service-name-card">
                     <span className="inv-service-card-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+                      {item.serviceName.toLowerCase().includes("interior") ? (
+                        <svg viewBox="0 0 24 24">
+                          <path d="M7 20h10M9 20l1-4h4l1 4M10 16V9a2 2 0 0 1 4 0v7M12 5V3M8 7 6.5 5.5M16 7l1.5-1.5M7 11H5M19 11h-2" />
+                          <path d="M10 12h4" />
+                        </svg>
+                      ) : item.serviceName.toLowerCase().includes("wash") ? (
+                        <svg viewBox="0 0 24 24">
+                          <path d="M12 3.5S6.5 10 6.5 14.5a5.5 5.5 0 0 0 11 0C17.5 10 12 3.5 12 3.5Z" />
+                          <path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5" />
+                        </svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+                      )}
                     </span>
                     <span className="inv-service-card-divider" aria-hidden="true" />
                     <div className="inv-service-card-copy">
