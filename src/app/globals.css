@@ -3099,3 +3099,23 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   border-radius:4px;
   background:#d71920;
 }
+
+/* Refined green payment-success and paid status treatments */
+.inv-payment-status.paid{
+  color:#65e69a;
+  background:#06351f;
+  border:1px solid #087a3c;
+  box-shadow:inset 0 0 0 1px rgba(101,230,154,.08);
+}
+.inv-payment-result.paid{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:5px 10px;
+  border:1px solid #8bd8a8;
+  border-radius:7px;
+  background:#eaf8ef;
+  color:#16713a;
+  line-height:1.2;
+  box-shadow:inset 0 0 0 1px rgba(22,113,58,.035);
+}
