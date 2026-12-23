@@ -3119,3 +3119,11 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   line-height:1.2;
   box-shadow:inset 0 0 0 1px rgba(22,113,58,.035);
 }
+
+/* Match PAID badge to the light-green Successful treatment */
+.inv-payment-status.paid{
+  color:#16713a;
+  background:#eaf8ef;
+  border:1px solid #8bd8a8;
+  box-shadow:inset 0 0 0 1px rgba(22,113,58,.035);
+}
