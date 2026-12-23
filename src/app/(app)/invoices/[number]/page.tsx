@@ -212,21 +212,21 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <h3>Services</h3>
               </div>
               <span className="inv-services-icon" aria-hidden="true">
-                <svg className="inv-services-gears-icon" viewBox="0 0 44 44" aria-hidden="true">
-                  <g fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round">
+                <svg className="inv-services-gears-icon" viewBox="2 2 40 40" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" strokeWidth="3.1" strokeLinejoin="round">
                     <g transform="translate(13 13)">
-                      <circle r="5.3" />
-                      <circle r="1.8" />
+                      <circle r="5.9" />
+                      <circle r="2.1" />
                       <path d="M-1.7-9.1h3.4v3.2h-3.4zM-1.7 5.9h3.4v3.2h-3.4zM5.9-1.7h3.2v3.4H5.9zM-9.1-1.7h3.2v3.4h-3.2zM-7.7-7.7l2.4-2.4 2.3 2.3-2.4 2.4zM5.3 5.3l2.4 2.4-2.4 2.4-2.4-2.4zM5.3-5.3l2.4-2.4 2.4 2.4-2.4 2.4zM-7.7 7.7l2.4-2.4 2.4 2.4-2.4 2.4z" />
                     </g>
                     <g transform="translate(31 17) scale(.82)">
-                      <circle r="5.3" />
-                      <circle r="1.8" />
+                      <circle r="5.9" />
+                      <circle r="2.1" />
                       <path d="M-1.7-9.1h3.4v3.2h-3.4zM-1.7 5.9h3.4v3.2h-3.4zM5.9-1.7h3.2v3.4H5.9zM-9.1-1.7h3.2v3.4h-3.2zM-7.7-7.7l2.4-2.4 2.3 2.3-2.4 2.4zM5.3 5.3l2.4 2.4-2.4 2.4-2.4-2.4zM5.3-5.3l2.4-2.4 2.4 2.4-2.4 2.4zM-7.7 7.7l2.4-2.4 2.4 2.4-2.4 2.4z" />
                     </g>
                     <g transform="translate(22 32) scale(.82)">
-                      <circle r="5.3" />
-                      <circle r="1.8" />
+                      <circle r="5.9" />
+                      <circle r="2.1" />
                       <path d="M-1.7-9.1h3.4v3.2h-3.4zM-1.7 5.9h3.4v3.2h-3.4zM5.9-1.7h3.2v3.4H5.9zM-9.1-1.7h3.2v3.4h-3.2zM-7.7-7.7l2.4-2.4 2.3 2.3-2.4 2.4zM5.3 5.3l2.4 2.4-2.4 2.4-2.4-2.4zM5.3-5.3l2.4-2.4 2.4 2.4-2.4 2.4zM-7.7 7.7l2.4-2.4 2.4 2.4-2.4 2.4z" />
                     </g>
                   </g>
