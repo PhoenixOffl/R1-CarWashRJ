@@ -107,6 +107,8 @@ async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement
     "left:-10000px",
     "top:0",
     "width:850px",
+    "padding-top:15px",
+    "box-sizing:content-box",
     "z-index:-1",
     "pointer-events:none",
     "background:#fff",
@@ -122,7 +124,7 @@ async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement
 
   const style = document.createElement("style");
   style.textContent = `
-    .inv-pdf-a4 .inv-header { display:block !important; margin-top:-15px !important; margin-bottom:16px !important; padding:18px 30px 14px !important; }
+    .inv-pdf-a4 .inv-header { display:block !important; margin-top:1px !important; margin-bottom:16px !important; padding:18px 30px 14px !important; }
     .inv-pdf-a4 .inv-brand { display:flex !important; width:auto !important; align-items:center !important; }
     .inv-pdf-a4 .inv-logo { width:140px !important; height:169px !important; flex:0 0 140px !important; }
     .inv-pdf-a4 .inv-brand-copy { flex:1 1 auto !important; width:auto !important; min-width:0 !important; padding-left:0 !important; }
