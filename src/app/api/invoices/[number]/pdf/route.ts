@@ -6,11 +6,29 @@ import { getSession } from "@/lib/auth/session";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
+type PdfBrowser = Awaited<ReturnType<typeof playwrightChromium.launch>>;
+let sharedBrowserPromise: Promise<PdfBrowser> | null = null;
+
+async function getSharedBrowser(): Promise<PdfBrowser> {
+  if (!sharedBrowserPromise) {
+    sharedBrowserPromise = playwrightChromium.launch({
+      args: chromium.args,
+      executablePath: await chromium.executablePath(),
+      headless: true,
+    }).catch((error) => {
+      sharedBrowserPromise = null;
+      throw error;
+    });
+  }
+  return sharedBrowserPromise;
+}
+
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ number: string }> },
 ) {
-  let browser: Awaited<ReturnType<typeof playwrightChromium.launch>> | undefined;
+  let page: Awaited<ReturnType<PdfBrowser["newPage"]>> | undefined;
+  const startedAt = Date.now();
   try {
     const session = await getSession();
     if (!session) return NextResponse.json({ error: "Your session has expired. Please sign in again." }, { status: 401 });
@@ -20,44 +38,34 @@ export async function GET(
     }
 
     const mode = request.nextUrl.searchParams.get("mode") === "a4" ? "a4" : "mobile";
-    // Render terminates public HTTPS at its proxy; the app process itself
-    // listens on plain HTTP (localhost:10000). Never build the browser URL
-    // from request.nextUrl.origin, which can expose that internal origin.
-    const publicOrigin = process.env.RENDER_EXTERNAL_URL;
-    const forwardedHost = request.headers.get("x-forwarded-host");
-    const host = forwardedHost || request.headers.get("host");
-    const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() || "https";
-    const origin = publicOrigin || (host ? `${forwardedProto}://${host}` : "");
-    if (!origin || new URL(origin).hostname === "localhost") {
-      return NextResponse.json({ error: "Could not determine the public website URL for PDF generation." }, { status: 500 });
-    }
+    // Render's app server listens on plain HTTP internally. Calling it directly
+    // avoids a public HTTPS round-trip and proxy overhead for every PDF.
+    const port = process.env.PORT || "10000";
+    const origin = `http://127.0.0.1:${port}`;
     const cookie = request.headers.get("cookie");
     if (!cookie) return NextResponse.json({ error: "Authentication required" }, { status: 401 });
 
-    browser = await playwrightChromium.launch({
-      args: chromium.args,
-      executablePath: await chromium.executablePath(),
-      headless: true,
-    });
-
-    const page = await browser.newPage({
+    const browser = await getSharedBrowser();
+    page = await browser.newPage({
       viewport: { width: mode === "a4" ? 900 : 430, height: 1100 },
       deviceScaleFactor: 1,
     });
+    page.setDefaultTimeout(10000);
     await page.setExtraHTTPHeaders({ cookie });
     await page.emulateMedia({ media: "print" });
 
     const invoiceUrl = new URL(`/invoices/${encodeURIComponent(number)}`, origin).toString();
-    const response = await page.goto(invoiceUrl, { waitUntil: "networkidle", timeout: 45000 });
+    const response = await page.goto(invoiceUrl, { waitUntil: "domcontentloaded", timeout: 12000 });
     if (!response || !response.ok()) {
       return NextResponse.json({ error: "Could not load invoice for PDF export" }, { status: 502 });
     }
 
-    await page.locator(".inv").waitFor({ state: "visible", timeout: 15000 });
+    await page.locator(".inv").waitFor({ state: "visible", timeout: 10000 });
     await page.evaluate(async () => {
-      await document.fonts.ready;
+      const fonts = document.fonts.ready.catch(() => undefined);
       const images = Array.from(document.querySelectorAll<HTMLImageElement>(".inv img"));
-      await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+      const decoded = Promise.all(images.map((image) => image.decode().catch(() => undefined)));
+      await Promise.race([Promise.all([fonts, decoded]), new Promise((resolve) => setTimeout(resolve, 5000))]);
     });
 
     await page.addStyleTag({
@@ -111,6 +119,7 @@ export async function GET(
       });
     }
 
+    console.info(`Invoice PDF generated in ${Date.now() - startedAt}ms (mode=${mode})`);
     return new NextResponse(new Uint8Array(pdf), {
       headers: {
         "Content-Type": "application/pdf",
@@ -126,6 +135,6 @@ export async function GET(
       { status: 500 },
     );
   } finally {
-    if (browser) await browser.close().catch(() => undefined);
+    if (page) await page.close().catch(() => undefined);
   }
 }
