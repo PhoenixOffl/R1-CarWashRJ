@@ -3314,3 +3314,20 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-payment-breakdown .inv-payment-mini-value > .inv-payment-mini-copy{
   order:1 !important;
 }
+
+
+/* Remove the icon tile border/background; retain only the subtle divider */
+.inv-payment-breakdown .inv-payment-mini-value > .inv-payment-card-icon{
+  box-sizing:content-box !important;
+  padding:0 12px 0 0 !important;
+  border:0 !important;
+  border-right:1px solid #d8d8d8 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+@media(max-width:600px){
+  .inv-payment-breakdown .inv-payment-mini-value > .inv-payment-card-icon{
+    padding-right:10px !important;
+  }
+}
