@@ -2884,3 +2884,25 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   border-radius:0;
   background:#e5e5e5;
 }
+
+/* Move R1 red accent to the top edge of the complete Services card */
+.inv-services-panel {
+  position:relative;
+  overflow:hidden;
+  border-top:0;
+}
+.inv-services-panel::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  background:#d71920;
+}
+.inv-services-accent {
+  height:1px;
+  margin:0 0 12px;
+  border-radius:0;
+  background:#e5e5e5;
+}
