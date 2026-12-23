@@ -136,20 +136,69 @@ async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
     return pdf.output("blob");
   }
 
-  // A4 is paginated instead of shrinking the complete invoice onto one sheet.
-  // This keeps text readable when an invoice contains many services or notes.
+  // A4 pagination follows real invoice section boundaries instead of
+  // cutting the tall capture at fixed pixel intervals. This keeps the
+  // customer profile, service cards, payment overview and footer together.
   const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
   const contentWidth = pageWidth - A4_MARGIN_PT * 2;
   const contentHeight = pageHeight - A4_MARGIN_PT * 2;
   const scale = contentWidth / canvas.width;
-  const sourceSliceHeight = Math.max(1, Math.floor(contentHeight / scale));
-  const pageCount = Math.ceil(canvas.height / sourceSliceHeight);
+  const maxSourcePageHeight = Math.max(1, Math.floor(contentHeight / scale));
+  const captureScale = canvas.width / Math.max(1, node.getBoundingClientRect().width);
 
-  for (let pageIndex = 0; pageIndex < pageCount; pageIndex += 1) {
-    const sourceY = pageIndex * sourceSliceHeight;
-    const sliceHeight = Math.min(sourceSliceHeight, canvas.height - sourceY);
+  const sections = Array.from(node.children)
+    .filter((child): child is HTMLElement => child instanceof HTMLElement)
+    .map((child) => {
+      const rect = child.getBoundingClientRect();
+      const invoiceRect = node.getBoundingClientRect();
+      return {
+        top: Math.max(0, Math.floor((rect.top - invoiceRect.top) * captureScale)),
+        bottom: Math.min(canvas.height, Math.ceil((rect.bottom - invoiceRect.top) * captureScale)),
+      };
+    })
+    .filter((section) => section.bottom > section.top)
+    .sort((a, b) => a.top - b.top);
+
+  const pageRanges: { start: number; end: number }[] = [];
+  let pageStart = 0;
+  let pageEnd = Math.min(canvas.height, maxSourcePageHeight);
+
+  for (const section of sections) {
+    const sectionHeight = section.bottom - section.top;
+
+    // A single exceptionally tall section may need to span pages; all normal
+    // invoice sections are moved intact to the next page when they don't fit.
+    if (sectionHeight > maxSourcePageHeight) {
+      if (section.top > pageStart) pageRanges.push({ start: pageStart, end: section.top });
+      let splitStart = section.top;
+      while (section.bottom - splitStart > maxSourcePageHeight) {
+        pageRanges.push({ start: splitStart, end: splitStart + maxSourcePageHeight });
+        splitStart += maxSourcePageHeight;
+      }
+      pageStart = splitStart;
+      pageEnd = Math.min(canvas.height, pageStart + maxSourcePageHeight);
+      continue;
+    }
+
+    if (section.bottom > pageEnd && section.top > pageStart) {
+      pageRanges.push({ start: pageStart, end: section.top });
+      pageStart = section.top;
+      pageEnd = Math.min(canvas.height, pageStart + maxSourcePageHeight);
+    }
+  }
+
+  if (pageStart < canvas.height) pageRanges.push({ start: pageStart, end: canvas.height });
+
+  // Guard against empty/invalid ranges and preserve a valid PDF if a browser
+  // reports unexpected layout geometry.
+  const validRanges = pageRanges.filter((range) => range.end > range.start);
+  if (!validRanges.length) validRanges.push({ start: 0, end: canvas.height });
+
+  for (let pageIndex = 0; pageIndex < validRanges.length; pageIndex += 1) {
+    const { start: sourceY, end: sourceEnd } = validRanges[pageIndex];
+    const sliceHeight = sourceEnd - sourceY;
     const slice = document.createElement("canvas");
     slice.width = canvas.width;
     slice.height = sliceHeight;
