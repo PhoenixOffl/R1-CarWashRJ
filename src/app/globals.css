@@ -3786,3 +3786,13 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .inv-service-amount { font-size:16px; }
   .inv-service-calculation { font-size:9px; }
 }
+
+
+/* Match Services eyebrow spacing to the approved Payment Overview heading */
+.inv-services-title-group { gap:5px; }
+.inv-services-title-group .inv-services-eyebrow { margin:0; }
+.inv-services-title-group h3 { line-height:1.15; }
+.inv-services-accent { display:none !important; }
+@media (max-width:600px) {
+  .inv-services-title-group { gap:5px; }
+}
