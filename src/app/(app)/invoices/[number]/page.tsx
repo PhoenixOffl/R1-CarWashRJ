@@ -267,7 +267,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               {paymentAllocations.map((payment, index) => (
                 <div className="inv-payment-split-card" key={`${payment.method}-${index}`}>
                   <div className="inv-payment-inline-value">
-                    <PaymentOverviewIcon type={/cash/i.test(payment.method) ? "cash" : "upi"} className="inv-payment-card-icon inv-payment-card-icon-green" />
+                    <PaymentOverviewIcon type={/cash/i.test(payment.method) ? "cash" : /upi|gpay|google pay|phonepe|paytm/i.test(payment.method) ? "upi" : "card"} className="inv-payment-card-icon inv-payment-card-icon-green" />
                     <div className="inv-payment-detail-copy">
                       <strong>{rs(payment.amount)}</strong>
                       <span className="inv-payment-detail-label">{payment.method}</span>
