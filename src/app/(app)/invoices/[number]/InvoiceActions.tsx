@@ -64,7 +64,50 @@ export default function InvoiceActions({
             scrollX: 0,
             scrollY: 0,
             windowWidth: Math.max(document.documentElement.clientWidth, element.scrollWidth),
-            windowHeight: Math.max(document.documentElement.clientHeight, element.scrollHeight),
+            windowHeight: Math.max(document.documentElement.clientHeight, element.scrollHeight + 160),
+            onclone: (clonedDocument: Document) => {
+              const invoiceClone = clonedDocument.querySelector<HTMLElement>(".inv");
+              if (!invoiceClone) return;
+
+              // The live page can contain mobile/print overflow constraints.
+              // Relax only the cloned capture so all invoice content is measured.
+              invoiceClone.style.height = "auto";
+              invoiceClone.style.minHeight = "0";
+              invoiceClone.style.maxHeight = "none";
+              invoiceClone.style.overflow = "visible";
+
+              const header = invoiceClone.querySelector<HTMLElement>(".inv-header");
+              if (header) {
+                header.style.height = "auto";
+                header.style.minHeight = "0";
+                header.style.maxHeight = "none";
+                header.style.overflow = "visible";
+                header.style.paddingBottom = "12px";
+              }
+
+              const businessInfo = invoiceClone.querySelector<HTMLElement>(".inv-business-info");
+              if (businessInfo) {
+                businessInfo.style.height = "auto";
+                businessInfo.style.overflow = "visible";
+              }
+              invoiceClone.querySelectorAll<HTMLElement>(".inv-info-line, .inv-address-text").forEach((node) => {
+                node.style.height = "auto";
+                node.style.minHeight = "0";
+                node.style.maxHeight = "none";
+                node.style.overflow = "visible";
+                node.style.whiteSpace = "normal";
+              });
+
+              const footer = invoiceClone.querySelector<HTMLElement>(".inv-footer");
+              if (footer) {
+                footer.style.height = "auto";
+                footer.style.minHeight = "48px";
+                footer.style.maxHeight = "none";
+                footer.style.overflow = "visible";
+                footer.style.marginBottom = "12px";
+                footer.style.boxSizing = "border-box";
+              }
+            },
           },
         })
         .from(element) as any;
