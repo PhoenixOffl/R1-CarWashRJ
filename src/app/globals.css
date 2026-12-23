@@ -2920,3 +2920,11 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     border-radius:14px 14px 0 0;
   }
 }
+
+/* Match the approved invoice header accent: use a real rounded top border */
+.inv-services-panel {
+  border-top:4px solid #ee0a10;
+}
+.inv-services-panel::before {
+  content:none;
+}
