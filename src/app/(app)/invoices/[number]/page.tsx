@@ -214,17 +214,26 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             </div>
             <div className="inv-services-accent" />
             <div className="inv-service-list">
-              {items.map((item, index) => (
-                <article className="inv-service-card" key={item.id}>
-                  <div className="inv-service-main">
-                    <span className="inv-service-number">{String(index + 1).padStart(2, "0")}</span>
-                    <strong className="inv-service-name">{item.serviceName}</strong>
+              {items.map((item) => (
+                <div className="inv-service-row" key={item.id}>
+                  <article className="inv-service-card inv-service-name-card">
+                    <span className="inv-service-card-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+                    </span>
+                    <span className="inv-service-card-divider" aria-hidden="true" />
+                    <div className="inv-service-card-copy">
+                      <strong className="inv-service-name">{item.serviceName}</strong>
+                      {item.quantity > 1 && (
+                        <span className="inv-service-calculation">{rs(item.price)} × {item.quantity}</span>
+                      )}
+                    </div>
+                  </article>
+                  <article className="inv-service-card inv-service-price-card">
+                    <span className="inv-service-card-icon inv-service-price-icon" aria-hidden="true">₹</span>
+                    <span className="inv-service-card-divider" aria-hidden="true" />
                     <strong className="inv-service-amount">{rs(item.price * item.quantity)}</strong>
-                  </div>
-                  {item.quantity > 1 && (
-                    <div className="inv-service-calculation">{rs(item.price)} × {item.quantity}</div>
-                  )}
-                </article>
+                  </article>
+                </div>
               ))}
             </div>
           </div>
