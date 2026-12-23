@@ -2975,3 +2975,11 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     border-radius:14px 14px 0 0;
   }
 }
+
+/* Follow the Services panel's exact outer corner radius */
+.inv-services-panel::before {
+  border-top-left-radius:inherit;
+  border-top-right-radius:inherit;
+  border-bottom-left-radius:0;
+  border-bottom-right-radius:0;
+}
