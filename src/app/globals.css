@@ -3426,3 +3426,81 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   }
 }
 
+
+/* Split-payment invoices: two equal-width method cards on mobile and desktop */
+.inv-payment-split-methods{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:12px !important;
+  width:100%;
+}
+.inv-payment-split-card{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-width:0 !important;
+  padding:13px 10px !important;
+  border:1px solid #dcebe1 !important;
+  border-radius:13px !important;
+  background:#f1faf4 !important;
+}
+.inv-payment-split-card .inv-payment-inline-value{
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:9px !important;
+  min-width:0 !important;
+}
+.inv-payment-split-card .inv-payment-card-icon{
+  display:block !important;
+  box-sizing:content-box !important;
+  width:20px !important;
+  height:20px !important;
+  flex:0 0 20px !important;
+  padding:0 9px 0 0 !important;
+  border:0 !important;
+  border-right:1px solid #cddbd1 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#16803c !important;
+}
+.inv-payment-split-card .inv-payment-detail-copy{
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:flex-start !important;
+  justify-content:center !important;
+  gap:2px !important;
+  min-width:0 !important;
+}
+.inv-payment-split-card .inv-payment-detail-copy strong{
+  color:#171717 !important;
+  font-size:clamp(16px,2vw,22px) !important;
+  line-height:1.12 !important;
+  font-weight:850 !important;
+  font-variant-numeric:tabular-nums !important;
+  white-space:nowrap !important;
+}
+.inv-payment-split-card .inv-payment-detail-label{
+  display:block !important;
+  margin:0 !important;
+  color:#858585 !important;
+  font-size:9px !important;
+  font-weight:800 !important;
+  letter-spacing:.4px !important;
+  line-height:1.25 !important;
+  text-transform:uppercase !important;
+  overflow-wrap:anywhere !important;
+}
+@media(max-width:600px){
+  .inv-payment-split-methods{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+  .inv-payment-split-card{padding:11px 7px !important;border-radius:11px !important}
+  .inv-payment-split-card .inv-payment-inline-value{gap:7px !important}
+  .inv-payment-split-card .inv-payment-card-icon{width:18px !important;height:18px !important;flex-basis:18px !important;padding-right:7px !important}
+  .inv-payment-split-card .inv-payment-detail-copy strong{font-size:15px !important}
+  .inv-payment-split-card .inv-payment-detail-label{font-size:8px !important;letter-spacing:.25px !important}
+}
+@media print{
+  .inv-payment-split-card{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
