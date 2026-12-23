@@ -2996,3 +2996,19 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-services-panel::before {
   content:none;
 }
+
+/* Reuse the exact top-accent card treatment from Invoice History cards */
+.inv-customer-profile,
+.inv-services-panel {
+  position:relative;
+  overflow:hidden;
+  border:1px solid #e5e5e5;
+  border-top:5px solid var(--red);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);
+}
+.inv-customer-profile::before,
+.inv-services-panel::before {
+  content:none !important;
+}
