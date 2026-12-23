@@ -45,7 +45,7 @@ export async function GET(
       deviceScaleFactor: 1,
     });
     await page.setExtraHTTPHeaders({ cookie });
-    await page.emulateMedia({ media: "screen" });
+    await page.emulateMedia({ media: "print" });
 
     const invoiceUrl = new URL(`/invoices/${encodeURIComponent(number)}`, origin).toString();
     const response = await page.goto(invoiceUrl, { waitUntil: "networkidle", timeout: 45000 });
@@ -62,20 +62,29 @@ export async function GET(
 
     await page.addStyleTag({
       content: `
-        html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; }
+        @page { margin: 0; }
+        html, body { width: 100% !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; overflow: visible !important; }
+        body { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         .r-mobile-nav, .r-desktop-nav, .r-page-header, .inv-actions, .inv-action-layout, .no-print { display: none !important; }
-        .r-container { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }
-        .inv { margin: 0 auto !important; box-shadow: none !important; break-inside: auto !important; }
-        .inv-header, .inv-business-info, .inv-info-line, .inv-address-text, .inv-footer { height: auto !important; max-height: none !important; overflow: visible !important; }
-        .inv-address-text { display: block !important; -webkit-line-clamp: unset !important; white-space: normal !important; }
-        .inv-footer { min-height: 48px !important; margin-bottom: 12px !important; box-sizing: border-box !important; }
+        .r-container { width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; overflow: visible !important; }
+        .inv { display: block !important; width: 100% !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: none !important; margin: 0 !important; padding-bottom: 4mm !important; box-shadow: none !important; overflow: visible !important; break-inside: auto !important; page-break-inside: auto !important; }
+        .inv-header, .inv-business-info, .inv-info-line, .inv-address-text, .inv-footer { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; }
+        .inv-address-text { display: block !important; -webkit-line-clamp: unset !important; -webkit-box-orient: initial !important; white-space: normal !important; }
+        .inv-header, .inv-details, .inv-table-wrap, .inv-bottom, .inv-customer-profile, .inv-services, .inv-services-panel, .inv-payment-overview, .inv-notes-after-payment, .inv-footer { break-inside: auto !important; page-break-inside: auto !important; }
+        .inv-table, .inv-table tr, .inv-service-card { break-inside: avoid !important; page-break-inside: avoid !important; }
+        .inv-footer { min-height: 48px !important; margin-bottom: 4mm !important; box-sizing: border-box !important; }
       `,
     });
 
     const invoice = page.locator(".inv");
     const dimensions = await invoice.evaluate((node) => {
       const rect = node.getBoundingClientRect();
-      return { width: rect.width, height: Math.max(node.scrollHeight, rect.height) };
+      const documentHeight = Math.max(
+        document.documentElement.scrollHeight,
+        document.body.scrollHeight,
+        Math.ceil(rect.bottom + window.scrollY),
+      );
+      return { width: rect.width, height: documentHeight };
     });
 
     let pdf: Buffer;
@@ -89,7 +98,9 @@ export async function GET(
       });
     } else {
       const pageWidthMm = 100;
-      const pageHeightMm = Math.max(145, dimensions.height * pageWidthMm / dimensions.width * 0.96);
+      // Measure after print media is active; use the whole document height so
+      // Chromium cannot silently split the receipt into an extra page.
+      const pageHeightMm = Math.max(145, dimensions.height * 25.4 / 96 * pageWidthMm / dimensions.width);
       pdf = await page.pdf({
         width: `${pageWidthMm}mm`,
         height: `${pageHeightMm}mm`,
