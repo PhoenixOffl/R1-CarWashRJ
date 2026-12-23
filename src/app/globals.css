@@ -2686,7 +2686,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-title h2 { margin:0; font-size:24px; }
 .inv-meta { text-align:right; }
 @media (max-width:600px) {
- .inv-header { margin:10px 12px; padding:14px 14px 11px; }
+ .inv-header { margin:10px 8px; padding:14px 14px 11px; }
  .inv-logo-wrap { width:29%; flex:0 0 29%; padding-right:9px; margin-right:7px; }
  .inv-logo-wrap::after { right:4px; }
  .inv-logo { width:100%; transform:translateX(8px) scale(1.50); transform-origin:center; }
@@ -2750,7 +2750,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-payment-card { margin:0 30px 22px; padding:16px 18px; border:1px solid #e5e5e5; border-radius:13px; background:#fff; }
 .inv-payment-card .inv-card-title { margin-bottom:10px; }
 @media (max-width:600px) {
- .inv-identity-section { padding:0 12px 18px; }
+ .inv-identity-section { padding:0 8px 18px; }
  .inv-identity-section .inv-title { gap:10px; padding:14px 0 6px; }
  .inv-title-copy h2 { font-size:27px; }
  .inv-meta-panel { min-width:145px; padding:10px 11px; }
@@ -2794,7 +2794,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-service-amount { flex:0 0 auto; color:#171717; font-size:15px; font-weight:850; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .inv-service-calculation { margin:5px 0 0 40px; color:#888; font-size:10px; font-weight:600; font-variant-numeric:tabular-nums; }
 @media (max-width:600px) {
- .inv-services { padding:0 12px; }
+ .inv-services { padding:0 8px; }
  .inv-services-heading { margin-bottom:10px; }
  .inv-services-heading h3 { font-size:16px; }
  .inv-service-list { gap:7px; }
@@ -2838,7 +2838,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-services-total { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:13px; padding-top:13px; border-top:1px solid #e8e8e8; color:#171717; font-size:14px; font-weight:800; }
 .inv-services-total strong:last-child { color:#d71920; font-size:21px; font-variant-numeric:tabular-nums; }
 @media (max-width:600px) {
- .inv-services { margin:0 12px 18px; }
+ .inv-services { margin:0 8px 18px; }
  .inv-services-panel { padding:13px; border-radius:14px; }
  .inv-services-heading { margin-bottom:10px; }
  .inv-services-heading h3 { font-size:16px; }
@@ -3042,7 +3042,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-payment-balance strong{color:#55df7a;font-size:24px;font-variant-numeric:tabular-nums}
 .inv-payment-balance-note{color:#55df7a}
 .inv-notes-after-payment{margin:0 30px 22px;padding:0}
-@media(max-width:600px){.inv-identity-section{padding-bottom:12px}.inv-payment-overview{margin:0 12px 12px;padding:15px;border-radius:16px}.inv-payment-overview-head{margin-bottom:13px}.inv-payment-eyebrow{font-size:9px}.inv-payment-status{padding:7px 10px;font-size:9px}.inv-payment-breakdown,.inv-payment-settlement{gap:8px}.inv-payment-mini-card,.inv-payment-detail-card{padding:11px;border-radius:11px}.inv-payment-label,.inv-payment-detail-label{font-size:9px}.inv-payment-total{margin:9px 0;padding:13px}.inv-payment-detail-card{min-height:86px}.inv-payment-detail-card strong{font-size:16px}.inv-payment-balance strong{font-size:21px}.inv-notes-after-payment{margin:0 12px 12px}}
+@media(max-width:600px){.inv-identity-section{padding-bottom:12px}.inv-payment-overview{margin:0 8px 12px;padding:15px;border-radius:16px}.inv-payment-overview-head{margin-bottom:13px}.inv-payment-eyebrow{font-size:9px}.inv-payment-status{padding:7px 10px;font-size:9px}.inv-payment-breakdown,.inv-payment-settlement{gap:8px}.inv-payment-mini-card,.inv-payment-detail-card{padding:11px;border-radius:11px}.inv-payment-label,.inv-payment-detail-label{font-size:9px}.inv-payment-total{margin:9px 0;padding:13px}.inv-payment-detail-card{min-height:86px}.inv-payment-detail-card strong{font-size:16px}.inv-payment-balance strong{font-size:21px}.inv-notes-after-payment{margin:0 8px 12px}}
 @media print{.inv-payment-overview{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
 /* Light invoice variant of the approved R1 Payment Overview */
@@ -3616,7 +3616,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .inv-note-primary { color: #292929; font-size: 12.5px; font-weight: 600; }
 .inv-note-secondary { color: #858585; font-size: 11.5px; font-weight: 400; }
 @media (max-width: 600px) {
-  .inv-notes-after-payment:not(.inv-notes-historical) { margin: 0 12px 15px; padding: 10px 11px; }
+  .inv-notes-after-payment:not(.inv-notes-historical) { margin: 0 8px 15px; padding: 10px 11px; }
   .inv-note-inline { gap: 9px; }
   .inv-note-primary { font-size: 12px; }
   .inv-note-secondary { font-size: 11px; }
