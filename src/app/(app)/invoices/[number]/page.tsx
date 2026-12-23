@@ -383,6 +383,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
             paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
             discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
+            paymentAllocations, historical, historicalNotes,
             items: items.map((item) => ({ serviceName: item.serviceName, price: item.price, quantity: 1 }))
           }} />
       </div>
