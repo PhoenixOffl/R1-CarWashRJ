@@ -56,9 +56,14 @@ export default function InvoiceActions({
 
       const { default: html2pdf } = await import("html2pdf.js");
       const isMobile = mode === "mobile";
-      const targetWidth = isMobile ? Math.max(320, document.documentElement.clientWidth) : 718;
+      // Capture at the invoice's real rendered width, not the full browser
+      // viewport. This preserves the exact responsive column widths, margins,
+      // and card proportions used by the live React page.
+      const viewportWidth = document.documentElement.clientWidth;
+      const sourceWidth = Math.ceil(invoiceElement.getBoundingClientRect().width);
+      const targetWidth = isMobile ? sourceWidth : 718;
       const sourceHeight = invoiceElement.scrollHeight;
-      const mobileHeightMm = Math.max(100, Math.ceil((sourceHeight / targetWidth) * 100 * 1.2));
+      const mobileHeightMm = Math.max(100, Math.ceil((sourceHeight / sourceWidth) * 100) + 2);
       const fileName = `${invoice.invoiceNumber}.pdf`;
 
       const options = {
@@ -71,7 +76,7 @@ export default function InvoiceActions({
           backgroundColor: "#ffffff",
           scrollX: 0,
           scrollY: 0,
-          windowWidth: targetWidth,
+          windowWidth: isMobile ? viewportWidth : targetWidth,
           onclone: (clonedDocument: Document) => {
             const clonedInvoice = clonedDocument.querySelector<HTMLElement>(".inv");
             if (!clonedInvoice) return;
