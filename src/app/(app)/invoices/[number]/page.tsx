@@ -193,20 +193,30 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           <span data-testid="invoice-status" className={`inv-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
         </div>
 
-        <div className="inv-table-wrap">
-          <table className="inv-table">
-            <thead><tr><th className="c">#</th><th>Service</th><th className="rt">Rate (₹)</th><th className="c">Qty</th><th className="rt">Amount (₹)</th></tr></thead>
-            <tbody>{items.map((item, index) => (
-              <tr key={item.id}>
-                <td className="c">{index + 1}</td>
-                <td className="svc">{item.serviceName}</td>
-                <td className="rt">{rs(item.price)}</td>
-                <td className="c">{item.quantity}</td>
-                <td className="rt">{rs(item.price * item.quantity)}</td>
-              </tr>
-            ))}</tbody>
-          </table>
-        </div>
+        <section className="inv-services" aria-label="Service breakdown">
+          <div className="inv-services-heading">
+            <div>
+              <h3>Service Breakdown</h3>
+            </div>
+            <span className="inv-services-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 17 1.5-5h11L19 17M3 17h18v3H3zM7 12l2-5h6l2 5M6 20v1M18 20v1"/></svg>
+            </span>
+          </div>
+          <div className="inv-service-list">
+            {items.map((item, index) => (
+              <article className="inv-service-card" key={item.id}>
+                <div className="inv-service-main">
+                  <span className="inv-service-number">{String(index + 1).padStart(2, "0")}</span>
+                  <strong className="inv-service-name">{item.serviceName}</strong>
+                  <strong className="inv-service-amount">{rs(item.price * item.quantity)}</strong>
+                </div>
+                {item.quantity > 1 && (
+                  <div className="inv-service-calculation">{rs(item.price)} × {item.quantity}</div>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
 
         <div className="inv-bottom">
           <div className="inv-notes"><b>{historical ? "Historical Notes" : "Notes"}</b>
