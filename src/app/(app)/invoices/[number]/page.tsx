@@ -309,8 +309,24 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           )}
         </section>
 
-        <div className="inv-notes inv-notes-after-payment"><b>{historical ? "Historical Notes" : "Notes"}</b>
-          {historical ? (historicalNotes || "No additional notes recorded.") : <>Please check your vehicle before leaving.<br />Thank you for choosing R1 Car Wash.</>}
+        <div className={`inv-notes inv-notes-after-payment${historical ? " inv-notes-historical" : ""}`}>
+          {historical ? (
+            <>
+              <b>Historical Notes</b>
+              {historicalNotes || "No additional notes recorded."}
+            </>
+          ) : (
+            <div className="inv-note-inline">
+              <span className="inv-note-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M8.5 12h7M8.5 15.5h7"/></svg>
+              </span>
+              <span className="inv-note-divider" aria-hidden="true" />
+              <span className="inv-note-copy">
+                <span className="inv-note-primary">Please check your vehicle before leaving.</span>
+                <span className="inv-note-secondary">Thank you for choosing R1 Car Wash.</span>
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
