@@ -185,14 +185,15 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
             <div className="inv-customer-hero" style={{ borderTop: 0, padding: "16px 19px 17px" }}>
               <span style={{ display: "block", marginBottom: 12, color: "#d71920", fontSize: 10, lineHeight: 1.2, fontWeight: 900, letterSpacing: 1.1 }}>R1 / BILL TO</span>
               <div className="inv-profile-heading" style={{ gap: 12 }}>
-                <strong style={{ color: "#171717", fontSize: 15, lineHeight: 1.2, letterSpacing: .15 }}>CUSTOMER PROFILE</strong>
-                <span className="inv-customer-type" style={{ marginLeft: "auto", whiteSpace: "nowrap" }}>{inv.customerId ? `CUST-${String(inv.customerId).padStart(4, "0")}` : "WALK-IN"}</span>
+                <strong style={{ color: "#171717", fontSize: 17, lineHeight: 1.2, fontWeight: 900, letterSpacing: .15 }}>CUSTOMER PROFILE</strong>
+                <span className="inv-customer-type" style={{ marginLeft: "auto", whiteSpace: "nowrap", background: "#f1f1f1", borderColor: "#e5e5e5", color: "#555" }}>{inv.customerId ? `CUST-${String(inv.customerId).padStart(4, "0")}` : "WALK-IN"}</span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 20 }}>
-                <span className="inv-profile-symbol" style={{ flex: "0 0 58px", width: 58, height: 58 }}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+              <div aria-hidden="true" style={{ height: 1, background: "#e5e5e5", margin: "16px 0 20px" }} />
+              <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+                <span className="inv-profile-symbol" style={{ flex: "0 0 64px", width: 64, height: 64 }}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
                 <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 7 }}>
                   <h3 style={{ margin: 0 }}>{inv.customerName}</h3>
-                  <div className="inv-profile-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 1.5a14 14 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1-2-2Z"/></svg><span aria-hidden="true" style={{ width: 1, height: 18, flex: "0 0 1px", background: "#d8d8d8", margin: "0 2px" }} /><span>{inv.customerPhone || "Phone number unavailable"}</span></div>
+                  <div className="inv-profile-phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2 1.5a14 14 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1-2-2Z"/></svg><span aria-hidden="true" style={{ width: 1, height: 18, flex: "0 0 1px", background: "#d8d8d8", margin: "0 2px" }} /><span style={{ color: "#666" }}>{inv.customerPhone || "Phone number unavailable"}</span></div>
                 </div>
               </div>
             </div>
