@@ -2983,3 +2983,16 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   border-bottom-left-radius:0;
   border-bottom-right-radius:0;
 }
+
+/* Match the invoice header's proven rounded red-border construction */
+.inv-customer-profile,
+.inv-services-panel {
+  border:1px solid #e5e5e5;
+  border-top:7px solid #ee0a10;
+  border-radius:16px;
+  overflow:hidden;
+}
+.inv-customer-profile::before,
+.inv-services-panel::before {
+  content:none;
+}
