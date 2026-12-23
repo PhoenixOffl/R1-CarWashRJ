@@ -249,7 +249,7 @@ body {
 .inv-tr.grand > span:first-child { color: #fff; }
 .inv-tr.balance { color: var(--red); font-weight: 800; font-size: 14px; }
 .inv-tr.balance > span:first-child { color: var(--red); }
-.inv-footer { position: relative; margin-top: 28px; padding: 14px 22px; background: #111; border: 0; color: #fff; text-align: center; }
+.inv-footer { position: relative; margin-top: 28px; padding: 14px 22px; background: #111; border: 0; border-radius: 8px; color: #fff; text-align: center; }
 .inv-footer::before, .inv-footer::after { content: ""; position: absolute; top: 50%; width: 3px; height: 34px; background: var(--red); border-radius: 2px; transform: translateY(-50%); }
 .inv-footer::before { left: 6px; }
 .inv-footer::after { right: 6px; }
