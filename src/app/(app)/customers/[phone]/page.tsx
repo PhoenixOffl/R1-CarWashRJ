@@ -67,7 +67,9 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
     if (!invoice.vehicleNumber?.trim()) continue;
     const normalized = normalizePlate(invoice.vehicleNumber);
     const existing = plates.get(normalized);
-    const storedVehicleName = invoice.vehicleName?.trim() || "";\n    const vehicleMake = makesByModel.get(storedVehicleName);\n    const vehicleName = vehicleMake ? `${vehicleMake} ${storedVehicleName}` : storedVehicleName;
+    const storedVehicleName = invoice.vehicleName?.trim() || "";
+    const vehicleMake = makesByModel.get(storedVehicleName);
+    const vehicleName = vehicleMake ? `${vehicleMake} ${storedVehicleName}` : storedVehicleName;
     if (!existing) {
       plates.set(normalized, {
         display: displayPlate(invoice.vehicleNumber),
