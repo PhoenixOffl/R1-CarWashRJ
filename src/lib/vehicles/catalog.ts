@@ -10,7 +10,7 @@ export const VEHICLE_MODEL_FALLBACK: VehicleModelOption[] = [
   ["Honda","City","Sedan/LUV"],["Honda","Amaze","Sedan/LUV"],["Honda","Activa","Bike"],["Kia","Seltos","SUV/MUV"],["Kia","Sonet","SUV/MUV"],["Kia","Carens","SUV/MUV"],["Renault","Kwid","Hatchback"],["Renault","Triber","SUV/MUV"],["Nissan","Magnite","SUV/MUV"],
   ["Volkswagen","Polo","Hatchback"],["Volkswagen","Virtus","Sedan/LUV"],["Skoda","Slavia","Sedan/LUV"],["Skoda","Kushaq","SUV/MUV"],["MG","Hector","SUV/MUV"],["Jeep","Compass","Premium Cars"],
   ["BMW","3 Series","Premium Cars"],["BMW","X1","Premium Cars"],["Mercedes-Benz","C-Class","Premium Cars"],["Audi","A4","Premium Cars"],
-  ["Bajaj","Pulsar","Bike"],["TVS","Apache","Bike"],["TVS","Jupiter","Bike"],["Honda","Shine","Bike"],["Hero","Splendor","Bike"],["Royal Enfield","Classic 350","Bike"],["Royal Enfield","Bullet 350","Bike"],["Yamaha","R15","Bike"],["Suzuki","Access 125","Bike"]
+  ["Bajaj","Pulsar","Bike"],["TVS","Apache","Bike"],["TVS","Jupiter","Bike"],["Honda","Shine","Bike"],["Hero","Splendor","Bike"],["Royal Enfield","Classic 350","Bike"],["Royal Enfield","Bullet 350","Bike"],["Yamaha","R15","Bike"],["Suzuki","Access 125","Bike"],
   ["Maruti Suzuki","Alto 800","Hatchback"],
   ["Maruti Suzuki","A-Star","Hatchback"],
   ["Maruti Suzuki","Zen","Hatchback"],
