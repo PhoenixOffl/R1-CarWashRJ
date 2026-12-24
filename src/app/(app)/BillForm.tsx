@@ -81,7 +81,18 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         const response = await fetch(`/api/billing-lookup?${q}`, { cache: "no-store" });
         if (!response.ok) { setIndicator(null); return; }
         const data = await response.json();
-        setName((current) => current || data.customer?.name || "");
+        if (data.customer) {
+          setName((current) => current || data.customer.name || "");
+          if (data.customer.vehicleNumber && (!plate || plate === autoPlate.current)) {
+            autoPlate.current = data.customer.vehicleNumber;
+            setPlate(data.customer.vehicleNumber);
+          }
+          if (data.customer.vehicleCategory && (CATEGORIES as readonly string[]).includes(data.customer.vehicleCategory) && (!category || category === autoCat.current)) {
+            autoCat.current = data.customer.vehicleCategory;
+            setCategory(data.customer.vehicleCategory);
+          }
+          if (data.customer.vehicleName) setVehicleName((current) => current || data.customer.vehicleName);
+        }
         setIndicator(data.indicator ?? null);
       } catch { setIndicator(null); }
     }, 250);
