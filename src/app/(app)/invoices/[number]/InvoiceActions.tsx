@@ -328,28 +328,30 @@ export default function InvoiceActions({
   return (
     <div className="inv-action-layout" style={{ width: "100%", display: "grid", gap: 10 }}>
       <div aria-hidden="true" style={{ width: "46%", maxWidth: 280, height: 1, background: "#dedede", justifySelf: "center", margin: "0 0 8px" }} />
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
-        <button onClick={() => window.print()} className="r-btn r-btn-red" style={actionStyle}>
+      <div className="inv-action-buttons" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+        <button onClick={() => window.print()} className="r-btn r-btn-red inv-action-print" style={actionStyle}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM18 11h.01"/></svg>
           Print
         </button>
-        <button onClick={() => sharePdf("mobile")} disabled={sharing !== null} className="r-btn" style={{ ...actionStyle, background: "#171717", color: "#fff", borderColor: "#171717", opacity: sharing && sharing !== "mobile" ? .65 : 1 }}>
-          <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 18.5h4"/></svg>
-          {sharing === "mobile" ? "Preparing..." : preparedPdf?.mode === "mobile" ? "Tap to share" : "Share Mob"}
-        </button>
-        <button onClick={() => sharePdf("a4")} disabled={sharing !== null} className="r-btn" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5", opacity: sharing && sharing !== "a4" ? .65 : 1 }}>
+        <button onClick={() => sharePdf("a4")} disabled={sharing !== null} className="r-btn inv-action-share-a4" style={{ ...actionStyle, position: "relative", overflow: "hidden", background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5", opacity: sharing && sharing !== "a4" ? .65 : 1 }}>
           <svg viewBox="0 0 24 24" style={{ ...iconStyle, color: "#d71920" }} aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 16h7"/></svg>
-          {sharing === "a4" ? "Preparing..." : preparedPdf?.mode === "a4" ? "Tap to share" : "Share A4"}
+          <span style={{ visibility: sharing === "a4" ? "hidden" : "visible" }}>{preparedPdf?.mode === "a4" ? "Tap to share" : "Share A4"}</span>
+          {sharing === "a4" && <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none" }}>Preparing...</span>}
         </button>
-        {canEdit && <Link href={`/invoices/${number}/edit`} className="r-btn" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
+        <button onClick={() => sharePdf("mobile")} disabled={sharing !== null} className="r-btn inv-action-share-mobile" style={{ ...actionStyle, position: "relative", overflow: "hidden", background: "#171717", color: "#fff", borderColor: "#171717", opacity: sharing && sharing !== "mobile" ? .65 : 1 }}>
+          <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 18.5h4"/></svg>
+          <span style={{ visibility: sharing === "mobile" ? "hidden" : "visible" }}>{preparedPdf?.mode === "mobile" ? "Tap to share" : "Share Mob"}</span>
+          {sharing === "mobile" && <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none" }}>Preparing...</span>}
+        </button>
+        {canEdit && <Link href={`/invoices/${number}/edit`} className="r-btn inv-action-edit" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8 4 20Z"/></svg>
           Edit
         </Link>}
-        <Link href="/invoices" className="r-btn r-btn-ghost" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
+        <Link href="/invoices" className="r-btn r-btn-ghost inv-action-all" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
           All Invoices
         </Link>
-        {canCancel && <button disabled={pending} className="r-btn" style={{ ...actionStyle, background: "#fff1f1", color: "#c71920", border: "1px solid #e7a0a3" }} onClick={() => {
+        {canCancel && <button disabled={pending} className="r-btn inv-action-cancel" style={{ ...actionStyle, background: "#fff1f1", color: "#c71920", border: "1px solid #e7a0a3" }} onClick={() => {
           if (!confirm(`Cancel ${number}? The invoice is kept but marked CANCELLED, and any loyalty effect is reversed.`)) return;
           start(async () => {
             const result = await cancelInvoice(number);
