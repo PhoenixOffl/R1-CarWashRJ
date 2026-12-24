@@ -50,12 +50,17 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
   for (const invoice of inv) {
     if (!invoice.vehicleNumber?.trim()) continue;
     const normalized = normalizePlate(invoice.vehicleNumber);
-    if (!plates.has(normalized)) {
+    const existing = plates.get(normalized);
+    const vehicleName = invoice.vehicleName?.trim() || "";
+    if (!existing) {
       plates.set(normalized, {
         display: displayPlate(invoice.vehicleNumber),
-        vehicleName: invoice.vehicleName?.trim() || "",
+        vehicleName,
         category: invoice.vehicleCategory || "Registered vehicle",
       });
+    } else if (!existing.vehicleName && vehicleName) {
+      // Keep the latest plate/category details, but recover a name from an older invoice if needed.
+      existing.vehicleName = vehicleName;
     }
   }
 
