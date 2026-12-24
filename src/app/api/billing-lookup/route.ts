@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   const u = new URL(req.url);
   const phone = u.searchParams.get("phone") ?? "";
   const category = u.searchParams.get("category") ?? "";
-  const plate = (u.searchParams.get("plate") ?? "").trim().toUpperCase().replace(/\\s+/g, " ");
+  const plate = (u.searchParams.get("plate") ?? "").trim().toUpperCase().replace(/\s+/g, " ");
   const lookup = u.searchParams.get("lookup") ?? "phone";
 
   let customer: { name: string; phone: string; vehicleNumber: string; vehicleCategory: string; vehicleName: string } | null = null;
@@ -34,10 +34,10 @@ export async function GET(req: Request) {
           vehicleCategory: vehicle?.vehicleCategory ?? last.vehicleCategory,
           vehicleName: vehicle?.vehicleName ?? last.vehicleName ?? "",
         };
-        if (/^\\d{10}$/.test(phone)) indicator = await indicatorFor(db, phone, customer.vehicleCategory, customer.vehicleNumber);
+        if (/^\d{10}$/.test(phone)) indicator = await indicatorFor(db, phone, customer.vehicleCategory, customer.vehicleNumber);
       }
     }
-  } else if (/^\\d{10}$/.test(phone)) {
+  } else if (/^\d{10}$/.test(phone)) {
     const [profile] = await db.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
     const [last] = await db.select().from(invoices).where(eq(invoices.customerPhone, phone)).orderBy(desc(invoices.id)).limit(1);
     const activeCards = (await loadCards(db, [phone])).filter(showsIndicator);
