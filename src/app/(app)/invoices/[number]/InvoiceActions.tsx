@@ -130,7 +130,7 @@ async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement
     .inv-pdf-a4 .inv-brand-copy { flex:1 1 auto !important; width:auto !important; min-width:0 !important; padding-left:0 !important; }
     .inv-pdf-a4 .inv-name { width:auto !important; font-size:28px !important; line-height:1.12 !important; letter-spacing:.5px !important; white-space:normal !important; }
     .inv-pdf-a4 .inv-sub { margin-top:5px !important; font-size:11px !important; letter-spacing:1.1px !important; }
-    .inv-pdf-a4 .inv-company { width:auto !important; margin-top:13px !important; font-size:13px !important; line-height:1.8 !important; }
+    .inv-pdf-a4 .inv-company { width:auto !important; margin-top:13px !important; font-size:17px !important; line-height:1.8 !important; }
     .inv-pdf-a4 .inv-title { text-align:right !important; margin-top:0 !important; padding-top:0 !important; border-top:0 !important; }
     .inv-pdf-a4 .inv-title h2 { font-size:30px !important; margin-bottom:10px !important; }
     .inv-pdf-a4 .inv-details { grid-template-columns:1fr 1fr !important; padding:24px 35px !important; }
