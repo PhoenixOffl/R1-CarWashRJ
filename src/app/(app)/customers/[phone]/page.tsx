@@ -91,7 +91,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
       <section className="customer-detail-section">
         <div className="customer-detail-section-heading"><div><h2>Vehicles</h2><p>Vehicles registered under this customer</p></div><span>{plates.size} {plates.size === 1 ? "vehicle" : "vehicles"}</span></div>
         {plates.size ? <div className="customer-vehicle-grid">{[...plates.values()].map((vehicle) => (
-          <div className={`customer-vehicle-card${vehicle.vehicleName ? " has-vehicle-name" : ""}`} key={normalizePlate(vehicle.display)}><span className="customer-vehicle-icon" aria-hidden="true"><CarFront size={23} color="currentColor" /></span><div className="customer-vehicle-copy"><strong>{vehicle.display}</strong>{vehicle.vehicleName && <small className="customer-vehicle-name">{vehicle.vehicleName}</small>}</div><small className="customer-vehicle-category">{vehicle.category}</small></div>
+          <div className={`customer-vehicle-card${vehicle.vehicleName ? " has-vehicle-name" : ""}`} key={normalizePlate(vehicle.display)}><span className="customer-vehicle-icon" aria-hidden="true"><CarFront size={23} color="currentColor" /></span><span className="customer-vehicle-divider" aria-hidden="true" /><div className="customer-vehicle-copy"><strong>{vehicle.display}</strong>{vehicle.vehicleName && <small className="customer-vehicle-name">{vehicle.vehicleName}</small>}</div><small className="customer-vehicle-category">{vehicle.category}</small></div>
         ))}</div> : <p className="r-muted">No vehicles registered.</p>}
       </section>
 
