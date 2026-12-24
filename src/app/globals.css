@@ -1037,9 +1037,18 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .customer-vehicle-grid,.customer-loyalty-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .customer-vehicle-card { display:flex; align-items:center; gap:12px; min-width:0; padding:13px; border:1px solid #e8e8e8; border-radius:10px; background:#fafafa; }
 .customer-vehicle-icon { display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px; border-radius:9px; background:#f0f0f0; font-size:20px; }
+.customer-vehicle-copy { display:flex; flex:1 1 auto; flex-direction:column; gap:3px; min-width:0; }
 .customer-vehicle-card strong,.customer-vehicle-card small { display:block; overflow-wrap:anywhere; }
 .customer-vehicle-card strong { font-size:14px; }
-.customer-vehicle-card small { margin-top:3px; color:#777; font-size:11px; }
+.customer-vehicle-name { color:#777; font-size:11px; line-height:1.25; }
+.customer-vehicle-category { flex:0 0 auto; margin-left:auto; padding:6px 9px; border-radius:999px; background:#f0f0f0; color:#333; font-size:10px; font-weight:800; text-align:center; white-space:nowrap; }
+@media(max-width:600px) {
+  .customer-vehicle-card { gap:10px; padding:12px; }
+  .customer-vehicle-icon { width:40px; height:40px; flex-basis:40px; }
+  .customer-vehicle-card strong { font-size:13px; }
+  .customer-vehicle-name { font-size:11px; }
+  .customer-vehicle-category { padding:6px 8px; font-size:9px; }
+}
 .customer-loyalty-card { min-width:0; padding:15px; border:1px solid #e5e5e5; border-top:4px solid var(--red); border-radius:12px; box-shadow:0 3px 10px rgba(0,0,0,.04); }
 .customer-loyalty-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
 .customer-loyalty-top h3 { margin:3px 0 0; font-size:18px; font-weight:900; }
