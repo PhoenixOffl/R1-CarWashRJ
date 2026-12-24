@@ -13,7 +13,7 @@ export { CATEGORIES };
 export const billInput = z.object({
   customerName: z.string().trim().optional().default(""),
   customerPhone: z.string().trim().regex(/^\d{10}$/, "Enter a valid 10-digit mobile number").optional().or(z.literal("")),
-  vehicleNumber: z.string().trim().min(1, "Vehicle number is required"),
+  vehicleNumber: z.string().trim().optional().default(""),
   vehicleName: z.string().trim().max(100).optional(),
   vehicleCategory: z.enum(CATEGORIES),
   items: z.array(z.object({
@@ -88,7 +88,7 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
   if (phone) {
     [profile] = await tx.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
   }
-  if (!profile) {
+  if (!profile && plate) {
     const [match] = await tx.select({ customer: customers }).from(customerVehicles)
       .innerJoin(customers, eq(customers.id, customerVehicles.customerId))
       .where(eq(customerVehicles.vehicleNumber, plate)).limit(1);
@@ -115,16 +115,19 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
     profile = { ...profile, customerName: input.customerName };
   }
 
-  const [existingVehicle] = await tx.select().from(customerVehicles)
-    .where(and(eq(customerVehicles.customerId, profile.id), eq(customerVehicles.vehicleNumber, plate))).limit(1);
-  let vehicleId = existingVehicle?.id;
-  if (!vehicleId) {
-    const [createdVehicle] = await tx.insert(customerVehicles).values({
-      customerId: profile.id, vehicleNumber: plate, vehicleCategory: input.vehicleCategory, vehicleName,
-    }).returning();
-    vehicleId = createdVehicle.id;
-  } else if (existingVehicle.vehicleCategory !== input.vehicleCategory || existingVehicle.vehicleName !== vehicleName) {
-    await tx.update(customerVehicles).set({ vehicleCategory: input.vehicleCategory, vehicleName }).where(eq(customerVehicles.id, vehicleId));
+  let vehicleId: number | undefined;
+  if (plate) {
+    const [existingVehicle] = await tx.select().from(customerVehicles)
+      .where(and(eq(customerVehicles.customerId, profile.id), eq(customerVehicles.vehicleNumber, plate))).limit(1);
+    vehicleId = existingVehicle?.id;
+    if (!vehicleId) {
+      const [createdVehicle] = await tx.insert(customerVehicles).values({
+        customerId: profile.id, vehicleNumber: plate, vehicleCategory: input.vehicleCategory, vehicleName,
+      }).returning();
+      vehicleId = createdVehicle.id;
+    } else if (existingVehicle.vehicleCategory !== input.vehicleCategory || existingVehicle.vehicleName !== vehicleName) {
+      await tx.update(customerVehicles).set({ vehicleCategory: input.vehicleCategory, vehicleName }).where(eq(customerVehicles.id, vehicleId));
+    }
   }
 
   const lines: { name: string; price: number }[] = [];
