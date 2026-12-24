@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { CATEGORIES } from "@/lib/billing/categories";
+import { VEHICLE_MODEL_FALLBACK } from "@/lib/vehicles/catalog";
 
 import { submitBill } from "./actions";
 
@@ -42,14 +43,26 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   useEffect(() => { if (!free && !prepaid) setReceived(total.toFixed(2)); }, [total, free, prepaid]);
 
   useEffect(() => {
-    const query = vehicleName.trim();
-    if (query.length < 1) { setVehicleSuggestions([]); return; }
+    const query = vehicleName.trim().toLowerCase();
+    if (!query) { setVehicleSuggestions([]); return; }
+    const localMatches = VEHICLE_MODEL_FALLBACK.filter((v) =>
+      v.modelName.toLowerCase().includes(query) || v.make.toLowerCase().includes(query)
+    );
+    setVehicleSuggestions(localMatches.slice(0, 10));
     const timer = setTimeout(async () => {
       try {
-        const response = await fetch(`/api/vehicle-models?q=${encodeURIComponent(query)}`, { cache: "no-store" });
-        if (response.ok) setVehicleSuggestions(await response.json());
-      } catch { setVehicleSuggestions([]); }
-    }, 180);
+        const response = await fetch(`/api/vehicle-models?q=${encodeURIComponent(vehicleName.trim())}`, { cache: "no-store" });
+        if (!response.ok) return;
+        const databaseMatches = await response.json();
+        if (Array.isArray(databaseMatches) && databaseMatches.length) {
+          const combined = [...databaseMatches, ...localMatches];
+          const unique = combined.filter((v, i) => combined.findIndex((x) => x.make === v.make && x.modelName === v.modelName) === i);
+          setVehicleSuggestions(unique.slice(0, 12));
+        }
+      } catch {
+        // Local catalogue remains available when the API or database is temporarily unavailable.
+      }
+    }, 150);
     return () => clearTimeout(timer);
   }, [vehicleName]);
 
