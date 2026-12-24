@@ -1,4 +1,4 @@
-import { eq, desc } from "drizzle-orm";
+import { and, eq, desc } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db/client";
 import { customerVehicles, customers, invoices } from "@/db/schema";
@@ -25,11 +25,11 @@ export async function GET(req: Request) {
     // vehicle details, not the customer's most recent invoice, for billing lookup.
     if (activeCards.length === 1) {
       const card = activeCards[0];
-      const [vehicle] = c ? await db.select().from(customerVehicles).where(eq(customerVehicles.customerId, c.id)).limit(1) : [];
+      const [vehicle] = c ? await db.select().from(customerVehicles).where(and(eq(customerVehicles.customerId, c.id), eq(customerVehicles.vehicleNumber, card.vehicleNumber))).limit(1) : [];
       customer = { name: c?.customerName ?? "", vehicleNumber: card.vehicleNumber, vehicleCategory: card.vehicleCategory, vehicleName: vehicle?.vehicleName ?? "" };
       indicator = await indicatorFor(db, phone, card.vehicleCategory, card.vehicleNumber);
     } else {
-      if (c) { const [vehicle] = last ? await db.select().from(customerVehicles).where(eq(customerVehicles.customerId, c.id)).limit(1) : []; customer = { name: c.customerName, vehicleNumber: last?.vehicleNumber ?? "", vehicleCategory: last?.vehicleCategory ?? "", vehicleName: vehicle?.vehicleName ?? "" }; }
+      if (c) { const [vehicle] = last ? await db.select().from(customerVehicles).where(and(eq(customerVehicles.customerId, c.id), eq(customerVehicles.vehicleNumber, last?.vehicleNumber ?? ""))).limit(1) : []; customer = { name: c.customerName, vehicleNumber: last?.vehicleNumber ?? "", vehicleCategory: last?.vehicleCategory ?? "", vehicleName: vehicle?.vehicleName ?? "" }; }
       // Multiple active cards require the operator to choose the correct vehicle.
       indicator = category && plate ? await indicatorFor(db, phone, category, plate) : null;
     }
