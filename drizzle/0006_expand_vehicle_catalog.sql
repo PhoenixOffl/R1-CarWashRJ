@@ -2,6 +2,8 @@
 UPDATE vehicle_models
 SET vehicle_category = CASE
   WHEN make = 'Toyota' AND model_name = 'Camry' THEN 'Sedan/LUV'
+  WHEN make = 'Mini' AND model_name = 'Cooper' THEN 'Hatchback'
+  WHEN make = 'Mini' AND model_name = 'Countryman' THEN 'SUV/MUV'
   ELSE 'SUV/MUV'
 END
 WHERE vehicle_category = 'Premium Cars'
@@ -186,8 +188,8 @@ VALUES
 ('Mitsubishi','Lancer','Sedan/LUV','mitsubishi lancer'),
 ('Mitsubishi','Pajero','SUV/MUV','mitsubishi pajero'),
 ('Mitsubishi','Pajero Sport','SUV/MUV','mitsubishi pajero sport'),
-('Mini','Cooper','Premium Cars','mini cooper'),
-('Mini','Countryman','Premium Cars','mini countryman'),
+('Mini','Cooper','Hatchback','mini cooper'),
+('Mini','Countryman','SUV/MUV','mini countryman'),
 ('BMW','1 Series','Premium Cars','bmw 1 series'),
 ('BMW','2 Series','Premium Cars','bmw 2 series'),
 ('BMW','3 Series GT','Premium Cars','bmw 3 series gt'),
