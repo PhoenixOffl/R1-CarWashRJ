@@ -1,7 +1,7 @@
 import { eq, desc } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db/client";
-import { customers, invoices } from "@/db/schema";
+import { customerVehicles, customers, invoices } from "@/db/schema";
 import { getSession } from "@/lib/auth/session";
 import { indicatorFor, loadCards, showsIndicator } from "@/lib/loyalty/queries";
 
@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   const category = u.searchParams.get("category") ?? "";
   const plate = u.searchParams.get("plate") ?? "";
 
-  let customer: { name: string; vehicleNumber: string; vehicleCategory: string } | null = null;
+  let customer: { name: string; vehicleNumber: string; vehicleCategory: string; vehicleName: string } | null = null;
   let indicator: Awaited<ReturnType<typeof indicatorFor>> = null;
 
   if (/^\d{10}$/.test(phone)) {
@@ -25,18 +25,11 @@ export async function GET(req: Request) {
     // vehicle details, not the customer's most recent invoice, for billing lookup.
     if (activeCards.length === 1) {
       const card = activeCards[0];
-      customer = {
-        name: c?.customerName ?? "",
-        vehicleNumber: card.vehicleNumber,
-        vehicleCategory: card.vehicleCategory,
-      };
+      const [vehicle] = c ? await db.select().from(customerVehicles).where(eq(customerVehicles.customerId, c.id)).limit(1) : [];
+      customer = { name: c?.customerName ?? "", vehicleNumber: card.vehicleNumber, vehicleCategory: card.vehicleCategory, vehicleName: vehicle?.vehicleName ?? "" };
       indicator = await indicatorFor(db, phone, card.vehicleCategory, card.vehicleNumber);
     } else {
-      if (c) customer = {
-        name: c.customerName,
-        vehicleNumber: last?.vehicleNumber ?? "",
-        vehicleCategory: last?.vehicleCategory ?? "",
-      };
+      if (c) { const [vehicle] = last ? await db.select().from(customerVehicles).where(eq(customerVehicles.customerId, c.id)).limit(1) : []; customer = { name: c.customerName, vehicleNumber: last?.vehicleNumber ?? "", vehicleCategory: last?.vehicleCategory ?? "", vehicleName: vehicle?.vehicleName ?? "" }; }
       // Multiple active cards require the operator to choose the correct vehicle.
       indicator = category && plate ? await indicatorFor(db, phone, category, plate) : null;
     }
