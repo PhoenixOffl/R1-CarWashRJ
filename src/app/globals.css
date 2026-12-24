@@ -1139,6 +1139,9 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .invoice-history-details { gap:10px; margin-top:15px; padding:12px; border-radius:10px; background:#f7f7f7; }
 .invoice-history-details>div { flex:1; min-width:0; }
 .invoice-history-details>div>span { display:block; margin-bottom:4px; color:#777; font-size:14px; }
+.invoice-history-service { display:flex; flex-direction:column; align-items:flex-start; }
+.invoice-history-service>span,.invoice-history-service>small,.invoice-history-service>strong { display:block; }
+.invoice-history-vehicle-name { display:block; margin-top:4px; color:#888; font-size:11px; font-style:normal; font-weight:500; }
 .invoice-history-details strong { display:block; margin-top:4px; color:#222; font-size:11px; font-weight:800; overflow-wrap:anywhere; }
 .invoice-history-total { margin-top:15px; padding-top:13px; border-top:1px solid #eee; }
 .invoice-history-total>div>strong { display:block; margin-top:3px; color:#171717; font-size:23px; font-weight:950; }
