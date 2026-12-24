@@ -4,8 +4,16 @@ import { Invoice, ContactRound, CalendarDays, CarFront, Droplets, ArrowUpRight }
 import { db } from "@/db/client";
 import { invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
+import { VEHICLE_MODEL_FALLBACK } from "@/lib/vehicles/catalog";
 
 export const dynamic = "force-dynamic";
+
+function formatVehicleName(value: string) {
+  const name = value.trim();
+  if (!name) return "";
+  const match = VEHICLE_MODEL_FALLBACK.find((vehicle) => vehicle.modelName.toLowerCase() === name.toLowerCase());
+  return match ? `${match.make} ${match.modelName}` : name;
+}
 
 function formatInvoiceListDate(value: string) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
@@ -42,7 +50,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     cancelled: (cancelledCount[0]?.value ?? 0) + (historicalCancelledCount[0]?.value ?? 0),
   };
   const rows: Row[] = [
-    ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: formatInvoiceListDate(i.invoiceDate), customer: i.customerName, vehicle: i.vehicleNumber, vehicleName: i.vehicleName,
+    ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: formatInvoiceListDate(i.invoiceDate), customer: i.customerName, vehicle: i.vehicleNumber, vehicleName: formatVehicleName(i.vehicleName),
       service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: false, cancelled: i.paymentStatus === "CANCELLED" })),
     ...hist.map(({ v, c }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: formatInvoiceListDate(v.visitDate), customer: c.customerName, vehicle: c.vehicleNumber, vehicleName: "",
       service: v.serviceName, total: v.historicalAmount ?? 0, status: v.isCancelled ? "CANCELLED" : "HISTORICAL", historical: true, cancelled: v.isCancelled })),
