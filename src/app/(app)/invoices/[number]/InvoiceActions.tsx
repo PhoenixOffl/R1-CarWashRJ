@@ -107,7 +107,6 @@ async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement
     "left:-10000px",
     "top:0",
     "width:850px",
-    "padding-top:15px",
     "box-sizing:content-box",
     "z-index:-1",
     "pointer-events:none",
