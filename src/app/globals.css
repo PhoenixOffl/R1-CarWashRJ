@@ -1042,7 +1042,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .customer-vehicle-card strong,.customer-vehicle-card small { display:block; overflow-wrap:anywhere; }
 .customer-vehicle-card strong { font-size:14px; }
 .customer-vehicle-name { color:#777; font-size:11px; line-height:1.25; }
-.customer-vehicle-category { align-self:flex-start; flex:0 0 auto; margin-left:auto; padding:6px 9px; border-radius:999px; background:#f0f0f0; color:#333; font-size:10px; font-weight:800; text-align:center; white-space:nowrap; }
+.customer-vehicle-category { align-self:center; flex:0 0 auto; margin-left:auto; padding:6px 9px; border-radius:999px; background:#f0f0f0; color:#333; font-size:10px; font-weight:800; text-align:center; white-space:nowrap; }
 @media(max-width:600px) {
   .customer-vehicle-card { gap:10px; padding:12px; }
   .customer-vehicle-icon { width:40px; height:40px; flex-basis:40px; }
