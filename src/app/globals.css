@@ -4043,3 +4043,67 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     page-break-inside: avoid !important;
   }
 }
+
+/* R1 invoice payment overview — approved compact card layout */
+.inv-payment-overview{
+  margin:26px 35px 0;
+  padding:22px;
+  border:1px solid #e7e7e7;
+  border-top:5px solid #ed1c24;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 5px 18px rgba(0,0,0,.045);
+}
+.inv-payment-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.inv-payment-kicker{display:block;margin-bottom:5px;color:#d71920;font-size:11px;font-weight:900;letter-spacing:1.1px}
+.inv-payment-heading h2{margin:0;color:#111;font-size:25px;font-weight:900;letter-spacing:-.7px;line-height:1.2}
+.inv-payment-paid{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 18px;border:1px solid #9edbb8;border-radius:999px;background:#eaf8ef;color:#176b36;font-size:12px;font-weight:900;letter-spacing:.6px;white-space:nowrap}
+.inv-payment-paid.unpaid,.inv-payment-paid.cancelled{border-color:#f0b7b9;background:#fff0f0;color:#b9151b}
+.inv-payment-paid.partial{border-color:#f0d4a1;background:#fff8e9;color:#946000}
+.inv-payment-top-grid,.inv-payment-bottom-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.inv-payment-stat{display:flex;align-items:center;justify-content:center;gap:16px;min-width:0;min-height:112px;padding:16px;border:1px solid #e7e7e7;border-radius:16px;background:#f8f8f8}
+.inv-payment-icon{display:block;flex:0 0 25px;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.inv-payment-icon-red{color:#d71920}
+.inv-payment-icon-green{color:#16803c}
+.inv-payment-stat-copy{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.inv-payment-stat-copy strong{color:#111;font-size:27px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.inv-payment-stat-copy span{color:#777;font-size:12px;font-weight:850;letter-spacing:.45px}
+.inv-payment-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:16px 18px 16px 22px;border:1px solid #e6e6e6;border-left:5px solid #ed1c24;border-radius:15px;background:#fff}
+.inv-payment-total span{color:#111;font-size:17px;font-weight:900}
+.inv-payment-total strong{color:#d71920;font-size:30px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.inv-payment-bottom-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:145px;padding:16px 12px;border:1px solid #e7e7e7;border-radius:16px;background:#f8f8f8;text-align:center}
+.inv-payment-bottom-label{color:#777;font-size:12px;font-weight:850;letter-spacing:.4px}
+.inv-payment-inline-value{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
+.inv-payment-inline-value strong{color:#111;font-size:26px;font-weight:900;line-height:1.1;overflow-wrap:anywhere}
+.inv-payment-inline-value .inv-payment-balance-value{color:#16803c}
+.inv-payment-success{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 15px;border:1px solid #9edbb8;border-radius:10px;background:#eaf8ef;color:#176b36;font-size:13px;font-weight:850}
+.inv-payment-settled{color:#777;font-size:13px;font-weight:750}
+@media(max-width:600px){
+  .inv-payment-overview{margin:22px 18px 0;padding:16px 14px;border-radius:16px}
+  .inv-payment-heading{gap:8px;margin-bottom:16px}
+  .inv-payment-heading h2{font-size:21px}
+  .inv-payment-paid{min-height:34px;padding:0 12px;font-size:11px}
+  .inv-payment-top-grid,.inv-payment-bottom-grid{gap:10px}
+  .inv-payment-stat{min-height:100px;gap:10px;padding:12px 8px}
+  .inv-payment-icon{flex-basis:22px;width:22px;height:22px}
+  .inv-payment-stat-copy strong{font-size:23px}
+  .inv-payment-stat-copy span{font-size:10px}
+  .inv-payment-total{margin:12px 0;padding:14px 12px 14px 15px}
+  .inv-payment-total span{font-size:14px}
+  .inv-payment-total strong{font-size:25px}
+  .inv-payment-bottom-card{min-height:132px;padding:12px 7px;gap:9px}
+  .inv-payment-bottom-label{font-size:10px}
+  .inv-payment-inline-value{gap:8px}
+  .inv-payment-inline-value strong{font-size:22px}
+  .inv-payment-success{min-height:31px;padding:0 10px;font-size:12px}
+}
+@media(max-width:360px){
+  .inv-payment-overview{margin-right:12px;margin-left:12px;padding-right:10px;padding-left:10px}
+  .inv-payment-stat{gap:7px;padding-right:5px;padding-left:5px}
+  .inv-payment-stat-copy strong{font-size:21px}
+  .inv-payment-total span{font-size:13px}
+  .inv-payment-total strong{font-size:23px}
+  .inv-payment-inline-value{gap:6px}
+  .inv-payment-inline-value strong{font-size:20px}
+}
+
