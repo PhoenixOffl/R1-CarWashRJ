@@ -7,12 +7,20 @@ import { requireSession } from "@/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
-interface Row { key: string; ref: string; href: string; date: string; customer: string; vehicle: string; service: string; total: number; status: string; historical: boolean; cancelled: boolean }
+function formatInvoiceListDate(value: string) {
+  const match = /^(\\d{4})-(\\d{2})-(\\d{2})$/.exec(value);
+  if (!match) return value;
+  const [, year, month, day] = match;
+  const monthName = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"][Number(month) - 1];
+  return monthName ? `${day} ${monthName} ${year}` : value;
+}
+
+interface Row { key: string; ref: string; href: string; date: string; customer: string; vehicle: string; vehicleName: string; service: string; total: number; status: string; historical: boolean; cancelled: boolean }
 
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireSession();
   const q = ((await searchParams).q ?? "").trim();
-  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
+  const like = `%${q.replace(/[%_\\]/g, "\\  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;")}%`;
   const [allCount, paidCount, cancelledCount, historicalCount, historicalPaidCount, historicalCancelledCount, inv, hist] = await Promise.all([
     db.select({ value: count() }).from(invoices),
     db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "PAID")),
@@ -20,7 +28,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     db.select({ value: count() }).from(loyaltyVisits).where(eq(loyaltyVisits.visitType, "historical_paid")),
     db.select({ value: count() }).from(loyaltyVisits).where(and(eq(loyaltyVisits.visitType, "historical_paid"), eq(loyaltyVisits.isCancelled, false))),
     db.select({ value: count() }).from(loyaltyVisits).where(and(eq(loyaltyVisits.visitType, "historical_paid"), eq(loyaltyVisits.isCancelled, true))),
-    db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, vehicleNumber: invoices.vehicleNumber, service: invoices.service, grandTotal: invoices.grandTotal, paymentStatus: invoices.paymentStatus }).from(invoices)
+    db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, vehicleNumber: invoices.vehicleNumber, vehicleName: invoices.vehicleName, service: invoices.service, grandTotal: invoices.grandTotal, paymentStatus: invoices.paymentStatus }).from(invoices)
       .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
       .orderBy(desc(invoices.id)).limit(300),
     db.select({ v: loyaltyVisits, c: loyaltyCards }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
@@ -34,9 +42,9 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     cancelled: (cancelledCount[0]?.value ?? 0) + (historicalCancelledCount[0]?.value ?? 0),
   };
   const rows: Row[] = [
-    ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: i.invoiceDate, customer: i.customerName, vehicle: i.vehicleNumber,
+    ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: formatInvoiceListDate(i.invoiceDate), customer: i.customerName, vehicle: i.vehicleNumber, vehicleName: i.vehicleName,
       service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: false, cancelled: i.paymentStatus === "CANCELLED" })),
-    ...hist.map(({ v, c }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: v.visitDate, customer: c.customerName, vehicle: c.vehicleNumber,
+    ...hist.map(({ v, c }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: formatInvoiceListDate(v.visitDate), customer: c.customerName, vehicle: c.vehicleNumber, vehicleName: "",
       service: v.serviceName, total: v.historicalAmount ?? 0, status: v.isCancelled ? "CANCELLED" : "HISTORICAL", historical: true, cancelled: v.isCancelled })),
   ].sort((a, b) => b.date.localeCompare(a.date) || b.ref.localeCompare(a.ref)).slice(0, 300);
   return (
@@ -67,11 +75,11 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
               <div className="invoice-history-date"><CalendarDays size={16} color="var(--red)" /><strong>{r.date}</strong></div>
             </div>
             <div className="invoice-history-details">
-              <div><span><CarFront size={14} color="currentColor" /></span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong></div>
-              <div><span><Droplets size={14} color="currentColor" /></span><small>SERVICE</small><strong>{r.service}</strong></div>
+              <div><span><CarFront size={14} color="currentColor" /></span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong>{r.vehicleName && <em>{r.vehicleName}</em>}</div>
+              <div className="invoice-history-service"><span><Droplets size={14} color="currentColor" /></span><small>SERVICE</small><strong>{r.service}</strong></div>
             </div>
             <div className="invoice-history-total">
-              <div><small>INVOICE TOTAL</small><strong>₹{r.total.toFixed(2)}</strong>{r.historical && <em>Estimated historical amount</em>}</div>
+              <div><strong>₹{r.total.toFixed(2)}</strong>{r.historical && <em>Estimated historical amount</em>}</div>
               <span className="invoice-history-open">View invoice <b><ArrowUpRight size={16} color="currentColor" /></b></span>
             </div>
             <div className="invoice-history-bottom-accent"/>
