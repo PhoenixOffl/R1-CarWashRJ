@@ -10,6 +10,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  serverExternalPackages: ["@sparticuz/chromium", "playwright-core"],
   async headers() { return [{ source: "/:path*", headers: securityHeaders }]; },
   turbopack: {
     rules: {
