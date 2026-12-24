@@ -20,7 +20,7 @@ interface Row { key: string; ref: string; href: string; date: string; customer: 
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireSession();
   const q = ((await searchParams).q ?? "").trim();
-  const like = `%${q.replace(/[%_\\]/g, "\\  const like = `%${q.replace(/[%_\\]/g, "\\  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;")}%`;")}%`;
+  const like = `%${q.replace(/[%_\\]/g, "\\$&")}%`;
   const [allCount, paidCount, cancelledCount, historicalCount, historicalPaidCount, historicalCancelledCount, inv, hist] = await Promise.all([
     db.select({ value: count() }).from(invoices),
     db.select({ value: count() }).from(invoices).where(eq(invoices.paymentStatus, "PAID")),
