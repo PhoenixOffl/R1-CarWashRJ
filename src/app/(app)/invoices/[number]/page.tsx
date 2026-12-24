@@ -221,7 +221,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                   <span aria-hidden="true" style={{ width: 1, height: 32, flex: "0 0 1px", background: "#d8d8d8" }} />
                   <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
                     {vehicleDisplayName && <strong style={{ color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 900 }}>{vehicleDisplayName}</strong>}
-                    <strong style={{ minWidth: 0, color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 850, whiteSpace: "nowrap" }}>{inv.vehicleCategory}</strong>
+                    <strong style={{ minWidth: 0, color: "#666", fontSize: 10, lineHeight: 1.2, fontWeight: 600, whiteSpace: "nowrap" }}>{inv.vehicleCategory}</strong>
                   </div>
                 </div>
               </div>
