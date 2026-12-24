@@ -14,6 +14,7 @@ export const billInput = z.object({
   customerName: z.string().trim().optional().default(""),
   customerPhone: z.string().trim().regex(/^\d{10}$/, "Enter a valid 10-digit mobile number").optional().or(z.literal("")),
   vehicleNumber: z.string().trim().min(1, "Vehicle number is required"),
+  vehicleName: z.string().trim().max(100).optional().default(""),
   vehicleCategory: z.enum(CATEGORIES),
   items: z.array(z.object({
     name: z.string().trim().min(1),
@@ -118,11 +119,11 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
   let vehicleId = existingVehicle?.id;
   if (!vehicleId) {
     const [createdVehicle] = await tx.insert(customerVehicles).values({
-      customerId: profile.id, vehicleNumber: plate, vehicleCategory: input.vehicleCategory,
+      customerId: profile.id, vehicleNumber: plate, vehicleCategory: input.vehicleCategory, vehicleName: input.vehicleName,
     }).returning();
     vehicleId = createdVehicle.id;
-  } else if (existingVehicle.vehicleCategory !== input.vehicleCategory) {
-    await tx.update(customerVehicles).set({ vehicleCategory: input.vehicleCategory }).where(eq(customerVehicles.id, vehicleId));
+  } else if (existingVehicle.vehicleCategory !== input.vehicleCategory || existingVehicle.vehicleName !== input.vehicleName) {
+    await tx.update(customerVehicles).set({ vehicleCategory: input.vehicleCategory, vehicleName: input.vehicleName }).where(eq(customerVehicles.id, vehicleId));
   }
 
   const lines: { name: string; price: number }[] = [];
@@ -174,7 +175,7 @@ async function saveBill(tx: Tx, input: BillInput, userId: number | null, today: 
   let invoiceNumber: string;
   const values = {
     customerName: profile.customerName || "Walk-in Customer", customerPhone: profile.customerPhone, customerId: profile.id, vehicleId, vehicleNumber: input.vehicleNumber.toUpperCase(),
-    vehicleCategory: input.vehicleCategory, service: serviceText, price: free ? 0 : subtotal, discount: free ? 0 : discount,
+    vehicleCategory: input.vehicleCategory, vehicleName: input.vehicleName, service: serviceText, price: free ? 0 : subtotal, discount: free ? 0 : discount,
     grandTotal: total, paymentReceived: received, balanceDue: balance, paymentMethod: method, paymentStatus: status, loyaltyCredit: credit,
   };
   if (existing) {
