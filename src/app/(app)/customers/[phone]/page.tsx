@@ -1,9 +1,9 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import Link from "next/link";
 import { Phone, Footprints, Banknote, CarFront } from "kubai-icons-react/line";
 import { notFound } from "next/navigation";
 import { db } from "@/db/client";
-import { customers, invoices } from "@/db/schema";
+import { customers, invoices, vehicleModels } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import { loadCards, showsIndicator } from "@/lib/loyalty/queries";
 
@@ -42,6 +42,22 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
   if (!c) notFound();
 
   const inv = await db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber, vehicleName: invoices.vehicleName, vehicleCategory: invoices.vehicleCategory, service: invoices.service, grandTotal: invoices.grandTotal, paymentReceived: invoices.paymentReceived, paymentStatus: invoices.paymentStatus }).from(invoices).where(eq(invoices.customerId, c.id)).orderBy(desc(invoices.id));
+  const vehicleModelNames = [...new Set(inv.map((invoice) => invoice.vehicleName?.trim()).filter((value): value is string => Boolean(value)))];
+  const catalogModels = vehicleModelNames.length
+    ? await db.select({ make: vehicleModels.make, modelName: vehicleModels.modelName })
+        .from(vehicleModels)
+        .where(and(eq(vehicleModels.isActive, true), inArray(vehicleModels.modelName, vehicleModelNames)))
+    : [];
+  const makesByModel = new Map<string, string>();
+  const ambiguousModels = new Set<string>();
+  for (const model of catalogModels) {
+    if (makesByModel.has(model.modelName) && makesByModel.get(model.modelName) !== model.make) {
+      ambiguousModels.add(model.modelName);
+    } else {
+      makesByModel.set(model.modelName, model.make);
+    }
+  }
+  for (const modelName of ambiguousModels) makesByModel.delete(modelName);
   const cards = c.customerPhone ? await loadCards(db, [c.customerPhone]) : [];
   const anyActive = cards.some(showsIndicator);
   const paidInvoices = inv.filter((i) => i.paymentStatus !== "CANCELLED");
@@ -51,7 +67,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
     if (!invoice.vehicleNumber?.trim()) continue;
     const normalized = normalizePlate(invoice.vehicleNumber);
     const existing = plates.get(normalized);
-    const vehicleName = invoice.vehicleName?.trim() || "";
+    const storedVehicleName = invoice.vehicleName?.trim() || "";\n    const vehicleMake = makesByModel.get(storedVehicleName);\n    const vehicleName = vehicleMake ? `${vehicleMake} ${storedVehicleName}` : storedVehicleName;
     if (!existing) {
       plates.set(normalized, {
         display: displayPlate(invoice.vehicleNumber),
