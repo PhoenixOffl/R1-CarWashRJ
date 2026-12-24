@@ -41,18 +41,19 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
   }
   if (!c) notFound();
 
-  const inv = await db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber, vehicleCategory: invoices.vehicleCategory, service: invoices.service, grandTotal: invoices.grandTotal, paymentReceived: invoices.paymentReceived, paymentStatus: invoices.paymentStatus }).from(invoices).where(eq(invoices.customerId, c.id)).orderBy(desc(invoices.id));
+  const inv = await db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber, vehicleName: invoices.vehicleName, vehicleCategory: invoices.vehicleCategory, service: invoices.service, grandTotal: invoices.grandTotal, paymentReceived: invoices.paymentReceived, paymentStatus: invoices.paymentStatus }).from(invoices).where(eq(invoices.customerId, c.id)).orderBy(desc(invoices.id));
   const cards = c.customerPhone ? await loadCards(db, [c.customerPhone]) : [];
   const anyActive = cards.some(showsIndicator);
   const paidInvoices = inv.filter((i) => i.paymentStatus !== "CANCELLED");
   const spent = paidInvoices.reduce((total, invoice) => total + invoice.paymentReceived, 0);
-  const plates = new Map<string, { display: string; category: string }>();
+  const plates = new Map<string, { display: string; vehicleName: string; category: string }>();
   for (const invoice of inv) {
     if (!invoice.vehicleNumber?.trim()) continue;
     const normalized = normalizePlate(invoice.vehicleNumber);
     if (!plates.has(normalized)) {
       plates.set(normalized, {
         display: displayPlate(invoice.vehicleNumber),
+        vehicleName: invoice.vehicleName?.trim() || "",
         category: invoice.vehicleCategory || "Registered vehicle",
       });
     }
@@ -85,7 +86,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
       <section className="customer-detail-section">
         <div className="customer-detail-section-heading"><div><h2>Vehicles</h2><p>Vehicles registered under this customer</p></div><span>{plates.size} {plates.size === 1 ? "vehicle" : "vehicles"}</span></div>
         {plates.size ? <div className="customer-vehicle-grid">{[...plates.values()].map((vehicle) => (
-          <div className="customer-vehicle-card" key={normalizePlate(vehicle.display)}><span className="customer-vehicle-icon" aria-hidden="true"><CarFront size={23} color="currentColor" /></span><div><strong>{vehicle.display}</strong><small>{vehicle.category}</small></div></div>
+          <div className={`customer-vehicle-card${vehicle.vehicleName ? " has-vehicle-name" : ""}`} key={normalizePlate(vehicle.display)}><span className="customer-vehicle-icon" aria-hidden="true"><CarFront size={23} color="currentColor" /></span><div className="customer-vehicle-copy"><strong>{vehicle.display}</strong>{vehicle.vehicleName && <small className="customer-vehicle-name">{vehicle.vehicleName}</small>}</div><small className="customer-vehicle-category">{vehicle.category}</small></div>
         ))}</div> : <p className="r-muted">No vehicles registered.</p>}
       </section>
 
