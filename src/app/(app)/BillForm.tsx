@@ -14,6 +14,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   const router = useRouter();
   const [name, setName] = useState(""); const [phone, setPhone] = useState("");
   const [plate, setPlate] = useState(""); const [category, setCategory] = useState<string>("");
+  const [vehicleName, setVehicleName] = useState(""); const [vehicleSuggestions, setVehicleSuggestions] = useState<{make:string;modelName:string;vehicleCategory:string}[]>([]);
   const [items, setItems] = useState<Item[]>([{ name: "", price: "" }]);
   const [discount, setDiscount] = useState(""); const [received, setReceived] = useState("");
   const [method, setMethod] = useState("CASH");
@@ -40,6 +41,24 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   // Flask pre-fills the received amount with the current total whenever services or discount change.
   useEffect(() => { if (!free && !prepaid) setReceived(total.toFixed(2)); }, [total, free, prepaid]);
 
+  useEffect(() => {
+    const query = vehicleName.trim();
+    if (query.length < 1) { setVehicleSuggestions([]); return; }
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/vehicle-models?q=${encodeURIComponent(query)}`, { cache: "no-store" });
+        if (response.ok) setVehicleSuggestions(await response.json());
+      } catch { setVehicleSuggestions([]); }
+    }, 180);
+    return () => clearTimeout(timer);
+  }, [vehicleName]);
+
+  function chooseVehicleModel(value: string) {
+    setVehicleName(value);
+    const match = vehicleSuggestions.find((v) => `${v.make} ${v.modelName}`.toLowerCase() === value.toLowerCase() || v.modelName.toLowerCase() === value.toLowerCase());
+    if (match) setCategory(match.vehicleCategory);
+  }
+
   // Customer autofill + indicator. The indicator is recomputed from the server on every change,
   // so it can never be stale: no active card means nothing is shown.
   useEffect(() => {
@@ -53,6 +72,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         if (d.customer) {
           setName((n) => n || d.customer.name);
           if (d.customer.vehicleNumber && (!plate || plate === autoPlate.current)) { autoPlate.current = d.customer.vehicleNumber; setPlate(d.customer.vehicleNumber); }
+          if (d.customer.vehicleName && !vehicleName) setVehicleName(d.customer.vehicleName);
           if (d.customer.vehicleCategory && (CATEGORIES as readonly string[]).includes(d.customer.vehicleCategory) && (!category || category === autoCat.current) && d.customer.vehicleCategory !== category) { autoCat.current = d.customer.vehicleCategory; setCategory(d.customer.vehicleCategory); }
         }
       } catch { setIndicator(null); }
@@ -64,7 +84,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
     setMsg(null);
     start(async () => {
       const res = await submitBill({
-        customerName: name, customerPhone: phone, vehicleNumber: plate, vehicleCategory: category as (typeof CATEGORIES)[number],
+        customerName: name, customerPhone: phone, vehicleNumber: plate, vehicleName: vehicleName.trim(), vehicleCategory: category as (typeof CATEGORIES)[number],
         items: items.filter((i) => i.name.trim()).map((i) => ({ name: i.name, price: i.price === "" ? null : parseFloat(i.price) })),
         discount: parseFloat(discount) || 0, paymentReceived: prepaid || free ? 0 : paymentMode === "split" ? splitTotal : (received === "" ? total : parseFloat(received) || 0),
         paymentMethod: prepaid ? "PREPAID" : free ? "LOYALTY REWARD" : method, payments: paymentMode === "split" && !prepaid && !free ? payments : undefined, billToken,
@@ -86,9 +106,10 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         <div className="r-billing-section">
         <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
         <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
+        <label className="r-field"><span>Vehicle Number</span><input value={plate} onChange={(e) => { autoPlate.current = null; setPlate(e.target.value.toUpperCase()); }} placeholder="Example: TN 70 AB 1234" autoCapitalize="characters" spellCheck={false} autoComplete="off" className="r-input" /></label>
         <div className="r-billing-vehicle-grid">
-          <label className="r-field"><span>Vehicle Number</span><input value={plate} onChange={(e) => { autoPlate.current = null; setPlate(e.target.value.toUpperCase()); }} placeholder="Example: TN 70 AB 1234" autoCapitalize="characters" spellCheck={false} autoComplete="off" className="r-input" /></label>
-          <label className="r-field"><span>Category</span><select value={category} onChange={(e) => { autoCat.current = null; setCategory(e.target.value); }} className="r-input"><option value="">Select Category</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c === "Sedan/LUV" ? "Sedan / LUV" : c}</option>)}</select></label>
+          <label className="r-field"><span>Vehicle Name</span><input list="r-vehicle-model-options" value={vehicleName} onChange={(e) => { setVehicleName(e.target.value); const match = vehicleSuggestions.find((v) => `${v.make} ${v.modelName}`.toLowerCase() === e.target.value.toLowerCase() || v.modelName.toLowerCase() === e.target.value.toLowerCase()); if (match) setCategory(match.vehicleCategory); }} placeholder="Search vehicle model" autoComplete="off" className="r-input" /><datalist id="r-vehicle-model-options">{vehicleSuggestions.map((v) => <option key={v.make + v.modelName} value={v.modelName}>{v.make}</option>)}</datalist></label>
+          <label className="r-field"><span>Vehicle Type</span><select value={category} onChange={(e) => { autoCat.current = null; setCategory(e.target.value); }} className="r-input"><option value="">Select Type</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c === "Sedan/LUV" ? "Sedan / LUV" : c === "Bike" ? "Bike / Scooter" : c}</option>)}</select></label>
         </div>
         </div>
       </section>
