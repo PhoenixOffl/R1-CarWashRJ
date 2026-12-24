@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { cancelInvoice } from "../actions";
 
+type PdfMode = "mobile" | "a4";
 type PdfItem = { serviceName: string; price: number; quantity: number };
 type PdfInvoice = {
   invoiceNumber: string;
@@ -19,36 +20,220 @@ type PdfInvoice = {
   grandTotal: number;
   balanceDue: number;
   subtotal: number;
+  paymentAllocations?: { method: string; amount: number }[];
+  historical?: boolean;
+  historicalNotes?: string;
   items: PdfItem[];
 };
 
-const money = (value: number) => `Rs. ${Math.round(value).toLocaleString("en-IN")}`;
-const safe = (value: string | number) =>
-  String(value ?? "—").replace(/[₹]/g, "Rs. ").replace(/[^\x20-\x7E]/g, " ");
+const A4_MARGIN_PT = 28;
+const CSS_PX_TO_PT = 72 / 96;
+const MOBILE_PAPER_WIDTH_MM = 90;
 
-async function loadLogoDataUrl(): Promise<string | null> {
+async function waitForInvoiceAssets(node: HTMLElement) {
+  // Explicitly request the exact invoice font faces before cloning the DOM.
+  // Waiting for document.fonts.ready alone can finish before remote faces used
+  // only by the invoice/footer have been requested.
+  const fontRequests = [
+    document.fonts.load('400 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('500 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('600 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('700 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('800 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('900 12px "Montserrat"', "R1 Car Wash invoice"),
+    document.fonts.load('500 12px "DM Sans"', "Thank you for choosing R1 Car Wash"),
+    document.fonts.load('700 14px "DM Sans"', "Thank you for choosing R1 Car Wash"),
+  ];
+
+  await Promise.race([
+    Promise.all([
+      document.fonts?.ready ?? Promise.resolve(),
+      ...fontRequests,
+      ...Array.from(node.querySelectorAll("img")).map((image) => {
+        if (image.complete && image.naturalWidth > 0) return Promise.resolve();
+        if (typeof image.decode === "function") return image.decode().catch(() => undefined);
+        return new Promise<void>((resolve) => {
+          image.addEventListener("load", () => resolve(), { once: true });
+          image.addEventListener("error", () => resolve(), { once: true });
+        });
+      }),
+    ]),
+    new Promise<void>((resolve) => window.setTimeout(resolve, 7000)),
+  ]);
+}
+
+async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
+  const [{ toCanvas, getFontEmbedCSS }] = await Promise.all([import("html-to-image")]);
+  await waitForInvoiceAssets(node);
+
+  const previousDisplay = node.style.display;
+  node.style.display = "flow-root";
+
   try {
-    const response = await fetch("/r1-logo-cropped.png");
-    if (!response.ok) return null;
-    const blob = await response.blob();
-    const objectUrl = URL.createObjectURL(blob);
-    try {
-      const image = new Image();
-      image.src = objectUrl;
-      await image.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = 844;
-      canvas.height = 1021;
-      const context = canvas.getContext("2d");
-      if (!context) return null;
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      return canvas.toDataURL("image/png");
-    } finally {
-      URL.revokeObjectURL(objectUrl);
-    }
-  } catch {
-    return null;
+    // Embed the loaded Montserrat and DM Sans faces into the cloned capture.
+    // This avoids Android falling back to a visually different system font.
+    const fontEmbedCSS = await getFontEmbedCSS(node);
+    const width = Math.ceil(node.getBoundingClientRect().width);
+    const height = Math.ceil(node.scrollHeight);
+    if (!width || !height) throw new Error("Invoice has no printable dimensions");
+
+    return await toCanvas(node, {
+      backgroundColor: "#ffffff",
+      pixelRatio: 2,
+      cacheBust: false,
+      fontEmbedCSS,
+      width,
+      height,
+      style: {
+        display: "flow-root",
+        margin: "0",
+        width: `${width}px`,
+        height: `${height}px`,
+        transform: "none",
+        fontFamily: '"Montserrat", Arial, sans-serif',
+      },
+    });
+  } finally {
+    node.style.display = previousDisplay;
   }
+}
+
+async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement> {
+  // Render a detached copy at the same 850px desktop width used by the
+  // approved invoice sheet. The live mobile invoice is never resized.
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText = [
+    "position:fixed",
+    "left:-10000px",
+    "top:0",
+    "width:850px",
+    "box-sizing:content-box",
+    "z-index:-1",
+    "pointer-events:none",
+    "background:#fff",
+  ].join(";");
+
+  const clone = node.cloneNode(true) as HTMLElement;
+  clone.classList.add("inv-pdf-a4");
+  clone.style.setProperty("width", "850px", "important");
+  clone.style.setProperty("max-width", "850px", "important");
+  clone.style.setProperty("min-width", "850px", "important");
+  clone.style.setProperty("margin", "0", "important");
+  clone.style.setProperty("padding-bottom", "25px", "important");
+  wrapper.appendChild(clone);
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .inv-pdf-a4 .inv-header { display:block !important; margin-top:16px !important; margin-bottom:16px !important; padding:18px 30px 14px !important; transform:translateY(-15px) !important; }
+    .inv-pdf-a4 .inv-brand { display:flex !important; width:auto !important; align-items:center !important; }
+    .inv-pdf-a4 .inv-logo { width:140px !important; height:169px !important; flex:0 0 140px !important; }
+    .inv-pdf-a4 .inv-brand-copy { flex:1 1 auto !important; width:auto !important; min-width:0 !important; padding-left:0 !important; }
+    .inv-pdf-a4 .inv-name { width:auto !important; font-size:28px !important; line-height:1.12 !important; letter-spacing:.5px !important; white-space:normal !important; }
+    .inv-pdf-a4 .inv-sub { margin-top:5px !important; font-size:11px !important; letter-spacing:1.1px !important; }
+    .inv-pdf-a4 .inv-company { width:auto !important; margin-top:13px !important; font-size:17px !important; line-height:1.8 !important; }
+    .inv-pdf-a4 .inv-title { text-align:right !important; margin-top:0 !important; padding-top:0 !important; border-top:0 !important; }
+    .inv-pdf-a4 .inv-title h2 { font-size:30px !important; margin-bottom:10px !important; }
+    .inv-pdf-a4 .inv-details { grid-template-columns:1fr 1fr !important; padding:24px 35px !important; }
+    .inv-pdf-a4 .inv-table-wrap { padding:0 35px !important; }
+    .inv-pdf-a4 .inv-table { font-size:13px !important; }
+    .inv-pdf-a4 .inv-table thead th { padding:12px 10px !important; font-size:10px !important; letter-spacing:.7px !important; }
+    .inv-pdf-a4 .inv-table tbody td { padding:14px 10px !important; }
+    .inv-pdf-a4 .inv-bottom { grid-template-columns:1fr 320px !important; gap:45px !important; padding:30px 35px 0 !important; }
+    .inv-pdf-a4 .inv-totals { order:initial !important; }
+    .inv-pdf-a4 .inv-notes { order:initial !important; }
+    .inv-pdf-a4 .inv-tr.grand { font-size:19px !important; }
+    .inv-pdf-a4 .inv-footer { margin-top:28px !important; padding:14px 22px !important; }
+  `;
+  document.head.appendChild(style);
+  document.body.appendChild(wrapper);
+
+  try {
+    await waitForInvoiceAssets(clone);
+    return await captureInvoice(clone);
+  } finally {
+    wrapper.remove();
+    style.remove();
+  }
+}
+
+async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
+  const node = document.querySelector<HTMLElement>(".inv");
+  if (!node) throw new Error("Invoice not found on this page");
+
+  const [{ jsPDF }, canvas] = await Promise.all([
+    import("jspdf"),
+    mode === "a4" ? captureInvoiceForA4(node) : captureInvoice(node),
+  ]);
+
+  if (!canvas.width || !canvas.height) throw new Error("Could not capture the invoice");
+
+  if (mode === "mobile") {
+    const paperWidthPt = (MOBILE_PAPER_WIDTH_MM * 72) / 25.4;
+    // A small white inset keeps the invoice away from the paper edges on all
+    // four sides, without changing the invoice's internal layout.
+    const pageInsetPt = 6;
+    const contentWidthPt = paperWidthPt - pageInsetPt * 2;
+    const contentHeightPt = (canvas.height / canvas.width) * contentWidthPt;
+    const paperHeightPt = contentHeightPt + pageInsetPt * 2;
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "pt",
+      format: [paperWidthPt, paperHeightPt],
+      compress: true,
+    });
+    pdf.addImage(
+      canvas,
+      "PNG",
+      pageInsetPt,
+      pageInsetPt,
+      contentWidthPt,
+      contentHeightPt,
+      undefined,
+      "FAST",
+    );
+    return pdf.output("blob");
+  }
+
+  // A4: fit the complete invoice onto one sheet, centred while preserving
+  // its aspect ratio. This follows the approved single-page A4 experiment.
+  const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
+  const pageWidth = pdf.internal.pageSize.getWidth();
+  const pageHeight = pdf.internal.pageSize.getHeight();
+  const availableWidth = pageWidth - A4_MARGIN_PT * 2;
+  const availableHeight = pageHeight - A4_MARGIN_PT * 2;
+  const scale = Math.min(
+    availableWidth / canvas.width,
+    availableHeight / canvas.height,
+  );
+  const imageWidth = canvas.width * scale;
+  const imageHeight = canvas.height * scale;
+  const x = (pageWidth - imageWidth) / 2;
+  const y = (pageHeight - imageHeight) / 2;
+
+  pdf.addImage(
+    canvas,
+    "PNG",
+    x,
+    y,
+    imageWidth,
+    imageHeight,
+    undefined,
+    "FAST",
+  );
+  return pdf.output("blob");
+}
+
+function downloadPdf(file: File) {
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = file.name;
+  link.style.display = "none";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  // Give mobile browsers enough time to start the download before revoking it.
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 export default function InvoiceActions({
@@ -64,248 +249,58 @@ export default function InvoiceActions({
 }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
-  const [sharing, setSharing] = useState<"mobile" | "a4" | null>(null);
+  const [sharing, setSharing] = useState<PdfMode | null>(null);
+  const [preparedPdf, setPreparedPdf] = useState<{ mode: PdfMode; file: File } | null>(null);
+  const files = useRef<Partial<Record<PdfMode, File>>>({});
 
-  async function sharePdf(mode: "mobile" | "a4") {
-    setSharing(mode);
+  async function sharePdf(mode: PdfMode) {
     setMsg(null);
-    try {
-      const { jsPDF } = await import("jspdf");
-      const isMobile = mode === "mobile";
-      const width = isMobile ? 100 : 210;
-      const margin = isMobile ? 7 : 12;
-      const contentWidth = width - margin * 2;
-      const scale = isMobile ? 1 : 1;
-      const serviceLines = invoice.items.reduce((sum, item) => {
-        const chars = isMobile ? 25 : 58;
-        return sum + Math.max(1, Math.ceil(safe(item.serviceName).length / chars));
-      }, 0);
-      const height = isMobile
-        ? Math.max(245, 225 + serviceLines * 7 + invoice.items.length * 4)
-        : 297;
-      const pdf = new jsPDF({
-        unit: "mm",
-        format: isMobile ? [width, height] : "a4",
-        orientation: "portrait",
-        compress: true,
-      });
-      const right = width - margin;
-      const red: [number, number, number] = [215, 25, 32];
-      const ink: [number, number, number] = [25, 25, 25];
-      const muted: [number, number, number] = [125, 125, 125];
-      const line: [number, number, number] = [229, 229, 229];
-      const pale: [number, number, number] = [247, 247, 247];
-      const green: [number, number, number] = [22, 128, 60];
-      const gap = isMobile ? 4 : 6;
-      const font = (size: number) => isMobile ? size : size;
-      const card = (x: number, y: number, w: number, h: number, accent = false) => {
-        pdf.setDrawColor(...line);
-        pdf.setFillColor(255, 255, 255);
-        pdf.roundedRect(x, y, w, h, 2.5, 2.5, "FD");
-        if (accent) {
-          pdf.setFillColor(...red);
-          pdf.roundedRect(x, y, w, 1.3, 1, 1, "F");
+
+    // The native share call must happen directly inside a fresh user gesture.
+    // The first tap prepares the PDF; the second tap opens Android's share sheet.
+    const readyFile = preparedPdf?.mode === mode ? preparedPdf.file : null;
+    if (readyFile) {
+      if (typeof navigator.share === "function" && navigator.canShare?.({ files: [readyFile] })) {
+        try {
+          await navigator.share({
+            files: [readyFile],
+            title: "Invoice " + invoice.invoiceNumber,
+            text: "R1 Car Wash invoice",
+          });
+          setPreparedPdf(null);
+          return;
+        } catch (error) {
+          if (error instanceof Error && error.name === "AbortError") return;
+          setMsg({ ok: false, text: "Could not open the share sheet. Please try downloading the PDF." });
+          return;
         }
-      };
-      const label = (value: string, x: number, y: number) => {
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(font(isMobile ? 6.5 : 6.5));
-        pdf.setTextColor(...muted);
-        pdf.text(value.toUpperCase(), x, y);
-      };
-      const wrapped = (value: string, maxWidth: number, size: number) => {
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(size);
-        return pdf.splitTextToSize(safe(value), maxWidth) as string[];
-      };
-      const logo = await loadLogoDataUrl();
-
-      // Brand header
-      pdf.setFillColor(...ink);
-      pdf.rect(0, 0, width, 2.5, "F");
-      if (logo) pdf.addImage(logo, "PNG", margin, 7, isMobile ? 13 : 17, isMobile ? 16 : 20);
-      const brandX = margin + (isMobile ? 17 : 23);
-      pdf.setTextColor(...red);
-      pdf.setFont("helvetica", "bolditalic");
-      pdf.setFontSize(isMobile ? 19 : 22);
-      pdf.text("R1", brandX, 15);
-      pdf.setTextColor(...ink);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(isMobile ? 10 : 16);
-      pdf.text("CAR WASH", brandX + (isMobile ? 13 : 15), 15);
-      pdf.setTextColor(...red);
-      pdf.setFontSize(isMobile ? 4.8 : 6);
-      pdf.text("PREMIUM CARE  •  PERFECT FINISH", brandX + (isMobile ? 13 : 15), 20);
-      pdf.setTextColor(...ink);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(isMobile ? 6.5 : 7.5);
-      pdf.text("9500651089", right, isMobile ? 29 : 14, { align: "right" });
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(isMobile ? 5.8 : 6.5);
-      pdf.text("@r1carwash_official", right, isMobile ? 34 : 19, { align: "right" });
-      pdf.text("8:00 AM – 9:00 PM  |  Open Daily", right, isMobile ? 39 : 24, { align: "right" });
-      let y = isMobile ? 44 : 32;
-      pdf.setDrawColor(...line);
-      pdf.line(margin, y, right, y);
-      y += isMobile ? 7 : 7;
-      label("CUSTOMER COPY", margin, y);
-      pdf.setTextColor(...red);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(isMobile ? 17 : 17);
-      pdf.text("INVOICE", margin, y + 8);
-      pdf.setTextColor(...ink);
-      pdf.setFontSize(isMobile ? 7.5 : 8);
-      pdf.text(safe(invoice.invoiceNumber), right, y + 1, { align: "right" });
-      pdf.setFont("helvetica", "normal");
-      pdf.setTextColor(...muted);
-      pdf.setFontSize(isMobile ? 6.5 : 7);
-      pdf.text(safe(invoice.invoiceDate), right, y + 6, { align: "right" });
-      y += isMobile ? 15 : 16;
-
-      // Customer profile
-      const customerLines = wrapped(invoice.customerName, contentWidth - 10, isMobile ? 10 : 11);
-      const profileHeight = isMobile ? 43 + Math.max(0, customerLines.length - 1) * 4 : 37 + Math.max(0, customerLines.length - 1) * 4;
-      card(margin, y, contentWidth, profileHeight, true);
-      label("R1 / BILL TO", margin + 5, y + 7);
-      pdf.setTextColor(...ink);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(isMobile ? 10 : 11);
-      pdf.text(customerLines, margin + 5, y + 14);
-      const nameBottom = y + 14 + (customerLines.length - 1) * 4;
-      pdf.setFont("helvetica", "normal");
-      pdf.setFontSize(isMobile ? 7 : 7.5);
-      pdf.setTextColor(...muted);
-      pdf.text(safe(invoice.customerPhone || "Phone not provided"), margin + 5, nameBottom + 6);
-      pdf.setDrawColor(...line);
-      pdf.line(margin + 5, y + profileHeight - 12, right - 5, y + profileHeight - 12);
-      const splitY = y + profileHeight - 6;
-      label("VEHICLE", margin + 5, splitY);
-      label("REG. NO.", margin + contentWidth / 2, splitY);
-      pdf.setTextColor(...ink);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(isMobile ? 7.5 : 8);
-      pdf.text(safe(invoice.vehicleCategory), margin + 5, splitY + 4);
-      pdf.text(safe(invoice.vehicleNumber || "—"), margin + contentWidth / 2, splitY + 4);
-      y += profileHeight + gap;
-
-      // Service list
-      label("R1 / SERVICE DETAILS", margin, y + 3);
-      pdf.setTextColor(...ink);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(isMobile ? 13 : 13);
-      pdf.text("Services", margin, y + 10);
-      y += 15;
-      for (const [index, item] of invoice.items.entries()) {
-        const serviceNameLines = wrapped(item.serviceName || "Service", contentWidth - (isMobile ? 28 : 38), isMobile ? 8 : 8);
-        const rowHeight = Math.max(isMobile ? 13 : 11, 7 + serviceNameLines.length * 3.8);
-        pdf.setFillColor(...pale);
-        pdf.setDrawColor(...line);
-        pdf.roundedRect(margin, y, contentWidth, rowHeight, 2, 2, "FD");
-        pdf.setTextColor(...red);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(7);
-        pdf.text(String(index + 1).padStart(2, "0"), margin + 3, y + rowHeight / 2 + 1);
-        pdf.setTextColor(...ink);
-        pdf.setFontSize(isMobile ? 8 : 8);
-        pdf.text(serviceNameLines, margin + 13, y + (rowHeight - serviceNameLines.length * 3.8) / 2 + 4);
-        pdf.setTextColor(...muted);
-        pdf.setFontSize(5.5);
-        pdf.text("SERVICE", right - (isMobile ? 23 : 30), y + rowHeight / 2 + 1);
-        pdf.setTextColor(...ink);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(isMobile ? 8 : 8);
-        pdf.text(money(item.price * Math.max(1, item.quantity || 1)), right - 3, y + rowHeight / 2 + 1, { align: "right" });
-        y += rowHeight + 2;
       }
 
-      // Payment overview
-      y += gap;
-      const paymentHeight = isMobile ? 59 : 64;
-      card(margin, y, contentWidth, paymentHeight, true);
-      label("R1 / BILLING", margin + 5, y + 8);
-      pdf.setTextColor(...ink);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(isMobile ? 12 : 13);
-      pdf.text("Payment Overview", margin + 5, y + 15);
-      const status = safe(invoice.paymentStatus).toUpperCase();
-      const statusColor = status === "PAID" ? green : status === "CANCELLED" || status === "UNPAID" ? red : [148, 96, 10] as [number, number, number];
-      const statusW = Math.min(isMobile ? 24 : 27, pdf.getTextWidth(status) + 6);
-      pdf.setFillColor(...statusColor);
-      pdf.roundedRect(right - statusW - 5, y + 5, statusW, 7, 2, 2, "F");
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(5.8);
-      pdf.text(status, right - statusW / 2 - 5, y + 9.7, { align: "center" });
-      const tileY = y + 20;
-      const tileW = (contentWidth - 16) / 2;
-      const paymentTile = (x: number, top: number, title: string, value: string, valueColor: [number, number, number] = ink) => {
-        pdf.setFillColor(...pale);
-        pdf.setDrawColor(...line);
-        pdf.roundedRect(x, top, tileW, 12, 2, 2, "FD");
-        pdf.setTextColor(...muted);
-        pdf.setFont("helvetica", "bold");
-        pdf.setFontSize(5.8);
-        pdf.text(title.toUpperCase(), x + 3, top + 4.5);
-        pdf.setTextColor(...valueColor);
-        pdf.setFontSize(isMobile ? 7.5 : 9);
-        const val = pdf.splitTextToSize(value, tileW - 6) as string[];
-        pdf.text(val[0] || "—", x + tileW - 3, top + 9, { align: "right" });
-      };
-      paymentTile(margin + 5, tileY, "Subtotal", money(invoice.subtotal));
-      paymentTile(margin + 11 + tileW, tileY, "Discount", money(invoice.discount));
-      pdf.setDrawColor(...line);
-      pdf.roundedRect(margin + 5, tileY + 15, contentWidth - 10, 10, 2, 2, "D");
-      pdf.setFillColor(...red);
-      pdf.roundedRect(margin + 5, tileY + 15, 1.5, 10, .7, .7, "F");
-      pdf.setTextColor(...ink);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(7);
-      pdf.text("TOTAL AMOUNT", margin + 10, tileY + 21.5);
-      pdf.setTextColor(...red);
-      pdf.setFontSize(isMobile ? 10 : 12);
-      pdf.text(money(invoice.grandTotal), right - 6, tileY + 22, { align: "right" });
-      paymentTile(margin + 5, tileY + 28, "Payment Method", safe(invoice.paymentMethod), ink);
-      paymentTile(margin + 11 + tileW, tileY + 28, "Balance Due", money(invoice.balanceDue), green);
-      y += paymentHeight + gap;
+      downloadPdf(readyFile);
+      setPreparedPdf(null);
+      setMsg({ ok: true, text: "PDF downloaded. Open your Downloads folder to share it." });
+      return;
+    }
 
-      // Notes and thank-you footer
-      card(margin, y, contentWidth, 15);
-      pdf.setTextColor(...red);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(7);
-      pdf.text("NOTE", margin + 5, y + 6);
-      pdf.setTextColor(...ink);
-      pdf.setFontSize(7);
-      pdf.text("Please check your vehicle before leaving.", margin + 5, y + 11);
-      y += 19;
-      pdf.setFillColor(...ink);
-      pdf.roundedRect(margin, y, contentWidth, 17, 2, 2, "F");
-      pdf.setFillColor(...red);
-      pdf.rect(margin + 2, y + 3, 1, 11, "F");
-      pdf.rect(right - 3, y + 3, 1, 11, "F");
-      pdf.setTextColor(255, 255, 255);
-      pdf.setFont("helvetica", "bold");
-      pdf.setFontSize(isMobile ? 8 : 9);
-      pdf.text("Thank you for choosing R1 Car Wash!", width / 2, y + 7, { align: "center" });
-      pdf.setTextColor(...red);
-      pdf.setFontSize(6);
-      pdf.text("PREMIUM CARE  •  PERFECT FINISH", width / 2, y + 12, { align: "center" });
+    setSharing(mode);
+    try {
+      let file = files.current[mode];
+      if (!file) {
+        const blob = await makeInvoicePdf(mode);
+        file = new File([blob], invoice.invoiceNumber + ".pdf", { type: "application/pdf" });
+        files.current[mode] = file;
+      }
 
-      const blob = pdf.output("blob");
-      const file = new File([blob], `${invoice.invoiceNumber}.pdf`, { type: "application/pdf" });
-      if (navigator.canShare?.({ files: [file] }) && navigator.share) {
-        await navigator.share({
-          files: [file],
-          title: `Invoice ${invoice.invoiceNumber}`,
-          text: "R1 Car Wash invoice",
-        });
+      if (typeof navigator.share === "function" && navigator.canShare?.({ files: [file] })) {
+        setPreparedPdf({ mode, file });
+        setMsg({ ok: true, text: "PDF ready. Tap Share " + (mode === "mobile" ? "Mob" : "A4") + " again to open your share options." });
       } else {
-        pdf.save(`${invoice.invoiceNumber}.pdf`);
+        downloadPdf(file);
         setMsg({ ok: true, text: "PDF downloaded. Open your Downloads folder to share it." });
       }
     } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") return;
-      setMsg({ ok: false, text: "Could not create or share the PDF. Please try again." });
+      console.error("Invoice PDF export failed:", error);
+      setMsg({ ok: false, text: error instanceof Error ? error.message : "Could not create the PDF. Please try again." });
     } finally {
       setSharing(null);
     }
@@ -333,31 +328,35 @@ export default function InvoiceActions({
   return (
     <div className="inv-action-layout" style={{ width: "100%", display: "grid", gap: 10 }}>
       <div aria-hidden="true" style={{ width: "46%", maxWidth: 280, height: 1, background: "#dedede", justifySelf: "center", margin: "0 0 8px" }} />
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
-        <button onClick={() => window.print()} className="r-btn r-btn-red" style={actionStyle}>
+      <div className="inv-action-buttons" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
+        <button onClick={() => window.print()} className="r-btn r-btn-red inv-action-print" style={actionStyle}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM18 11h.01"/></svg>
           Print
         </button>
-        <button onClick={() => sharePdf("mobile")} disabled={sharing !== null} className="r-btn" style={{ ...actionStyle, background: "#171717", color: "#fff", borderColor: "#171717", opacity: sharing && sharing !== "mobile" ? .65 : 1 }}>
-          <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 18.5h4"/></svg>
-          {sharing === "mobile" ? "Preparing..." : "Share Mob"}
+        <button onClick={() => sharePdf("a4")} disabled={sharing !== null} className="r-btn inv-action-share-a4" style={{ ...actionStyle, position: "relative", overflow: "hidden", background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5", opacity: sharing && sharing !== "a4" ? .65 : 1 }}>
+          {sharing !== "a4" && <svg viewBox="0 0 24 24" style={{ ...iconStyle, color: "#d71920" }} aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 16h7"/></svg>}
+          <span style={{ visibility: sharing === "a4" ? "hidden" : "visible" }}>{preparedPdf?.mode === "a4" ? "Tap to share" : "Share A4"}</span>
+          {sharing === "a4" && <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none" }}>Preparing...</span>}
         </button>
-        <button onClick={() => sharePdf("a4")} disabled={sharing !== null} className="r-btn" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5", opacity: sharing && sharing !== "a4" ? .65 : 1 }}>
-          <svg viewBox="0 0 24 24" style={{ ...iconStyle, color: "#d71920" }} aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 16h7"/></svg>
-          {sharing === "a4" ? "Preparing..." : "Share A4"}
+        <button onClick={() => sharePdf("mobile")} disabled={sharing !== null} className="r-btn inv-action-share-mobile" style={{ ...actionStyle, position: "relative", overflow: "hidden", background: "#171717", color: "#fff", borderColor: "#171717", opacity: sharing && sharing !== "mobile" ? .65 : 1 }}>
+          {sharing !== "mobile" && <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 18.5h4"/></svg>}
+          <span style={{ visibility: sharing === "mobile" ? "hidden" : "visible" }}>{preparedPdf?.mode === "mobile" ? "Tap to share" : "Share Mob"}</span>
+          {sharing === "mobile" && <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none" }}>Preparing...</span>}
         </button>
-        {canEdit && <Link href={`/invoices/${number}/edit`} className="r-btn" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
+        {canEdit && <Link href={`/invoices/${number}/edit`} className="r-btn inv-action-edit" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="m14 5 5 5M4 20l4.2-.8L20 7.4 16.6 4 4.8 15.8 4 20Z"/></svg>
           Edit
         </Link>}
-        <Link href="/invoices" className="r-btn r-btn-ghost" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
+        <Link href="/invoices" className="r-btn r-btn-ghost inv-action-all" style={{ ...actionStyle, background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5" }}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
           All Invoices
         </Link>
-        {canCancel && <button disabled={pending} className="r-btn" style={{ ...actionStyle, background: "#fff1f1", color: "#c71920", border: "1px solid #e7a0a3" }} onClick={() => {
+        {canCancel && <button disabled={pending} className="r-btn inv-action-cancel" style={{ ...actionStyle, background: "#fff1f1", color: "#c71920", border: "1px solid #e7a0a3" }} onClick={() => {
           if (!confirm(`Cancel ${number}? The invoice is kept but marked CANCELLED, and any loyalty effect is reversed.`)) return;
           start(async () => {
             const result = await cancelInvoice(number);
+            files.current = {};
+            setPreparedPdf(null);
             setMsg({ ok: result.ok, text: result.ok ? result.message : result.error });
           });
         }}>
