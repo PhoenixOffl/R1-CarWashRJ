@@ -219,9 +219,9 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 7, minWidth: 0 }}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: 27, height: 27, flex: "0 0 27px", fill: "none", stroke: "#d71920", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M5 11 6.8 6.5A2.2 2.2 0 0 1 8.9 5h6.2a2.2 2.2 0 0 1 2.1 1.5L19 11"/><path d="M3.5 11h17v7h-17zM5.5 18v2M18.5 18v2M3.5 14h17M7 15.5h.01M17 15.5h.01"/></svg>
                   <span aria-hidden="true" style={{ width: 1, height: 32, flex: "0 0 1px", background: "#d8d8d8" }} />
-                  <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
+                  <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: vehicleDisplayName ? 5 : 0 }}>
                     {vehicleDisplayName && <strong style={{ color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 900 }}>{vehicleDisplayName}</strong>}
-                    <strong style={{ minWidth: 0, color: "#666", fontSize: 10, lineHeight: 1.2, fontWeight: 600, whiteSpace: "nowrap" }}>{inv.vehicleCategory}</strong>
+                    <strong style={{ minWidth: 0, color: vehicleDisplayName ? "#666" : "#171717", fontSize: vehicleDisplayName ? 10 : 12, lineHeight: 1.2, fontWeight: vehicleDisplayName ? 600 : 850, whiteSpace: "nowrap" }}>{inv.vehicleCategory}</strong>
                   </div>
                 </div>
               </div>
