@@ -125,6 +125,10 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
 
   function save() {
     setMsg(null);
+    if (!category || !(CATEGORIES as readonly string[]).includes(category)) {
+      setMsg({ ok: false, text: "Please select a vehicle type before generating the invoice." });
+      return;
+    }
     start(async () => {
       const res = await submitBill({
         customerName: name, customerPhone: phone, vehicleNumber: plate, vehicleName: vehicleName.trim(), vehicleCategory: category as (typeof CATEGORIES)[number],
