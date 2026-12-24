@@ -334,12 +334,12 @@ export default function InvoiceActions({
           Print
         </button>
         <button onClick={() => sharePdf("a4")} disabled={sharing !== null} className="r-btn inv-action-share-a4" style={{ ...actionStyle, position: "relative", overflow: "hidden", background: "#f0f0f0", color: "#171717", borderColor: "#e5e5e5", opacity: sharing && sharing !== "a4" ? .65 : 1 }}>
-          <svg viewBox="0 0 24 24" style={{ ...iconStyle, color: "#d71920" }} aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 16h7"/></svg>
+          {sharing !== "a4" && <svg viewBox="0 0 24 24" style={{ ...iconStyle, color: "#d71920" }} aria-hidden="true"><path d="M6 2.5h9l4 4v15H6z"/><path d="M14 2.5v5h5M8.5 13h7M8.5 16h7"/></svg>}
           <span style={{ visibility: sharing === "a4" ? "hidden" : "visible" }}>{preparedPdf?.mode === "a4" ? "Tap to share" : "Share A4"}</span>
           {sharing === "a4" && <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none" }}>Preparing...</span>}
         </button>
         <button onClick={() => sharePdf("mobile")} disabled={sharing !== null} className="r-btn inv-action-share-mobile" style={{ ...actionStyle, position: "relative", overflow: "hidden", background: "#171717", color: "#fff", borderColor: "#171717", opacity: sharing && sharing !== "mobile" ? .65 : 1 }}>
-          <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 18.5h4"/></svg>
+          {sharing !== "mobile" && <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.2"/><path d="M10 18.5h4"/></svg>}
           <span style={{ visibility: sharing === "mobile" ? "hidden" : "visible" }}>{preparedPdf?.mode === "mobile" ? "Tap to share" : "Share Mob"}</span>
           {sharing === "mobile" && <span style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", pointerEvents: "none" }}>Preparing...</span>}
         </button>
