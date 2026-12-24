@@ -72,26 +72,45 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
     if (match) setCategory(match.vehicleCategory);
   }
 
-  // Customer autofill + indicator. The indicator is recomputed from the server on every change,
-  // so it can never be stale: no active card means nothing is shown.
+  // Lookup 1: phone number retrieves the customer's saved name and loyalty indicator.
   useEffect(() => {
     const id = setTimeout(async () => {
+      if (!/^\\d{10}$/.test(phone)) { setIndicator(null); return; }
       try {
-        const q = new URLSearchParams({ phone, category, plate });
-        const r = await fetch(`/api/billing-lookup?${q}`, { cache: "no-store" });
-        if (!r.ok) { setIndicator(null); return; }
-        const d = await r.json();
-        setIndicator(d.indicator ?? null);
-        if (d.customer) {
-          setName((n) => n || d.customer.name);
-          if (d.customer.vehicleNumber && (!plate || plate === autoPlate.current)) { autoPlate.current = d.customer.vehicleNumber; setPlate(d.customer.vehicleNumber); }
-          if (d.customer.vehicleName && !vehicleName) setVehicleName(d.customer.vehicleName);
-          if (d.customer.vehicleCategory && (CATEGORIES as readonly string[]).includes(d.customer.vehicleCategory) && (!category || category === autoCat.current) && d.customer.vehicleCategory !== category) { autoCat.current = d.customer.vehicleCategory; setCategory(d.customer.vehicleCategory); }
-        }
+        const q = new URLSearchParams({ lookup: "phone", phone, category, plate });
+        const response = await fetch(`/api/billing-lookup?${q}`, { cache: "no-store" });
+        if (!response.ok) { setIndicator(null); return; }
+        const data = await response.json();
+        setName((current) => current || data.customer?.name || "");
+        setIndicator(data.indicator ?? null);
       } catch { setIndicator(null); }
     }, 250);
     return () => clearTimeout(id);
   }, [phone, category, plate]);
+
+  // Lookup 2: registration number independently retrieves the matching customer and vehicle.
+  useEffect(() => {
+    const normalized = plate.trim().toUpperCase();
+    if (normalized.length < 5) return;
+    const id = setTimeout(async () => {
+      try {
+        const q = new URLSearchParams({ lookup: "vehicle", plate: normalized, phone });
+        const response = await fetch(`/api/billing-lookup?${q}`, { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!data.customer) return;
+        setName((current) => current || data.customer.name || "");
+        setPhone((current) => current || data.customer.phone || "");
+        setVehicleName((current) => current || data.customer.vehicleName || "");
+        if (data.customer.vehicleCategory && (CATEGORIES as readonly string[]).includes(data.customer.vehicleCategory)) {
+          setCategory(data.customer.vehicleCategory);
+        }
+      } catch {
+        // Keep the entered form values if lookup is temporarily unavailable.
+      }
+    }, 350);
+    return () => clearTimeout(id);
+  }, [plate]);
 
   function save() {
     setMsg(null);
