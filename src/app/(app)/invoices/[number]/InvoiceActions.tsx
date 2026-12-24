@@ -119,6 +119,7 @@ async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement
   clone.style.setProperty("max-width", "850px", "important");
   clone.style.setProperty("min-width", "850px", "important");
   clone.style.setProperty("margin", "0", "important");
+  clone.style.setProperty("padding-bottom", "25px", "important");
   wrapper.appendChild(clone);
 
   const style = document.createElement("style");
