@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/db/client";
-import { invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
+import { invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyVisits, vehicleModels } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import InvoiceActions from "./InvoiceActions";
 
@@ -40,6 +40,7 @@ type InvoiceView = {
   customerId: number | null;
   customerPhone: string | null;
   vehicleNumber: string | null;
+  vehicleName: string;
   vehicleCategory: string;
   paymentMethod: string;
   paymentReceived: number;
@@ -86,6 +87,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       customerId: null,
       customerPhone: card.customerPhone,
       vehicleNumber: card.vehicleNumber,
+      vehicleName: "",
       vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
       paymentMethod: "Historical paid",
       paymentReceived: amount,
@@ -109,6 +111,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
         customerId: invoices.customerId,
         customerPhone: invoices.customerPhone,
         vehicleNumber: invoices.vehicleNumber,
+        vehicleName: invoices.vehicleName,
         vehicleCategory: invoices.vehicleCategory,
         paymentMethod: invoices.paymentMethod,
         paymentReceived: invoices.paymentReceived,
@@ -127,6 +130,17 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
 
     inv = regularInvoice;
     items = regularItems.map((item) => ({ ...item, quantity: 1 }));
+  }
+
+  let vehicleDisplayName = inv.vehicleName.trim();
+  if (vehicleDisplayName) {
+    const [catalogMatch] = await db.select({ make: vehicleModels.make })
+      .from(vehicleModels)
+      .where(and(eq(vehicleModels.isActive, true), eq(vehicleModels.modelName, vehicleDisplayName)))
+      .limit(1);
+    if (catalogMatch && !vehicleDisplayName.toLowerCase().startsWith(catalogMatch.make.toLowerCase() + " ")) {
+      vehicleDisplayName = `${catalogMatch.make} ${vehicleDisplayName}`;
+    }
   }
 
   const cancelled = inv.paymentStatus === "CANCELLED";
@@ -205,7 +219,10 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 7, minWidth: 0 }}>
                   <svg viewBox="0 0 24 24" aria-hidden="true" style={{ width: 27, height: 27, flex: "0 0 27px", fill: "none", stroke: "#d71920", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M5 11 6.8 6.5A2.2 2.2 0 0 1 8.9 5h6.2a2.2 2.2 0 0 1 2.1 1.5L19 11"/><path d="M3.5 11h17v7h-17zM5.5 18v2M18.5 18v2M3.5 14h17M7 15.5h.01M17 15.5h.01"/></svg>
                   <span aria-hidden="true" style={{ width: 1, height: 32, flex: "0 0 1px", background: "#d8d8d8" }} />
-                  <strong style={{ minWidth: 0, color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 850, whiteSpace: "nowrap" }}>{inv.vehicleCategory}</strong>
+                  <div style={{ minWidth: 0, display: "flex", flexDirection: "column", gap: 5 }}>
+                    {vehicleDisplayName && <strong style={{ color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 900 }}>{vehicleDisplayName}</strong>}
+                    <strong style={{ minWidth: 0, color: "#171717", fontSize: 12, lineHeight: 1.2, fontWeight: 850, whiteSpace: "nowrap" }}>{inv.vehicleCategory}</strong>
+                  </div>
                 </div>
               </div>
               <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: 13, minWidth: 0, padding: "13px 12px", border: "1px solid #e9e9e9", borderRadius: 12, background: "#f8f8f8" }}>
