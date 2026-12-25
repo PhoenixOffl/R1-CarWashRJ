@@ -4148,3 +4148,14 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .invoice-history-detail-copy strong{font-size:clamp(9px,2.7vw,12px)}
   .invoice-history-detail-copy .invoice-history-vehicle-name{font-size:9px}
 }
+
+
+/* Blend invoice detail icon tiles more closely with their card background */
+.invoice-history-detail-icon{
+  background:#f1f1f1;
+}
+@media(max-width:520px){
+  .invoice-history-detail-icon{
+    background:#f1f1f1;
+  }
+}
