@@ -2,17 +2,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, Menu, LogOut } from "kubai-icons-react/line";
+import { motion } from "motion/react";
+import { FilePlus, LayoutDashboard, LayoutGrid, Invoice, UserGroup, Gift, Banknote, LogOut, StrokeWidth } from "kubai-icons-react/line";
 
 export interface NavLink { href: string; label: string; icon: string; short?: string }
 
-const navIcons: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
-  "＋": FilePlus, "⌂": LayoutDashboard, "▤": Invoice, "♙": UserGroup, "★": Gift,
+const navIcons: Record<string, React.ComponentType<{ size?: number; color?: string; trigger?: "hover" | "parent" | "auto" | "none" }>> = {
+  "＋": FilePlus, "⌂": LayoutGrid, "▤": Invoice, "♙": UserGroup, "★": Gift,
   "₹": Banknote, "⚙": LayoutDashboard, "📋": Invoice,
 };
 function NavIcon({ name, size = 20, color = "currentColor" }: { name: string; size?: number; color?: string }) {
   const Icon = navIcons[name];
-  return Icon ? <Icon size={size} color={color} /> : <span>{name}</span>;
+  return Icon ? <Icon size={size} color={color} trigger="auto" /> : <span>{name}</span>;
 }
 
 function isActive(path: string, href: string) {
@@ -44,6 +45,8 @@ export function DesktopNav({ links }: { links: NavLink[] }) {
 
 export function MobileNav({ links }: { links: NavLink[] }) {
   const path = usePathname();
+  const [pressedHref, setPressedHref] = useState<string | null>(null);
+  useEffect(() => setPressedHref(null), [path]);
   const inLoyalty = path === "/loyalty" || path.startsWith("/loyalty/");
   const loyaltyLinks: NavLink[] = [
     { href: "/loyalty/register", label: "Register", short: "Register", icon: "＋" },
@@ -52,13 +55,77 @@ export function MobileNav({ links }: { links: NavLink[] }) {
     { href: "/loyalty/customer", label: "Customers", short: "Customers", icon: "♙" },
   ];
   const visibleLinks = inLoyalty ? loyaltyLinks : links;
+  if (path === "/users" || path.startsWith("/users/") || path === "/pricing" || path.startsWith("/pricing/")) return null;
   return (
-    <nav className="r-mobile-nav" aria-label={inLoyalty ? "Loyalty navigation" : "Main navigation"}>
-      {visibleLinks.map((l) => (
-        <Link key={l.href} href={l.href} className={isActive(path, l.href) ? "active" : ""}>
-          <span className="nav-icon" aria-hidden="true"><NavIcon name={l.icon} size={24} /></span><span className="nav-label">{l.short ?? l.label}</span>
-        </Link>))}
-    </nav>
+    <>
+      <nav className="r-mobile-nav" aria-label="Main navigation">
+        {visibleLinks.map((l) => {
+          const active = pressedHref ? pressedHref === l.href : isActive(path, l.href);
+          return (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={active ? "active" : ""}
+              aria-current={isActive(path, l.href) ? "page" : undefined}
+              onPointerDown={(event) => {
+                if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !isActive(path, l.href)) {
+                  setPressedHref(l.href);
+                }
+              }}
+              onClick={(event) => {
+                if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !isActive(path, l.href)) {
+                  setPressedHref(l.href);
+                }
+              }}
+            >
+              {active && (
+                <motion.span
+                  className="nav-active-indicator"
+                  layoutId="r1-main-nav-active"
+                  transition={{ type: "spring", stiffness: 430, damping: 34, mass: 0.72 }}
+                  aria-hidden="true"
+                />
+              )}
+              <motion.span
+                className="nav-icon"
+                aria-hidden="true"
+                animate={active ? { y: [0, -5, 0], scale: [1, 1.18, 1] } : { y: 0, scale: 1 }}
+                transition={active
+                  ? { duration: 0.45, times: [0, 0.38, 1], ease: ["easeOut", "easeInOut"] }
+                  : { duration: 0.16, ease: "easeOut" }}
+              >
+                <NavIcon name={l.icon} size={24} />
+              </motion.span>
+              <span className="nav-label">{l.short ?? l.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+      <style jsx global>{`
+        @media (max-width: 600px) {
+          .r-mobile-nav[aria-label="Main navigation"] .nav-label,
+          .r-mobile-nav[aria-label="Loyalty navigation"] .nav-label {
+            transform: translateX(-4px);
+            transition-property: max-width, opacity, transform;
+            transition-duration: .24s, .18s, .24s;
+            transition-timing-function: ease, ease, cubic-bezier(.2,.8,.2,1);
+            transition-delay: 0s, 60ms, 60ms;
+          }
+          .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label,
+          .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-label {
+            transform: translateX(0);
+            transition-delay: 0s, 60ms, 60ms;
+          }
+          .r-mobile-nav[aria-label="Main navigation"] .nav-icon,
+          .r-mobile-nav[aria-label="Loyalty navigation"] .nav-icon {
+            transition: color .18s ease;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .r-mobile-nav .nav-label { transition: none !important; }
+        }
+      `}</style>
+    </>
   );
 }
 
@@ -83,7 +150,7 @@ export function PageHeader({ links, who, logout }: { links: NavLink[]; who: stri
       <h1 className="r-brand"><span className="brand-r">R</span><span className="brand-one">1</span> <span className="brand-name">CAR WASH</span>{title && <> — {title}</>}</h1>
       <div className="r-menu-wrap" ref={wrap}>
         <button ref={btn} type="button" className="r-menu-button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="r1-menu" onClick={() => setOpen((o) => !o)}>
-          <Menu size={22} color="#ffffff" />
+          <span className="menu-icon-stack" aria-hidden="true"><span className="menu-stroke-icon"><StrokeWidth size={27} color="currentColor" strokeWidth={3} variant="solid-tint" /></span><span className="menu-close-icon"><span /><span /></span></span>
         </button>
         <div className={"r-menu" + (open ? " open" : "")} id="r1-menu">
           <div className="menu-who">{who}</div>
