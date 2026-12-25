@@ -4998,3 +4998,132 @@ html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active 
   }
 }
 
+/* =========================================================
+   R1 AMOLED theme — Customer Directory
+   Preserve the existing customer-card layout and dimensions.
+   ========================================================= */
+html[data-theme="dark"] .customers-page {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .customers-summary {
+  background:#111;
+  border-color:#292929;
+  color:#f2f2f2;
+}
+html[data-theme="dark"] .customers-summary-icon {
+  background:#1d1d1d;
+  color:#ff3038;
+}
+html[data-theme="dark"] .customers-summary strong,
+html[data-theme="dark"] .customers-list-heading h2 {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .customers-eyebrow,
+html[data-theme="dark"] .customers-summary-label,
+html[data-theme="dark"] .customers-list-heading p,
+html[data-theme="dark"] .customers-result-count {
+  color:#a1a1a1;
+}
+html[data-theme="dark"] .customers-result-count {
+  color:#ff3038;
+}
+html[data-theme="dark"] .customers-search-field {
+  background:#111;
+  border-color:#303030;
+}
+html[data-theme="dark"] .customers-search-field:focus-within {
+  border-color:#555;
+  box-shadow:0 0 0 3px rgba(215,25,32,.13);
+}
+html[data-theme="dark"] .customers-search-icon {
+  color:#999;
+}
+html[data-theme="dark"] .customers-search-field input {
+  color:#f3f3f3;
+  caret-color:#ff3038;
+}
+html[data-theme="dark"] .customers-search-field input::placeholder {
+  color:#777;
+  opacity:1;
+}
+html[data-theme="dark"] .customers-search>button {
+  background:#d71920;
+  color:#fff;
+}
+html[data-theme="dark"] .customers-search>button:hover {
+  background:#ff3038;
+}
+html[data-theme="dark"] .customers-clear {
+  color:#aaa;
+}
+html[data-theme="dark"] .customer-card {
+  background:#111;
+  border-color:#292929;
+  border-top-color:#d71920;
+  box-shadow:0 4px 16px rgba(0,0,0,.42);
+}
+html[data-theme="dark"] .customer-card:hover {
+  border-color:#383838;
+  border-top-color:#d71920;
+  box-shadow:0 8px 22px rgba(0,0,0,.58);
+}
+html[data-theme="dark"] .customer-card-heading,
+html[data-theme="dark"] .customer-card-footer {
+  border-color:#303030;
+}
+html[data-theme="dark"] .customer-identity h3,
+html[data-theme="dark"] .customer-phone-copy strong,
+html[data-theme="dark"] .customer-stat-copy strong,
+html[data-theme="dark"] .customer-stat strong {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .customer-identity>span,
+html[data-theme="dark"] .customer-phone-copy>span,
+html[data-theme="dark"] .customer-stat-label {
+  color:#999;
+}
+html[data-theme="dark"] .customer-lc-badge {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .customer-phone-icon,
+html[data-theme="dark"] .customer-stat-icon {
+  color:#b0b0b0;
+}
+html[data-theme="dark"] .customer-call-button {
+  background:#202020;
+  color:#ff3038;
+}
+html[data-theme="dark"] .customer-call-button:hover {
+  background:#291719;
+  color:#ff3038;
+}
+html[data-theme="dark"] .customer-stat {
+  background:#171717;
+  border:1px solid #2b2b2b;
+}
+html[data-theme="dark"] .customer-stat-spent {
+  background:#1b1213;
+}
+html[data-theme="dark"] .customer-stat-divider {
+  background:#ff3038;
+}
+html[data-theme="dark"] .customer-card-footer a,
+html[data-theme="dark"] .customer-card-footer a:hover,
+html[data-theme="dark"] .customer-card-footer a:focus,
+html[data-theme="dark"] .customer-card-footer a:focus-visible {
+  color:#ff3038;
+}
+html[data-theme="dark"] .customers-empty {
+  background:#111;
+  border-color:#383838;
+  color:#f1f1f1;
+}
+html[data-theme="dark"] .customers-empty>span,
+html[data-theme="dark"] .customers-empty p {
+  color:#999;
+}
+html[data-theme="dark"] .customers-empty a {
+  color:#ff3038;
+}
+
