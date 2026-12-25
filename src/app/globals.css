@@ -2417,7 +2417,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 /* Billing mobile layout corrections */
 @media (max-width: 760px) {
   .r-container:has(.r-billing-studio) {
-    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }
   .r-container:has(.r-billing-studio) > .r-header {
     margin-bottom: 18px;
