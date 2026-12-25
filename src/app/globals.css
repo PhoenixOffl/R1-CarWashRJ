@@ -4214,3 +4214,64 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media(max-width:520px){
   .invoice-history-detail-card{min-height:48px}
 }
+
+
+/* Customer metrics: separate soft cards with a slim red icon divider */
+.customer-stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.customer-stat{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  min-height:92px;
+  padding:13px 14px;
+  border-radius:16px;
+  background:#f5f5f5;
+}
+.customer-stat-spent{background:#fff3f4}
+.customer-stat-icon{
+  display:flex;
+  flex:0 0 30px;
+  align-items:center;
+  justify-content:center;
+  color:#555;
+  font-size:21px;
+  line-height:1;
+}
+.customer-stat-divider{
+  align-self:stretch;
+  flex:0 0 2px;
+  min-height:38px;
+  border-radius:2px;
+  background:var(--red);
+}
+.customer-stat-copy{
+  display:grid;
+  gap:7px;
+  min-width:0;
+}
+.customer-stat-label{
+  color:#777;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.35px;
+}
+.customer-stat-copy strong{
+  color:#171717;
+  font-size:clamp(19px,2vw,24px);
+  line-height:1.2;
+  font-weight:900;
+  overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+  .customer-stats{gap:10px}
+  .customer-stat{min-height:84px;gap:9px;padding:11px 10px;border-radius:14px}
+  .customer-stat-icon{flex-basis:25px}
+  .customer-stat-divider{min-height:34px}
+  .customer-stat-label{font-size:10px;letter-spacing:.2px}
+  .customer-stat-copy strong{font-size:clamp(17px,4.8vw,22px)}
+}
