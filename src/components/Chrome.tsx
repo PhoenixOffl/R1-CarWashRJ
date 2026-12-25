@@ -132,10 +132,22 @@ export function MobileNav({ links }: { links: NavLink[] }) {
 export function PageHeader({ links, who, logout }: { links: NavLink[]; who: string; logout: () => void | Promise<void> }) {
   const path = usePathname();
   const [openAt, setOpenAt] = useState<string | null>(null);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const open = openAt === path; // closes by itself when the page changes
   const setOpen = (v: boolean | ((o: boolean) => boolean)) => setOpenAt((cur) => ((typeof v === "function" ? v(cur === path) : v) ? path : null));
   const wrap = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("r1-theme");
+    const nextTheme = savedTheme === "dark" ? "dark" : "light";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+  }, []);
+  const changeTheme = (nextTheme: "light" | "dark") => {
+    setTheme(nextTheme);
+    window.localStorage.setItem("r1-theme", nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+  };
   useEffect(() => {
     if (!open) return;
     const click = (e: MouseEvent) => { if (wrap.current && !wrap.current.contains(e.target as Node)) setOpenAt(null); };
@@ -155,6 +167,15 @@ export function PageHeader({ links, who, logout }: { links: NavLink[]; who: stri
         <div className={"r-menu" + (open ? " open" : "")} id="r1-menu">
           <div className="menu-who">{who}</div>
           {links.map((l) => <Link key={l.href} href={l.href}><span className="menu-item-icon" aria-hidden="true"><NavIcon name={l.icon} size={18} color="currentColor" /></span><span>{l.label}</span></Link>)}
+          <div className="r-menu-divider" />
+          <div className="r-theme-toggle" role="group" aria-label="Choose theme">
+            <button type="button" className={theme === "light" ? "selected" : ""} aria-pressed={theme === "light"} onClick={() => changeTheme("light")}>
+              <span className="r-theme-icon" aria-hidden="true">☼</span><span>Light</span>
+            </button>
+            <button type="button" className={theme === "dark" ? "selected" : ""} aria-pressed={theme === "dark"} onClick={() => changeTheme("dark")}>
+              <span className="r-theme-icon" aria-hidden="true">☾</span><span>Dark</span>
+            </button>
+          </div>
           <div className="r-menu-divider" />
           <form action={logout} style={{ margin: 0 }}>
             <button type="submit" className="logout-option"><span className="menu-item-icon" aria-hidden="true"><LogOut size={18} color="currentColor" /></span><span>Logout</span></button>
