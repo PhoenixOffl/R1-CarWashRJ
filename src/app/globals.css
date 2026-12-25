@@ -5510,3 +5510,100 @@ html[data-theme="dark"] .r-loyalty-dashboard .ld-empty {
   color:#999;
 }
 
+/* Loyalty Overview — force dark surfaces over component-local light styles */
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-stat {
+  background:#141414 !important;
+  border:1px solid #303030 !important;
+  color:#f5f5f5 !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.4) !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-stat-label,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-stat-value {
+  color:#f5f5f5 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-note,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-sub {
+  color:#a3a3a3 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-icon {
+  background:#242424 !important;
+  color:#ff3038 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-icon.green {
+  background:#123522 !important;
+  color:#79dfa0 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-section.r-panel {
+  background:#090909 !important;
+  border:1px solid #292929 !important;
+  color:#f5f5f5 !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.4) !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-section-head h2,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-section-head .r-muted {
+  color:#f2f2f2 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-plan {
+  background:#151515 !important;
+  border:1px solid #303030 !important;
+  color:#f3f3f3 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-plan-name,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-plan-foot,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-plan-total {
+  color:#a3a3a3 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-plan-count,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-plan-total strong {
+  color:#f5f5f5 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-plan-total,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-credit {
+  border-top-color:#303030 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-visit {
+  background:#111 !important;
+  border:1px solid #303030 !important;
+  border-top:3px solid #d71920 !important;
+  color:#f3f3f3 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-cardno,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-detail-value,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-service-row strong {
+  color:#f3f3f3 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-phone,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-date,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-detail-label,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-visit-footer {
+  color:#a3a3a3 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-status {
+  background:#123522 !important;
+  color:#79dfa0 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-status.cancelled {
+  background:#32191a !important;
+  color:#ff8585 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-visit-details,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-service-row,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-visit-footer {
+  border-color:#303030 !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-service-box {
+  background:#1a1a1a !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-service-name {
+  color:#aaa !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-empty {
+  background:#111 !important;
+  border-color:#383838 !important;
+  color:#aaa !important;
+}
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-section-head a,
+html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-visit-footer a {
+  color:#ff3038 !important;
+}
+
