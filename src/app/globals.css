@@ -1138,10 +1138,14 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .invoice-history-date span { color:var(--red); font-size:16px; }
 .invoice-history-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:10px; margin-top:15px; }
 .invoice-history-details>div { min-width:0; padding:12px; border-radius:10px; background:#f7f7f7; }
-.invoice-history-vehicle { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-evenly; text-align:left; gap:0; }
-.invoice-history-vehicle>span,.invoice-history-vehicle>small,.invoice-history-vehicle>strong,.invoice-history-vehicle>em { display:block; margin:0; }
-.invoice-history-vehicle>span { color:#777; font-size:14px; }
-.invoice-history-vehicle-no-name { justify-content:space-evenly; }
+.invoice-history-vehicle { display:grid; grid-template-columns:18px minmax(0,1fr); align-content:start; align-items:center; column-gap:8px; row-gap:4px; }
+.invoice-history-vehicle>span { grid-column:1; grid-row:1; display:block; margin:0; color:#777; font-size:14px; }
+.invoice-history-vehicle>small { grid-column:2; grid-row:1; display:block; }
+.invoice-history-vehicle>strong,.invoice-history-vehicle>em { grid-column:1 / -1; }
+.invoice-history-vehicle-no-name { grid-template-columns:minmax(0,1fr); row-gap:4px; }
+.invoice-history-vehicle-no-name>span { grid-column:1; grid-row:1; }
+.invoice-history-vehicle-no-name>small { grid-column:1; grid-row:2; }
+.invoice-history-vehicle-no-name>strong { grid-column:1; grid-row:3; }
 .invoice-history-service { display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; text-align:center; gap:0; }
 .invoice-history-service>span,.invoice-history-service>small,.invoice-history-service>strong { display:block; margin:0; }
 .invoice-history-service>span { margin-bottom:0; }
