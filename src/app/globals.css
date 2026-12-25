@@ -4501,3 +4501,44 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     transition: none !important;
   }
 }
+
+
+/* Expand active tab horizontally: icon first, label immediately to its right. */
+@media (max-width: 600px) {
+  .r-mobile-nav[aria-label="Main navigation"] a {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a.active {
+    flex: 2.15 1 0;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a.active .nav-icon {
+    flex: 0 0 auto;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label {
+    max-width: 100px;
+    white-space: nowrap;
+    text-align: left;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a:not(.active) .nav-label {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 370px) {
+  .r-mobile-nav[aria-label="Main navigation"] a.active {
+    flex: 2.35 1 0;
+    gap: 5px;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label {
+    font-size: 9px;
+  }
+}
