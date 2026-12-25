@@ -4957,3 +4957,25 @@ html[data-theme="dark"] .invoice-history-empty {
   color:#aaa;
 }
 
+/* AMOLED refinement: use the core R1 red consistently */
+html[data-theme="dark"] .invoice-history-open,
+html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active,
+html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active .nav-icon,
+html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label,
+html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active,
+html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-icon,
+html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-label {
+  color:#d71920;
+}
+@media(max-width:600px) {
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"],
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] {
+    border:1px solid #d71920;
+  }
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] .nav-active-indicator,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] .nav-active-indicator {
+    border:1px solid rgba(215,25,32,.8);
+    background:rgba(215,25,32,.13);
+  }
+}
+
