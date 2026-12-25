@@ -75,14 +75,18 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               </div>
 
               <div className="customer-stats">
-                <div className="customer-stat">
-                  <div className="customer-stat-item">
-                    <span className="customer-stat-icon" aria-hidden="true"><Footprints size={19} color="currentColor" /></span>
+                <div className="customer-stat customer-stat-visits">
+                  <span className="customer-stat-icon" aria-hidden="true"><Footprints size={21} color="currentColor" /></span>
+                  <span className="customer-stat-divider" />
+                  <div className="customer-stat-copy">
                     <span className="customer-stat-label">TOTAL VISITS</span>
                     <strong>{r.visits}</strong>
                   </div>
-                  <div className="customer-stat-item">
-                    <span className="customer-stat-icon" aria-hidden="true"><Banknote size={19} color="currentColor" /></span>
+                </div>
+                <div className="customer-stat customer-stat-spent">
+                  <span className="customer-stat-icon" aria-hidden="true"><Banknote size={21} color="currentColor" /></span>
+                  <span className="customer-stat-divider" />
+                  <div className="customer-stat-copy">
                     <span className="customer-stat-label">TOTAL SPENT</span>
                     <strong>₹{r.spent.toFixed(2)}</strong>
                   </div>
