@@ -7,13 +7,13 @@ import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, Menu, Lo
 
 export interface NavLink { href: string; label: string; icon: string; short?: string }
 
-const navIcons: Record<string, React.ComponentType<{ size?: number; color?: string }>> = {
+const navIcons: Record<string, React.ComponentType<{ size?: number; color?: string; trigger?: "hover" | "parent" | "auto" | "none" }>> = {
   "＋": FilePlus, "⌂": LayoutDashboard, "▤": Invoice, "♙": UserGroup, "★": Gift,
   "₹": Banknote, "⚙": LayoutDashboard, "📋": Invoice,
 };
 function NavIcon({ name, size = 20, color = "currentColor" }: { name: string; size?: number; color?: string }) {
   const Icon = navIcons[name];
-  return Icon ? <Icon size={size} color={color} /> : <span>{name}</span>;
+  return Icon ? <Icon size={size} color={color} trigger={name === "⌂" ? "auto" : undefined} /> : <span>{name}</span>;
 }
 
 function isActive(path: string, href: string) {
