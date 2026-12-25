@@ -1,6 +1,7 @@
 import { and, count, desc, eq, ilike, or } from "drizzle-orm";
 import Link from "next/link";
-import { Invoice, ContactRound, CalendarDays, CarFront, Droplets, ArrowUpRight } from "kubai-icons-react/line";
+import { Invoice, ContactRound, CalendarDays, CarFront, ArrowUpRight } from "kubai-icons-react/line";
+import { MdLocalCarWash } from "react-icons/md";
 import { db } from "@/db/client";
 import { invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
@@ -84,7 +85,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
             </div>
             <div className="invoice-history-details">
               <div className={`invoice-history-vehicle${r.vehicleName ? "" : " invoice-history-vehicle-no-name"}`}><span><CarFront size={14} color="currentColor" /></span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong>{r.vehicleName && <em className="invoice-history-vehicle-name">{r.vehicleName}</em>}</div>
-              <div className="invoice-history-service"><span><Droplets size={14} color="currentColor" /></span><small>SERVICE</small><strong>{r.service}</strong></div>
+              <div className="invoice-history-service"><span><MdLocalCarWash size={17} /></span><small>SERVICE</small><strong>{r.service}</strong></div>
             </div>
             <div className="invoice-history-total">
               <div><strong>₹{r.total.toFixed(2)}</strong>{r.historical && <em>Estimated historical amount</em>}</div>
