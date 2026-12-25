@@ -5250,17 +5250,20 @@ html[data-theme="dark"] .customer-detail-page .customer-state-badge.customer-sta
 html[data-theme="dark"] .customer-detail-page .loyalty-customer-empty {
   background:#111;
   border-color:#303030;
+  border-top-color:#d71920;
   color:#aaa;
 }
 html[data-theme="dark"] .customer-invoice-card {
   background:#111;
   border-color:#303030;
+  border-top-color:#d71920;
   color:#f3f3f3;
   box-shadow:0 3px 12px rgba(0,0,0,.35);
 }
 html[data-theme="dark"] .customer-invoice-card:hover,
 html[data-theme="dark"] .customer-invoice-card:focus-visible {
   border-color:#454545;
+  border-top-color:#d71920;
   box-shadow:0 5px 16px rgba(0,0,0,.55);
 }
 html[data-theme="dark"] .customer-invoice-top small,
