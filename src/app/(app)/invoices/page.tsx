@@ -1,9 +1,9 @@
-import { and, count, desc, eq, ilike, or } from "drizzle-orm";
+import { and, count, desc, eq, ilike, isNull, or } from "drizzle-orm";
 import Link from "next/link";
 import { Invoice, ContactRound, CalendarDays, CarFront, ArrowUpRight } from "kubai-icons-react/line";
 import { MdLocalCarWash } from "react-icons/md";
 import { db } from "@/db/client";
-import { invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
+import { customers, invoices, loyaltyCards, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import { VEHICLE_MODEL_FALLBACK } from "@/lib/vehicles/catalog";
 
@@ -24,7 +24,7 @@ function formatInvoiceListDate(value: string) {
   return monthName ? `${day} ${monthName} ${year}` : value;
 }
 
-interface Row { key: string; ref: string; href: string; date: string; customer: string; vehicle: string; vehicleName: string; service: string; total: number; status: string; historical: boolean; cancelled: boolean }
+interface Row { key: string; ref: string; href: string; date: string; customer: string; customerCode: string; vehicle: string; vehicleName: string; service: string; total: number; status: string; historical: boolean; cancelled: boolean }
 
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireSession();
@@ -37,10 +37,12 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     db.select({ value: count() }).from(loyaltyVisits).where(eq(loyaltyVisits.visitType, "historical_paid")),
     db.select({ value: count() }).from(loyaltyVisits).where(and(eq(loyaltyVisits.visitType, "historical_paid"), eq(loyaltyVisits.isCancelled, false))),
     db.select({ value: count() }).from(loyaltyVisits).where(and(eq(loyaltyVisits.visitType, "historical_paid"), eq(loyaltyVisits.isCancelled, true))),
-    db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, vehicleNumber: invoices.vehicleNumber, vehicleName: invoices.vehicleName, service: invoices.service, grandTotal: invoices.grandTotal, paymentStatus: invoices.paymentStatus }).from(invoices)
+    db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, customerId: customers.id, vehicleNumber: invoices.vehicleNumber, vehicleName: invoices.vehicleName, service: invoices.service, grandTotal: invoices.grandTotal, paymentStatus: invoices.paymentStatus }).from(invoices)
+      .leftJoin(customers, or(eq(invoices.customerId, customers.id), and(isNull(invoices.customerId), eq(invoices.customerPhone, customers.customerPhone))))
       .where(q ? or(ilike(invoices.invoiceNumber, like), ilike(invoices.customerName, like), ilike(invoices.customerPhone, like), ilike(invoices.vehicleNumber, like)) : undefined)
       .orderBy(desc(invoices.id)).limit(300),
-    db.select({ v: loyaltyVisits, c: loyaltyCards }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
+    db.select({ v: loyaltyVisits, c: loyaltyCards, customerId: customers.id }).from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
+      .leftJoin(customers, eq(loyaltyCards.customerPhone, customers.customerPhone))
       .where(and(eq(loyaltyVisits.visitType, "historical_paid"),
         q ? or(ilike(loyaltyVisits.historicalReference, like), ilike(loyaltyCards.customerName, like), ilike(loyaltyCards.customerPhone, like), ilike(loyaltyCards.vehicleNumber, like)) : undefined))
       .orderBy(desc(loyaltyVisits.id)).limit(300),
@@ -51,9 +53,9 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     cancelled: (cancelledCount[0]?.value ?? 0) + (historicalCancelledCount[0]?.value ?? 0),
   };
   const rows: Row[] = [
-    ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: formatInvoiceListDate(i.invoiceDate), customer: i.customerName, vehicle: i.vehicleNumber, vehicleName: formatVehicleName(i.vehicleName),
+    ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: formatInvoiceListDate(i.invoiceDate), customer: i.customerName, customerCode: i.customerId ? `CUST-${String(i.customerId).padStart(4, "0")}` : "", vehicle: i.vehicleNumber, vehicleName: formatVehicleName(i.vehicleName),
       service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: false, cancelled: i.paymentStatus === "CANCELLED" })),
-    ...hist.map(({ v, c }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: formatInvoiceListDate(v.visitDate), customer: c.customerName, vehicle: c.vehicleNumber, vehicleName: "",
+    ...hist.map(({ v, c, customerId }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: formatInvoiceListDate(v.visitDate), customer: c.customerName, customerCode: customerId ? `CUST-${String(customerId).padStart(4, "0")}` : "", vehicle: c.vehicleNumber, vehicleName: "",
       service: v.serviceName, total: v.historicalAmount ?? 0, status: v.isCancelled ? "CANCELLED" : "HISTORICAL", historical: true, cancelled: v.isCancelled })),
   ].sort((a, b) => b.date.localeCompare(a.date) || b.ref.localeCompare(a.ref)).slice(0, 300);
   return (
@@ -80,7 +82,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
             </div>
             <div className="invoice-history-customer">
               <span className="invoice-history-avatar"><ContactRound size={20} color="currentColor" /></span>
-              <div><strong>{r.customer}</strong><small>Customer</small></div>
+              <div><strong>{r.customer}</strong>{r.customerCode && <small>{r.customerCode}</small>}</div>
               <div className="invoice-history-date"><CalendarDays size={16} color="var(--red)" /><strong>{r.date}</strong></div>
             </div>
             <div className="invoice-history-details">
