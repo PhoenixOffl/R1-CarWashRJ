@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, LogOut } from "kubai-icons-react/line";
+import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, LogOut, StrokeWidth } from "kubai-icons-react/line";
 
 export interface NavLink { href: string; label: string; icon: string; short?: string }
 
@@ -149,7 +149,7 @@ export function PageHeader({ links, who, logout }: { links: NavLink[]; who: stri
       <h1 className="r-brand"><span className="brand-r">R</span><span className="brand-one">1</span> <span className="brand-name">CAR WASH</span>{title && <> — {title}</>}</h1>
       <div className="r-menu-wrap" ref={wrap}>
         <button ref={btn} type="button" className="r-menu-button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="r1-menu" onClick={() => setOpen((o) => !o)}>
-          <span className="menu-lines" aria-hidden="true"><span className="menu-line" /><span className="menu-line" /><span className="menu-line" /></span>
+          <span className="menu-stroke-icon" aria-hidden="true"><StrokeWidth size={27} color="currentColor" strokeWidth={3} variant="solid-tint" /></span>
         </button>
         <div className={"r-menu" + (open ? " open" : "")} id="r1-menu">
           <div className="menu-who">{who}</div>
