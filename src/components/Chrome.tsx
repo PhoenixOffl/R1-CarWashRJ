@@ -54,30 +54,65 @@ export function MobileNav({ links }: { links: NavLink[] }) {
   ];
   const visibleLinks = inLoyalty ? loyaltyLinks : links;
   return (
-    <nav className="r-mobile-nav" aria-label={inLoyalty ? "Loyalty navigation" : "Main navigation"}>
-      {visibleLinks.map((l) => {
-        const active = isActive(path, l.href);
-        return (
-          <Link
-            key={l.href}
-            href={l.href}
-            className={active ? "active" : ""}
-            aria-current={active ? "page" : undefined}
-          >
-            {active && (
+    <>
+      <nav className="r-mobile-nav" aria-label={inLoyalty ? "Loyalty navigation" : "Main navigation"}>
+        {visibleLinks.map((l) => {
+          const active = isActive(path, l.href);
+          return (
+            <Link
+              key={l.href}
+              href={l.href}
+              className={active ? "active" : ""}
+              aria-current={active ? "page" : undefined}
+            >
+              {active && (
+                <motion.span
+                  className="nav-active-indicator"
+                  layoutId={inLoyalty ? "r1-loyalty-nav-active" : "r1-main-nav-active"}
+                  transition={{ type: "spring", stiffness: 430, damping: 34, mass: 0.72 }}
+                  aria-hidden="true"
+                />
+              )}
               <motion.span
-                className="nav-active-indicator"
-                layoutId={inLoyalty ? "r1-loyalty-nav-active" : "r1-main-nav-active"}
-                transition={{ type: "spring", stiffness: 430, damping: 34, mass: 0.72 }}
+                className="nav-icon"
                 aria-hidden="true"
-              />
-            )}
-            <span className="nav-icon" aria-hidden="true"><NavIcon name={l.icon} size={24} /></span>
-            <span className="nav-label">{l.short ?? l.label}</span>
-          </Link>
-        );
-      })}
-    </nav>
+                animate={active ? { y: [0, -5, 0], scale: [1, 1.18, 1] } : { y: 0, scale: 1 }}
+                transition={active
+                  ? { duration: 0.45, times: [0, 0.38, 1], ease: ["easeOut", "easeInOut"] }
+                  : { duration: 0.16, ease: "easeOut" }}
+              >
+                <NavIcon name={l.icon} size={24} />
+              </motion.span>
+              <span className="nav-label">{l.short ?? l.label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+      <style jsx global>{`
+        @media (max-width: 600px) {
+          .r-mobile-nav[aria-label="Main navigation"] .nav-label,
+          .r-mobile-nav[aria-label="Loyalty navigation"] .nav-label {
+            transform: translateX(-4px);
+            transition-property: max-width, opacity, transform;
+            transition-duration: .24s, .18s, .24s;
+            transition-timing-function: ease, ease, cubic-bezier(.2,.8,.2,1);
+            transition-delay: 0s, 60ms, 60ms;
+          }
+          .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label,
+          .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-label {
+            transform: translateX(0);
+            transition-delay: 0s, 60ms, 60ms;
+          }
+          .r-mobile-nav[aria-label="Main navigation"] .nav-icon,
+          .r-mobile-nav[aria-label="Loyalty navigation"] .nav-icon {
+            transition: color .18s ease;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .r-mobile-nav .nav-label { transition: none !important; }
+        }
+      `}</style>
+    </>
   );
 }
 
