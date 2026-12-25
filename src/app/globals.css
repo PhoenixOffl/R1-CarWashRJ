@@ -4958,14 +4958,16 @@ html[data-theme="dark"] .invoice-history-empty {
 }
 
 /* AMOLED refinement: use the core R1 red consistently */
-html[data-theme="dark"] .invoice-history-open,
+html[data-theme="dark"] .invoice-history-open {
+  color:#ff3038;
+}
 html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active,
 html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active .nav-icon,
 html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label,
 html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active,
 html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-icon,
 html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-label {
-  color:#d71920;
+  color:#ff3038;
 }
 @media(max-width:600px) {
   html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] .nav-active-indicator,
