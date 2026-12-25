@@ -4340,3 +4340,14 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     padding-bottom:6px;
   }
 }
+
+
+/* Final compact customer metrics: centre visit count and tighten card height */
+.customer-stat{min-height:62px;padding-top:5px;padding-bottom:5px}
+.customer-stat-copy-visits{
+  justify-items:center;
+  text-align:center;
+}
+@media(max-width:600px){
+  .customer-stat{min-height:58px;padding-top:4px;padding-bottom:4px}
+}
