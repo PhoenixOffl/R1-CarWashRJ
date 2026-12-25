@@ -5303,3 +5303,94 @@ html[data-theme="dark"] .customer-detail-back .r-btn:hover {
   color:#ff3038;
 }
 
+/* =========================================================
+   R1 AMOLED theme — Loyalty Customer Directory
+   Preserve the existing loyalty-card layout and interactions.
+   ========================================================= */
+html[data-theme="dark"] .loyalty-customers-page {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .loyalty-customer-toolbar .r-input,
+html[data-theme="dark"] .loyalty-customer-search .r-input {
+  background:#111;
+  border-color:#303030;
+  color:#f3f3f3;
+  caret-color:#ff3038;
+}
+html[data-theme="dark"] .loyalty-customer-toolbar .r-input::placeholder,
+html[data-theme="dark"] .loyalty-customer-search .r-input::placeholder {
+  color:#777;
+  opacity:1;
+}
+html[data-theme="dark"] .loyalty-customer-toolbar .r-input:focus,
+html[data-theme="dark"] .loyalty-customer-search .r-input:focus {
+  border-color:#555;
+  outline:none;
+  box-shadow:0 0 0 2px rgba(215,25,32,.13);
+}
+html[data-theme="dark"] .loyalty-customer-search .r-btn:not(.r-btn-ghost) {
+  background:#d71920;
+  border-color:#d71920;
+  color:#fff;
+}
+html[data-theme="dark"] .loyalty-customer-search .r-btn-ghost {
+  background:#1a1a1a;
+  border-color:#303030;
+  color:#ddd;
+}
+html[data-theme="dark"] .loyalty-customers-page .loyalty-customer-card {
+  background:#111;
+  border-color:#303030;
+  border-top-color:#d71920;
+  color:#f3f3f3;
+  box-shadow:0 4px 16px rgba(0,0,0,.42);
+}
+html[data-theme="dark"] .loyalty-customers-page .loyalty-customer-card:hover,
+html[data-theme="dark"] .loyalty-customers-page .loyalty-customer-card:focus-visible {
+  border-color:#454545;
+  border-top-color:#d71920;
+  box-shadow:0 8px 22px rgba(0,0,0,.58);
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-card-identity h3,
+html[data-theme="dark"] .loyalty-customers-page .customer-card-main strong {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-card-identity>span,
+html[data-theme="dark"] .loyalty-customers-page .customer-card-main>div>span,
+html[data-theme="dark"] .loyalty-customers-page .customer-card-category,
+html[data-theme="dark"] .loyalty-customers-page .customer-card-footer {
+  color:#999;
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-card-footer {
+  border-color:#303030;
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-card-arrow {
+  color:#ff3038;
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-state-badge {
+  background:#242424;
+  color:#bbb;
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-state-badge.customer-state-active {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-state-badge.customer-state-completed {
+  background:#153021;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-state-badge.customer-state-expired {
+  background:#32191a;
+  color:#ff8585;
+}
+html[data-theme="dark"] .loyalty-customers-page .customer-state-badge.customer-state-inactive {
+  background:#242424;
+  color:#aaa;
+}
+html[data-theme="dark"] .loyalty-customers-page .loyalty-customer-empty {
+  background:#111;
+  border-color:#303030;
+  border-top-color:#d71920;
+  color:#aaa;
+}
+
