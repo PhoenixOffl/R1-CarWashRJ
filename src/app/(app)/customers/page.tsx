@@ -86,7 +86,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                 <div className="customer-stat customer-stat-spent">
                   <span className="customer-stat-icon" aria-hidden="true"><Banknote size={21} color="currentColor" /></span>
                   <span className="customer-stat-divider" />
-                  <div className="customer-stat-copy">
+                  <div className="customer-stat-copy customer-stat-copy-spent">
                     <span className="customer-stat-label">TOTAL SPENT</span>
                     <strong>₹{Math.round(r.spent).toLocaleString("en-IN")}</strong>
                   </div>
