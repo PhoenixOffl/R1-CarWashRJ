@@ -84,8 +84,19 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
               <div className="invoice-history-date"><CalendarDays size={16} color="var(--red)" /><strong>{r.date}</strong></div>
             </div>
             <div className="invoice-history-details">
-              <div className={`invoice-history-vehicle${r.vehicleName ? "" : " invoice-history-vehicle-no-name"}`}><span><CarFront size={14} color="currentColor" /></span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong>{r.vehicleName && <em className="invoice-history-vehicle-name">{r.vehicleName}</em>}</div>
-              <div className="invoice-history-service"><span><MdLocalCarWash size={17} /></span><small>SERVICE</small><strong>{r.service}</strong></div>
+              <div className={`invoice-history-detail-card invoice-history-vehicle${r.vehicleName ? "" : " invoice-history-vehicle-no-name"}`}>
+                <span className="invoice-history-detail-icon"><CarFront size={19} color="currentColor" /></span>
+                <span className="invoice-history-detail-divider" />
+                <div className="invoice-history-detail-copy">
+                  <strong>{r.vehicle || "—"}</strong>
+                  {r.vehicleName && <em className="invoice-history-vehicle-name">{r.vehicleName}</em>}
+                </div>
+              </div>
+              <div className="invoice-history-detail-card invoice-history-service">
+                <span className="invoice-history-detail-icon"><MdLocalCarWash size={21} /></span>
+                <span className="invoice-history-detail-divider" />
+                <div className="invoice-history-detail-copy"><strong>{r.service}</strong></div>
+              </div>
             </div>
             <div className="invoice-history-total">
               <div><strong>₹{r.total.toFixed(2)}</strong>{r.historical && <em>Estimated historical amount</em>}</div>
