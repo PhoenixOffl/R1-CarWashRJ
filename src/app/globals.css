@@ -1146,7 +1146,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .invoice-history-vehicle-no-name>span { grid-column:1; grid-row:1; }
 .invoice-history-vehicle-no-name>small { grid-column:2; grid-row:1; }
 .invoice-history-vehicle-no-name>strong { grid-column:1 / -1; grid-row:2; }
-.invoice-history-service { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; text-align:left; gap:8px; }
+.invoice-history-service { display:grid; grid-template-rows:repeat(3,auto); align-content:center; justify-items:start; text-align:left; row-gap:6px; }
 .invoice-history-service>span,.invoice-history-service>small,.invoice-history-service>strong { display:block; margin:0; }
 .invoice-history-service>span { margin-bottom:0; }
 .invoice-history-vehicle-name { display:block; margin-top:4px; color:#888; font-size:11px; font-style:normal; font-weight:500; }
