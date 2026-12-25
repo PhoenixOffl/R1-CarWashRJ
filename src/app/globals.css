@@ -4311,3 +4311,17 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 .customer-call-button:focus:not(:focus-visible){
   outline:none;
 }
+
+
+/* Match customer stat red dividers to the compact invoice accent line */
+.customer-stat-divider{
+  align-self:center;
+  height:34px;
+  min-height:0;
+}
+@media(max-width:600px){
+  .customer-stat-divider{
+    height:30px;
+    min-height:0;
+  }
+}
