@@ -45,6 +45,8 @@ export function DesktopNav({ links }: { links: NavLink[] }) {
 
 export function MobileNav({ links }: { links: NavLink[] }) {
   const path = usePathname();
+  const [pressedHref, setPressedHref] = useState<string | null>(null);
+  useEffect(() => setPressedHref(null), [path]);
   const inLoyalty = path === "/loyalty" || path.startsWith("/loyalty/");
   const loyaltyLinks: NavLink[] = [
     { href: "/loyalty/register", label: "Register", short: "Register", icon: "＋" },
@@ -57,13 +59,18 @@ export function MobileNav({ links }: { links: NavLink[] }) {
     <>
       <nav className="r-mobile-nav" aria-label={inLoyalty ? "Loyalty navigation" : "Main navigation"}>
         {visibleLinks.map((l) => {
-          const active = isActive(path, l.href);
+          const active = isActive(path, l.href) || pressedHref === l.href;
           return (
             <Link
               key={l.href}
               href={l.href}
               className={active ? "active" : ""}
-              aria-current={active ? "page" : undefined}
+              aria-current={isActive(path, l.href) ? "page" : undefined}
+              onClick={(event) => {
+                if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !isActive(path, l.href)) {
+                  setPressedHref(l.href);
+                }
+              }}
             >
               {active && (
                 <motion.span
