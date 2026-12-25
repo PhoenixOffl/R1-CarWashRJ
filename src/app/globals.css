@@ -4659,7 +4659,7 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 }
 .r-menu .r-theme-toggle button:hover{background:#ededed}
 .r-menu .r-theme-toggle button.selected{
-  border-color:var(--red);
+  border-color:#e8e8e8;
   background:#202020;
   color:#fff;
 }
