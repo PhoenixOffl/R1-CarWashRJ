@@ -55,6 +55,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
     { href: "/loyalty/customer", label: "Customers", short: "Customers", icon: "♙" },
   ];
   const visibleLinks = inLoyalty ? loyaltyLinks : links;
+  if (path === "/users" || path.startsWith("/users/") || path === "/pricing" || path.startsWith("/pricing/")) return null;
   return (
     <>
       <nav className="r-mobile-nav" aria-label="Main navigation">
