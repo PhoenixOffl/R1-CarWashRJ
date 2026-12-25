@@ -4358,3 +4358,105 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   justify-items:center;
   text-align:center;
 }
+
+ 
+/* R1 V2 mobile navigation: floating light pill with a shared spring indicator.
+   Desktop navigation and the legacy loyalty layout are intentionally untouched. */
+@media (max-width: 600px) {
+  .r-mobile-nav[aria-label="Main navigation"] {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(calc(100% - 28px), 440px);
+    height: 66px;
+    padding: 5px;
+    box-sizing: border-box;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,.97);
+    border: 1px solid rgba(20,20,20,.07);
+    border-radius: 22px;
+    box-shadow: 0 8px 28px rgba(20,20,20,.13), 0 2px 7px rgba(20,20,20,.06);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a {
+    position: relative;
+    isolation: isolate;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    color: #777;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .18s ease;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] .nav-active-indicator {
+    position: absolute;
+    z-index: -1;
+    inset: 1px 2px;
+    border-radius: 15px;
+    background: #fcebec;
+    pointer-events: none;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] .nav-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 25px;
+    color: #777;
+    line-height: 1;
+    transition: color .18s ease, transform .22s ease;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] .nav-label {
+    color: #777;
+    font-size: 10px;
+    line-height: 1.15;
+    font-weight: 650;
+    white-space: nowrap;
+    transition: color .18s ease, font-weight .18s ease;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a.active,
+  .r-mobile-nav[aria-label="Main navigation"] a.active .nav-icon,
+  .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label {
+    color: var(--red);
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label {
+    font-weight: 800;
+  }
+
+  .r-mobile-nav[aria-label="Main navigation"] a:active .nav-icon {
+    transform: scale(.94);
+  }
+
+  /* Keep page content clear of the floating control and device gesture area. */
+  body:has(.r-mobile-nav[aria-label="Main navigation"]) {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r-mobile-nav[aria-label="Main navigation"] a,
+  .r-mobile-nav[aria-label="Main navigation"] .nav-icon,
+  .r-mobile-nav[aria-label="Main navigation"] .nav-label {
+    transition: none !important;
+  }
+}
