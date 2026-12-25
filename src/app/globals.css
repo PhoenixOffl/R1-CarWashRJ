@@ -4861,3 +4861,99 @@ html[data-theme="dark"] .r-menu .r-theme-toggle button.selected {
   }
 }
 
+/* =========================================================
+   R1 AMOLED theme — Invoice History stage
+   Preserve the approved card structure and dimensions.
+   ========================================================= */
+html[data-theme="dark"] .invoice-history-summary-card {
+  background:#141414;
+  border-color:#292929;
+}
+html[data-theme="dark"] .invoice-history-summary-card strong { color:#f5f5f5; }
+html[data-theme="dark"] .invoice-history-summary-card span { color:#a3a3a3; }
+html[data-theme="dark"] .invoice-history-summary-card.is-paid strong { color:#35c978; }
+html[data-theme="dark"] .invoice-history-summary-card.is-cancelled strong { color:#ff5b60; }
+
+html[data-theme="dark"] .r-search .r-input {
+  background:#111;
+  border-color:#303030;
+  color:#f3f3f3;
+  caret-color:var(--red-bright);
+}
+html[data-theme="dark"] .r-search .r-input::placeholder { color:#777; opacity:1; }
+html[data-theme="dark"] .r-search .r-input:focus {
+  border-color:#555;
+  outline:none;
+  box-shadow:0 0 0 2px rgba(215,25,32,.13);
+}
+html[data-theme="dark"] .r-search .r-btn {
+  background:#d71920;
+  border-color:#d71920;
+  color:#fff;
+}
+html[data-theme="dark"] .r-search .r-btn-ghost {
+  background:#171717;
+  border-color:#303030;
+  color:#ddd;
+}
+
+html[data-theme="dark"] .invoice-history-card {
+  background:#111;
+  border-color:#292929;
+  border-top-color:var(--red);
+  color:#f2f2f2;
+  box-shadow:0 4px 16px rgba(0,0,0,.42);
+}
+html[data-theme="dark"] .invoice-history-card:hover,
+html[data-theme="dark"] .invoice-history-card:focus-visible {
+  border-color:#383838;
+  border-top-color:var(--red);
+  box-shadow:0 8px 24px rgba(0,0,0,.58);
+}
+html[data-theme="dark"] .invoice-history-ref small { color:#999; }
+html[data-theme="dark"] .invoice-history-ref strong { color:#f5f5f5; }
+html[data-theme="dark"] .invoice-history-ref em,
+html[data-theme="dark"] .invoice-history-total em { color:#e5bd68; }
+html[data-theme="dark"] .invoice-history-icon {
+  background:#1c1c1c;
+  color:var(--red-bright);
+}
+html[data-theme="dark"] .invoice-history-avatar {
+  background:#1c1c1c;
+  color:#aaa;
+}
+html[data-theme="dark"] .invoice-history-customer>div:nth-child(2) strong { color:#f1f1f1; }
+html[data-theme="dark"] .invoice-history-customer>div:nth-child(2) small { color:#929292; }
+html[data-theme="dark"] .invoice-history-date { color:#c4c4c4; }
+html[data-theme="dark"] .invoice-history-status {
+  background:#252525;
+  color:#c7c7c7;
+}
+html[data-theme="dark"] .invoice-history-status.is-paid {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .invoice-history-status.is-cancelled {
+  background:#351719;
+  color:#ff8589;
+}
+html[data-theme="dark"] .invoice-history-detail-card {
+  background:#191919;
+  border-color:#303030;
+}
+html[data-theme="dark"] .invoice-history-detail-icon {
+  background:#242424;
+  color:#c9c9c9;
+}
+html[data-theme="dark"] .invoice-history-detail-divider { background:var(--red-bright); }
+html[data-theme="dark"] .invoice-history-detail-copy strong { color:#f1f1f1; }
+html[data-theme="dark"] .invoice-history-detail-copy .invoice-history-vehicle-name { color:#999; }
+html[data-theme="dark"] .invoice-history-total { border-top-color:#303030; }
+html[data-theme="dark"] .invoice-history-total>div>strong { color:#f5f5f5; }
+html[data-theme="dark"] .invoice-history-open { color:#ff555b; }
+html[data-theme="dark"] .invoice-history-empty {
+  background:#111;
+  border-color:#383838;
+  color:#aaa;
+}
+
