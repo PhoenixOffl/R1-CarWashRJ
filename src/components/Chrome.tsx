@@ -59,7 +59,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
     <>
       <nav className="r-mobile-nav" aria-label="Main navigation">
         {visibleLinks.map((l) => {
-          const active = isActive(path, l.href) || pressedHref === l.href;
+          const active = pressedHref ? pressedHref === l.href : isActive(path, l.href);
           return (
             <Link
               key={l.href}
