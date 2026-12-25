@@ -4200,3 +4200,10 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
 @media(max-width:520px){
   .invoice-history-detail-divider{min-height:19px}
 }
+
+
+/* Slightly increase vehicle and wash card height for better balance */
+.invoice-history-detail-card{min-height:50px}
+@media(max-width:520px){
+  .invoice-history-detail-card{min-height:46px;padding:4px 6px !important}
+}
