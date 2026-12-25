@@ -4672,3 +4672,192 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   outline-offset:2px;
 }
 
+/* =========================================================
+   R1 AMOLED theme — Dashboard stage
+   Light theme remains the default and is not modified.
+   ========================================================= */
+html[data-theme="dark"] {
+  color-scheme:dark;
+  --ink:#f5f5f5;
+  --text:#f3f3f3;
+  --muted:#a1a1aa;
+  --line:#292929;
+  --page:#000000;
+  --lc-bg:#10291b;
+  --lc-fg:#79d99a;
+}
+html[data-theme="dark"] body {
+  background:#000;
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .r-container {
+  background:#080808;
+  color:#f3f3f3;
+  border:1px solid #171717;
+  box-shadow:0 4px 18px rgba(0,0,0,.45);
+}
+html[data-theme="dark"] .r-header { border-bottom-color:#242424; }
+html[data-theme="dark"] .r-brand { color:#f5f5f5; }
+html[data-theme="dark"] .r-navbar {
+  background:#111;
+  border:1px solid #262626;
+}
+html[data-theme="dark"] .r-navbar a { color:#e8e8e8; }
+html[data-theme="dark"] .r-navbar a.active { background:var(--red); color:#fff; }
+
+/* Dashboard section hierarchy and surfaces */
+html[data-theme="dark"] .dash-section-heading h2,
+html[data-theme="dark"] .dash-service-summary h3,
+html[data-theme="dark"] .business-total-panel .dash-total-money-grid .dash-metric-label,
+html[data-theme="dark"] .business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric-label,
+html[data-theme="dark"] .business-total-panel .dash-total-washes .dash-metric-label {
+  color:#f2f2f2;
+}
+html[data-theme="dark"] .dash-section-heading p,
+html[data-theme="dark"] .dash-footnote,
+html[data-theme="dark"] .dash-muted,
+html[data-theme="dark"] .dash-total-hero small {
+  color:#999;
+}
+html[data-theme="dark"] .dash-detail-panel,
+html[data-theme="dark"] .revenue-panel,
+html[data-theme="dark"] .today-overview-panel {
+  background:#0b0b0b;
+  border-color:#252525;
+  box-shadow:0 2px 10px rgba(0,0,0,.28);
+}
+html[data-theme="dark"] .dash-detail-panel .dash-metric,
+html[data-theme="dark"] .dash-detail-panel .dash-vehicle-grid .dash-metric,
+html[data-theme="dark"] .today-overview-panel .today-main-grid .dash-metric,
+html[data-theme="dark"] .today-overview-panel .today-vehicle-grid .dash-metric,
+html[data-theme="dark"] .business-total-panel .dash-total-hero,
+html[data-theme="dark"] .business-total-panel .dash-total-washes {
+  background:#141414;
+  border-color:#292929;
+  color:#f2f2f2;
+  box-shadow:none;
+}
+html[data-theme="dark"] .dash-metric-label,
+html[data-theme="dark"] .today-overview-panel .today-main-grid .dash-metric-label,
+html[data-theme="dark"] .today-overview-panel .today-vehicle-grid .dash-metric-label,
+html[data-theme="dark"] .business-total-panel .dash-total-money-grid .dash-metric-label,
+html[data-theme="dark"] .business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric-label {
+  color:#a3a3a3;
+}
+html[data-theme="dark"] .dash-metric strong,
+html[data-theme="dark"] .today-overview-panel .today-main-grid .dash-metric strong:not(.is-red),
+html[data-theme="dark"] .today-overview-panel .today-vehicle-grid .dash-metric strong,
+html[data-theme="dark"] .business-total-panel .dash-total-money-grid .dash-metric strong,
+html[data-theme="dark"] .business-total-panel .dash-service-summary .dash-vehicle-grid .dash-metric strong {
+  color:#f5f5f5 !important;
+}
+html[data-theme="dark"] .dash-metric strong.is-red,
+html[data-theme="dark"] .today-overview-panel .today-main-grid .dash-metric strong.is-red {
+  color:var(--red-bright) !important;
+}
+html[data-theme="dark"] .dash-total-hero,
+html[data-theme="dark"] .business-total-panel .dash-total-hero {
+  background:#151515;
+  border:1px solid #292929;
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .dash-total-hero span,
+html[data-theme="dark"] .business-total-panel .dash-total-hero span { color:#bdbdbd; }
+html[data-theme="dark"] .dash-total-hero strong,
+html[data-theme="dark"] .business-total-panel .dash-total-hero strong { color:var(--red-bright); }
+html[data-theme="dark"] .dash-service-summary { border-top-color:#292929; }
+html[data-theme="dark"] .today-overview-panel .today-main-grid .dash-metric-icon,
+html[data-theme="dark"] .today-overview-panel .today-vehicle-grid .dash-metric-icon,
+html[data-theme="dark"] .business-total-panel .dash-metric-icon { color:var(--red-bright); }
+
+/* Date navigator */
+html[data-theme="dark"] .today-date-picker { color:#f2f2f2; }
+html[data-theme="dark"] .today-date-weekday { color:#999; }
+html[data-theme="dark"] .today-date-arrow:hover:not(:disabled) { background:#1b1b1b; }
+html[data-theme="dark"] .today-date-arrow:disabled { opacity:.35; }
+
+/* Revenue controls and chart */
+html[data-theme="dark"] .revenue-tabs {
+  background:#111;
+  border-color:#2b2b2b;
+}
+html[data-theme="dark"] .revenue-tabs button { color:#aaa; }
+html[data-theme="dark"] .revenue-tabs button.active {
+  background:#292929;
+  color:#fff;
+}
+html[data-theme="dark"] .revenue-total-display strong,
+html[data-theme="dark"] .revenue-bar-wrap.selected .revenue-bar-label {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .revenue-chart {
+  background:repeating-linear-gradient(to bottom,transparent 0,transparent 36px,#242424 37px,transparent 38px);
+  border-bottom-color:#333;
+}
+html[data-theme="dark"] .revenue-bar-label,
+html[data-theme="dark"] .revenue-bar-wrap>span { color:#999; }
+html[data-theme="dark"] .revenue-bar-wrap.is-zero .revenue-bar,
+html[data-theme="dark"] .revenue-bar-wrap.is-zero:hover .revenue-bar { background:#555; }
+html[data-theme="dark"] .revenue-chart-scroll { scrollbar-color:#555 transparent; }
+html[data-theme="dark"] .revenue-chart-scroll::-webkit-scrollbar-thumb { background:#555; }
+
+/* Shared navigation surfaces follow the selected theme */
+html[data-theme="dark"] .r-menu {
+  background:#111;
+  border-color:#292929;
+  box-shadow:0 18px 48px rgba(0,0,0,.65),0 3px 10px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] .r-menu a,
+html[data-theme="dark"] .r-menu button {
+  background:#111;
+  color:#eee;
+}
+html[data-theme="dark"] .r-menu a:hover,
+html[data-theme="dark"] .r-menu button:hover { background:#1c1c1c; }
+html[data-theme="dark"] .r-menu .menu-who {
+  background:#211416;
+  color:#aaa;
+}
+html[data-theme="dark"] .r-menu .menu-who::first-line { color:#f5f5f5; }
+html[data-theme="dark"] .r-menu .menu-item-icon { background:#202020; color:#c8c8c8; }
+html[data-theme="dark"] .r-menu-divider { background:#2b2b2b; }
+html[data-theme="dark"] .r-menu .logout-option,
+html[data-theme="dark"] .r-menu .logout-option .menu-item-icon { color:#ff555b; }
+html[data-theme="dark"] .r-menu .logout-option .menu-item-icon { background:#291719; }
+html[data-theme="dark"] .r-menu .r-theme-toggle button {
+  background:#1a1a1a;
+  border-color:#303030;
+  color:#ddd;
+}
+html[data-theme="dark"] .r-menu .r-theme-toggle button.selected {
+  background:#292929;
+  border-color:#3a3a3a;
+  color:#fff;
+}
+@media(max-width:600px) {
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"],
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] {
+    background:rgba(17,17,17,.96);
+    border-color:rgba(255,255,255,.09);
+    box-shadow:0 8px 28px rgba(0,0,0,.55),0 2px 7px rgba(0,0,0,.35);
+  }
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] .nav-active-indicator,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] .nav-active-indicator {
+    background:#291719;
+  }
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] .nav-icon,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] .nav-label,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] .nav-icon,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] .nav-label {
+    color:#999;
+  }
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active .nav-icon,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-icon,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-label {
+    color:#ff555b;
+  }
+}
+
