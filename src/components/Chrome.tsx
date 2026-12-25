@@ -13,7 +13,7 @@ const navIcons: Record<string, React.ComponentType<{ size?: number; color?: stri
 };
 function NavIcon({ name, size = 20, color = "currentColor" }: { name: string; size?: number; color?: string }) {
   const Icon = navIcons[name];
-  return Icon ? <Icon size={size} color={color} /> : <span>{name}</span>;
+  return Icon ? <Icon size={size} color={color} trigger="auto" /> : <span>{name}</span>;
 }
 
 function isActive(path: string, href: string) {
