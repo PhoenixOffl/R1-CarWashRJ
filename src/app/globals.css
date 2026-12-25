@@ -4275,3 +4275,24 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
   .customer-stat-label{font-size:10px;letter-spacing:.2px}
   .customer-stat-copy strong{font-size:clamp(17px,4.8vw,22px)}
 }
+
+
+/* Compact customer cards while preserving the approved stat-card accents */
+.customer-card-body{padding:14px}
+.customer-phone-row{padding:12px 0;gap:10px}
+.customer-call-button{width:38px;height:38px;flex-basis:38px}
+.customer-stats{gap:9px}
+.customer-stat{min-height:76px;gap:8px;padding:9px 10px;border-radius:13px}
+.customer-stat-icon{flex-basis:24px}
+.customer-stat-divider{min-height:30px}
+.customer-stat-copy{gap:5px}
+.customer-stat-label{font-size:10px}
+.customer-stat-copy strong{font-size:clamp(17px,4.6vw,21px)}
+.customer-card-footer{margin-top:12px;padding-top:10px}
+@media(max-width:600px){
+  .customer-card-body{padding:14px}
+  .customer-phone-row{padding:11px 0}
+  .customer-stat{min-height:72px;padding:8px 9px;gap:7px}
+  .customer-stat-divider{min-height:28px}
+  .customer-card-footer{margin-top:11px;padding-top:9px}
+}
