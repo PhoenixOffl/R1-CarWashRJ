@@ -5607,3 +5607,165 @@ html[data-theme="dark"] .r-container .r-loyalty-dashboard .ld-visit-footer a {
   color:#ff3038 !important;
 }
 
+/* =========================================================
+   R1 AMOLED theme — Loyalty Visit / Invoice History
+   Preserve the existing layout, spacing and visit actions.
+   ========================================================= */
+html[data-theme="dark"] .loyalty-invoice-nav .r-btn,
+html[data-theme="dark"] .loyalty-invoice-panel {
+  background:#090909;
+  border-color:#292929;
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .loyalty-invoice-search .r-input {
+  background:#111;
+  border-color:#303030;
+  color:#f3f3f3;
+  caret-color:#ff3038;
+}
+html[data-theme="dark"] .loyalty-invoice-search .r-input::placeholder {
+  color:#777;
+  opacity:1;
+}
+html[data-theme="dark"] .loyalty-invoice-search .r-btn:not(.r-btn-ghost) {
+  background:#d71920;
+  border-color:#d71920;
+  color:#fff;
+}
+html[data-theme="dark"] .loyalty-invoice-search .r-btn-ghost {
+  background:#1a1a1a;
+  border-color:#303030;
+  color:#ddd;
+}
+html[data-theme="dark"] .loyalty-invoice-customer-card {
+  background:#111;
+  border-color:#303030;
+  border-top:4px solid #d71920;
+  color:#f3f3f3;
+  box-shadow:0 4px 15px rgba(0,0,0,.4);
+}
+html[data-theme="dark"] .loyalty-invoice-customer-card:hover {
+  border-color:#454545;
+  border-top-color:#d71920;
+  box-shadow:0 8px 20px rgba(0,0,0,.55);
+}
+html[data-theme="dark"] .loyalty-invoice-card-top h3,
+html[data-theme="dark"] .loyalty-invoice-card-details strong,
+html[data-theme="dark"] .loyalty-selected-heading h2,
+html[data-theme="dark"] .loyalty-selected-details strong,
+html[data-theme="dark"] .loyalty-invoice-section-heading h2,
+html[data-theme="dark"] .loyalty-redemption-heading h2 {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .loyalty-invoice-card-top p,
+html[data-theme="dark"] .loyalty-invoice-card-details span,
+html[data-theme="dark"] .loyalty-selected-details span,
+html[data-theme="dark"] .loyalty-invoice-section-heading p,
+html[data-theme="dark"] .loyalty-redemption-description,
+html[data-theme="dark"] .loyalty-redemption-count {
+  color:#a3a3a3;
+}
+html[data-theme="dark"] .loyalty-invoice-card-number,
+html[data-theme="dark"] .loyalty-selected-card-number,
+html[data-theme="dark"] .loyalty-invoice-count {
+  background:#202020;
+  color:#e5e5e5;
+}
+html[data-theme="dark"] .loyalty-invoice-card-footer {
+  border-top-color:#303030;
+  color:#ff3038;
+}
+html[data-theme="dark"] .loyalty-selected-details {
+  border-top-color:#303030;
+}
+html[data-theme="dark"] .loyalty-selected-eyebrow,
+html[data-theme="dark"] .loyalty-all-customers {
+  color:#ff3038;
+}
+html[data-theme="dark"] .loyalty-wash-history-card {
+  background:#111;
+  border-color:#303030;
+  color:#f3f3f3;
+}
+html[data-theme="dark"] a.loyalty-wash-history-card:hover {
+  border-color:#454545;
+  box-shadow:0 8px 22px rgba(0,0,0,.55);
+}
+html[data-theme="dark"] .loyalty-wash-invoice-number,
+html[data-theme="dark"] .loyalty-wash-payment-row strong,
+html[data-theme="dark"] .loyalty-wash-total strong {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .loyalty-wash-date,
+html[data-theme="dark"] .loyalty-wash-payment-row span,
+html[data-theme="dark"] .loyalty-wash-total span {
+  color:#a3a3a3;
+}
+html[data-theme="dark"] .loyalty-wash-payment-status {
+  background:#242424;
+  color:#bbb;
+}
+html[data-theme="dark"] .loyalty-wash-payment-status.is-paid {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .loyalty-wash-payment-status.is-cancelled {
+  background:#32191a;
+  color:#ff8585;
+}
+html[data-theme="dark"] .loyalty-wash-view-link {
+  color:#ff3038;
+}
+html[data-theme="dark"] .loyalty-wash-history-card.is-cancelled {
+  opacity:.72;
+}
+html[data-theme="dark"] .loyalty-redemption-item {
+  background:#111;
+  border-color:#303030;
+  border-top:4px solid #d71920;
+  color:#f3f3f3;
+  box-shadow:0 3px 12px rgba(0,0,0,.4);
+}
+html[data-theme="dark"] .loyalty-redemption-kind-icon {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .loyalty-redemption-item-title strong,
+html[data-theme="dark"] .loyalty-redemption-item-details strong,
+html[data-theme="dark"] .loyalty-redemption-invoice-reference strong,
+html[data-theme="dark"] .loyalty-redemption-empty-state strong {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .loyalty-redemption-item-title span,
+html[data-theme="dark"] .loyalty-redemption-item-details span,
+html[data-theme="dark"] .loyalty-redemption-item-footer>span,
+html[data-theme="dark"] .loyalty-redemption-description,
+html[data-theme="dark"] .loyalty-redemption-empty-state p {
+  color:#a3a3a3;
+}
+html[data-theme="dark"] .loyalty-redemption-item-details {
+  border-top-color:#303030;
+  border-bottom-color:#303030;
+}
+html[data-theme="dark"] .loyalty-redemption-type-badge.is-reward {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .loyalty-redemption-type-badge.is-prepaid {
+  background:#242424;
+  color:#bbb;
+}
+html[data-theme="dark"] .loyalty-redemption-view-invoice {
+  color:#ff3038;
+}
+html[data-theme="dark"] .loyalty-redemption-empty-state,
+html[data-theme="dark"] .loyalty-invoice-empty {
+  background:#111;
+  border-color:#383838;
+  color:#a3a3a3;
+}
+html[data-theme="dark"] .loyalty-redemption-empty-icon {
+  background:#242424;
+  color:#ff3038;
+}
+
