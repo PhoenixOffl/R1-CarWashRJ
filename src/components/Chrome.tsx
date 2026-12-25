@@ -57,7 +57,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
   const visibleLinks = inLoyalty ? loyaltyLinks : links;
   return (
     <>
-      <nav className="r-mobile-nav" aria-label={inLoyalty ? "Loyalty navigation" : "Main navigation"}>
+      <nav className="r-mobile-nav" aria-label="Main navigation">
         {visibleLinks.map((l) => {
           const active = isActive(path, l.href) || pressedHref === l.href;
           return (
@@ -66,6 +66,11 @@ export function MobileNav({ links }: { links: NavLink[] }) {
               href={l.href}
               className={active ? "active" : ""}
               aria-current={isActive(path, l.href) ? "page" : undefined}
+              onPointerDown={(event) => {
+                if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !isActive(path, l.href)) {
+                  setPressedHref(l.href);
+                }
+              }}
               onClick={(event) => {
                 if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && !isActive(path, l.href)) {
                   setPressedHref(l.href);
@@ -75,7 +80,7 @@ export function MobileNav({ links }: { links: NavLink[] }) {
               {active && (
                 <motion.span
                   className="nav-active-indicator"
-                  layoutId={inLoyalty ? "r1-loyalty-nav-active" : "r1-main-nav-active"}
+                  layoutId="r1-main-nav-active"
                   transition={{ type: "spring", stiffness: 430, damping: 34, mass: 0.72 }}
                   aria-hidden="true"
                 />
