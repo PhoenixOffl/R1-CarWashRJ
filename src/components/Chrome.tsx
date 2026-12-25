@@ -149,7 +149,7 @@ export function PageHeader({ links, who, logout }: { links: NavLink[]; who: stri
       <h1 className="r-brand"><span className="brand-r">R</span><span className="brand-one">1</span> <span className="brand-name">CAR WASH</span>{title && <> — {title}</>}</h1>
       <div className="r-menu-wrap" ref={wrap}>
         <button ref={btn} type="button" className="r-menu-button" aria-label={open ? "Close navigation menu" : "Open navigation menu"} aria-expanded={open} aria-controls="r1-menu" onClick={() => setOpen((o) => !o)}>
-          <span className="menu-stroke-icon" aria-hidden="true"><StrokeWidth size={27} color="currentColor" strokeWidth={3} variant="solid-tint" /></span>
+          <span className="menu-icon-stack" aria-hidden="true"><span className="menu-stroke-icon"><StrokeWidth size={27} color="currentColor" strokeWidth={3} variant="solid-tint" /></span><span className="menu-close-icon"><span /><span /></span></span>
         </button>
         <div className={"r-menu" + (open ? " open" : "")} id="r1-menu">
           <div className="menu-who">{who}</div>
