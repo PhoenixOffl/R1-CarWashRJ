@@ -83,7 +83,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
               <div className="invoice-history-date"><CalendarDays size={16} color="var(--red)" /><strong>{r.date}</strong></div>
             </div>
             <div className="invoice-history-details">
-              <div className="invoice-history-vehicle"><span><CarFront size={14} color="currentColor" /></span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong>{r.vehicleName && <em className="invoice-history-vehicle-name">{r.vehicleName}</em>}</div>
+              <div className={`invoice-history-vehicle${r.vehicleName ? "" : " invoice-history-vehicle-no-name"}`}><span><CarFront size={14} color="currentColor" /></span><small>VEHICLE</small><strong>{r.vehicle || "—"}</strong>{r.vehicleName && <em className="invoice-history-vehicle-name">{r.vehicleName}</em>}</div>
               <div className="invoice-history-service"><span><Droplets size={14} color="currentColor" /></span><small>SERVICE</small><strong>{r.service}</strong></div>
             </div>
             <div className="invoice-history-total">
