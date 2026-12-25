@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, Menu, LogOut } from "kubai-icons-react/line";
 
 export interface NavLink { href: string; label: string; icon: string; short?: string }
@@ -54,10 +55,28 @@ export function MobileNav({ links }: { links: NavLink[] }) {
   const visibleLinks = inLoyalty ? loyaltyLinks : links;
   return (
     <nav className="r-mobile-nav" aria-label={inLoyalty ? "Loyalty navigation" : "Main navigation"}>
-      {visibleLinks.map((l) => (
-        <Link key={l.href} href={l.href} className={isActive(path, l.href) ? "active" : ""}>
-          <span className="nav-icon" aria-hidden="true"><NavIcon name={l.icon} size={24} /></span><span className="nav-label">{l.short ?? l.label}</span>
-        </Link>))}
+      {visibleLinks.map((l) => {
+        const active = isActive(path, l.href);
+        return (
+          <Link
+            key={l.href}
+            href={l.href}
+            className={active ? "active" : ""}
+            aria-current={active ? "page" : undefined}
+          >
+            {active && (
+              <motion.span
+                className="nav-active-indicator"
+                layoutId={inLoyalty ? "r1-loyalty-nav-active" : "r1-main-nav-active"}
+                transition={{ type: "spring", stiffness: 430, damping: 34, mass: 0.72 }}
+                aria-hidden="true"
+              />
+            )}
+            <span className="nav-icon" aria-hidden="true"><NavIcon name={l.icon} size={24} /></span>
+            <span className="nav-label">{l.short ?? l.label}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }
