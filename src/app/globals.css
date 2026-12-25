@@ -5394,3 +5394,119 @@ html[data-theme="dark"] .loyalty-customers-page .loyalty-customer-empty {
   color:#aaa;
 }
 
+/* =========================================================
+   R1 AMOLED theme — Loyalty Overview dashboard
+   Preserve the existing dashboard layout and data display.
+   ========================================================= */
+html[data-theme="dark"] .r-loyalty-dashboard {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-eyebrow {
+  color:#ff3038;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-title,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-section-head h2 {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-sub,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-note,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-plan-foot,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-phone,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-date,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-visit-footer {
+  color:#999;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-stat {
+  background:#111;
+  border-color:#303030;
+  color:#f3f3f3;
+  box-shadow:0 4px 14px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-stat-label {
+  color:#e5e5e5;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-stat-value {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-icon {
+  background:#202020;
+  color:#ff3038;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-icon.green {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-section.r-panel {
+  background:#090909;
+  border-color:#292929;
+  color:#f3f3f3;
+  box-shadow:0 4px 16px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-plan {
+  background:#141414;
+  border-color:#303030;
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-plan-name {
+  color:#aaa;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-plan-count {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-plan-total {
+  border-top-color:#303030;
+  color:#999;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-plan-total strong {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-credit {
+  border-top-color:#303030;
+  color:#aaa;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-visit {
+  background:#111;
+  border-color:#303030;
+  border-top-color:#d71920;
+  color:#f3f3f3;
+  box-shadow:0 3px 12px rgba(0,0,0,.36);
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-cardno {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-status {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-status.cancelled {
+  background:#32191a;
+  color:#ff8585;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-visit-details,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-service-row,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-visit-footer {
+  border-color:#303030;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-detail-label {
+  color:#999;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-detail-value,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-service-row strong {
+  color:#f0f0f0;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-service-box {
+  background:#191919;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-service-name {
+  color:#aaa;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-visit-footer a,
+html[data-theme="dark"] .r-loyalty-dashboard .ld-section-head>a {
+  color:#ff3038;
+}
+html[data-theme="dark"] .r-loyalty-dashboard .ld-empty {
+  background:#111;
+  border-color:#383838;
+  color:#999;
+}
+
