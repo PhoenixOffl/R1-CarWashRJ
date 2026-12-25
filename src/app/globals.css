@@ -4184,3 +4184,12 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     min-height:23px;
   }
 }
+
+
+/* Final micro-adjustment: slightly shorter detail cards and red dividers */
+.invoice-history-detail-card{min-height:46px}
+.invoice-history-detail-divider{min-height:23px}
+@media(max-width:520px){
+  .invoice-history-detail-card{min-height:42px;padding:2px 6px !important}
+  .invoice-history-detail-divider{min-height:21px}
+}
