@@ -56,7 +56,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               <div className="customer-card-heading">
                 <div className="customer-identity">
                   <h3>{r.name}</h3>
-                  <span>Customer</span>
+                  <span className="customer-id">CUST-{String(r.id).padStart(4, "0")}</span>
                 </div>
                 {r.phone && active.has(r.phone) && (
                   <span data-testid="lc-indicator" className="customer-lc-badge" title="Active loyalty card">
