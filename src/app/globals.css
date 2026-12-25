@@ -48,6 +48,8 @@ body {
 .r-menu-button:hover { background: #292929; box-shadow: 0 6px 14px rgba(0,0,0,.2); }
 .r-menu-button:active { transform: scale(.96); }
 .r-menu-button:focus-visible { outline: 3px solid rgba(237,28,36,.35); outline-offset: 3px; }
+.r-menu-button .menu-stroke-icon { display: inline-flex; align-items: center; justify-content: center; color: #fff; transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.r-menu-button[aria-expanded="true"] .menu-stroke-icon { transform: rotate(90deg) scale(.92); }
 .r-menu-button .menu-line { display: block; width: 21px; height: 2px; border-radius: 2px; background: #fff; transition: transform .2s ease, opacity .2s ease; }
 .r-menu-button[aria-expanded="true"] .menu-line:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .r-menu-button[aria-expanded="true"] .menu-line:nth-child(2) { opacity: 0; }
@@ -72,7 +74,7 @@ body {
 .r-menu-button[aria-expanded="true"] .menu-line:nth-child(2) { width: 0; opacity: 0; }
 .r-menu-button[aria-expanded="true"] .menu-line:nth-child(3) { transform: translateY(-8.75px) rotate(-45deg); }
 @media (prefers-reduced-motion: reduce) {
-  .r-menu, .r-menu-button .menu-line, .r-menu a, .r-menu button { animation: none !important; transition: none !important; }
+  .r-menu, .r-menu-button .menu-stroke-icon, .r-menu a, .r-menu button { animation: none !important; transition: none !important; }
 }
 
 /* ---------- mobile bottom nav ---------- */
