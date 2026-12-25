@@ -4325,3 +4325,18 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     min-height:0;
   }
 }
+
+
+/* Slightly reduce the height of Total Visits and Total Spent cards */
+.customer-stat{
+  min-height:68px;
+  padding-top:7px;
+  padding-bottom:7px;
+}
+@media(max-width:600px){
+  .customer-stat{
+    min-height:64px;
+    padding-top:6px;
+    padding-bottom:6px;
+  }
+}
