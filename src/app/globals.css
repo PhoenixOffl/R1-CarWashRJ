@@ -4975,12 +4975,20 @@ html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active 
   }
 }
 
-/* Keep the red outline on the active tab only, not the floating bar */
+/* AMOLED navigation: no red outlines; retain R1 red active icon and label */
 @media(max-width:600px) {
   html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] .nav-active-indicator,
   html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] .nav-active-indicator {
-    border:1px solid rgba(215,25,32,.8);
+    border:0;
     background:rgba(215,25,32,.13);
+  }
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active .nav-icon,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Main navigation"] a.active .nav-label,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-icon,
+  html[data-theme="dark"] .r-mobile-nav[aria-label="Loyalty navigation"] a.active .nav-label {
+    color:#d71920;
   }
 }
 
