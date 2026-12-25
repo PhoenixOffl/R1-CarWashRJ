@@ -78,7 +78,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                 <div className="customer-stat customer-stat-visits">
                   <span className="customer-stat-icon" aria-hidden="true"><Footprints size={21} color="currentColor" /></span>
                   <span className="customer-stat-divider" />
-                  <div className="customer-stat-copy">
+                  <div className="customer-stat-copy customer-stat-copy-visits">
                     <span className="customer-stat-label">TOTAL VISITS</span>
                     <strong>{r.visits}</strong>
                   </div>
@@ -88,7 +88,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
                   <span className="customer-stat-divider" />
                   <div className="customer-stat-copy">
                     <span className="customer-stat-label">TOTAL SPENT</span>
-                    <strong>₹{r.spent.toFixed(2)}</strong>
+                    <strong>₹{Math.round(r.spent).toLocaleString("en-IN")}</strong>
                   </div>
                 </div>
               </div>
