@@ -5127,3 +5127,176 @@ html[data-theme="dark"] .customers-empty a {
   color:#ff3038;
 }
 
+/* =========================================================
+   R1 AMOLED theme — Customer Profile
+   Keep the approved profile structure and spacing unchanged.
+   ========================================================= */
+html[data-theme="dark"] .customer-detail-page {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .customer-detail-hero,
+html[data-theme="dark"] .customer-detail-section {
+  background:#090909;
+  border-color:#292929;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+html[data-theme="dark"] .customer-detail-hero {
+  border-top-color:#d71920;
+}
+html[data-theme="dark"] .customer-detail-heading h2,
+html[data-theme="dark"] .customer-detail-section-heading h2,
+html[data-theme="dark"] .customer-detail-phone,
+html[data-theme="dark"] .customer-detail-phone strong,
+html[data-theme="dark"] .customer-detail-stat strong {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .customer-detail-kicker,
+html[data-theme="dark"] .customer-detail-phone small,
+html[data-theme="dark"] .customer-detail-stat small,
+html[data-theme="dark"] .customer-detail-section-heading p,
+html[data-theme="dark"] .customer-detail-section-heading>span {
+  color:#999;
+}
+html[data-theme="dark"] .customer-detail-lc {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .customer-detail-phone {
+  background:#111;
+  border-color:#303030;
+}
+html[data-theme="dark"] .customer-detail-phone-icon {
+  background:#202020;
+  color:#ff3038;
+}
+html[data-theme="dark"] .customer-detail-call-label {
+  background:#251416;
+  color:#ff3038;
+}
+html[data-theme="dark"] .customer-detail-stat {
+  background:#171717;
+  border:1px solid #2b2b2b;
+}
+html[data-theme="dark"] .customer-detail-stat>span {
+  color:#ff3038;
+}
+html[data-theme="dark"] .customer-vehicle-card {
+  background:#151515;
+  border-color:#303030;
+}
+html[data-theme="dark"] .customer-vehicle-icon {
+  background:#222;
+  color:#ff3038;
+}
+html[data-theme="dark"] .customer-vehicle-divider {
+  background:#ff3038;
+}
+html[data-theme="dark"] .customer-vehicle-card strong {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .customer-vehicle-name,
+html[data-theme="dark"] .customer-vehicle-category {
+  color:#aaa;
+}
+html[data-theme="dark"] .customer-vehicle-category {
+  background:#242424;
+}
+html[data-theme="dark"] .customer-detail-section .r-muted {
+  color:#999;
+}
+html[data-theme="dark"] .customer-detail-page .loyalty-customer-card {
+  background:#111;
+  border-color:#303030;
+  border-top-color:#d71920;
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .customer-detail-page .customer-card-identity h3,
+html[data-theme="dark"] .customer-detail-page .customer-card-main strong {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .customer-detail-page .customer-card-identity>span,
+html[data-theme="dark"] .customer-detail-page .customer-card-main>div>span,
+html[data-theme="dark"] .customer-detail-page .customer-card-category,
+html[data-theme="dark"] .customer-detail-page .customer-card-footer {
+  color:#999;
+}
+html[data-theme="dark"] .customer-detail-page .customer-card-footer {
+  border-color:#303030;
+}
+html[data-theme="dark"] .customer-detail-page .customer-card-arrow,
+html[data-theme="dark"] .customer-detail-page .customer-card-footer>span:last-child {
+  color:#ff3038;
+}
+html[data-theme="dark"] .customer-detail-page .customer-state-badge {
+  background:#242424;
+  color:#bbb;
+}
+html[data-theme="dark"] .customer-detail-page .customer-state-badge.customer-state-active {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .customer-detail-page .customer-state-badge.customer-state-completed {
+  background:#153021;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .customer-detail-page .customer-state-badge.customer-state-expired {
+  background:#32191a;
+  color:#ff8585;
+}
+html[data-theme="dark"] .customer-detail-page .customer-state-badge.customer-state-inactive {
+  background:#242424;
+  color:#aaa;
+}
+html[data-theme="dark"] .customer-detail-page .loyalty-customer-empty {
+  background:#111;
+  border-color:#303030;
+  color:#aaa;
+}
+html[data-theme="dark"] .customer-invoice-card {
+  background:#111;
+  border-color:#303030;
+  color:#f3f3f3;
+  box-shadow:0 3px 12px rgba(0,0,0,.35);
+}
+html[data-theme="dark"] .customer-invoice-card:hover,
+html[data-theme="dark"] .customer-invoice-card:focus-visible {
+  border-color:#454545;
+  box-shadow:0 5px 16px rgba(0,0,0,.55);
+}
+html[data-theme="dark"] .customer-invoice-top small,
+html[data-theme="dark"] .customer-invoice-meta small {
+  color:#999;
+}
+html[data-theme="dark"] .customer-invoice-top strong,
+html[data-theme="dark"] .customer-invoice-meta strong,
+html[data-theme="dark"] .customer-invoice-footer>strong {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .customer-invoice-status {
+  background:#242424;
+  color:#bbb;
+}
+html[data-theme="dark"] .customer-invoice-status.is-paid {
+  background:#123522;
+  color:#79dfa0;
+}
+html[data-theme="dark"] .customer-invoice-status.is-cancelled {
+  background:#32191a;
+  color:#ff8585;
+}
+html[data-theme="dark"] .customer-invoice-footer {
+  border-color:#303030;
+}
+html[data-theme="dark"] .customer-invoice-view {
+  color:#ff3038;
+}
+html[data-theme="dark"] .customer-detail-back .r-btn {
+  background:#171717;
+  border-color:#333;
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .customer-detail-back .r-btn:hover {
+  border-color:#ff3038;
+  color:#ff3038;
+}
+
