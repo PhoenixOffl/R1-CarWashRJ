@@ -4159,3 +4159,28 @@ a.loyalty-wash-history-card:hover { border-color:#e5b8bb; box-shadow:0 8px 22px 
     background:#f1f1f1;
   }
 }
+
+
+/* Further compact the invoice list vehicle and wash cards */
+.invoice-history-detail-card{
+  min-height:48px;
+  padding:4px 9px !important;
+}
+.invoice-history-detail-icon{
+  height:25px;
+}
+.invoice-history-detail-divider{
+  min-height:25px;
+}
+@media(max-width:520px){
+  .invoice-history-detail-card{
+    min-height:44px;
+    padding:3px 6px !important;
+  }
+  .invoice-history-detail-icon{
+    height:23px;
+  }
+  .invoice-history-detail-divider{
+    min-height:23px;
+  }
+}
