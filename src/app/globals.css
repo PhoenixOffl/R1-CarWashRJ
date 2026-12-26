@@ -7287,6 +7287,9 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   .r-ds-brand-copy small {
     margin-left: 1px;
   }
+  html[data-theme="dark"] .r-ds-brand-copy img {
+    filter: brightness(0) invert(1);
+  }
   .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark {
     flex-basis: 36px;
     width: 36px;
