@@ -7294,9 +7294,10 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     filter: brightness(0) invert(1);
   }
   /* Restore the original red R1 section over the white dark-theme wordmark. */
-  html[data-theme="dark"] .r-ds-brand-copy::before {
+  html[data-theme="dark"] .r-ds-brand-copy::after {
     content: "";
     position: absolute;
+    z-index: 2;
     top: 0;
     left: 0;
     width: 112px;
