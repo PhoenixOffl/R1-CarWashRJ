@@ -8,7 +8,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function () {
+              try {
+                var theme = window.localStorage.getItem("r1-theme") === "dark" ? "dark" : "light";
+                document.documentElement.dataset.theme = theme;
+              } catch (_) {
+                document.documentElement.dataset.theme = "light";
+              }
+            })();`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
