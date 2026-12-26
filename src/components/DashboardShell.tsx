@@ -22,6 +22,8 @@ const loyaltyItems = [
   { href: "/loyalty/dashboard", label: "Dashboard", Icon: LayoutDashboard },
   { href: "/loyalty/invoices", label: "Invoice History", Icon: Invoice },
   { href: "/loyalty/customer", label: "Customers", Icon: UserGroup },
+  { href: "/pricing", label: "Prices", Icon: Banknote, adminOnly: true },
+  { href: "/users", label: "Users", Icon: UserGroup, adminOnly: true },
 ];
 
 export default function DashboardShell({ children, who, isAdmin, logout }: Props) {
