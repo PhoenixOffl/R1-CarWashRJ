@@ -6830,3 +6830,20 @@ html[data-theme="dark"] .loyalty-page-loading .loyalty-loading-kicker {
   .loyalty-loading-customers { gap:10px; }
   .loyalty-loading-customer-card { min-height:156px; }
 }
+
+
+/* Final AMOLED colour enforcement for Redemption count and View Invoice action */
+html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-count {
+  background:#211112 !important;
+  color:#ff5a60 !important;
+}
+html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-item-footer a.loyalty-redemption-view-invoice {
+  background:#241315 !important;
+  color:#ff3038 !important;
+  border-color:#482024 !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-item-footer a.loyalty-redemption-view-invoice:hover {
+  background:#321719 !important;
+  color:#ff5a60 !important;
+}
