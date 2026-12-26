@@ -56,7 +56,13 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
           <div className="r-ds-brand">
             <span className="r-ds-brand-mark"><b>R</b><strong>1</strong></span>
             {expanded && <motion.span className="r-ds-brand-copy" initial={{ opacity: 0, x: -7 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .2 }}>CAR WASH <small>MANAGER</small></motion.span>}
-            <button className="r-ds-collapse" type="button" onClick={() => setExpanded(v => !v)} aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"} title={expanded ? "Collapse sidebar" : "Expand sidebar"}>{expanded ? "‹" : "›"}</button>
+            <button className="r-ds-collapse" type="button" onClick={() => setExpanded(v => !v)} aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"} aria-expanded={expanded} title={expanded ? "Collapse sidebar" : "Expand sidebar"}>
+              {expanded ? (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              ) : (
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+              )}
+            </button>
           </div>
 
           <div className="r-ds-theme" role="group" aria-label="Choose theme">
