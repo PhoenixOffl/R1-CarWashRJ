@@ -6735,3 +6735,18 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     display:none !important;
   }
 }
+
+
+/* AMOLED loading skeleton colours — preserve the existing geometry */
+html[data-theme="dark"] .r-page-loading .r-page-loading-line {
+  background:linear-gradient(90deg,#171717 20%,#242020 38%,#171717 62%) !important;
+  background-size:300% 100% !important;
+}
+html[data-theme="dark"] .r-page-loading .r-page-loading-kicker {
+  background-color:#2a1719 !important;
+}
+html[data-theme="dark"] .r-page-loading .r-page-loading-card,
+html[data-theme="dark"] .r-page-loading .r-page-loading-wide {
+  background:#101010 !important;
+  border-color:#292929 !important;
+}
