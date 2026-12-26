@@ -1,8 +1,7 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import DashboardShell from "@/components/DashboardShell";
-import { DesktopNav, MobileNav, PageHeader, type NavLink } from "@/components/Chrome";
+import { MobileNav, PageHeader, type NavLink } from "@/components/Chrome";
 
 type Props = {
   children: React.ReactNode;
@@ -10,31 +9,22 @@ type Props = {
   menu: NavLink[];
   desktop: NavLink[];
   who: string;
+  isAdmin: boolean;
   logout: () => void | Promise<void>;
 };
 
-export default function AppChrome({ children, main, menu, desktop, who, logout }: Props) {
-  const path = usePathname();
-  if (path === "/dashboard") {
-    return (
-      <>
-        <div className="r-dashboard-desktop-only">
-          <DashboardShell who={who} logout={logout}>{children}</DashboardShell>
-        </div>
-        <div className="r-dashboard-mobile-only">
-          <MobileNav links={main} />
-          <div className="r-container"><PageHeader links={menu} who={who} logout={logout} />{children}</div>
-        </div>
-      </>
-    );
-  }
+export default function AppChrome({ children, main, menu, who, isAdmin, logout }: Props) {
   return (
     <>
-      <DesktopNav links={desktop} />
-      <MobileNav links={main} />
-      <div className="r-container">
-        <PageHeader links={menu} who={who} logout={logout} />
-        {children}
+      <div className="r-dashboard-desktop-only">
+        <DashboardShell who={who} isAdmin={isAdmin} logout={logout}>{children}</DashboardShell>
+      </div>
+      <div className="r-dashboard-mobile-only">
+        <MobileNav links={main} />
+        <div className="r-container">
+          <PageHeader links={menu} who={who} logout={logout} />
+          {children}
+        </div>
       </div>
     </>
   );
