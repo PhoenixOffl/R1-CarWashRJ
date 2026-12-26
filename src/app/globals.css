@@ -7253,12 +7253,12 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   .r-ds-brand-mark {
     display: grid;
     place-items: center;
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
     overflow: hidden;
-    border-radius: 10px;
-    background: transparent;
+    border-radius: 50%;
+    background: #0a0b0d;
   }
   .r-ds-brand-mark img {
     display: block;
@@ -7285,8 +7285,8 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     margin-left: 1px;
   }
   .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark {
-    flex-basis: 42px;
-    width: 42px;
-    height: 42px;
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
   }
 }
