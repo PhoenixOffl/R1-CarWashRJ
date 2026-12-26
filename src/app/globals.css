@@ -6719,3 +6719,19 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     height:3px !important;
   }
 }
+
+
+/* AMOLED invoice accents: mirror the Light Theme's single 5px top border */
+@media screen {
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-customer-profile,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-panel,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-payment-overview {
+    border-top:5px solid #D71920 !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-customer-profile::after,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-panel::after,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-payment-overview::after {
+    content:none !important;
+    display:none !important;
+  }
+}
