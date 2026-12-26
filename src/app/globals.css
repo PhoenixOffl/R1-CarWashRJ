@@ -6521,3 +6521,49 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     background:#303030 !important;
   }
 }
+
+
+/* R1 AMOLED refinement — note panel and sibling invoice actions */
+@media screen {
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-notes-after-payment:not(.inv-notes-historical) {
+    background:#151515 !important;
+    border:1px solid #303030 !important;
+    border-radius:12px !important;
+    color:#f3f3f3 !important;
+    box-shadow:0 4px 14px rgba(0,0,0,.3);
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-note-icon {
+    background:#2a1719 !important;
+    color:#ff3038 !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-note-icon svg {
+    stroke:#ff3038 !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-note-divider {
+    background:#444 !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-note-primary {
+    color:#f2f2f2 !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-note-secondary {
+    color:#a8a8a8 !important;
+  }
+  /* Action bar is a sibling of .inv, so it needs its own dark-theme selectors. */
+  html[data-theme="dark"] .inv-actions.no-print .inv-action-share-a4,
+  html[data-theme="dark"] .inv-actions.no-print .inv-action-edit,
+  html[data-theme="dark"] .inv-actions.no-print .inv-action-all {
+    background:#171717 !important;
+    border:1px solid #333 !important;
+    color:#f2f2f2 !important;
+  }
+  html[data-theme="dark"] .inv-actions.no-print .inv-action-share-a4 svg,
+  html[data-theme="dark"] .inv-actions.no-print .inv-action-edit svg,
+  html[data-theme="dark"] .inv-actions.no-print .inv-action-all svg {
+    color:#ff3038 !important;
+  }
+  html[data-theme="dark"] .inv-actions.no-print .inv-action-cancel {
+    background:#261315 !important;
+    border:1px solid #6b292d !important;
+    color:#ff777b !important;
+  }
+}
