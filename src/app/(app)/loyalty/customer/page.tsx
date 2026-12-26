@@ -36,7 +36,7 @@ export default async function LoyaltyPage({ searchParams }: { searchParams: Prom
 
       <div className="loyalty-customer-grid">
         {cards.map((c) => (
-          <Link className="loyalty-customer-card" href={`/loyalty/customer/${encodeURIComponent(c.cardNumber)}`} key={c.id}>
+          <Link prefetch={false} className="loyalty-customer-card" href={`/loyalty/customer/${encodeURIComponent(c.cardNumber)}`} key={c.id}>
             <div className="customer-card-top">
               <div className="customer-card-identity">
                 <h3>{names.get(c.id) ?? "Customer"}</h3>
