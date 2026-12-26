@@ -23,7 +23,7 @@ export default function EditForm(p: { number: string; name: string; method: stri
     if (r.ok) router.push(`/invoices/${p.number}`);
   });
   return (
-    <div className="r-narrow" style={{ margin: "0 auto" }}>
+    <div className="edit-invoice-page r-narrow" style={{ margin: "0 auto" }}>
       {p.loyalty && <div className="r-notice">This is a loyalty invoice. Saving re-checks the card, so the card&apos;s progress and credits stay correct.</div>}
       <label className="r-field"><span>Invoice Number</span><input value={p.number} readOnly className="r-input" /></label>
       <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} className="r-input" /></label>
