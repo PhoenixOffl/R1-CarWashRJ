@@ -67,6 +67,9 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
   await waitForInvoiceAssets(node);
 
   const previousDisplay = node.style.display;
+  const alreadyLight = node.classList.contains("inv-pdf-light");
+  // Keep exported invoice captures in the approved light document theme.
+  node.classList.add("inv-pdf-light");
   node.style.display = "flow-root";
 
   try {
@@ -95,6 +98,7 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
     });
   } finally {
     node.style.display = previousDisplay;
+    if (!alreadyLight) node.classList.remove("inv-pdf-light");
   }
 }
 
