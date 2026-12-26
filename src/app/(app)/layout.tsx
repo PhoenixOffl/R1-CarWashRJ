@@ -1,5 +1,6 @@
 import { requireSession } from "@/lib/auth/session";
-import { DesktopNav, MobileNav, PageHeader, type NavLink } from "@/components/Chrome";
+import AppChrome from "@/components/AppChrome";
+import type { NavLink } from "@/components/Chrome";
 import { logout } from "../login/actions";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -17,14 +18,5 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ...(admin ? [{ href: "/pricing", label: "Price list", icon: "₹" }, { href: "/users", label: "Users", icon: "⚙" }] : []),
   ];
   const desktop: NavLink[] = [...main, { href: "/loyalty/customer", label: "Loyalty", icon: "★" }, ...(admin ? [{ href: "/pricing", label: "Prices", icon: "₹" }, { href: "/users", label: "Users", icon: "⚙" }] : [])];
-  return (
-    <>
-      <DesktopNav links={desktop} />
-      <MobileNav links={main} />
-      <div className="r-container">
-        <PageHeader links={menu} who={`${s.name} (${s.role})`} logout={logout} />
-        {children}
-      </div>
-    </>
-  );
+  return <AppChrome main={main} menu={menu} desktop={desktop} who={`${s.name} (${s.role})`} logout={logout}>{children}</AppChrome>;
 }
