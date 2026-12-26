@@ -55,7 +55,7 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
         <div className="r-ds-top">
           <div className="r-ds-brand">
             <span className="r-ds-brand-mark" aria-label="R1 logo">
-              <img src="/r1-logo.svg" alt="" />
+              <img src="/r1-sidebar-mark.svg" alt="" />
             </span>
             {expanded && <motion.span className="r-ds-brand-copy" initial={{ opacity: 0, x: -7 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .2 }}>
               <img src="/r1-wordmark.png" alt="R1 Car Wash" />
