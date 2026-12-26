@@ -7141,3 +7141,54 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
 @media (prefers-reduced-motion: reduce) {
   .r-dashboard-sidebar, .r-dashboard-sidebar *, .r-dashboard-content { transition-duration: .01ms !important; }
 }
+
+
+/* R1 sidebar visual-reference refinement */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar { padding: 16px; border-radius: 16px; gap: 16px; }
+  .r-ds-top { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .r-ds-brand { min-height: 46px; padding: 0 0 14px; gap: 8px; }
+  .r-ds-brand-mark { flex-basis: 36px; width: 36px; height: 36px; align-items: center; border-radius: 50%; background: #0a0b0d; font-size: 23px; }
+  .r-ds-brand-copy { font-size: 12px; letter-spacing: .9px; }
+  .r-ds-brand-copy small { font-size: 9px; letter-spacing: 2px; }
+  .r-ds-collapse { width: 28px; height: 28px; border-radius: 7px; }
+  .r-ds-theme { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid #e5e5e5; border-radius: 8px; background: #f4f4f5; }
+  .r-ds-theme button { min-height: 34px; gap: 7px; border-radius: 5px; font-size: 15px; }
+  .r-ds-theme button span:last-child { font-size: 11px; }
+  .r-ds-theme button.selected { background: #fff; color: #252525; box-shadow: 0 1px 4px rgba(0,0,0,.09); }
+  .r-ds-switch { margin: 0; padding: 4px; border: 1px solid #e5e5e5; border-radius: 8px; background: #f4f4f5; }
+  .r-ds-switch a { min-height: 36px; border-radius: 5px; font-size: 11px; }
+  .r-ds-switch a.active { background: #dc2626; color: #fff; box-shadow: none; }
+  .r-ds-nav-label { min-height: 12px; padding: 1px 9px 2px; font-size: 9px; letter-spacing: 1.35px; }
+  .r-ds-nav { gap: 4px; }
+  .r-ds-nav a { min-height: 43px; gap: 11px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; font-size: 13px; }
+  .r-ds-nav a.active { border-color: rgba(220,38,38,.28); background: #2a1215; color: #fca5a5; }
+  .r-ds-nav a.active > svg { color: #dc2626; }
+  .r-ds-nav a i { left: 0; top: 9px; bottom: 9px; width: 2px; }
+  .r-ds-nav a .r-ds-tooltip { position: absolute; z-index: 50; left: calc(100% + 12px); top: 50%; padding: 7px 10px; transform: translate(-4px,-50%); border: 1px solid #30313a; border-radius: 6px; background: #0a0b0d; color: #f5f5f7; font-size: 11px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; box-shadow: 0 5px 16px rgba(0,0,0,.2); transition: opacity .15s ease, transform .15s ease; }
+  .r-ds-nav a:hover .r-ds-tooltip, .r-ds-nav a:focus-visible .r-ds-tooltip { opacity: 1; transform: translate(0,-50%); }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme { grid-template-columns: 1fr; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme button { min-height: 36px; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch { grid-template-columns: 1fr; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch a { min-height: 38px; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-nav a { justify-content: center; padding: 0; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-nav a i { left: -16px; }
+  .r-ds-bottom { padding-top: 12px; border-top: 1px solid #e5e5e5; gap: 7px; }
+  .r-ds-profile { min-height: 52px; padding: 7px; border-radius: 8px; background: #f4f4f5; }
+  .r-ds-avatar { width: 32px; height: 32px; flex-basis: 32px; border-radius: 6px; background: #dc2626; }
+  .r-ds-profile-copy b { color: #dc2626; font-size: 10px; }
+  .r-ds-profile-copy small { color: #777; font-size: 10px; }
+  .r-ds-logout button { min-height: 38px; border-radius: 7px; }
+  html[data-theme="dark"] .r-ds-theme { border-color: #262830; background: #1b1d22; }
+  html[data-theme="dark"] .r-ds-theme button.selected { background: #23252c; color: #f5f5f7; }
+  html[data-theme="dark"] .r-ds-switch { border-color: #262830; background: #1b1d22; }
+  html[data-theme="dark"] .r-ds-switch a.active { background: #dc2626; color: #fff; }
+  html[data-theme="dark"] .r-ds-nav a.active { border-color: rgba(220,38,38,.3); background: #2a1215; color: #fca5a5; }
+  html[data-theme="dark"] .r-ds-bottom { border-color: #262830; }
+  html[data-theme="dark"] .r-ds-profile { border-color: #262830; background: #1b1d22; }
+  html[data-theme="dark"] .r-ds-profile-copy b { color: #fca5a5; }
+  html[data-theme="dark"] .r-ds-profile-copy small { color: #9ca3af; }
+  html:not([data-theme="dark"]) .r-dashboard-sidebar { background: #fff; color: #171717; border-color: #e5e5e5; }
+  html:not([data-theme="dark"]) .r-ds-nav a.active { background: #fff0f1; color: #b91c1c; border-color: rgba(220,38,38,.25); }
+  html:not([data-theme="dark"]) .r-ds-nav a.active > svg { color: #dc2626; }
+}
