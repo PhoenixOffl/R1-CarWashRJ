@@ -6567,3 +6567,23 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     color:#ff777b !important;
   }
 }
+
+
+/* R1 PDF light export text contrast — override dark app body inheritance */
+@media screen {
+  html[data-theme="dark"] .inv.inv-pdf-light {
+    color:#171717 !important;
+    background:#fff !important;
+  }
+  html[data-theme="dark"] .inv.inv-pdf-light .inv-header,
+  html[data-theme="dark"] .inv.inv-pdf-light .inv-business-info,
+  html[data-theme="dark"] .inv.inv-pdf-light .inv-contact-item,
+  html[data-theme="dark"] .inv.inv-pdf-light .inv-address-text,
+  html[data-theme="dark"] .inv.inv-pdf-light .inv-info-line,
+  html[data-theme="dark"] .inv.inv-pdf-light .inv-info-line strong {
+    color:#171717 !important;
+  }
+  html[data-theme="dark"] .inv.inv-pdf-light .inv-open-daily {
+    color:#555 !important;
+  }
+}
