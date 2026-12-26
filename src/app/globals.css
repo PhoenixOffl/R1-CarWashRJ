@@ -7262,11 +7262,13 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   }
   .r-ds-brand-mark img {
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    flex: 0 0 auto;
+    width: 48px;
+    height: 58px;
+    max-width: none;
+    object-fit: fill;
     object-position: center;
-    transform: scale(1.08);
+    transform: none;
   }
   .r-ds-brand-copy {
     display: flex;
