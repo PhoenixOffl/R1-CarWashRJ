@@ -118,7 +118,7 @@ export default async function LoyaltyDashboard() {
           {recent.map(({ visit, card }) => <article className="ld-visit" key={visit.id}>
             <div className="ld-visit-top">
               <div className="ld-visit-identity">
-                <Link className="ld-cardno" href={`/loyalty/customer/${card.cardNumber}`}>{card.cardNumber}</Link>
+                <Link prefetch={false} className="ld-cardno" href={`/loyalty/customer/${card.cardNumber}`}>{card.cardNumber}</Link>
                 <span className="ld-phone">{card.customerPhone || "—"}</span>
               </div>
               <span className={`ld-status${visit.isCancelled ? " cancelled" : ""}`}>{visit.isCancelled ? "Cancelled" : "Recorded"}</span>
@@ -133,7 +133,7 @@ export default async function LoyaltyDashboard() {
             </div>
             <div className="ld-visit-footer">
               <span className="ld-date">{visit.visitDate}</span>
-              <Link href={`/loyalty/customer/${card.cardNumber}`}>View customer →</Link>
+              <Link prefetch={false} href={`/loyalty/customer/${card.cardNumber}`}>View customer →</Link>
             </div>
           </article>)}
           {recent.length === 0 && <div className="ld-empty">No loyalty visits recorded yet.</div>}
