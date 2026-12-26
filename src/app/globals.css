@@ -6287,3 +6287,38 @@ html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-payment-status.is-u
   color:#f2c477 !important;
 }
 
+/* R1 AMOLED — New Invoice / Billing Studio */
+html[data-theme="dark"] .r-billing-studio{background:#000;border-color:#242424;color:#f5f5f5}
+html[data-theme="dark"] .r-billing-studio .r-billing-top-heading,html[data-theme="dark"] .r-billing-studio .r-billing-section-heading{color:#f5f5f5!important}
+html[data-theme="dark"] .r-billing-studio .r-billing-heading-icon{color:#ff3038}
+html[data-theme="dark"] .r-billing-studio .r-billing-section{background:#101010!important;border:1px solid #292929!important;color:#f3f3f3!important;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+html[data-theme="dark"] .r-billing-studio .r-field>span,html[data-theme="dark"] .r-billing-studio .r-label,html[data-theme="dark"] .r-billing-studio .r-billing-method-label{color:#ededed!important}
+html[data-theme="dark"] .r-billing-studio input.r-input,html[data-theme="dark"] .r-billing-studio select.r-input,html[data-theme="dark"] .r-billing-studio textarea.r-input{background:#181818!important;border:1px solid #383838!important;color:#f5f5f5!important;color-scheme:dark}
+html[data-theme="dark"] .r-billing-studio .r-input::placeholder{color:#888!important;opacity:1}
+html[data-theme="dark"] .r-billing-studio .r-input:focus{border-color:#d71920!important;outline:2px solid rgba(215,25,32,.2);box-shadow:none}
+html[data-theme="dark"] .r-billing-studio .r-input:disabled,html[data-theme="dark"] .r-billing-studio .r-input[readonly]{background:#202020!important;color:#aaa!important;opacity:1}
+html[data-theme="dark"] .r-billing-studio .r-billing-service-card{background:#151515!important;border:1px solid #303030!important;color:#f5f5f5!important;box-shadow:none}
+html[data-theme="dark"] .r-billing-studio .r-billing-remove{background:#321719;color:#ff8585}
+html[data-theme="dark"] .r-billing-studio .r-add{background:#211112!important;border-color:#a51b22!important;color:#ff454c!important}
+html[data-theme="dark"] .r-billing-studio .r-add:hover{background:#2a1416!important}
+html[data-theme="dark"] .r-billing-studio .r-billing-toggle{background:#1b1b1b!important}
+html[data-theme="dark"] .r-billing-studio .r-billing-toggle button{color:#c7c7c7}
+html[data-theme="dark"] .r-billing-studio .r-billing-toggle button.is-active{background:#d71920!important;border-color:#d71920!important;color:#fff!important}
+html[data-theme="dark"] .r-billing-studio .r-billing-methods button{background:#181818;border-color:#383838;color:#e5e5e5}
+html[data-theme="dark"] .r-billing-studio .r-billing-methods button.is-selected{background:#291315;border:1px solid #d71920;color:#ff555c}
+html[data-theme="dark"] .r-billing-studio .r-billing-methods button:disabled{background:#171717;color:#777;border-color:#303030}
+html[data-theme="dark"] .r-billing-studio .r-billing-total-received{background:#181818;border-color:#383838}
+html[data-theme="dark"] .r-billing-studio .r-billing-total-received span{color:#a3a3a3}
+html[data-theme="dark"] .r-billing-studio .r-billing-total-received strong{color:#f5f5f5}
+html[data-theme="dark"] .r-billing-studio .r-billing-summary{background:#111!important;border:1px solid #303030!important;color:#f3f3f3!important}
+html[data-theme="dark"] .r-billing-studio .r-billing-summary-label{color:#a3a3a3!important}
+html[data-theme="dark"] .r-billing-studio .r-billing-summary>strong{color:#ff3038!important}
+html[data-theme="dark"] .r-billing-studio .r-notice{background:#211112;border:1px solid #512326;color:#ff8585}
+html[data-theme="dark"] .r-billing-studio .r-billing-submit{background:#d71920!important;color:#fff!important}
+html[data-theme="dark"] .r-billing-studio .r-billing-submit:hover{background:#ed2029!important}
+html[data-theme="dark"] .r-billing-studio .r-vehicle-suggestions{background:#151515;border-color:#383838}
+html[data-theme="dark"] .r-billing-studio .r-vehicle-suggestions button{color:#f3f3f3}
+html[data-theme="dark"] .r-billing-studio .r-vehicle-suggestions button:hover,html[data-theme="dark"] .r-billing-studio .r-vehicle-suggestions button:focus-visible{background:#252525}
+html[data-theme="dark"] .r-billing-studio .r-vehicle-suggestions button small{color:#a3a3a3}
+html[data-theme="dark"] .r-billing-studio .r-ok{color:#79dfa0}
+html[data-theme="dark"] .r-billing-studio .r-bad{color:#ff8585}
