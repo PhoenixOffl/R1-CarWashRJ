@@ -6628,16 +6628,15 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     position:relative;
   }
   html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-wordmark-image {
-    /* Invert the black lettering to white; the red R is restored by the
-       clipped brand-colour overlay below instead of a global saturation boost. */
-    filter: invert(1) hue-rotate(180deg);
+    /* Keep the original red R pixels untouched. */
+    filter:none;
   }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-name::before,
   html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-name::after {
     content:"";
     position:absolute;
     inset:0;
     pointer-events:none;
-    background:#d71920;
     -webkit-mask-image:url("/r1-wordmark.png");
     mask-image:url("/r1-wordmark.png");
     -webkit-mask-repeat:no-repeat;
@@ -6646,6 +6645,15 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     mask-position:center;
     -webkit-mask-size:100% 100%;
     mask-size:100% 100%;
-    clip-path:inset(0 54% 0 0);
+  }
+  /* Only the numeral 1 is coloured R1 red; the original R is not overpainted. */
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-name::after {
+    background:#D71920;
+    clip-path:inset(0 64% 0 22%);
+  }
+  /* Convert the black CAR WASH lettering to white, leaving R and 1 outside this region. */
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-name::before {
+    background:#FFFFFF;
+    clip-path:inset(0 0 0 35%);
   }
 }
