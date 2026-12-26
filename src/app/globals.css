@@ -6322,3 +6322,19 @@ html[data-theme="dark"] .r-billing-studio .r-vehicle-suggestions button:hover,ht
 html[data-theme="dark"] .r-billing-studio .r-vehicle-suggestions button small{color:#a3a3a3}
 html[data-theme="dark"] .r-billing-studio .r-ok{color:#79dfa0}
 html[data-theme="dark"] .r-billing-studio .r-bad{color:#ff8585}
+
+
+/* R1 AMOLED — New Invoice Total Amount panel */
+html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] .r-billing-section > div:last-child {
+  background:#151515 !important;
+  border:1px solid #353535 !important;
+  border-left:4px solid #d71920 !important;
+  color:#f5f5f5 !important;
+  box-shadow:0 3px 12px rgba(0,0,0,.28);
+}
+html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] .r-billing-section > div:last-child > strong:first-child {
+  color:#f5f5f5 !important;
+}
+html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] .r-billing-section > div:last-child > strong:last-child {
+  color:#ff3038 !important;
+}
