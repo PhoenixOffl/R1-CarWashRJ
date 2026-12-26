@@ -6624,9 +6624,28 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
 
 /* R1 AMOLED brand wordmark contrast — white lettering, preserved R1 red */
 @media screen {
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-name {
+    position:relative;
+  }
   html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-wordmark-image {
-    /* Turn the black wordmark lettering white while rotating the red artwork
-       back to red; transparent pixels remain transparent. */
-    filter: invert(1) hue-rotate(180deg) saturate(2.2);
+    /* Invert the black lettering to white; the red R is restored by the
+       clipped brand-colour overlay below instead of a global saturation boost. */
+    filter: invert(1) hue-rotate(180deg);
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-name::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:#d71920;
+    -webkit-mask-image:url("/r1-wordmark.png");
+    mask-image:url("/r1-wordmark.png");
+    -webkit-mask-repeat:no-repeat;
+    mask-repeat:no-repeat;
+    -webkit-mask-position:center;
+    mask-position:center;
+    -webkit-mask-size:100% 100%;
+    mask-size:100% 100%;
+    clip-path:inset(0 74% 0 0);
   }
 }
