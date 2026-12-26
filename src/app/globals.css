@@ -6847,3 +6847,22 @@ html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-item-
   background:#321719 !important;
   color:#ff5a60 !important;
 }
+
+
+/* Explicit mobile-safe AMOLED surface overrides for redemption pill and invoice CTA */
+html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-history .loyalty-redemption-count {
+  background-color:#211112 !important;
+  background-image:none !important;
+  color:#ff5a60 !important;
+}
+html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-history .loyalty-redemption-item-footer a[class~="loyalty-redemption-view-invoice"] {
+  background-color:#241315 !important;
+  background-image:none !important;
+  color:#ff3038 !important;
+  border:1px solid #482024 !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-history .loyalty-redemption-item-footer a[class~="loyalty-redemption-view-invoice"]:hover {
+  background-color:#321719 !important;
+  color:#ff5a60 !important;
+}
