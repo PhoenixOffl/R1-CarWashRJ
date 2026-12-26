@@ -6969,3 +6969,85 @@ html[data-theme="dark"] .users-page .r-actions button.danger {
 }
 html[data-theme="dark"] .users-page .r-ok { color:#79dfa0 !important; }
 html[data-theme="dark"] .users-page .r-bad { color:#ff8585 !important; }
+
+
+/* R1 AMOLED — Edit Invoice page */
+html[data-theme="dark"] .edit-invoice-page .r-field > span,
+html[data-theme="dark"] .edit-invoice-page .r-label,
+html[data-theme="dark"] .edit-invoice-page .r-billing-payment h2 {
+  color:#f3f3f3 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-input,
+html[data-theme="dark"] .edit-invoice-page select.r-input,
+html[data-theme="dark"] .edit-invoice-page input.r-input,
+html[data-theme="dark"] .edit-invoice-page textarea.r-input {
+  background:#181818 !important;
+  border:1px solid #383838 !important;
+  color:#f5f5f5 !important;
+  color-scheme:dark;
+}
+html[data-theme="dark"] .edit-invoice-page .r-input::placeholder {
+  color:#888 !important;
+  opacity:1;
+}
+html[data-theme="dark"] .edit-invoice-page .r-input:focus {
+  border-color:#d71920 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-input:read-only {
+  background:#202020 !important;
+  color:#aaa !important;
+  opacity:1;
+}
+html[data-theme="dark"] .edit-invoice-page .r-service-row {
+  background:#141414 !important;
+  border:1px solid #292929 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-service-row .r-btn-sm {
+  background:#242424 !important;
+  border:1px solid #d71920 !important;
+  color:#ff5a60 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-add {
+  background:#1b1112 !important;
+  border-color:#d71920 !important;
+  color:#ff3038 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-add:hover {
+  background:#2a1416 !important;
+  color:#ff5a60 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-billing-payment {
+  background:#101010 !important;
+  border-color:#303030 !important;
+  color:#f3f3f3 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-billing-toggle {
+  background:#1b1b1b !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-billing-toggle button {
+  color:#c8c8c8 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-billing-toggle button.is-active {
+  background:#d71920 !important;
+  color:#fff !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-notice {
+  background:#102719 !important;
+  color:#8de0a9 !important;
+  border-color:#205d37 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-error {
+  background:#2a1214 !important;
+  border-color:#652328 !important;
+  color:#ff9a9e !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-btn-ghost {
+  background:#242424 !important;
+  border-color:#383838 !important;
+  color:#f3f3f3 !important;
+}
+html[data-theme="dark"] .edit-invoice-page .r-btn-red {
+  background:#d71920 !important;
+  border-color:#d71920 !important;
+  color:#fff !important;
+}
