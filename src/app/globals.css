@@ -6750,3 +6750,83 @@ html[data-theme="dark"] .r-page-loading .r-page-loading-wide {
   background:#101010 !important;
   border-color:#292929 !important;
 }
+
+
+/* Loyalty route loading skeleton — layout only for the loading state */
+.loyalty-page-loading {
+  gap:18px;
+}
+.loyalty-loading-stats,
+.loyalty-loading-customers {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.loyalty-loading-stats .r-page-loading-card {
+  min-height:104px;
+}
+.loyalty-loading-toolbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.loyalty-loading-search {
+  width:min(420px,72%);
+  height:42px;
+  border-radius:10px;
+}
+.loyalty-loading-action {
+  width:92px;
+  height:42px;
+  border-radius:10px;
+}
+.loyalty-loading-customer-card {
+  min-height:174px;
+}
+.loyalty-loading-customer-card .loyalty-loading-line-short {
+  width:38%;
+  height:11px;
+}
+.loyalty-loading-customer-card .loyalty-loading-line-medium {
+  width:66%;
+  height:17px;
+}
+.loyalty-loading-customer-card .loyalty-loading-line-full {
+  width:100%;
+  height:12px;
+}
+.loyalty-loading-wide {
+  min-height:150px;
+}
+.loyalty-loading-wide .loyalty-loading-line-medium {
+  width:34%;
+  height:16px;
+}
+.loyalty-loading-wide .loyalty-loading-line-full {
+  width:100%;
+  height:76px;
+  border-radius:12px;
+}
+html[data-theme="dark"] .loyalty-page-loading .r-page-loading-line {
+  background:linear-gradient(90deg,#171717 20%,#292020 38%,#171717 62%) !important;
+  background-size:300% 100% !important;
+}
+html[data-theme="dark"] .loyalty-page-loading .r-page-loading-card,
+html[data-theme="dark"] .loyalty-page-loading .r-page-loading-wide {
+  background:#101010 !important;
+  border-color:#292929 !important;
+}
+html[data-theme="dark"] .loyalty-page-loading .loyalty-loading-kicker {
+  background-color:#321719 !important;
+}
+@media (min-width:760px) {
+  .loyalty-loading-stats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .loyalty-loading-customers { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  .loyalty-page-loading { gap:16px; }
+  .loyalty-loading-stats,
+  .loyalty-loading-customers { gap:10px; }
+  .loyalty-loading-customer-card { min-height:156px; }
+}
