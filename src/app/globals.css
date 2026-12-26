@@ -6866,3 +6866,22 @@ html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-histo
   background-color:#321719 !important;
   color:#ff5a60 !important;
 }
+
+
+/* Correct route scope: Loyalty > Invoices (?card=...) redemption history */
+html[data-theme="dark"] .r-container .loyalty-redemption-history .loyalty-redemption-count {
+  background-color:#211112 !important;
+  background-image:none !important;
+  color:#ff5a60 !important;
+}
+html[data-theme="dark"] .r-container .loyalty-redemption-history .loyalty-redemption-item-footer a.loyalty-redemption-view-invoice {
+  background-color:#241315 !important;
+  background-image:none !important;
+  color:#ff3038 !important;
+  border:1px solid #482024 !important;
+  box-shadow:none !important;
+}
+html[data-theme="dark"] .r-container .loyalty-redemption-history .loyalty-redemption-item-footer a.loyalty-redemption-view-invoice:hover {
+  background-color:#321719 !important;
+  color:#ff5a60 !important;
+}
