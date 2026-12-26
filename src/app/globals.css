@@ -5927,3 +5927,60 @@ html[data-theme="dark"] .r-loyalty-register .r-register-submit {
   color:#fff !important;
 }
 
+/* R1 AMOLED — Pricing editor and audit history */
+html[data-theme="dark"] .pricing-page {
+  color:#f3f3f3;
+}
+html[data-theme="dark"] .pricing-page .pricing-note {
+  color:#a3a3a3;
+}
+html[data-theme="dark"] .pricing-page .r-panel {
+  background:#090909;
+  border:1px solid #292929;
+  color:#f3f3f3;
+  box-shadow:0 4px 16px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] .pricing-page .r-panel h2 {
+  color:#f5f5f5;
+}
+html[data-theme="dark"] .pricing-page .r-table {
+  color:#f3f3f3;
+  border-color:#303030;
+}
+html[data-theme="dark"] .pricing-page .r-table th {
+  background:#151515;
+  color:#aaa;
+  border-color:#303030;
+}
+html[data-theme="dark"] .pricing-page .r-table td {
+  background:#0d0d0d;
+  color:#e8e8e8;
+  border-color:#292929;
+}
+html[data-theme="dark"] .pricing-page .r-table tr:hover td {
+  background:#171717;
+}
+html[data-theme="dark"] .pricing-page .r-table .r-empty td {
+  color:#999;
+}
+html[data-theme="dark"] .pricing-page .r-input {
+  background:#151515;
+  border-color:#383838;
+  color:#f5f5f5;
+  caret-color:#ff3038;
+}
+html[data-theme="dark"] .pricing-page .r-input:focus {
+  border-color:#d71920;
+  outline:2px solid rgba(215,25,32,.2);
+}
+html[data-theme="dark"] .pricing-page .r-actions button {
+  background:#d71920;
+  color:#fff;
+}
+html[data-theme="dark"] .pricing-page .r-ok {
+  color:#79dfa0;
+}
+html[data-theme="dark"] .pricing-page .r-bad {
+  color:#ff8585;
+}
+
