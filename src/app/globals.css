@@ -6667,3 +6667,40 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     border-top:4px solid #D71920 !important;
   }
 }
+
+
+/* R1 AMOLED invoice accents — force visible top rails and service eyebrow */
+@media screen {
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-customer-profile,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-panel,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-payment-overview {
+    position:relative !important;
+    overflow:hidden !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-customer-profile::after,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-panel::after,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-payment-overview::after {
+    content:"" !important;
+    position:absolute !important;
+    z-index:10 !important;
+    top:0 !important;
+    left:0 !important;
+    right:0 !important;
+    height:4px !important;
+    background:#D71920 !important;
+    border-radius:16px 16px 0 0 !important;
+    pointer-events:none !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-eyebrow {
+    color:#D71920 !important;
+  }
+}
+@media screen and (max-width:600px) {
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-customer-profile::after,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-panel::after {
+    border-radius:14px 14px 0 0 !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-payment-overview::after {
+    border-radius:16px 16px 0 0 !important;
+  }
+}
