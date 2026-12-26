@@ -6627,6 +6627,6 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
   html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-wordmark-image {
     /* Turn the black wordmark lettering white while rotating the red artwork
        back to red; transparent pixels remain transparent. */
-    filter: invert(1) hue-rotate(180deg);
+    filter: invert(1) hue-rotate(180deg) saturate(2.2);
   }
 }
