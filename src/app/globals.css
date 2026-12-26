@@ -6646,6 +6646,6 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     mask-position:center;
     -webkit-mask-size:100% 100%;
     mask-size:100% 100%;
-    clip-path:inset(0 74% 0 0);
+    clip-path:inset(0 60% 0 0);
   }
 }
