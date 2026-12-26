@@ -6,19 +6,27 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, LogOut } from "kubai-icons-react/line";
 
-type Props = { children: React.ReactNode; who: string; logout: () => void | Promise<void> };
+type Props = { children: React.ReactNode; who: string; isAdmin: boolean; logout: () => void | Promise<void> };
 
-const items = [
+const billingItems = [
   { href: "/", label: "New Invoice", Icon: FilePlus },
   { href: "/dashboard", label: "Dashboard", Icon: LayoutDashboard },
   { href: "/invoices", label: "Invoice History", Icon: Invoice },
   { href: "/customers", label: "Customers", Icon: UserGroup },
-  { href: "/pricing", label: "Prices", Icon: Banknote },
-  { href: "/users", label: "Users", Icon: UserGroup },
+  { href: "/pricing", label: "Prices", Icon: Banknote, adminOnly: true },
+  { href: "/users", label: "Users", Icon: UserGroup, adminOnly: true },
 ];
 
-export default function DashboardShell({ children, who, logout }: Props) {
+const loyaltyItems = [
+  { href: "/loyalty/register", label: "Register", Icon: FilePlus },
+  { href: "/loyalty/dashboard", label: "Dashboard", Icon: LayoutDashboard },
+  { href: "/loyalty/invoices", label: "Invoice History", Icon: Invoice },
+  { href: "/loyalty/customer", label: "Customers", Icon: UserGroup },
+];
+
+export default function DashboardShell({ children, who, isAdmin, logout }: Props) {
   const path = usePathname();
+  const isLoyalty = path.startsWith("/loyalty");
   const [expanded, setExpanded] = useState(true);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [profileOpen, setProfileOpen] = useState(false);
@@ -37,6 +45,7 @@ export default function DashboardShell({ children, who, logout }: Props) {
   };
 
   const active = (href: string) => href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+  const visibleItems = (isLoyalty ? loyaltyItems : billingItems).filter(item => !("adminOnly" in item) || !item.adminOnly || isAdmin);
 
   return (
     <div className="r-dashboard-shell">
@@ -54,13 +63,13 @@ export default function DashboardShell({ children, who, logout }: Props) {
           </div>
 
           <div className="r-ds-switch" aria-label="Main sections">
-            <Link href="/" className={active("/") ? "active" : ""} title="Billing" aria-current={active("/") ? "page" : undefined}><Invoice size={18} />{expanded && <span>Billing</span>}</Link>
-            <Link href="/loyalty/customer" className={path.startsWith("/loyalty") ? "active" : ""} title="Loyalty" aria-current={path.startsWith("/loyalty") ? "page" : undefined}><Gift size={18} />{expanded && <span>Loyalty</span>}</Link>
+            <Link href="/" className={!isLoyalty ? "active" : ""} title="Billing" aria-current={!isLoyalty ? "page" : undefined}><Invoice size={18} />{expanded && <span>Billing</span>}</Link>
+            <Link href="/loyalty/customer" className={isLoyalty ? "active" : ""} title="Loyalty" aria-current={isLoyalty ? "page" : undefined}><Gift size={18} />{expanded && <span>Loyalty</span>}</Link>
           </div>
 
-          <div className="r-ds-nav-label">{expanded ? "WORKSPACE" : ""}</div>
-          <nav className="r-ds-nav" aria-label="Workspace navigation">
-            {items.map(({ href, label, Icon }) => (
+          <div className="r-ds-nav-label">{expanded ? (isLoyalty ? "LOYALTY" : "BILLING") : ""}</div>
+          <nav className="r-ds-nav" aria-label={isLoyalty ? "Loyalty navigation" : "Billing navigation"}>
+            {visibleItems.map(({ href, label, Icon }) => (
               <Link key={href} href={href} className={active(href) ? "active" : ""} title={!expanded ? label : undefined} aria-current={active(href) ? "page" : undefined}>
                 <Icon size={20} />
                 {expanded && <motion.span initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .2 }}>{label}</motion.span>}
