@@ -6238,3 +6238,52 @@ html[data-theme="dark"] .loyalty-customer-details-page .loyalty-redemption-item-
   background:#321719;
 }
 
+/* Loyalty Customer Wash History — finish remaining visit-card surfaces */
+html[data-theme="dark"] .loyalty-selected-customer .loyalty-wash-history-card,
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-history-card {
+  background:#141414 !important;
+  border:1px solid #303030 !important;
+  border-top:4px solid #d71920 !important;
+  color:#f3f3f3 !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.38) !important;
+}
+html[data-theme="dark"] .loyalty-selected-customer .loyalty-wash-history-card:hover,
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-history-card:hover {
+  background:#181818 !important;
+  border-color:#454545 !important;
+  border-top-color:#d71920 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-payment-grid {
+  border-top-color:#303030 !important;
+  border-bottom-color:#303030 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-payment-grid div span,
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-total span {
+  color:#a3a3a3 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-payment-grid div strong {
+  color:#e5e5e5 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-total {
+  background:#202020 !important;
+  border:1px solid #303030 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-total strong {
+  color:#f5f5f5 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-view-link {
+  color:#ff3038 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-payment-status.is-paid {
+  background:#123522 !important;
+  color:#79dfa0 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-payment-status.is-cancelled {
+  background:#32191a !important;
+  color:#ff8585 !important;
+}
+html[data-theme="dark"] .loyalty-invoice-panel .loyalty-wash-payment-status.is-unpaid {
+  background:#302313 !important;
+  color:#f2c477 !important;
+}
+
