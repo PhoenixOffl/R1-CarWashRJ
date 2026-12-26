@@ -6587,3 +6587,36 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     color:#555 !important;
   }
 }
+
+
+/* R1 export light-theme contrast correction — mobile and A4 */
+.inv.inv-pdf-light .inv-header {
+  color:#222 !important;
+  background:#fff !important;
+}
+.inv.inv-pdf-light .inv-contact-row,
+.inv.inv-pdf-light .inv-contact-item,
+.inv.inv-pdf-light .inv-address-text,
+.inv.inv-pdf-light .inv-info-line,
+.inv.inv-pdf-light .inv-info-line strong {
+  color:#222 !important;
+}
+.inv.inv-pdf-light .inv-open-daily {
+  color:#555 !important;
+  border-left-color:#c9c9c9 !important;
+}
+.inv.inv-pdf-light .inv-business-info {
+  border-top-color:#c9c9c9 !important;
+}
+.inv.inv-pdf-light .inv-footer {
+  background:#fff !important;
+  border:1px solid #e1e1e1 !important;
+  color:#171717 !important;
+  box-shadow:0 2px 8px rgba(0,0,0,.05) !important;
+}
+.inv.inv-pdf-light .inv-footer b {
+  color:#171717 !important;
+}
+.inv.inv-pdf-light .inv-footer small {
+  color:#d71920 !important;
+}
