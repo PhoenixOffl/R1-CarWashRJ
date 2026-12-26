@@ -6657,3 +6657,13 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     clip-path:inset(0 0 0 35%);
   }
 }
+
+
+/* R1 AMOLED invoice section accents — restore the brand-red top edge */
+@media screen {
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-customer-profile,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-panel,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-payment-overview {
+    border-top:4px solid #D71920 !important;
+  }
+}
