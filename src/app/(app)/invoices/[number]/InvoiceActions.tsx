@@ -72,16 +72,21 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
 
   const wrapper = document.createElement("div");
   wrapper.style.cssText = [
-    "position:fixed",
-    "left:-10000px",
-    "top:0",
-    `width:${width}px`,
-    "box-sizing:border-box",
-    "pointer-events:none",
-    "background:#fff",
+    "position:absolute!important",
+    "left:-100000px!important",
+    "top:0!important",
+    `width:${width}px!important`,
+    "height:0!important",
+    "overflow:visible!important",
+    "visibility:hidden!important",
+    "contain:layout style!important",
+    "pointer-events:none!important",
+    "z-index:-1!important",
+    "background:#fff!important",
   ].join(";");
 
   const clone = node.cloneNode(true) as HTMLElement;
+  clone.style.setProperty("visibility", "visible", "important");
   clone.classList.add("inv-pdf-light");
   clone.style.setProperty("display", "flow-root", "important");
   clone.style.setProperty("width", `${width}px`, "important");
@@ -123,17 +128,21 @@ async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement
   // approved invoice sheet. The live mobile invoice is never resized.
   const wrapper = document.createElement("div");
   wrapper.style.cssText = [
-    "position:fixed",
-    "left:-10000px",
-    "top:0",
-    "width:850px",
-    "box-sizing:content-box",
-    "z-index:-1",
-    "pointer-events:none",
-    "background:#fff",
+    "position:absolute!important",
+    "left:-100000px!important",
+    "top:0!important",
+    "width:850px!important",
+    "height:0!important",
+    "overflow:visible!important",
+    "visibility:hidden!important",
+    "contain:layout style!important",
+    "pointer-events:none!important",
+    "z-index:-1!important",
+    "background:#fff!important",
   ].join(";");
 
   const clone = node.cloneNode(true) as HTMLElement;
+  clone.style.setProperty("visibility", "visible", "important");
   clone.classList.add("inv-pdf-a4");
   clone.style.setProperty("width", "850px", "important");
   clone.style.setProperty("max-width", "850px", "important");
