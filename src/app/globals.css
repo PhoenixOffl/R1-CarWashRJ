@@ -6704,3 +6704,18 @@ html[data-theme="dark"] .r-billing-studio section[aria-label="Invoice summary"] 
     border-radius:16px 16px 0 0 !important;
   }
 }
+
+
+/* R1 AMOLED invoice accents — match the 3px customer-header reference */
+@media screen {
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-customer-profile,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-panel,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-payment-overview {
+    border-top:3px solid #D71920 !important;
+  }
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-customer-profile::after,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-services-panel::after,
+  html[data-theme="dark"] .inv:not(.inv-pdf-light) .inv-payment-overview::after {
+    height:3px !important;
+  }
+}
