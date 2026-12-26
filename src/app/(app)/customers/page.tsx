@@ -50,7 +50,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       <div className="customers-grid">
         {rows.map((r) => (
           <article key={r.id} className="customer-card">
-            <Link className="customer-card-overlay-link" href={profileUrl(r.id)} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
+            <Link prefetch={false} className="customer-card-overlay-link" href={profileUrl(r.id)} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
             <div className="customer-card-accent" />
             <div className="customer-card-body">
               <div className="customer-card-heading">
@@ -94,7 +94,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               </div>
 
               <div className="customer-card-footer">
-                <Link href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowUpRight size={19} color="currentColor" /></span></Link>
+                <Link prefetch={false} href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowUpRight size={19} color="currentColor" /></span></Link>
               </div>
             </div>
           </article>

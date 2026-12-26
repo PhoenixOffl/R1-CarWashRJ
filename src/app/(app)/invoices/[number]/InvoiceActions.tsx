@@ -64,20 +64,45 @@ async function waitForInvoiceAssets(node: HTMLElement) {
 
 async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
   const [{ toCanvas, getFontEmbedCSS }] = await Promise.all([import("html-to-image")]);
-  await waitForInvoiceAssets(node);
 
-  const previousDisplay = node.style.display;
-  node.style.display = "flow-root";
+  // Capture a detached copy so the live invoice never flashes into its
+  // light export appearance while Share Mob or Share A4 is being prepared.
+  const width = Math.ceil(node.getBoundingClientRect().width);
+  if (!width) throw new Error("Invoice has no printable width");
+
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText = [
+    "position:absolute!important",
+    "left:-100000px!important",
+    "top:0!important",
+    `width:${width}px!important`,
+    "height:0!important",
+    "overflow:visible!important",
+    "visibility:hidden!important",
+    "contain:layout style!important",
+    "pointer-events:none!important",
+    "z-index:-1!important",
+    "background:#fff!important",
+  ].join(";");
+
+  const clone = node.cloneNode(true) as HTMLElement;
+  clone.style.setProperty("visibility", "visible", "important");
+  clone.classList.add("inv-pdf-light");
+  clone.style.setProperty("display", "flow-root", "important");
+  clone.style.setProperty("width", `${width}px`, "important");
+  clone.style.setProperty("max-width", `${width}px`, "important");
+  clone.style.setProperty("margin", "0", "important");
+  wrapper.appendChild(clone);
+  document.body.appendChild(wrapper);
 
   try {
-    // Embed the loaded Montserrat and DM Sans faces into the cloned capture.
-    // This avoids Android falling back to a visually different system font.
-    const fontEmbedCSS = await getFontEmbedCSS(node);
-    const width = Math.ceil(node.getBoundingClientRect().width);
-    const height = Math.ceil(node.scrollHeight);
-    if (!width || !height) throw new Error("Invoice has no printable dimensions");
+    await waitForInvoiceAssets(clone);
+    // Embed the loaded Montserrat and DM Sans faces into the detached capture.
+    const fontEmbedCSS = await getFontEmbedCSS(clone);
+    const height = Math.ceil(clone.scrollHeight);
+    if (!height) throw new Error("Invoice has no printable height");
 
-    return await toCanvas(node, {
+    return await toCanvas(clone, {
       backgroundColor: "#ffffff",
       pixelRatio: 2,
       cacheBust: false,
@@ -94,7 +119,7 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
       },
     });
   } finally {
-    node.style.display = previousDisplay;
+    wrapper.remove();
   }
 }
 
@@ -103,17 +128,21 @@ async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement
   // approved invoice sheet. The live mobile invoice is never resized.
   const wrapper = document.createElement("div");
   wrapper.style.cssText = [
-    "position:fixed",
-    "left:-10000px",
-    "top:0",
-    "width:850px",
-    "box-sizing:content-box",
-    "z-index:-1",
-    "pointer-events:none",
-    "background:#fff",
+    "position:absolute!important",
+    "left:-100000px!important",
+    "top:0!important",
+    "width:850px!important",
+    "height:0!important",
+    "overflow:visible!important",
+    "visibility:hidden!important",
+    "contain:layout style!important",
+    "pointer-events:none!important",
+    "z-index:-1!important",
+    "background:#fff!important",
   ].join(";");
 
   const clone = node.cloneNode(true) as HTMLElement;
+  clone.style.setProperty("visibility", "visible", "important");
   clone.classList.add("inv-pdf-a4");
   clone.style.setProperty("width", "850px", "important");
   clone.style.setProperty("max-width", "850px", "important");

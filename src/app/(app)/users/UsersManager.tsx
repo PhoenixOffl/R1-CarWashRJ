@@ -11,7 +11,7 @@ export default function UsersManager({ me, rows }: { me: number; rows: Row[] }) 
     const r = await fn(); setMsg({ ok: r.ok, text: r.ok ? okText : r.error ?? "Failed" }); if (r.ok) after?.();
   });
   return (
-    <>
+    <div className="users-page" style={{ display: "contents" }}>
       <div className="r-table-wrap">
         <table className="r-table">
           <thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th /></tr></thead>
@@ -37,6 +37,6 @@ export default function UsersManager({ me, rows }: { me: number; rows: Row[] }) 
         <button disabled={pending} className="r-btn r-btn-red r-btn-block">Add user</button>
       </form>
       {msg && <p role="status" className={msg.ok ? "r-ok" : "r-bad"} style={{ marginTop: 16 }}>{msg.text}</p>}
-    </>
+    </div>
   );
 }
