@@ -7383,3 +7383,23 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     object-position: center;
   }
 }
+
+
+/* Desktop sidebar: enlarge the invoice-matched R1 emblem and balance its alignment. */
+@media (min-width: 801px) {
+  .r-ds-brand-mark {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .r-ds-brand-mark img {
+    width: 52px;
+    height: 52px;
+    transform: translateX(4px);
+  }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+}
