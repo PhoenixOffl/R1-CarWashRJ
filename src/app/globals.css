@@ -7318,3 +7318,49 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     object-position: left center;
   }
 }
+
+
+/* Desktop sidebar brand: keep the wordmark and MANAGER label compact. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand-copy {
+    display: flex;
+    flex: 0 1 auto;
+    align-self: center;
+    min-width: 0;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand-copy .r-ds-wordmark-dark,
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand-copy .r-ds-wordmark-light {
+    display: block;
+    flex: 0 0 auto;
+    width: 112px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand-copy small {
+    display: block;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    line-height: 14px;
+  }
+}
