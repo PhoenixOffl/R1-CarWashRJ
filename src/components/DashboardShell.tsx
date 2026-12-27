@@ -59,10 +59,7 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
             </span>
             {expanded && <motion.span className="r-ds-brand-copy" initial={{ opacity: 0, x: -7 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .2 }}>
               {theme === "dark" ? (
-                <span className="r-ds-wordmark-dark" role="img" aria-label="R1 Car Wash">
-                  <img className="r-ds-wordmark-white" src="/r1-wordmark.png" alt="" />
-                  <img className="r-ds-wordmark-red" src="/r1-wordmark.png" alt="" />
-                </span>
+                <img className="r-ds-wordmark-dark" src="/r1-wordmark-dark.webp" alt="R1 Car Wash" />
               ) : (
                 <img className="r-ds-wordmark-light" src="/r1-wordmark.png" alt="R1 Car Wash" />
               )}
