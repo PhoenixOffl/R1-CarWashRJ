@@ -7403,3 +7403,26 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     height: 44px;
   }
 }
+
+
+/* Final sidebar logo sizing and collapsed-state optical alignment. */
+@media (min-width: 801px) {
+  .r-ds-brand-mark {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+  }
+  .r-ds-brand-mark img {
+    width: 60px;
+    height: 60px;
+    transform: translateX(0);
+  }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark img {
+    transform: translateX(3px);
+  }
+}
