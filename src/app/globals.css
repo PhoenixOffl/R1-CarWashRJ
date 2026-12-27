@@ -7284,6 +7284,9 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     object-fit: contain;
     object-position: left center;
   }
+  .r-ds-brand-copy .r-ds-wordmark-dark { display: none; }
+  html[data-theme="dark"] .r-ds-brand-copy .r-ds-wordmark-light { display: none; }
+  html[data-theme="dark"] .r-ds-brand-copy .r-ds-wordmark-dark { display: block; }
   .r-ds-brand-copy small {
     margin-left: 1px;
   }
