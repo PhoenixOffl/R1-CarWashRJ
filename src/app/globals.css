@@ -7297,3 +7297,40 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     height: 36px;
   }
 }
+
+
+/* Dark-theme wordmark: preserve original red R and render remaining artwork white. */
+@media (min-width: 801px) {
+  .r-ds-wordmark-dark {
+    position: relative;
+    display: block;
+    flex: 0 1 112px;
+    width: 112px;
+    height: 24px;
+    overflow: hidden;
+  }
+  .r-ds-wordmark-dark img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .r-ds-wordmark-dark .r-ds-wordmark-white {
+    filter: brightness(0) invert(1);
+  }
+  .r-ds-wordmark-dark .r-ds-wordmark-red {
+    filter: none;
+    clip-path: inset(0 79.8% 0 0);
+  }
+  .r-ds-brand-copy .r-ds-wordmark-light {
+    display: block;
+    width: 112px;
+    max-width: 100%;
+    height: 24px;
+    object-fit: contain;
+    object-position: left center;
+  }
+}
