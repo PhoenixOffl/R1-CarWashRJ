@@ -58,8 +58,11 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
               <img src="/r1-sidebar-mark.svg" alt="" />
             </span>
             {expanded && <motion.span className="r-ds-brand-copy" initial={{ opacity: 0, x: -7 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: .2 }}>
-              <img className="r-ds-wordmark r-ds-wordmark-light" src="/r1-wordmark.png" alt="R1 Car Wash" />
-              <img className="r-ds-wordmark r-ds-wordmark-dark" src="/r1-wordmark-dark.svg" alt="" aria-hidden="true" />
+              <img
+                className="r-ds-wordmark"
+                src={theme === "dark" ? "/r1-wordmark-dark.svg" : "/r1-wordmark.png"}
+                alt="R1 Car Wash"
+              />
               <small>MANAGER</small>
             </motion.span>}
             <button className="r-ds-collapse" type="button" onClick={() => setExpanded(v => !v)} aria-label={expanded ? "Collapse sidebar" : "Expand sidebar"} aria-expanded={expanded} title={expanded ? "Collapse sidebar" : "Expand sidebar"}>
