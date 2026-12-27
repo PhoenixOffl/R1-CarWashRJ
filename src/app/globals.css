@@ -7364,3 +7364,22 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     line-height: 14px;
   }
 }
+
+
+/* Keep the R1 emblem's speed lines visible; the mark artwork intentionally
+   extends beyond the circular badge and must not be clipped by its wrapper. */
+@media (min-width: 801px) {
+  .r-ds-brand-mark {
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+  }
+  .r-ds-brand-mark img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    max-width: none;
+    object-fit: contain;
+    object-position: center;
+  }
+}
