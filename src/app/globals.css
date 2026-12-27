@@ -7273,8 +7273,11 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     display: flex;
     flex: 1 1 auto;
     min-width: 0;
+    flex-direction: column;
     align-items: flex-start;
-    gap: 2px;
+    justify-content: center;
+    gap: 0;
+    line-height: 1;
   }
   .r-ds-brand-copy img {
     display: block;
@@ -7288,7 +7291,10 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   html[data-theme="dark"] .r-ds-brand-copy .r-ds-wordmark-light { display: none; }
   html[data-theme="dark"] .r-ds-brand-copy .r-ds-wordmark-dark { display: block; }
   .r-ds-brand-copy small {
-    margin-left: 1px;
+    display: block;
+    margin: 1px 0 0;
+    padding: 0;
+    line-height: 16px;
   }
   /* Preserve the original wordmark artwork without filters or overlays. */
   .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark {
