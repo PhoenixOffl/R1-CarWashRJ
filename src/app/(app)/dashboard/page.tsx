@@ -80,7 +80,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     `),
   ]);
   const overview = selectedStats ?? s;
-  const previous = selectedDate === today ? previousStats : await dashboardStats(db, previousIso);
+  const previous = previousStats;
   const serviceData = serviceRows as unknown as { service_name: string | null; service_count: number; revenue: number }[];
   const serviceNames = ["Wash", "Wash & Wax", "Interior Cleaning", "Exterior Polish", "A/C Duct Cleaning"];
   const serviceIcons: Record<string, string> = { "Wash": "droplet", "Wash & Wax": "sparkle", "Interior Cleaning": "sparkles", "Exterior Polish": "sun", "A/C Duct Cleaning": "wind" };
