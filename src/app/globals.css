@@ -7135,7 +7135,7 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   html[data-theme="dark"] .r-ds-nav a:hover { background: #292929; color: #fff; }
   html[data-theme="dark"] .r-ds-nav a.active { background: rgba(217,35,50,.16); color: #ff6873; }
   html[data-theme="dark"] .r-ds-profile { border-color: #373737; background: #222; color: #eee; }
-  html[data-theme="dark"] .r-ds-avatar { background: #eee; color: #222; }
+  html[data-theme="dark"] .r-ds-avatar { background: #dc2626; color: #fff; }
   html[data-theme="dark"] .r-ds-logout button { background: rgba(217,35,50,.16); color: #ff6873; }
 }
 @media (prefers-reduced-motion: reduce) {
