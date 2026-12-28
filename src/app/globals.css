@@ -7653,3 +7653,19 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     box-shadow: none !important;
   }
 }
+
+
+/* Remove browser tap/focus rectangles from desktop sidebar icon artwork only.
+   Keep the existing focus treatment on the containing controls unchanged. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar svg,
+  .r-dashboard-sidebar svg *,
+  .r-dashboard-sidebar svg *::before,
+  .r-dashboard-sidebar svg *::after {
+    outline: 0 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-focus-ring-color: transparent !important;
+  }
+}
