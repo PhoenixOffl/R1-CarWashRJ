@@ -7524,7 +7524,7 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     transition: margin-left .28s ease, width .28s ease;
   }
 
-  .r-dashboard-sidebar[data-expanded="false"] + .r-dashboard-content {
+  .r-dashboard-content[data-sidebar-expanded="false"] {
     width: calc(100% - 102px);
     margin-left: 102px;
   }
