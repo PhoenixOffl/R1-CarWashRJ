@@ -20,10 +20,10 @@ const metricIconPaths: Record<string, React.ReactNode> = {
 const kubaiMetricIcons: Record<string, React.ComponentType<{ size?: number; strokeWidth?: number; color?: string; title?: string }>> = {
   wallet: Wallet, clock: Clock, droplet: Droplets, carFront: CarFront, motorcycle: Motorcycle,
 };
-function Metric({ label, value, icon, accent = false, comparison }: { label: string; value: string; icon: string; accent?: boolean; comparison?: string }) {
+function Metric({ label, value, icon, accent = false, comparison, className }: { label: string; value: string; icon: string; accent?: boolean; comparison?: string; className?: string }) {
   const graphic = metricIconPaths[icon];
   const KubaiIcon = kubaiMetricIcons[icon];
-  return <article className="dash-metric"><span className="dash-metric-icon" aria-hidden="true">{graphic ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">{graphic}</svg> : KubaiIcon ? <KubaiIcon size={26} strokeWidth={2} color="currentColor" title={label} /> : icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong>{comparison && <small className="dash-comparison">{comparison}</small>}</article>;
+  return <article className={`dash-metric${className ? ` ${className}` : ""}`}><span className="dash-metric-icon" aria-hidden="true">{graphic ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">{graphic}</svg> : KubaiIcon ? <KubaiIcon size={26} strokeWidth={2} color="currentColor" title={label} /> : icon}</span><span className="dash-metric-label">{label}</span><strong className={accent ? "is-red" : ""}>{value}</strong>{comparison && <small className="dash-comparison">{comparison}</small>}</article>;
 }
 function isValidDashboardDate(value: string | undefined, today: string): value is string {
   if (!value || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value) || value > today) return false;
