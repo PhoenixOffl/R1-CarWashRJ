@@ -7054,6 +7054,8 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
 
 
 /* Dashboard-only adaptive desktop navigation */
+/* The sidebar is portalled to document.body, so hide it by default on mobile. */
+.r-dashboard-sidebar { display: none; }
 .r-dashboard-desktop-only { display: none; }
 .r-dashboard-mobile-only { display: block; }
 @media (min-width: 801px) {
