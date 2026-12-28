@@ -7695,13 +7695,21 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     pointer-events: none;
   }
 
-  .r-dashboard-sidebar .r-ds-theme button.selected {
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-theme button.selected {
     background: transparent;
+    color: #fff;
     box-shadow: none;
   }
 
-  .r-dashboard-sidebar .r-ds-theme .r-ds-selection-indicator {
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-theme .r-ds-selection-indicator {
+    background: #dc2626;
+    box-shadow: 0 2px 8px rgba(220,38,38,.2);
+  }
+
+  /* Keep the single collapsed theme toggle's existing appearance. */
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme button.selected {
     background: #fff;
+    color: #252525;
     box-shadow: 0 1px 4px rgba(0,0,0,.09);
   }
 
@@ -7715,7 +7723,8 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     background: #dc2626;
   }
 
-  html[data-theme="dark"] .r-dashboard-sidebar .r-ds-theme .r-ds-selection-indicator {
+  html[data-theme="dark"] .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme button.selected {
     background: #23252c;
+    color: #f5f5f7;
   }
 }
