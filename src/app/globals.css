@@ -7529,3 +7529,9 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     margin-left: 102px;
   }
 }
+
+/* R1 sidebar: allow navigation items to absorb available vertical space. */
+@media (min-width: 801px) {
+  .r-ds-nav { flex: 1 0 auto; }
+  .r-ds-nav a { flex: 1 0 auto; max-height: 64px; }
+}
