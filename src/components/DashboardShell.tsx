@@ -79,8 +79,22 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
           </div>
 
           <div className="r-ds-theme" role="group" aria-label="Choose theme">
-            <button type="button" className={theme === "light" ? "selected" : ""} onClick={() => changeTheme("light")} aria-pressed={theme === "light"} title="Light theme"><span aria-hidden="true">☼</span>{expanded && <span>Light</span>}</button>
-            <button type="button" className={theme === "dark" ? "selected" : ""} onClick={() => changeTheme("dark")} aria-pressed={theme === "dark"} title="Dark theme"><span aria-hidden="true">☾</span>{expanded && <span>Dark</span>}</button>
+            {expanded ? (
+              <>
+                <button type="button" className={theme === "light" ? "selected" : ""} onClick={() => changeTheme("light")} aria-pressed={theme === "light"} title="Light theme"><span aria-hidden="true">☼</span><span>Light</span></button>
+                <button type="button" className={theme === "dark" ? "selected" : ""} onClick={() => changeTheme("dark")} aria-pressed={theme === "dark"} title="Dark theme"><span aria-hidden="true">☾</span><span>Dark</span></button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="r-ds-theme-toggle selected"
+                onClick={() => changeTheme(theme === "light" ? "dark" : "light")}
+                aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+                title={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
+              >
+                <span aria-hidden="true">{theme === "light" ? "☾" : "☼"}</span>
+              </button>
+            )}
           </div>
 
           <div className="r-ds-switch" aria-label="Main sections">
