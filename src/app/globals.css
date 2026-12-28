@@ -7679,7 +7679,7 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     isolation: isolate;
   }
 
-  .r-dashboard-sidebar .r-ds-theme button > span,
+  .r-dashboard-sidebar .r-ds-theme button > span:not(.r-ds-selection-indicator),
   .r-dashboard-sidebar .r-ds-switch a > svg,
   .r-dashboard-sidebar .r-ds-switch a > span:not(.r-ds-selection-indicator) {
     position: relative;
