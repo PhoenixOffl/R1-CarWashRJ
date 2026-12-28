@@ -7543,3 +7543,9 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     max-height: calc(100svh - 44px);
   }
 }
+
+/* Keep the collapsed sidebar compact by hiding secondary controls. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar[data-expanded="false"] :is(.r-ds-theme, .r-ds-switch, .r-ds-nav-label) { display: none; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand { flex-shrink: 0; }
+}
