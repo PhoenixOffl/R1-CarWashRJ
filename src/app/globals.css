@@ -7428,74 +7428,79 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
 }
 
 
-/* Desktop sidebar: fit the available viewport on tablets and laptops. */
+/* Desktop sidebar: viewport-fitted, with content kept visible on tablet and laptop. */
 @media (min-width: 801px) {
   .r-dashboard-shell {
     min-height: 100dvh;
-    align-items: stretch;
+    align-items: flex-start;
   }
 
   .r-dashboard-sidebar {
+    align-self: flex-start;
     top: 22px;
     height: calc(100dvh - 44px);
     min-height: 0;
     max-height: calc(100dvh - 44px);
-    overflow: hidden;
+    overflow: visible;
+    gap: clamp(7px, 1.7vh, 16px);
+    padding-top: clamp(9px, 1.8vh, 16px);
+    padding-bottom: clamp(8px, 1.5vh, 14px);
   }
 
+  /* Keep the whole top group in normal flow; do not clip its navigation. */
   .r-ds-top {
     flex: 1 1 auto;
     min-height: 0;
-    overflow: hidden;
+    overflow: visible;
+    gap: clamp(7px, 1.7vh, 16px);
+  }
+
+  .r-ds-brand {
+    min-height: clamp(40px, 5.2vh, 46px);
+    padding-bottom: clamp(6px, 1.5vh, 14px);
+  }
+
+  .r-ds-collapse {
+    flex-basis: clamp(36px, 5.4vh, 48px);
+    width: clamp(36px, 5.4vh, 48px);
+    height: clamp(36px, 5.4vh, 48px);
+  }
+
+  .r-ds-theme button {
+    min-height: clamp(27px, 3.8vh, 34px);
+  }
+
+  .r-ds-switch a {
+    min-height: clamp(29px, 4vh, 36px);
+  }
+
+  .r-ds-nav-label {
+    min-height: 10px;
+    padding-bottom: clamp(1px, .35vh, 3px);
+  }
+
+  .r-ds-nav {
+    gap: clamp(2px, .55vh, 4px);
+  }
+
+  .r-ds-nav a {
+    min-height: clamp(31px, 4.8vh, 43px);
   }
 
   .r-ds-bottom {
     flex: 0 0 auto;
     margin-top: auto;
-  }
-}
-
-/* Compact vertical rhythm when the available screen height is limited. */
-@media (min-width: 801px) and (max-height: 760px) {
-  .r-dashboard-sidebar {
-    gap: clamp(8px, 1.5vh, 12px);
-    padding-top: clamp(10px, 1.8vh, 14px);
-    padding-bottom: clamp(8px, 1.5vh, 12px);
-  }
-
-  .r-ds-top {
-    gap: clamp(8px, 1.5vh, 12px);
-  }
-
-  .r-ds-brand {
-    min-height: 40px;
-    padding-bottom: clamp(6px, 1.2vh, 10px);
-  }
-
-  .r-ds-theme button {
-    min-height: clamp(28px, 4.2vh, 32px);
-  }
-
-  .r-ds-switch a {
-    min-height: clamp(30px, 4.5vh, 35px);
-  }
-
-  .r-ds-nav {
-    gap: clamp(2px, .6vh, 4px);
-  }
-
-  .r-ds-nav a {
-    min-height: clamp(34px, 5.2vh, 40px);
-  }
-
-  .r-ds-bottom {
-    padding-top: clamp(6px, 1.2vh, 9px);
-    gap: 5px;
+    padding-top: clamp(6px, 1.4vh, 12px);
+    gap: clamp(4px, .9vh, 7px);
   }
 
   .r-ds-profile {
-    min-height: 44px;
-    padding-top: 5px;
-    padding-bottom: 5px;
+    min-height: clamp(44px, 5.8vh, 52px);
+    padding-top: clamp(5px, .9vh, 7px);
+    padding-bottom: clamp(5px, .9vh, 7px);
+  }
+
+  .r-ds-logout button {
+    min-height: clamp(34px, 4.3vh, 38px);
   }
 }
