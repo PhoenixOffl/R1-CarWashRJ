@@ -7627,3 +7627,29 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     outline-offset: 2px;
   }
 }
+
+
+/* Sidebar icon artwork must never draw its own browser focus rectangle.
+   Keyboard focus remains visible on the containing navigation control. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar a,
+  .r-dashboard-sidebar button {
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+  }
+
+  .r-dashboard-sidebar svg,
+  .r-dashboard-sidebar svg:focus,
+  .r-dashboard-sidebar svg:focus-visible,
+  .r-dashboard-sidebar svg:active {
+    outline: 0 !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .r-dashboard-sidebar a:focus:not(:focus-visible),
+  .r-dashboard-sidebar button:focus:not(:focus-visible) {
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+}
