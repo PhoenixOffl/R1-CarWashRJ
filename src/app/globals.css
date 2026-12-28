@@ -7549,3 +7549,60 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   .r-dashboard-sidebar[data-expanded="false"] :is(.r-ds-theme, .r-ds-switch, .r-ds-nav-label) { display: none; }
   .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand { flex-shrink: 0; }
 }
+
+
+/* R1 reference restoration: keep compact controls visible and prevent nav stretching. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme,
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch {
+    display: grid;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme button {
+    min-height: 36px;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch a {
+    min-height: 38px;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-nav-label {
+    display: none;
+  }
+
+  /* Navigation should keep its natural row height, not distribute spare height
+     across every item when a section above it is hidden. */
+  .r-ds-nav {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .r-ds-nav a {
+    flex: 0 0 auto;
+    max-height: none;
+    min-height: clamp(31px, 4.8vh, 43px);
+  }
+
+  .r-ds-top {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: clamp(7px, 1.7vh, 16px);
+  }
+
+  .r-ds-bottom {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+}
