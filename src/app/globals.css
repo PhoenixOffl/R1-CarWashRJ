@@ -7606,3 +7606,24 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     margin-top: auto;
   }
 }
+
+
+/* Sidebar controls: suppress mouse/touch focus boxes; keep a clear keyboard focus. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar .r-ds-nav a:focus,
+  .r-dashboard-sidebar .r-ds-switch a:focus,
+  .r-dashboard-sidebar .r-ds-theme button:focus,
+  .r-dashboard-sidebar .r-ds-collapse:focus,
+  .r-dashboard-sidebar .r-ds-profile:focus {
+    outline: none;
+  }
+
+  .r-dashboard-sidebar .r-ds-nav a:focus-visible,
+  .r-dashboard-sidebar .r-ds-switch a:focus-visible,
+  .r-dashboard-sidebar .r-ds-theme button:focus-visible,
+  .r-dashboard-sidebar .r-ds-collapse:focus-visible,
+  .r-dashboard-sidebar .r-ds-profile:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+  }
+}
