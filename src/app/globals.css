@@ -7669,3 +7669,53 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
     -webkit-focus-ring-color: transparent !important;
   }
 }
+
+
+/* Sliding selection surfaces for the desktop theme and Billing/Loyalty controls. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar .r-ds-theme button,
+  .r-dashboard-sidebar .r-ds-switch a {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .r-dashboard-sidebar .r-ds-theme button > span,
+  .r-dashboard-sidebar .r-ds-switch a > svg,
+  .r-dashboard-sidebar .r-ds-switch a > span:not(.r-ds-selection-indicator) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .r-dashboard-sidebar .r-ds-selection-indicator {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .r-dashboard-sidebar .r-ds-theme button.selected {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .r-dashboard-sidebar .r-ds-theme .r-ds-selection-indicator {
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.09);
+  }
+
+  .r-dashboard-sidebar .r-ds-switch a.active {
+    position: relative;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .r-dashboard-sidebar .r-ds-switch .r-ds-selection-indicator {
+    background: #dc2626;
+  }
+
+  html[data-theme="dark"] .r-dashboard-sidebar .r-ds-theme .r-ds-selection-indicator {
+    background: #23252c;
+  }
+}
