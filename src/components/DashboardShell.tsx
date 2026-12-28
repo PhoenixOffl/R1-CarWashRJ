@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { FilePlus, LayoutDashboard, Invoice, UserGroup, Gift, Banknote, LogOut } from "kubai-icons-react/line";
 
@@ -32,8 +33,10 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
   const [expanded, setExpanded] = useState(true);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [profileOpen, setProfileOpen] = useState(false);
+  const [portalReady, setPortalReady] = useState(false);
 
   useEffect(() => {
+    setPortalReady(true);
     const saved = window.localStorage.getItem("r1-theme");
     const next = saved === "dark" ? "dark" : "light";
     setTheme(next);
@@ -51,6 +54,7 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
 
   return (
     <div className="r-dashboard-shell">
+      {portalReady && createPortal(
       <motion.aside className="r-dashboard-sidebar" data-expanded={expanded ? "true" : "false"} animate={{ width: expanded ? 264 : 78 }} transition={{ duration: .28, ease: [0.22, 1, 0.36, 1] }} aria-label="R1 Car Wash navigation">
         <div className="r-ds-top">
           <div className="r-ds-brand">
@@ -105,8 +109,10 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
           </button>
           {profileOpen && <form action={logout} className="r-ds-logout"><button type="submit"><LogOut size={17} />{expanded && <span>Logout</span>}</button></form>}
         </div>
-      </motion.aside>
-      <div className="r-dashboard-content">{children}</div>
+      </motion.aside>,
+      document.body
+      )}
+      <div className="r-dashboard-content" data-sidebar-expanded={expanded ? "true" : "false"}>{children}</div>
     </div>
   );
 }
