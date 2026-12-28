@@ -81,8 +81,14 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
           <div className="r-ds-theme" role="group" aria-label="Choose theme">
             {expanded ? (
               <>
-                <button type="button" className={theme === "light" ? "selected" : ""} onClick={() => changeTheme("light")} aria-pressed={theme === "light"} title="Light theme"><span aria-hidden="true">☼</span><span>Light</span></button>
-                <button type="button" className={theme === "dark" ? "selected" : ""} onClick={() => changeTheme("dark")} aria-pressed={theme === "dark"} title="Dark theme"><span aria-hidden="true">☾</span><span>Dark</span></button>
+                <button type="button" className={theme === "light" ? "selected" : ""} onClick={() => changeTheme("light")} aria-pressed={theme === "light"} title="Light theme">
+                  {theme === "light" && <motion.span className="r-ds-selection-indicator" layoutId="r1-theme-selection" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+                  <span aria-hidden="true">☼</span><span>Light</span>
+                </button>
+                <button type="button" className={theme === "dark" ? "selected" : ""} onClick={() => changeTheme("dark")} aria-pressed={theme === "dark"} title="Dark theme">
+                  {theme === "dark" && <motion.span className="r-ds-selection-indicator" layoutId="r1-theme-selection" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+                  <span aria-hidden="true">☾</span><span>Dark</span>
+                </button>
               </>
             ) : (
               <button
@@ -92,14 +98,20 @@ export default function DashboardShell({ children, who, isAdmin, logout }: Props
                 aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
                 title={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}
               >
-                <span aria-hidden="true">{theme === "light" ? "☾" : "☼"}</span>
+                <motion.span key={theme} aria-hidden="true" initial={{ opacity: 0, rotate: -35, scale: .75 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} transition={{ duration: .2 }}>{theme === "light" ? "☾" : "☼"}</motion.span>
               </button>
             )}
           </div>
 
           <div className="r-ds-switch" aria-label="Main sections">
-            <Link href="/" className={!isLoyalty ? "active" : ""} title="Billing" aria-current={!isLoyalty ? "page" : undefined}><Invoice size={18} />{expanded && <span>Billing</span>}</Link>
-            <Link href="/loyalty/customer" className={isLoyalty ? "active" : ""} title="Loyalty" aria-current={isLoyalty ? "page" : undefined}><Gift size={18} />{expanded && <span>Loyalty</span>}</Link>
+            <Link href="/" className={!isLoyalty ? "active" : ""} title="Billing" aria-current={!isLoyalty ? "page" : undefined}>
+              {!isLoyalty && <motion.span className="r-ds-selection-indicator" layoutId="r1-section-selection" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+              <Invoice size={18} />{expanded && <span>Billing</span>}
+            </Link>
+            <Link href="/loyalty/customer" className={isLoyalty ? "active" : ""} title="Loyalty" aria-current={isLoyalty ? "page" : undefined}>
+              {isLoyalty && <motion.span className="r-ds-selection-indicator" layoutId="r1-section-selection" transition={{ type: "spring", stiffness: 420, damping: 36 }} />}
+              <Gift size={18} />{expanded && <span>Loyalty</span>}
+            </Link>
           </div>
 
           <div className="r-ds-nav-label">{expanded ? (isLoyalty ? "LOYALTY" : "BILLING") : ""}</div>
