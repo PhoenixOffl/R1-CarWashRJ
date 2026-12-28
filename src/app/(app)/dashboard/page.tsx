@@ -47,7 +47,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const previousDate = new Date(selectedDate + "T00:00:00Z");
   previousDate.setUTCDate(previousDate.getUTCDate() - 1);
   const previousIso = previousDate.toISOString().slice(0, 10);
-  const [s, selectedStats, previousStats, serviceRows, loyaltyRows] = await Promise.all([
+  const [s, selectedStats, previousStats, serviceRows] = await Promise.all([
     dashboardStats(db, today),
     selectedDate === today ? Promise.resolve(null) : dashboardStats(db, selectedDate),
     dashboardStats(db, previousIso),
@@ -68,23 +68,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       WHERE i.payment_status <> 'CANCELLED'
       GROUP BY 1
     `),
-    db.execute(sql`
-      SELECT
-        COUNT(*) FILTER (WHERE lc.status = 'active' AND lc.start_date <= ${today} AND lc.expiry_date >= ${today}
-          AND NOT EXISTS (SELECT 1 FROM loyalty_redemptions lr WHERE lr.loyalty_card_id = lc.id AND lr.redemption_type = 'free_reward'))::int AS active_cards,
-        COUNT(*) FILTER (WHERE lc.plan_type = 'pay_per_wash' AND lc.status = 'active' AND lc.start_date <= ${today} AND lc.expiry_date >= ${today}
-          AND NOT EXISTS (SELECT 1 FROM loyalty_redemptions lr WHERE lr.loyalty_card_id = lc.id AND lr.redemption_type = 'free_reward'))::int AS pay_per_wash,
-        COUNT(*) FILTER (WHERE lc.plan_type = 'prepaid' AND lc.status = 'active' AND lc.start_date <= ${today} AND lc.expiry_date >= ${today}
-          AND lc.prepaid_credits_remaining > 0)::int AS prepaid
-      FROM loyalty_cards lc
-    `),
   ]);
   const overview = selectedStats ?? s;
   const previous = previousStats;
   const serviceData = serviceRows as unknown as { service_name: string | null; service_count: number; revenue: number }[];
   const serviceNames = ["Wash", "Wash & Wax", "Interior Cleaning", "Exterior Polish", "A/C Duct Cleaning"];
   const serviceIcons: Record<string, string> = { "Wash": "droplet", "Wash & Wax": "sparkle", "Interior Cleaning": "sparkles", "Exterior Polish": "sun", "A/C Duct Cleaning": "wind" };
-  const loyalty = (loyaltyRows as unknown as { active_cards: number; pay_per_wash: number; prepaid: number }[])[0] ?? { active_cards: 0, pay_per_wash: 0, prepaid: 0 };
   return <main className="dashboard-page">
     <section className="dash-section today-overview-section">
       <div className="dash-section-heading"><div><span className="dash-kicker">01 / DAILY SNAPSHOT</span><h2>Daily Overview</h2><p>Today's business at a glance</p></div></div>
@@ -131,13 +120,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <p className="dash-footnote">Historical paid washes are included using their recorded price-list estimates. Cancelled invoices and cancelled historical washes are excluded.</p></div>
     </section>
 
-    <section className="dash-section desktop-dashboard-section loyalty-summary-section">
-      <div className="dash-section-heading"><div><span className="dash-kicker">05 / CUSTOMER RETENTION</span><h2>Loyalty Summary</h2><p>Current active loyalty memberships</p></div></div>
-      <div className="loyalty-summary-grid">
-        <Metric label="Active Cards" value={String(loyalty.active_cards)} icon="card" accent />
-        <Metric label="Pay per Wash" value={String(loyalty.pay_per_wash)} icon="wallet" />
-        <Metric label="Prepaid" value={String(loyalty.prepaid)} icon="droplet" />
-      </div>
-    </section>
+
   </main>;
 }
