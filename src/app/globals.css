@@ -7535,3 +7535,11 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   .r-ds-nav { flex: 1 0 auto; }
   .r-ds-nav a { flex: 1 0 auto; max-height: 64px; }
 }
+
+/* Use the stable small viewport height for the fixed desktop sidebar. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar {
+    height: calc(100svh - 44px);
+    max-height: calc(100svh - 44px);
+  }
+}
