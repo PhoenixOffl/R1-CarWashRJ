@@ -7765,3 +7765,32 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   .dash-comparison { display: none; }
   .desktop-dashboard-section { display: none !important; }
 }
+
+/* R1 Desktop — Service Breakdown dark theme */
+@media (min-width: 801px) {
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card {
+    background: #141414;
+    border-color: #303030;
+    color: #f5f5f5;
+    box-shadow: 0 4px 14px rgba(0,0,0,.28);
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-icon {
+    background: #321719;
+    color: #ff5a60;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card h3 {
+    color: #c5c5c5;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card div > strong {
+    color: #f5f5f5;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card div > span {
+    color: #a3a3a3;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card > b {
+    color: #ff5a60;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-section .dash-footnote {
+    color: #a3a3a3;
+  }
+}
