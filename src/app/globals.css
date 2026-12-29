@@ -7051,3 +7051,746 @@ html[data-theme="dark"] .edit-invoice-page .r-btn-red {
   border-color:#d71920 !important;
   color:#fff !important;
 }
+
+
+/* Dashboard-only adaptive desktop navigation */
+/* The sidebar is portalled to document.body, so hide it by default on mobile. */
+.r-dashboard-sidebar { display: none; }
+.r-dashboard-desktop-only { display: none; }
+.r-dashboard-mobile-only { display: block; }
+@media (min-width: 801px) {
+  body:has(.r-dashboard-shell) { padding: 0; }
+  .r-dashboard-desktop-only { display: block; min-height: 100vh; }
+  .r-dashboard-mobile-only { display: none; }
+  .r-dashboard-shell {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    min-height: 100vh;
+    padding: 22px 24px;
+    box-sizing: border-box;
+    background: var(--page, #f5f5f5);
+  }
+  .r-dashboard-sidebar {
+    position: sticky;
+    top: 22px;
+    z-index: 30;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    height: calc(100vh - 44px);
+    min-height: 620px;
+    box-sizing: border-box;
+    padding: 18px 12px 14px;
+    overflow: hidden;
+    border: 1px solid rgba(30, 30, 30, .08);
+    border-radius: 22px;
+    background: #fff;
+    color: #252525;
+    box-shadow: 0 10px 34px rgba(20, 20, 20, .07);
+  }
+  .r-ds-brand { display: flex; align-items: center; gap: 11px; min-height: 48px; padding: 0 4px 16px; border-bottom: 1px solid #ededed; }
+  .r-ds-brand-mark { display: inline-flex; align-items: baseline; flex: 0 0 38px; justify-content: center; font-size: 27px; letter-spacing: -2px; line-height: 1; }
+  .r-ds-brand-mark b { color: #252525; font-weight: 850; }
+  .r-ds-brand-mark strong { color: #d92332; font-weight: 900; }
+  .r-ds-brand-copy { display: flex; flex-direction: column; white-space: nowrap; font-size: 12px; font-weight: 850; letter-spacing: 1.1px; line-height: 1.25; }
+  .r-ds-brand-copy small { color: #888; font-size: 9px; letter-spacing: 2.3px; }
+  .r-ds-collapse { display: grid; place-items: center; width: 28px; height: 28px; margin-left: auto; border: 1px solid #e8e8e8; border-radius: 9px; background: #fafafa; color: #555; font-size: 22px; cursor: pointer; }
+  .r-ds-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 18px 0 22px; padding: 4px; border-radius: 12px; background: #f4f4f4; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch { grid-template-columns: 1fr; }
+  .r-ds-switch a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 39px; border-radius: 9px; color: #747474; text-decoration: none; font-size: 12px; font-weight: 650; white-space: nowrap; }
+  .r-ds-switch a.active { background: #fff; color: #d92332; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .r-ds-nav-label { min-height: 18px; padding: 0 10px 9px; color: #a0a0a0; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+  .r-ds-nav { display: flex; flex-direction: column; gap: 6px; }
+  .r-ds-nav a { position: relative; display: flex; align-items: center; gap: 14px; min-height: 46px; padding: 0 13px; border-radius: 12px; color: #696969; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; transition: background .2s ease, color .2s ease, transform .2s ease; }
+  .r-ds-nav a:hover { transform: translateY(-1px); background: #f7f7f7; color: #242424; }
+  .r-ds-nav a.active { background: #fff0f1; color: #d92332; }
+  .r-ds-nav a i { position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 4px 4px 0; background: #d92332; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-nav a { justify-content: center; padding: 0; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-nav a i { left: -12px; }
+  .r-ds-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+  .r-ds-theme { display: flex; gap: 5px; padding: 4px; border-radius: 11px; background: #f5f5f5; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme { flex-direction: column; }
+  .r-ds-theme button { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; flex: 1; min-height: 35px; border: 0; border-radius: 8px; background: transparent; color: #777; font-size: 16px; cursor: pointer; }
+  .r-ds-theme button span { font-size: 11px; font-weight: 650; }
+  .r-ds-theme button.selected { background: #fff; color: #d92332; box-shadow: 0 2px 7px rgba(0,0,0,.05); }
+  .r-ds-profile { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 7px; border: 1px solid #ededed; border-radius: 12px; background: #fff; color: #333; text-align: left; cursor: pointer; }
+  .r-ds-avatar { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; background: #272727; color: #fff; font-size: 13px; font-weight: 800; }
+  .r-ds-profile-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .r-ds-profile-copy b { font-size: 10px; letter-spacing: 1px; }
+  .r-ds-profile-copy small { overflow: hidden; color: #929292; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+  .r-ds-profile-chevron { margin-left: auto; color: #888; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-profile { justify-content: center; padding: 7px 0; }
+  .r-ds-logout { margin-top: -5px; }
+  .r-ds-logout button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 15px; border: 0; border-radius: 10px; background: #fff1f1; color: #c92332; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-logout button { justify-content: center; padding: 0; }
+  .r-dashboard-content { flex: 1 1 auto; min-width: 0; max-width: 1440px; margin: 0 auto; padding: 8px 8px 36px; }
+  .r-dashboard-content .dashboard-page { width: 100%; max-width: none; margin: 0; }
+  html[data-theme="dark"] .r-dashboard-shell { background: #101010; }
+  html[data-theme="dark"] .r-dashboard-sidebar { border-color: #303030; background: #1b1b1b; color: #f4f4f4; box-shadow: 0 10px 34px rgba(0,0,0,.24); }
+  html[data-theme="dark"] .r-ds-brand { border-color: #333; }
+  html[data-theme="dark"] .r-ds-brand-mark b { color: #f4f4f4; }
+  html[data-theme="dark"] .r-ds-collapse { border-color: #393939; background: #252525; color: #ddd; }
+  html[data-theme="dark"] .r-ds-switch, html[data-theme="dark"] .r-ds-theme { background: #252525; }
+  html[data-theme="dark"] .r-ds-switch a.active, html[data-theme="dark"] .r-ds-theme button.selected { background: #333; color: #ff6570; }
+  html[data-theme="dark"] .r-ds-nav a { color: #aaa; }
+  html[data-theme="dark"] .r-ds-nav a:hover { background: #292929; color: #fff; }
+  html[data-theme="dark"] .r-ds-nav a.active { background: rgba(217,35,50,.16); color: #ff6873; }
+  html[data-theme="dark"] .r-ds-profile { border-color: #373737; background: #222; color: #eee; }
+  html[data-theme="dark"] .r-ds-avatar { background: #dc2626; color: #fff; }
+  html[data-theme="dark"] .r-ds-logout button { background: rgba(217,35,50,.16); color: #ff6873; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-dashboard-sidebar, .r-dashboard-sidebar *, .r-dashboard-content { transition-duration: .01ms !important; }
+}
+
+
+/* R1 sidebar visual-reference refinement */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar { padding: 16px; border-radius: 16px; gap: 16px; }
+  .r-ds-top { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .r-ds-brand { min-height: 46px; padding: 0 0 14px; gap: 8px; }
+  .r-ds-brand-mark { flex-basis: 36px; width: 36px; height: 36px; align-items: center; border-radius: 50%; background: #0a0b0d; font-size: 23px; }
+  .r-ds-brand-copy { font-size: 12px; letter-spacing: .9px; }
+  .r-ds-brand-copy small { font-size: 9px; letter-spacing: 2px; }
+  .r-ds-collapse { width: 28px; height: 28px; border-radius: 7px; }
+  .r-ds-theme { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid #e5e5e5; border-radius: 8px; background: #f4f4f5; }
+  .r-ds-theme button { min-height: 34px; gap: 7px; border-radius: 5px; font-size: 15px; }
+  .r-ds-theme button span:last-child { font-size: 11px; }
+  .r-ds-theme button.selected { background: #fff; color: #252525; box-shadow: 0 1px 4px rgba(0,0,0,.09); }
+  .r-ds-switch { margin: 0; padding: 4px; border: 1px solid #e5e5e5; border-radius: 8px; background: #f4f4f5; }
+  .r-ds-switch a { min-height: 36px; border-radius: 5px; font-size: 11px; }
+  .r-ds-switch a.active { background: #dc2626; color: #fff; box-shadow: none; }
+  .r-ds-nav-label { min-height: 12px; padding: 1px 9px 2px; font-size: 9px; letter-spacing: 1.35px; }
+  .r-ds-nav { gap: 4px; }
+  .r-ds-nav a { min-height: 43px; gap: 11px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; font-size: 13px; }
+  .r-ds-nav a.active { border-color: rgba(220,38,38,.28); background: #2a1215; color: #fca5a5; }
+  .r-ds-nav a.active > svg { color: #dc2626; }
+  .r-ds-nav a i { left: 0; top: 9px; bottom: 9px; width: 2px; }
+  .r-ds-nav a .r-ds-tooltip { position: absolute; z-index: 50; left: calc(100% + 12px); top: 50%; padding: 7px 10px; transform: translate(-4px,-50%); border: 1px solid #30313a; border-radius: 6px; background: #0a0b0d; color: #f5f5f7; font-size: 11px; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; box-shadow: 0 5px 16px rgba(0,0,0,.2); transition: opacity .15s ease, transform .15s ease; }
+  .r-ds-nav a:hover .r-ds-tooltip, .r-ds-nav a:focus-visible .r-ds-tooltip { opacity: 1; transform: translate(0,-50%); }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme { grid-template-columns: 1fr; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme button { min-height: 36px; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch { grid-template-columns: 1fr; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch a { min-height: 38px; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-nav a { justify-content: center; padding: 0; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-nav a i { left: -16px; }
+  .r-ds-bottom { padding-top: 12px; border-top: 1px solid #e5e5e5; gap: 7px; }
+  .r-ds-profile { min-height: 52px; padding: 7px; border-radius: 8px; background: #f4f4f5; }
+  .r-ds-avatar { width: 32px; height: 32px; flex-basis: 32px; border-radius: 6px; background: #dc2626; }
+  .r-ds-profile-copy b { color: #dc2626; font-size: 10px; }
+  .r-ds-profile-copy small { color: #777; font-size: 10px; }
+  .r-ds-logout button { min-height: 38px; border-radius: 7px; }
+  html[data-theme="dark"] .r-ds-theme { border-color: #262830; background: #1b1d22; }
+  html[data-theme="dark"] .r-ds-theme button.selected { background: #23252c; color: #f5f5f7; }
+  html[data-theme="dark"] .r-ds-switch { border-color: #262830; background: #1b1d22; }
+  html[data-theme="dark"] .r-ds-switch a.active { background: #dc2626; color: #fff; }
+  html[data-theme="dark"] .r-ds-nav a.active { border-color: rgba(220,38,38,.3); background: #2a1215; color: #fca5a5; }
+  html[data-theme="dark"] .r-ds-bottom { border-color: #262830; }
+  html[data-theme="dark"] .r-ds-profile { border-color: #262830; background: #1b1d22; }
+  html[data-theme="dark"] .r-ds-profile-copy b { color: #fca5a5; }
+  html[data-theme="dark"] .r-ds-profile-copy small { color: #9ca3af; }
+  html:not([data-theme="dark"]) .r-dashboard-sidebar { background: #fff; color: #171717; border-color: #e5e5e5; }
+  html:not([data-theme="dark"]) .r-ds-nav a.active { background: #fff0f1; color: #b91c1c; border-color: rgba(220,38,38,.25); }
+  html:not([data-theme="dark"]) .r-ds-nav a.active > svg { color: #dc2626; }
+}
+
+/* R1 sidebar — accessible 48px collapse control */
+@media (min-width: 801px) {
+  .r-ds-collapse {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid #262830;
+    border-radius: 12px;
+    background: #1b1d22;
+    color: #9ca3af;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 150ms ease;
+  }
+  .r-ds-collapse:hover {
+    background: #23252c;
+    border-color: rgba(220,38,38,.4);
+    color: #f5f5f7;
+  }
+  .r-ds-collapse:active { transform: scale(.95); }
+  .r-ds-collapse:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 3px;
+  }
+  .r-ds-collapse svg { display: block; width: 22px; height: 22px; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 0 14px;
+  }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-collapse {
+    margin: 0 auto;
+  }
+  html:not([data-theme="dark"]) .r-ds-collapse {
+    border-color: #e5e5e5;
+    background: #f4f4f5;
+    color: #666;
+  }
+  html:not([data-theme="dark"]) .r-ds-collapse:hover {
+    border-color: rgba(220,38,38,.4);
+    background: #fff0f1;
+    color: #b91c1c;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .r-ds-collapse { transition: none !important; }
+}
+
+
+
+/* Original R1 brand assets in the desktop sidebar */
+@media (min-width: 801px) {
+  .r-ds-brand-mark {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #0a0b0d;
+  }
+  .r-ds-brand-mark img {
+    display: block;
+    width: 36px;
+    height: 36px;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+  }
+  .r-ds-brand-copy {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    line-height: 1;
+  }
+  .r-ds-brand-copy img {
+    display: block;
+    width: 112px;
+    max-width: 100%;
+    height: 24px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .r-ds-brand-copy .r-ds-wordmark-dark { display: none; }
+  html[data-theme="dark"] .r-ds-brand-copy .r-ds-wordmark-light { display: none; }
+  html[data-theme="dark"] .r-ds-brand-copy .r-ds-wordmark-dark { display: block; }
+  .r-ds-brand-copy small {
+    display: block;
+    margin: 1px 0 0;
+    padding: 0;
+    line-height: 16px;
+  }
+  /* Preserve the original wordmark artwork without filters or overlays. */
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+/* Theme-specific R1 wordmarks: use the supplied transparent dark asset directly. */
+@media (min-width: 801px) {
+  .r-ds-brand-copy .r-ds-wordmark-dark,
+  .r-ds-brand-copy .r-ds-wordmark-light {
+    display: block;
+    flex: 0 1 112px;
+    width: 112px;
+    max-width: 100%;
+    height: 24px;
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+
+
+/* Desktop sidebar brand: keep the wordmark and MANAGER label compact. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand-copy {
+    display: flex;
+    flex: 0 1 auto;
+    align-self: center;
+    min-width: 0;
+    height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+  }
+
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand-copy .r-ds-wordmark-dark,
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand-copy .r-ds-wordmark-light {
+    display: block;
+    flex: 0 0 auto;
+    width: 112px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-brand-copy small {
+    display: block;
+    height: 14px;
+    margin: 0;
+    padding: 0;
+    line-height: 14px;
+  }
+}
+
+
+/* Keep the R1 emblem's speed lines visible; the mark artwork intentionally
+   extends beyond the circular badge and must not be clipped by its wrapper. */
+@media (min-width: 801px) {
+  .r-ds-brand-mark {
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+  }
+  .r-ds-brand-mark img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    max-width: none;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+
+/* Desktop sidebar: enlarge the invoice-matched R1 emblem and balance its alignment. */
+@media (min-width: 801px) {
+  .r-ds-brand-mark {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .r-ds-brand-mark img {
+    width: 52px;
+    height: 52px;
+    transform: translateX(4px);
+  }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+
+/* Final sidebar logo sizing and collapsed-state optical alignment. */
+@media (min-width: 801px) {
+  .r-ds-brand-mark {
+    flex: 0 0 50px;
+    width: 50px;
+    height: 50px;
+  }
+  .r-ds-brand-mark img {
+    width: 60px;
+    height: 60px;
+    transform: translateX(0);
+  }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark {
+    flex-basis: 50px;
+    width: 50px;
+    height: 50px;
+  }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand-mark img {
+    transform: translateX(3px);
+  }
+}
+
+
+/* Desktop sidebar: viewport-fitted, with content kept visible on tablet and laptop. */
+@media (min-width: 801px) {
+  .r-dashboard-shell {
+    min-height: 100dvh;
+    align-items: flex-start;
+  }
+
+  .r-dashboard-sidebar {
+    align-self: flex-start;
+    top: 22px;
+    height: calc(100dvh - 44px);
+    min-height: 0;
+    max-height: calc(100dvh - 44px);
+    overflow: visible;
+    gap: clamp(7px, 1.7vh, 16px);
+    padding-top: clamp(9px, 1.8vh, 16px);
+    padding-bottom: clamp(8px, 1.5vh, 14px);
+  }
+
+  /* Keep the whole top group in normal flow; do not clip its navigation. */
+  .r-ds-top {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: visible;
+    gap: clamp(7px, 1.7vh, 16px);
+  }
+
+  .r-ds-brand {
+    min-height: clamp(40px, 5.2vh, 46px);
+    padding-bottom: clamp(6px, 1.5vh, 14px);
+  }
+
+  .r-ds-collapse {
+    flex-basis: clamp(36px, 5.4vh, 48px);
+    width: clamp(36px, 5.4vh, 48px);
+    height: clamp(36px, 5.4vh, 48px);
+  }
+
+  .r-ds-theme button {
+    min-height: clamp(27px, 3.8vh, 34px);
+  }
+
+  .r-ds-switch a {
+    min-height: clamp(29px, 4vh, 36px);
+  }
+
+  .r-ds-nav-label {
+    min-height: 10px;
+    padding-bottom: clamp(1px, .35vh, 3px);
+  }
+
+  .r-ds-nav {
+    gap: clamp(2px, .55vh, 4px);
+  }
+
+  .r-ds-nav a {
+    min-height: clamp(31px, 4.8vh, 43px);
+  }
+
+  .r-ds-bottom {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding-top: clamp(6px, 1.4vh, 12px);
+    gap: clamp(4px, .9vh, 7px);
+  }
+
+  .r-ds-profile {
+    min-height: clamp(44px, 5.8vh, 52px);
+    padding-top: clamp(5px, .9vh, 7px);
+    padding-bottom: clamp(5px, .9vh, 7px);
+  }
+
+  .r-ds-logout button {
+    min-height: clamp(34px, 4.3vh, 38px);
+  }
+}
+
+/* Final desktop positioning: lock the sidebar to the viewport, not the page. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar {
+    position: fixed;
+    left: 24px;
+    top: 22px;
+    z-index: 40;
+    height: calc(100dvh - 44px);
+    min-height: 0;
+    max-height: calc(100dvh - 44px);
+  }
+
+  .r-dashboard-content {
+    width: calc(100% - 288px);
+    max-width: 1440px;
+    margin: 0 0 0 288px;
+    transition: margin-left .28s ease, width .28s ease;
+  }
+
+  .r-dashboard-content[data-sidebar-expanded="false"] {
+    width: calc(100% - 102px);
+    margin-left: 102px;
+  }
+}
+
+/* R1 sidebar: allow navigation items to absorb available vertical space. */
+@media (min-width: 801px) {
+  .r-ds-nav { flex: 1 0 auto; }
+  .r-ds-nav a { flex: 1 0 auto; max-height: 64px; }
+}
+
+/* Use the stable small viewport height for the fixed desktop sidebar. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar {
+    height: calc(100svh - 44px);
+    max-height: calc(100svh - 44px);
+  }
+}
+
+/* Keep the collapsed sidebar compact by hiding secondary controls. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar[data-expanded="false"] :is(.r-ds-theme, .r-ds-switch, .r-ds-nav-label) { display: none; }
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-brand { flex-shrink: 0; }
+}
+
+
+/* R1 reference restoration: keep compact controls visible and prevent nav stretching. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme,
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch {
+    display: grid;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme button {
+    min-height: 36px;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin: 0;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-switch a {
+    min-height: 38px;
+  }
+
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-nav-label {
+    display: none;
+  }
+
+  /* Navigation should keep its natural row height, not distribute spare height
+     across every item when a section above it is hidden. */
+  .r-ds-nav {
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .r-ds-nav a {
+    flex: 0 0 auto;
+    max-height: none;
+    min-height: clamp(31px, 4.8vh, 43px);
+  }
+
+  .r-ds-top {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: clamp(7px, 1.7vh, 16px);
+  }
+
+  .r-ds-bottom {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+}
+
+
+/* Sidebar controls: suppress mouse/touch focus boxes; keep a clear keyboard focus. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar .r-ds-nav a:focus,
+  .r-dashboard-sidebar .r-ds-switch a:focus,
+  .r-dashboard-sidebar .r-ds-theme button:focus,
+  .r-dashboard-sidebar .r-ds-collapse:focus,
+  .r-dashboard-sidebar .r-ds-profile:focus {
+    outline: none;
+  }
+
+  .r-dashboard-sidebar .r-ds-nav a:focus-visible,
+  .r-dashboard-sidebar .r-ds-switch a:focus-visible,
+  .r-dashboard-sidebar .r-ds-theme button:focus-visible,
+  .r-dashboard-sidebar .r-ds-collapse:focus-visible,
+  .r-dashboard-sidebar .r-ds-profile:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+  }
+}
+
+
+/* Sidebar icon artwork must never draw its own browser focus rectangle.
+   Keyboard focus remains visible on the containing navigation control. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar a,
+  .r-dashboard-sidebar button {
+    -webkit-tap-highlight-color: transparent;
+    tap-highlight-color: transparent;
+  }
+
+  .r-dashboard-sidebar svg,
+  .r-dashboard-sidebar svg:focus,
+  .r-dashboard-sidebar svg:focus-visible,
+  .r-dashboard-sidebar svg:active {
+    outline: 0 !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .r-dashboard-sidebar a:focus:not(:focus-visible),
+  .r-dashboard-sidebar button:focus:not(:focus-visible) {
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+
+/* Remove browser tap/focus rectangles from desktop sidebar icon artwork only.
+   Keep the existing focus treatment on the containing controls unchanged. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar svg,
+  .r-dashboard-sidebar svg *,
+  .r-dashboard-sidebar svg *::before,
+  .r-dashboard-sidebar svg *::after {
+    outline: 0 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-focus-ring-color: transparent !important;
+  }
+}
+
+
+/* Sliding selection surfaces for the desktop theme and Billing/Loyalty controls. */
+@media (min-width: 801px) {
+  .r-dashboard-sidebar .r-ds-theme button,
+  .r-dashboard-sidebar .r-ds-switch a {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .r-dashboard-sidebar .r-ds-theme button > span:not(.r-ds-selection-indicator),
+  .r-dashboard-sidebar .r-ds-switch a > svg,
+  .r-dashboard-sidebar .r-ds-switch a > span:not(.r-ds-selection-indicator) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .r-dashboard-sidebar .r-ds-selection-indicator {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-theme button.selected {
+    background: transparent;
+    color: #fff;
+    box-shadow: none;
+  }
+
+  .r-dashboard-sidebar[data-expanded="true"] .r-ds-theme .r-ds-selection-indicator {
+    background: #dc2626;
+    box-shadow: 0 2px 8px rgba(220,38,38,.2);
+  }
+
+  /* Keep the single collapsed theme toggle's existing appearance. */
+  .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme button.selected {
+    background: #fff;
+    color: #252525;
+    box-shadow: 0 1px 4px rgba(0,0,0,.09);
+  }
+
+  .r-dashboard-sidebar .r-ds-switch a.active {
+    position: relative;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .r-dashboard-sidebar .r-ds-switch .r-ds-selection-indicator {
+    background: #dc2626;
+  }
+
+  html[data-theme="dark"] .r-dashboard-sidebar[data-expanded="false"] .r-ds-theme button.selected {
+    background: #23252c;
+    color: #f5f5f7;
+  }
+}
+
+/* Desktop dashboard sections — isolated from the existing mobile dashboard. */
+.dash-comparison { grid-column: 2; color: #777; font-size: 10px; font-weight: 700; line-height: 1.25; }
+.desktop-dashboard-section { display: none; }
+@media (min-width: 801px) {
+  .r-dashboard-content .dashboard-page { width: 100%; max-width: 1440px; margin: 0 auto; padding: 28px clamp(18px, 2.2vw, 34px) 48px; gap: clamp(26px, 3vw, 42px); }
+  .r-dashboard-content .dash-section-heading { margin-bottom: 16px; }
+  .r-dashboard-content .dash-section-heading h2 { font-size: clamp(21px, 1.7vw, 26px); letter-spacing: -.45px; }
+  .r-dashboard-content .dash-section-heading p { font-size: 12px; }
+  .r-dashboard-content .dash-detail-panel { padding: clamp(16px, 1.5vw, 22px); border: 1px solid #e9e9e9; border-radius: 15px; background: #fff; }
+  .r-dashboard-content .today-main-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .r-dashboard-content .today-vehicle-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .r-dashboard-content .today-overview-panel .dash-metric { min-height: 104px; padding: 15px; }
+  .r-dashboard-content .today-overview-panel .dash-metric strong { font-size: clamp(18px, 1.55vw, 24px); }
+  .r-dashboard-content .dash-comparison { margin-top: 1px; font-size: 10px; }
+  .desktop-dashboard-section { display: block; }
+  .service-breakdown-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+  .service-breakdown-card { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-width: 0; min-height: 112px; padding: 16px; border: 1px solid #e8e8e8; border-radius: 13px; background: #fff; }
+  .service-breakdown-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: #fff0f1; color: var(--red); font-size: 22px; font-weight: 800; }
+  .service-breakdown-card h3 { margin: 0 0 6px; color: #555; font-size: 12px; font-weight: 750; }
+  .service-breakdown-card div > strong { display: inline-block; margin-right: 5px; color: #171717; font-size: 23px; font-weight: 900; }
+  .service-breakdown-card div > span { color: #888; font-size: 10px; }
+  .service-breakdown-card > b { align-self: end; color: var(--red); font-size: 13px; white-space: nowrap; }
+  .loyalty-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+  .loyalty-summary-grid .dash-metric { min-height: 100px; }
+  .business-total-panel .dash-total-money-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .business-total-panel .dash-service-summary .dash-vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .service-breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .dash-comparison { display: none; }
+  .desktop-dashboard-section { display: none !important; }
+}
+
+/* R1 Desktop — Service Breakdown dark theme */
+@media (min-width: 801px) {
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card {
+    background: #141414;
+    border-color: #303030;
+    color: #f5f5f5;
+    box-shadow: 0 4px 14px rgba(0,0,0,.28);
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-icon {
+    background: #321719;
+    color: #ff5a60;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card h3 {
+    color: #c5c5c5;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card div > strong {
+    color: #f5f5f5;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card div > span {
+    color: #a3a3a3;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-card > b {
+    color: #ff5a60;
+  }
+  html[data-theme="dark"] .r-dashboard-content .service-breakdown-section .dash-footnote {
+    color: #a3a3a3;
+  }
+}
