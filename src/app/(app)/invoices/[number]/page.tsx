@@ -339,7 +339,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
                 <div className="inv-payment-inline-value">
                   <PaymentOverviewIcon type="card" className="inv-payment-card-icon inv-payment-card-icon-green" />
                   <div className="inv-payment-detail-copy">
-                    <strong>{historical ? "Historical" : inv.paymentMethod}</strong>
+                    <strong>{inv.paymentMethod}</strong>
                     <span className="inv-payment-detail-label">PAYMENT METHOD</span>
                   </div>
                 </div>
