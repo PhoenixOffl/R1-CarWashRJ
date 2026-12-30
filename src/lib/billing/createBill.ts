@@ -270,9 +270,9 @@ export async function cancelBill(db: Db, invoiceNumber: string, userId: number |
 
 /** Create a standalone historical invoice. This deliberately does not read or write loyalty tables. */
 export const historicalBillInput = z.object({
-  invoiceDate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/, "Use YYYY-MM-DD for the historical wash date"),
+  invoiceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD for the historical wash date"),
   customerName: z.string().trim().min(1, "Customer name is required"),
-  customerPhone: z.string().trim().regex(/^\\d{10}$/, "Enter a valid 10-digit mobile number").optional().or(z.literal("")),
+  customerPhone: z.string().trim().regex(/^\d{10}$/, "Enter a valid 10-digit mobile number").optional().or(z.literal("")),
   vehicleNumber: z.string().trim().min(1, "Vehicle number is required"),
   vehicleName: z.string().trim().max(100).optional().default(""),
   vehicleCategory: z.enum(CATEGORIES),
