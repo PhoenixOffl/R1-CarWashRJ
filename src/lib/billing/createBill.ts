@@ -299,6 +299,42 @@ export async function createHistoricalBill(db: Db, raw: HistoricalBillInput, use
   const total = round2(subtotal - discount);
 
   return db.transaction(async (tx) => {
+    // Link the standalone historical invoice to the same permanent customer/vehicle
+    // profile used by regular billing. This does not access loyalty records.
+    const phone = input.customerPhone || null;
+    let profile: typeof customers.$inferSelect | undefined;
+    if (phone) {
+      [profile] = await tx.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
+    }
+    if (!profile) {
+      const [created] = await tx.insert(customers).values({
+        customerPhone: phone,
+        customerName: input.customerName || "Walk-in Customer",
+      }).returning();
+      profile = created;
+    } else if (input.customerName && input.customerName !== profile.customerName) {
+      await tx.update(customers).set({ customerName: input.customerName }).where(eq(customers.id, profile.id));
+      profile = { ...profile, customerName: input.customerName };
+    }
+
+    let vehicleId: number | undefined;
+    const [existingVehicle] = await tx.select().from(customerVehicles)
+      .where(and(eq(customerVehicles.customerId, profile.id), eq(customerVehicles.vehicleNumber, plate))).limit(1);
+    if (existingVehicle) {
+      vehicleId = existingVehicle.id;
+      if (existingVehicle.vehicleCategory !== input.vehicleCategory || existingVehicle.vehicleName !== input.vehicleName) {
+        await tx.update(customerVehicles).set({
+          vehicleCategory: input.vehicleCategory, vehicleName: input.vehicleName,
+        }).where(eq(customerVehicles.id, existingVehicle.id));
+      }
+    } else {
+      const [createdVehicle] = await tx.insert(customerVehicles).values({
+        customerId: profile.id, vehicleNumber: plate,
+        vehicleCategory: input.vehicleCategory, vehicleName: input.vehicleName,
+      }).returning();
+      vehicleId = createdVehicle.id;
+    }
+
     const seq = await tx.execute(sql`SELECT nextval('r1_historical_reference_seq') AS n`);
     const n = Number((seq as unknown as { n: string }[])[0].n);
     const invoiceNumber = `HIST-${String(n).padStart(4, "0")}`;
@@ -306,10 +342,10 @@ export async function createHistoricalBill(db: Db, raw: HistoricalBillInput, use
     await tx.insert(invoices).values({
       invoiceNumber,
       invoiceDate: input.invoiceDate,
-      customerName: input.customerName,
-      customerPhone: input.customerPhone || null,
-      customerId: null,
-      vehicleId: null,
+      customerName: profile.customerName,
+      customerPhone: profile.customerPhone,
+      customerId: profile.id,
+      vehicleId,
       vehicleNumber: plate,
       vehicleCategory: input.vehicleCategory,
       vehicleName: input.vehicleName,
