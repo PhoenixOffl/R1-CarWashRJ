@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db/client";
-import { loyaltyVisits } from "@/db/schema";
+import { invoiceAudit, invoices, loyaltyVisits } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import { BillError, cancelBill, editInput, updateBill, type EditInput } from "@/lib/billing/createBill";
 
@@ -33,7 +33,7 @@ export async function cancelInvoice(number: string): Promise<Res> {
         if (standalone.paymentStatus === "CANCELLED") throw new BillError("This invoice is already cancelled.", 409);
         await db.transaction(async (tx) => {
           await tx.update(invoices).set({ paymentStatus: "CANCELLED" }).where(eq(invoices.invoiceNumber, number));
-          await tx.insert((await import("@/db/schema")).invoiceAudit).values({
+          await tx.insert(invoiceAudit).values({
             invoiceNumber: number, action: "cancel", userId: s.userId,
             details: { historical: true, service: standalone.service, total: standalone.grandTotal, status: standalone.paymentStatus },
           });
