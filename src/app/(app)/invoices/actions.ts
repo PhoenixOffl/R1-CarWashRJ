@@ -28,6 +28,19 @@ export async function cancelInvoice(number: string): Promise<Res> {
   const s = await requireSession("admin");
   try {
     if (number.toUpperCase().startsWith("HIST-")) {
+      const [standalone] = await db.select().from(invoices).where(eq(invoices.invoiceNumber, number)).limit(1);
+      if (standalone) {
+        if (standalone.paymentStatus === "CANCELLED") throw new BillError("This invoice is already cancelled.", 409);
+        await db.transaction(async (tx) => {
+          await tx.update(invoices).set({ paymentStatus: "CANCELLED" }).where(eq(invoices.invoiceNumber, number));
+          await tx.insert((await import("@/db/schema")).invoiceAudit).values({
+            invoiceNumber: number, action: "cancel", userId: s.userId,
+            details: { historical: true, service: standalone.service, total: standalone.grandTotal, status: standalone.paymentStatus },
+          });
+        });
+        revalidatePath("/invoices"); revalidatePath(`/invoices/${number}`);
+        return { ok: true, message: `${number} cancelled. Historical billing record preserved; loyalty was not affected.` };
+      }
       const [visit] = await db.select().from(loyaltyVisits).where(and(
         eq(loyaltyVisits.historicalReference, number),
         eq(loyaltyVisits.visitType, "historical_paid"),
