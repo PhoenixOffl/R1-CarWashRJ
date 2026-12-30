@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, or } from "drizzle-orm";
 import Link from "next/link";
 import { Phone, Footprints, Banknote, CarFront } from "kubai-icons-react/line";
 import { notFound } from "next/navigation";
@@ -41,7 +41,7 @@ export default async function CustomerDetails({ params }: { params: Promise<{ ph
   }
   if (!c) notFound();
 
-  const inv = await db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber, vehicleName: invoices.vehicleName, vehicleCategory: invoices.vehicleCategory, service: invoices.service, grandTotal: invoices.grandTotal, paymentReceived: invoices.paymentReceived, paymentStatus: invoices.paymentStatus }).from(invoices).where(eq(invoices.customerId, c.id)).orderBy(desc(invoices.id));
+  const inv = await db.select({ id: invoices.id, invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate, customerName: invoices.customerName, customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber, vehicleName: invoices.vehicleName, vehicleCategory: invoices.vehicleCategory, service: invoices.service, grandTotal: invoices.grandTotal, paymentReceived: invoices.paymentReceived, paymentStatus: invoices.paymentStatus }).from(invoices).where(or(eq(invoices.customerId, c.id), ...(c.customerPhone ? [and(isNull(invoices.customerId), eq(invoices.customerPhone, c.customerPhone))] : []))).orderBy(desc(invoices.id));
   const vehicleModelNames = [...new Set(inv.map((invoice) => invoice.vehicleName?.trim()).filter((value): value is string => Boolean(value)))];
   const catalogModels = vehicleModelNames.length
     ? await db.select({ make: vehicleModels.make, modelName: vehicleModels.modelName })
