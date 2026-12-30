@@ -61,73 +61,59 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
   let historical = false;
   let historicalNotes = "";
 
-  // HIST references belong to loyalty_visits.historical_reference, not invoices.invoice_number.
   if (number.toUpperCase().startsWith("HIST-")) {
-    const [record] = await db
-      .select({ visit: loyaltyVisits, card: loyaltyCards })
-      .from(loyaltyVisits)
-      .innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
-      .where(and(
-        eq(loyaltyVisits.historicalReference, number),
-        eq(loyaltyVisits.visitType, "historical_paid"),
-      ))
-      .limit(1);
+    const [standalone] = await db.select({
+      invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate,
+      customerName: invoices.customerName, customerId: invoices.customerId,
+      customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber,
+      vehicleName: invoices.vehicleName, vehicleCategory: invoices.vehicleCategory,
+      paymentMethod: invoices.paymentMethod, paymentReceived: invoices.paymentReceived,
+      paymentStatus: invoices.paymentStatus, discount: invoices.discount,
+      grandTotal: invoices.grandTotal, balanceDue: invoices.balanceDue,
+    }).from(invoices).where(eq(invoices.invoiceNumber, number)).limit(1);
 
-    if (!record) notFound();
-
-    const { visit, card } = record;
-    const amount = visit.historicalAmount;
-    if (amount == null) notFound();
-    historical = true;
-    historicalNotes = visit.notes;
-    inv = {
-      invoiceNumber: visit.historicalReference ?? number,
-      invoiceDate: visit.visitDate,
-      customerName: card.customerName,
-      customerId: null,
-      customerPhone: card.customerPhone,
-      vehicleNumber: card.vehicleNumber,
-      vehicleName: "",
-      vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
-      paymentMethod: "Historical paid",
-      paymentReceived: amount,
-      paymentStatus: visit.isCancelled ? "CANCELLED" : "PAID",
-      discount: 0,
-      grandTotal: amount,
-      balanceDue: 0,
-    };
-    items = [{
-      id: visit.id,
-      serviceName: visit.serviceName || "Wash",
-      price: amount,
-      quantity: 1,
-    }];
+    if (standalone) {
+      historical = true;
+      inv = standalone;
+      const lines = await db.select().from(invoiceItems).where(eq(invoiceItems.invoiceNumber, number));
+      items = lines.map((item) => ({ ...item, quantity: 1 }));
+      paymentAllocations = await db.select({ method: invoicePayments.method, amount: invoicePayments.amount })
+        .from(invoicePayments).where(eq(invoicePayments.invoiceNumber, number));
+    } else {
+      const [record] = await db.select({ visit: loyaltyVisits, card: loyaltyCards })
+        .from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
+        .where(and(eq(loyaltyVisits.historicalReference, number), eq(loyaltyVisits.visitType, "historical_paid")))
+        .limit(1);
+      if (!record) notFound();
+      const { visit, card } = record;
+      const amount = visit.historicalAmount;
+      if (amount == null) notFound();
+      historical = true;
+      historicalNotes = visit.notes;
+      inv = {
+        invoiceNumber: visit.historicalReference ?? number, invoiceDate: visit.visitDate,
+        customerName: card.customerName, customerId: null, customerPhone: card.customerPhone,
+        vehicleNumber: card.vehicleNumber, vehicleName: "", vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
+        paymentMethod: "Historical paid", paymentReceived: amount,
+        paymentStatus: visit.isCancelled ? "CANCELLED" : "PAID", discount: 0,
+        grandTotal: amount, balanceDue: 0,
+      };
+      items = [{ id: visit.id, serviceName: visit.serviceName || "Wash", price: amount, quantity: 1 }];
+    }
   } else {
-    const [regularInvoice] = await db
-      .select({
-        invoiceNumber: invoices.invoiceNumber,
-        invoiceDate: invoices.invoiceDate,
-        customerName: invoices.customerName,
-        customerId: invoices.customerId,
-        customerPhone: invoices.customerPhone,
-        vehicleNumber: invoices.vehicleNumber,
-        vehicleName: invoices.vehicleName,
-        vehicleCategory: invoices.vehicleCategory,
-        paymentMethod: invoices.paymentMethod,
-        paymentReceived: invoices.paymentReceived,
-        paymentStatus: invoices.paymentStatus,
-        discount: invoices.discount,
-        grandTotal: invoices.grandTotal,
-        balanceDue: invoices.balanceDue,
-      })
-      .from(invoices)
-      .where(eq(invoices.invoiceNumber, number))
-      .limit(1);
+    const [regularInvoice] = await db.select({
+      invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate,
+      customerName: invoices.customerName, customerId: invoices.customerId,
+      customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber,
+      vehicleName: invoices.vehicleName, vehicleCategory: invoices.vehicleCategory,
+      paymentMethod: invoices.paymentMethod, paymentReceived: invoices.paymentReceived,
+      paymentStatus: invoices.paymentStatus, discount: invoices.discount,
+      grandTotal: invoices.grandTotal, balanceDue: invoices.balanceDue,
+    }).from(invoices).where(eq(invoices.invoiceNumber, number)).limit(1);
     if (!regularInvoice) notFound();
-
     const regularItems = await db.select().from(invoiceItems).where(eq(invoiceItems.invoiceNumber, number));
-    paymentAllocations = await db.select({ method: invoicePayments.method, amount: invoicePayments.amount }).from(invoicePayments).where(eq(invoicePayments.invoiceNumber, number));
-
+    paymentAllocations = await db.select({ method: invoicePayments.method, amount: invoicePayments.amount })
+      .from(invoicePayments).where(eq(invoicePayments.invoiceNumber, number));
     inv = regularInvoice;
     items = regularItems.map((item) => ({ ...item, quantity: 1 }));
   }
