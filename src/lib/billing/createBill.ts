@@ -281,6 +281,7 @@ export const historicalBillInput = z.object({
     price: z.number().nonnegative().nullable().optional(),
   })).min(1, "Add at least one service"),
   discount: z.number().nonnegative().default(0),
+  paymentMethod: z.enum(["CASH", "UPI", "CARD"]),
 });
 export type HistoricalBillInput = z.infer<typeof historicalBillInput>;
 
@@ -355,7 +356,7 @@ export async function createHistoricalBill(db: Db, raw: HistoricalBillInput, use
       grandTotal: total,
       paymentReceived: total,
       balanceDue: 0,
-      paymentMethod: "Historical paid",
+      paymentMethod: input.paymentMethod,
       paymentStatus: "PAID",
       loyaltyCredit: 0,
       createdBy: userId,
