@@ -139,7 +139,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           invoiceDate: historicalDate, customerName: name, customerPhone: phone,
           vehicleNumber: plate, vehicleName: vehicleName.trim(),
           vehicleCategory: category as (typeof CATEGORIES)[number],
-          items: historicalItems, discount: parseFloat(discount) || 0,
+          items: historicalItems, discount: parseFloat(discount) || 0, paymentMethod: method,
         });
         if (oldRes.ok) router.push(`/invoices/${encodeURIComponent(oldRes.result.invoiceNumber)}`);
         else setMsg({ ok: false, text: oldRes.error });
