@@ -165,7 +165,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
         </div>)}
       <section className="r-billing-block">
         <h2 className="r-billing-top-heading"><span className="r-billing-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.4 3.1-5.5 7-5.5s6.5 2.1 7 5.5"/></svg></span><span>Customer Details</span></h2>
-        <div className="r-billing-toggle" role="group" aria-label="Invoice type" style={{ marginBottom: 12 }}>
+        <div className={`r-billing-toggle ${invoiceMode === "old" ? "is-old" : "is-new"}`} role="group" aria-label="Invoice type" style={{ marginBottom: 12 }}>
           <button type="button" className={invoiceMode === "new" ? "is-active" : ""} onClick={() => setInvoiceMode("new")}>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg> New Invoice
           </button>
