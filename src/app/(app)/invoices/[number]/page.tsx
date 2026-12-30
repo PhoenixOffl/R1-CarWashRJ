@@ -59,6 +59,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
   let items: InvoiceLine[];
   let paymentAllocations: { method: string; amount: number }[] = [];
   let historical = false;
+  let standaloneHistorical = false;
   let historicalNotes = "";
 
   if (number.toUpperCase().startsWith("HIST-")) {
@@ -74,6 +75,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
 
     if (standalone) {
       historical = true;
+      standaloneHistorical = true;
       inv = standalone;
       const lines = await db.select().from(invoiceItems).where(eq(invoiceItems.invoiceNumber, number));
       items = lines.map((item) => ({ ...item, quantity: 1 }));
@@ -356,8 +358,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           )}
         </section>
 
-        <div className={`inv-notes inv-notes-after-payment${historical ? " inv-notes-historical" : ""}`}>
-          {historical ? (
+        <div className={`inv-notes inv-notes-after-payment${historical && !standaloneHistorical ? " inv-notes-historical" : ""}`}>
+          {historical && !standaloneHistorical ? (
             <>
               <b>Historical Notes</b>
               {historicalNotes || "No additional notes recorded."}
