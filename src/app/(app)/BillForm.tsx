@@ -21,7 +21,7 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
   const [vehicleName, setVehicleName] = useState(""); const [vehicleSuggestions, setVehicleSuggestions] = useState<{make:string;modelName:string;vehicleCategory:string}[]>([]);
   const [items, setItems] = useState<Item[]>([{ name: "", price: "" }]);
   const [discount, setDiscount] = useState(""); const [received, setReceived] = useState("");
-  const [method, setMethod] = useState("CASH");
+  const [method, setMethod] = useState<"CASH" | "UPI" | "CARD">("CASH");
   const [paymentMode, setPaymentMode] = useState<"single" | "split">("single");
   const [cash, setCash] = useState(""); const [upi, setUpi] = useState(""); const [cardPay, setCardPay] = useState("");
   const [indicator, setIndicator] = useState<Indicator | null>(null);
