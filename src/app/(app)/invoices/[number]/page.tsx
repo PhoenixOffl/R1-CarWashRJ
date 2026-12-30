@@ -94,7 +94,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
         invoiceNumber: visit.historicalReference ?? number, invoiceDate: visit.visitDate,
         customerName: card.customerName, customerId: null, customerPhone: card.customerPhone,
         vehicleNumber: card.vehicleNumber, vehicleName: "", vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
-        paymentMethod: "Historical paid", paymentReceived: amount,
+        paymentMethod: "Historical", paymentReceived: amount,
         paymentStatus: visit.isCancelled ? "CANCELLED" : "PAID", discount: 0,
         grandTotal: amount, balanceDue: 0,
       };
@@ -376,7 +376,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           )}
         </div>
 
-        <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
+        <div className="inv-footer"><b>Thank you for choosing R1 Car Wash!</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
       </article>
       <div className="inv-actions no-print">
         <InvoiceActions number={number} canEdit={!historical && s.role === "admin" && !cancelled}
