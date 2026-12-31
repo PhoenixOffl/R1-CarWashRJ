@@ -6,5 +6,5 @@ export function proxy(req: NextRequest) {
   return NextResponse.next();
 }
 export const config = {
-  matcher: ["/((?!login|demo|_next/static|_next/image|favicon.ico|manifest.webmanifest|r1-carwash-icon-192.png|r1-carwash-icon-512.png|r1-logo-cropped.png).*)"],
+  matcher: ["/((?!login|demo|_next/static|_next/image|favicon.ico|manifest.webmanifest|r1-carwash-icon-192.png|r1-carwash-icon-512.png|r1-logo-cropped.png|r1-apple-icon-180.png).*)"],
 };
