@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/db/client";
-import { invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyVisits, vehicleModels } from "@/db/schema";
+import { customers, invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyVisits, vehicleModels } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import InvoiceActions from "./InvoiceActions";
 
@@ -59,75 +59,66 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
   let items: InvoiceLine[];
   let paymentAllocations: { method: string; amount: number }[] = [];
   let historical = false;
+  let standaloneHistorical = false;
   let historicalNotes = "";
 
-  // HIST references belong to loyalty_visits.historical_reference, not invoices.invoice_number.
   if (number.toUpperCase().startsWith("HIST-")) {
-    const [record] = await db
-      .select({ visit: loyaltyVisits, card: loyaltyCards })
-      .from(loyaltyVisits)
-      .innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
-      .where(and(
-        eq(loyaltyVisits.historicalReference, number),
-        eq(loyaltyVisits.visitType, "historical_paid"),
-      ))
-      .limit(1);
+    const [standalone] = await db.select({
+      invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate,
+      customerName: invoices.customerName, customerId: invoices.customerId,
+      customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber,
+      vehicleName: invoices.vehicleName, vehicleCategory: invoices.vehicleCategory,
+      paymentMethod: invoices.paymentMethod, paymentReceived: invoices.paymentReceived,
+      paymentStatus: invoices.paymentStatus, discount: invoices.discount,
+      grandTotal: invoices.grandTotal, balanceDue: invoices.balanceDue,
+    }).from(invoices).where(eq(invoices.invoiceNumber, number)).limit(1);
 
-    if (!record) notFound();
-
-    const { visit, card } = record;
-    const amount = visit.historicalAmount;
-    if (amount == null) notFound();
-    historical = true;
-    historicalNotes = visit.notes;
-    inv = {
-      invoiceNumber: visit.historicalReference ?? number,
-      invoiceDate: visit.visitDate,
-      customerName: card.customerName,
-      customerId: null,
-      customerPhone: card.customerPhone,
-      vehicleNumber: card.vehicleNumber,
-      vehicleName: "",
-      vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
-      paymentMethod: "Historical paid",
-      paymentReceived: amount,
-      paymentStatus: visit.isCancelled ? "CANCELLED" : "PAID",
-      discount: 0,
-      grandTotal: amount,
-      balanceDue: 0,
-    };
-    items = [{
-      id: visit.id,
-      serviceName: visit.serviceName || "Wash",
-      price: amount,
-      quantity: 1,
-    }];
+    if (standalone) {
+      historical = true;
+      standaloneHistorical = true;
+      inv = standalone;
+      const lines = await db.select().from(invoiceItems).where(eq(invoiceItems.invoiceNumber, number));
+      items = lines.map((item) => ({ ...item, quantity: 1 }));
+      paymentAllocations = await db.select({ method: invoicePayments.method, amount: invoicePayments.amount })
+        .from(invoicePayments).where(eq(invoicePayments.invoiceNumber, number));
+    } else {
+      const [record] = await db.select({ visit: loyaltyVisits, card: loyaltyCards })
+        .from(loyaltyVisits).innerJoin(loyaltyCards, eq(loyaltyCards.id, loyaltyVisits.loyaltyCardId))
+        .where(and(eq(loyaltyVisits.historicalReference, number), eq(loyaltyVisits.visitType, "historical_paid")))
+        .limit(1);
+      if (!record) notFound();
+      const { visit, card } = record;
+      const amount = visit.historicalAmount;
+      if (amount == null) notFound();
+      const [customerProfile] = card.customerPhone
+        ? await db.select({ id: customers.id }).from(customers).where(eq(customers.customerPhone, card.customerPhone)).limit(1)
+        : [];
+      historical = true;
+      historicalNotes = visit.notes;
+      inv = {
+        invoiceNumber: visit.historicalReference ?? number, invoiceDate: visit.visitDate,
+        customerName: card.customerName, customerId: customerProfile?.id ?? null, customerPhone: card.customerPhone,
+        vehicleNumber: card.vehicleNumber, vehicleName: "", vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
+        paymentMethod: "Historical", paymentReceived: amount,
+        paymentStatus: visit.isCancelled ? "CANCELLED" : "PAID", discount: 0,
+        grandTotal: amount, balanceDue: 0,
+      };
+      items = [{ id: visit.id, serviceName: visit.serviceName || "Wash", price: amount, quantity: 1 }];
+    }
   } else {
-    const [regularInvoice] = await db
-      .select({
-        invoiceNumber: invoices.invoiceNumber,
-        invoiceDate: invoices.invoiceDate,
-        customerName: invoices.customerName,
-        customerId: invoices.customerId,
-        customerPhone: invoices.customerPhone,
-        vehicleNumber: invoices.vehicleNumber,
-        vehicleName: invoices.vehicleName,
-        vehicleCategory: invoices.vehicleCategory,
-        paymentMethod: invoices.paymentMethod,
-        paymentReceived: invoices.paymentReceived,
-        paymentStatus: invoices.paymentStatus,
-        discount: invoices.discount,
-        grandTotal: invoices.grandTotal,
-        balanceDue: invoices.balanceDue,
-      })
-      .from(invoices)
-      .where(eq(invoices.invoiceNumber, number))
-      .limit(1);
+    const [regularInvoice] = await db.select({
+      invoiceNumber: invoices.invoiceNumber, invoiceDate: invoices.invoiceDate,
+      customerName: invoices.customerName, customerId: invoices.customerId,
+      customerPhone: invoices.customerPhone, vehicleNumber: invoices.vehicleNumber,
+      vehicleName: invoices.vehicleName, vehicleCategory: invoices.vehicleCategory,
+      paymentMethod: invoices.paymentMethod, paymentReceived: invoices.paymentReceived,
+      paymentStatus: invoices.paymentStatus, discount: invoices.discount,
+      grandTotal: invoices.grandTotal, balanceDue: invoices.balanceDue,
+    }).from(invoices).where(eq(invoices.invoiceNumber, number)).limit(1);
     if (!regularInvoice) notFound();
-
     const regularItems = await db.select().from(invoiceItems).where(eq(invoiceItems.invoiceNumber, number));
-    paymentAllocations = await db.select({ method: invoicePayments.method, amount: invoicePayments.amount }).from(invoicePayments).where(eq(invoicePayments.invoiceNumber, number));
-
+    paymentAllocations = await db.select({ method: invoicePayments.method, amount: invoicePayments.amount })
+      .from(invoicePayments).where(eq(invoicePayments.invoiceNumber, number));
     inv = regularInvoice;
     items = regularItems.map((item) => ({ ...item, quantity: 1 }));
   }
@@ -297,7 +288,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
               <span className="inv-payment-eyebrow">R1 / BILLING</span>
               <h3>Payment Overview</h3>
             </div>
-            <span data-testid="invoice-status" className={`inv-payment-status ${statusClass}`}>{historical ? "HISTORICAL PAID" : inv.paymentStatus}</span>
+            <span data-testid="invoice-status" className={`inv-payment-status ${statusClass}`}>{inv.paymentStatus}</span>
           </div>
           <div className="inv-payment-breakdown">
             <div className="inv-payment-mini-card">
@@ -370,8 +361,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           )}
         </section>
 
-        <div className={`inv-notes inv-notes-after-payment${historical ? " inv-notes-historical" : ""}`}>
-          {historical ? (
+        <div className={`inv-notes inv-notes-after-payment${historical && !standaloneHistorical ? " inv-notes-historical" : ""}`}>
+          {historical && !standaloneHistorical ? (
             <>
               <b>Historical Notes</b>
               {historicalNotes || "No additional notes recorded."}
@@ -390,14 +381,14 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
           )}
         </div>
 
-        <div className="inv-footer"><b>{historical ? "Historical service record" : "Thank you for choosing R1 Car Wash!"}</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
+        <div className="inv-footer"><b>Thank you for choosing R1 Car Wash!</b><small>PREMIUM CARE • PERFECT FINISH</small></div>
       </article>
       <div className="inv-actions no-print">
         <InvoiceActions number={number} canEdit={!historical && s.role === "admin" && !cancelled}
           canCancel={s.role === "admin" && !cancelled}
           invoice={{
-            invoiceNumber: inv.invoiceNumber, invoiceDate: inv.invoiceDate, customerName: inv.customerName,
-            customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
+            invoiceNumber: inv.invoiceNumber, invoiceDate: inv.invoiceDate, customerName: inv.customerName, customerId: inv.customerId,
+            customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleName: vehicleDisplayName, vehicleNumber: inv.vehicleNumber ?? "",
             paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
             discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
             paymentAllocations, historical, historicalNotes,

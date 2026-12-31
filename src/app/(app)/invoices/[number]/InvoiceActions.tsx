@@ -12,7 +12,9 @@ type PdfInvoice = {
   customerName: string;
   customerPhone: string;
   vehicleCategory: string;
+  vehicleName?: string;
   vehicleNumber: string;
+  customerId?: number | null;
   paymentMethod: string;
   paymentReceived: number;
   paymentStatus: string;
@@ -67,8 +69,10 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
 
   // Capture a detached copy so the live invoice never flashes into its
   // light export appearance while Share Mob or Share A4 is being prepared.
-  const width = Math.ceil(node.getBoundingClientRect().width);
-  if (!width) throw new Error("Invoice has no printable width");
+  await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  const measuredWidth = node.getBoundingClientRect().width || node.offsetWidth || node.scrollWidth || node.parentElement?.getBoundingClientRect().width || document.documentElement.clientWidth;
+  const width = Math.ceil(measuredWidth);
+  if (!width) throw new Error("Invoice has no printable width. Please make sure the invoice is visible and try again.");
 
   const wrapper = document.createElement("div");
   wrapper.style.cssText = [
@@ -123,135 +127,117 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
   }
 }
 
-async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement> {
-  // Render a detached copy at the same 850px desktop width used by the
-  // approved invoice sheet. The live mobile invoice is never resized.
-  const wrapper = document.createElement("div");
-  wrapper.style.cssText = [
-    "position:absolute!important",
-    "left:-100000px!important",
-    "top:0!important",
-    "width:850px!important",
-    "height:0!important",
-    "overflow:visible!important",
-    "visibility:hidden!important",
-    "contain:layout style!important",
-    "pointer-events:none!important",
-    "z-index:-1!important",
-    "background:#fff!important",
-  ].join(";");
-
-  const clone = node.cloneNode(true) as HTMLElement;
-  clone.style.setProperty("visibility", "visible", "important");
-  clone.classList.add("inv-pdf-a4");
-  clone.style.setProperty("width", "850px", "important");
-  clone.style.setProperty("max-width", "850px", "important");
-  clone.style.setProperty("min-width", "850px", "important");
-  clone.style.setProperty("margin", "0", "important");
-  clone.style.setProperty("padding-bottom", "25px", "important");
-  wrapper.appendChild(clone);
-
-  const style = document.createElement("style");
-  style.textContent = `
-    .inv-pdf-a4 .inv-header { display:block !important; margin-top:16px !important; margin-bottom:16px !important; padding:18px 30px 14px !important; transform:translateY(-15px) !important; }
-    .inv-pdf-a4 .inv-brand { display:flex !important; width:auto !important; align-items:center !important; }
-    .inv-pdf-a4 .inv-logo { width:140px !important; height:169px !important; flex:0 0 140px !important; }
-    .inv-pdf-a4 .inv-brand-copy { flex:1 1 auto !important; width:auto !important; min-width:0 !important; padding-left:0 !important; }
-    .inv-pdf-a4 .inv-name { width:auto !important; font-size:28px !important; line-height:1.12 !important; letter-spacing:.5px !important; white-space:normal !important; }
-    .inv-pdf-a4 .inv-sub { margin-top:5px !important; font-size:11px !important; letter-spacing:1.1px !important; }
-    .inv-pdf-a4 .inv-company { width:auto !important; margin-top:13px !important; font-size:17px !important; line-height:1.8 !important; }
-    .inv-pdf-a4 .inv-title { text-align:right !important; margin-top:0 !important; padding-top:0 !important; border-top:0 !important; }
-    .inv-pdf-a4 .inv-title h2 { font-size:30px !important; margin-bottom:10px !important; }
-    .inv-pdf-a4 .inv-details { grid-template-columns:1fr 1fr !important; padding:24px 35px !important; }
-    .inv-pdf-a4 .inv-table-wrap { padding:0 35px !important; }
-    .inv-pdf-a4 .inv-table { font-size:13px !important; }
-    .inv-pdf-a4 .inv-table thead th { padding:12px 10px !important; font-size:10px !important; letter-spacing:.7px !important; }
-    .inv-pdf-a4 .inv-table tbody td { padding:14px 10px !important; }
-    .inv-pdf-a4 .inv-bottom { grid-template-columns:1fr 320px !important; gap:45px !important; padding:30px 35px 0 !important; }
-    .inv-pdf-a4 .inv-totals { order:initial !important; }
-    .inv-pdf-a4 .inv-notes { order:initial !important; }
-    .inv-pdf-a4 .inv-tr.grand { font-size:19px !important; }
-    .inv-pdf-a4 .inv-footer { margin-top:28px !important; padding:14px 22px !important; }
-  `;
-  document.head.appendChild(style);
-  document.body.appendChild(wrapper);
-
-  try {
-    await waitForInvoiceAssets(clone);
-    return await captureInvoice(clone);
-  } finally {
-    wrapper.remove();
-    style.remove();
-  }
+function escapeA4(value: unknown): string {
+  return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
+function a4Money(value: number): string {
+  return "₹" + Math.round(Number(value) || 0).toLocaleString("en-IN");
+}
+function createA4InvoiceElement(invoice: PdfInvoice): { root: HTMLElement; cleanup: () => void } {
+  const wrapper = document.createElement("div");
+  wrapper.style.cssText = "position:fixed;left:-100000px;top:0;width:794px;background:#fff;z-index:-1";
+  const root = document.createElement("article");
+  root.className = "r1-a4-document";
+  const rows = invoice.items.map((item, index) =>
+    "<tr><td class='num'>" + (index + 1) + "</td><td>" + escapeA4(item.serviceName) +
+    "</td><td class='right'>" + a4Money(item.price) + "</td><td class='center'>" +
+    (item.quantity || 1) + "</td><td class='right'>" +
+    a4Money(item.price * (item.quantity || 1)) + "</td></tr>"
+  ).join("");
+  const payments = (invoice.paymentAllocations?.length
+    ? invoice.paymentAllocations
+    : [{ method: invoice.paymentMethod, amount: invoice.paymentReceived }])
+    .filter((item) => item.amount > 0)
+    .map((item) => "<div class='a4-row'><span>" + escapeA4(item.method) + "</span><b>" + a4Money(item.amount) + "</b></div>")
+    .join("");
+  root.innerHTML =
+    "<header class='a4-head'><div class='a4-brand'><img class='a4-logo' src='/r1-logo-cropped.png' alt='R1 logo'><div class='a4-brand-copy'><img class='a4-wordmark' src='/r1-wordmark.png' alt='R1 Car Wash'><b>PREMIUM CARE • PERFECT FINISH</b><small><span class='a4-phone'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M5 4h4l2 5-2.5 1.8a15 15 0 0 0 4.7 4.7L15 13l5 2v4c0 1.1-.9 2-2 2C10 21 3 14 3 6c0-1.1.9-2 2-2Z'/></svg>9500651089</span>　<span class='a4-instagram'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='3' width='18' height='18' rx='5'/><circle cx='12' cy='12' r='4'/><circle cx='17.5' cy='6.8' r='.8' fill='currentColor' stroke='none'/></svg>@r1carwash_official</span></small></div></div><div class='a4-address'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z'/><circle cx='12' cy='10' r='2.5'/></svg><span>85/2 Dinnur, Denkanikottai Road, Amman Nagar, Hosur, Tamil Nadu – 635110</span><br><span class='a4-hours'><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3.5 2'/></svg>8:00 AM – 9:00 PM　 Open Daily</span></div></header>" +
+    "<section class='a4-title'><div><small>CUSTOMER COPY</small><h1>INVOICE</h1><span>SERVICE INVOICE</span></div><aside><small>INVOICE REFERENCE</small><b>" + escapeA4(invoice.invoiceNumber) + "</b><span>" + escapeA4(invoice.invoiceDate) + "</span></aside></section>" +
+    "<section class='a4-grid'><div class='a4-panel'><h3>CUSTOMER DETAILS</h3><div class='a4-row'><span>Customer</span><b>" + escapeA4(invoice.customerName) + "</b></div><div class='a4-row'><span>Phone</span><b>" + escapeA4(invoice.customerPhone || "—") + "</b></div><div class='a4-row'><span>Customer ID</span><b>" + (invoice.customerId ? "CUST-" + String(invoice.customerId).padStart(4, "0") : "WALK-IN") + "</b></div></div>" +
+    "<div class='a4-panel'><h3>PAYMENT DETAILS</h3><div class='a4-row'><span>Status</span><b>" + escapeA4(invoice.paymentStatus) + "</b></div>" + payments + "<div class='a4-row'><span>Vehicle</span><b>" + escapeA4([invoice.vehicleName, invoice.vehicleCategory].filter(Boolean).join(" / ")) + "</b></div><div class='a4-row'><span>Registration</span><b>" + escapeA4(invoice.vehicleNumber || "—") + "</b></div></div></section>" +
+    "<section class='a4-services'><h3>SERVICE DETAILS</h3><table><thead><tr><th>#</th><th>SERVICE</th><th class='right'>RATE (₹)</th><th>QTY</th><th class='right'>AMOUNT (₹)</th></tr></thead><tbody>" + (rows || "<tr><td colspan='5'>No service items</td></tr>") + "</tbody></table></section>" +
+    "<section class='a4-bottom'><div class='a4-notes'><h3>NOTES</h3><p>Please check your vehicle before leaving.</p><p>Thank you for choosing R1 Car Wash.</p></div><div class='a4-totals'><div><span>Subtotal</span><b>" + a4Money(invoice.subtotal) + "</b></div><div><span>Discount</span><b>" + a4Money(invoice.discount) + "</b></div><div class='grand'><span>Total Amount</span><b>" + a4Money(invoice.grandTotal) + "</b></div><div><span>Amount Paid</span><b>" + a4Money(invoice.paymentReceived) + "</b></div><div><span>Balance Due</span><b>" + a4Money(invoice.balanceDue) + "</b></div></div></section>" +
+    "<footer class='a4-footer'><b>Thank you for choosing R1 Car Wash!</b><small>PREMIUM CARE • PERFECT FINISH</small></footer>";
+  const style = document.createElement("style");
+  style.textContent = "@page{size:A4 portrait;margin:12mm}\n.r1-a4-document{box-sizing:border-box;width:100%;padding:0;background:#fff;color:#171717;font:14px 'Montserrat',Arial,sans-serif;line-height:1.5}\n.r1-a4-document *{box-sizing:border-box;font-family:'Montserrat',Arial,sans-serif!important}\n.a4-head{border:0;border-bottom:3px solid #d71920;border-radius:0;padding:8px 4px 14px;break-inside:avoid;page-break-inside:avoid}\n.a4-brand{display:flex;align-items:center;gap:18px;min-height:116px}\n.a4-logo{width:112px;height:112px;object-fit:contain}\n.a4-brand-copy{flex:1;border-left:1px solid #e4e4e4;padding-left:18px;text-align:center}\n.a4-wordmark{display:block;width:100%;height:auto;max-height:76px;object-fit:contain}\n.a4-brand-copy b,.a4-brand-copy small{display:block;margin-top:7px;font-size:13px;line-height:1.4;letter-spacing:.25px}\n.a4-brand-copy b{color:#d71920;font-weight:800}\n.a4-address{border-top:1px solid #e5e5e5;margin-top:10px;padding-top:10px;color:#444;font-size:12.5px;line-height:1.7}\n.a4-title{display:flex;justify-content:space-between;align-items:flex-end;margin:20px 0 17px;break-inside:avoid;page-break-inside:avoid}\n.a4-title small,.a4-title span{font-size:12px;color:#666;letter-spacing:.45px}\n.a4-title h1{color:#d71920;font-size:38px;line-height:1.05;margin:8px 0 6px;font-weight:800}\n.a4-title aside{min-width:185px;padding:4px 0 3px 18px;border:0;border-left:1px solid #ddd;border-radius:0;text-align:right;background:transparent}\n.a4-title aside>*{display:block;margin:5px 0}\n.a4-title aside b{font-size:16px}\n.a4-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;break-inside:avoid;page-break-inside:avoid}\n.a4-panel{border:0;border-top:1px solid #d71920;border-radius:0;padding:12px 0 9px}\n.a4-panel h3,.a4-services h3,.a4-notes h3{font-size:13px;color:#d71920;letter-spacing:.55px;margin:0 0 9px;font-weight:800}\n.a4-row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eee;font-size:13.5px}\n.a4-row span{color:#666}\n.a4-row b{text-align:right;font-weight:700}\n.a4-services{margin-top:18px}\n.a4-services h3{break-after:avoid;page-break-after:avoid}\n.a4-services table{width:100%;border-collapse:collapse;font-size:14px}\n.a4-services thead{display:table-header-group}\n.a4-services tr{break-inside:avoid;page-break-inside:avoid}\n.a4-services th{padding:11px 9px;background:#242424;color:white;text-align:left;font-size:12px;font-weight:700}\n.a4-services td{padding:12px 9px;border-bottom:1px solid #ddd;font-size:14px}\n.a4-services tbody tr:nth-child(even){background:#fafafa}\n.a4-services .right{text-align:right}\n.a4-services .center,.a4-services .num{text-align:center}\n.a4-bottom{display:grid;grid-template-columns:1fr 285px;gap:26px;margin-top:20px;align-items:start;break-inside:avoid;page-break-inside:avoid}\n.a4-notes{border:0;border-left:2px solid #d71920;border-radius:0;padding:5px 0 5px 13px}\n.a4-notes p{margin:8px 0;color:#444;font-size:13.5px;line-height:1.5}\n.a4-totals{border:0;border-top:1px solid #ddd;border-bottom:1px solid #ddd;border-radius:0;padding:5px 0}\n.a4-totals>div{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid #eee;font-size:13.5px}\n.a4-totals .grand{padding:11px 5px;border-left:3px solid #d71920;font-size:16px;font-weight:900;background:#fff}\n.a4-totals .grand b{color:#d71920}\n.a4-footer{margin-top:20px;padding:16px;background:#202020;color:white;text-align:center;border-top:0;border-left:4px solid #d71920;border-right:4px solid #d71920;break-inside:avoid;page-break-inside:avoid}\n.a4-footer b,.a4-footer small{display:block}\n.a4-footer b{font-size:15px;font-weight:700}\n.a4-footer small{font-family:'DM Sans',sans-serif!important;color:#f2b4b6;margin-top:6px;font-size:11px;letter-spacing:.8px}\n@media print{html,body{background:#fff!important}.r1-a4-document{width:100%!important}.a4-services tr,.a4-panel,.a4-bottom,.a4-footer{break-inside:avoid;page-break-inside:avoid}}";
+  style.textContent += ".r1-a4-document .a4-logo{width:160px!important;height:160px!important;flex:0 0 160px!important}.r1-a4-document .a4-brand{min-height:160px!important}.r1-a4-document .a4-services>h3{text-align:left!important}.r1-a4-document .a4-services th:first-child,.r1-a4-document .a4-services th:nth-child(4),.r1-a4-document .a4-services td:first-child,.r1-a4-document .a4-services td:nth-child(4){text-align:center!important}";
+  style.textContent += ".r1-a4-document .a4-brand-copy small{display:flex!important;align-items:center;justify-content:center;gap:13px}.r1-a4-document .a4-instagram{display:inline-flex;align-items:center;gap:4px}.r1-a4-document .a4-instagram svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:middle}.r1-a4-document .a4-address>svg{display:inline-block;width:13px;height:13px;margin-right:5px;vertical-align:-2px;fill:none;stroke:#d71920;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.r1-a4-document .a4-address .a4-hours{display:inline-block;margin-top:3px}";
+  style.textContent += ".r1-a4-document .a4-address .a4-hours svg{display:inline-block;width:13px;height:13px;margin-right:5px;vertical-align:-2px;fill:none;stroke:#d71920;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}";
+  style.textContent += ".r1-a4-document .a4-brand-copy small{gap:15px!important}.r1-a4-document .a4-phone,.r1-a4-document .a4-instagram{display:inline-flex;align-items:center;gap:5px}.r1-a4-document .a4-phone svg,.r1-a4-document .a4-instagram svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.r1-a4-document .a4-phone svg{color:#d71920}";
+  style.textContent += ".r1-a4-document .a4-address,.r1-a4-document .a4-title small,.r1-a4-document .a4-title span,.r1-a4-document .a4-row span,.r1-a4-document .a4-notes p,.r1-a4-document .a4-totals>div span,.r1-a4-document .a4-brand-copy small{color:#292929!important}.r1-a4-document .a4-title aside span{color:#292929!important}.r1-a4-document .a4-footer small{color:#d71920!important}";
+  document.head.appendChild(style);
+  wrapper.appendChild(root);
+  document.body.appendChild(wrapper);
+  return { root, cleanup: () => { wrapper.remove(); style.remove(); } };
+}
+async function makeInvoicePdf(mode: PdfMode, invoice: PdfInvoice): Promise<Blob> {
+  if (mode === "a4") {
+    const [{ toCanvas, getFontEmbedCSS }, { jsPDF }] = await Promise.all([
+      import("html-to-image"),
+      import("jspdf"),
+    ]);
+    const { root, cleanup } = createA4InvoiceElement(invoice);
+    try {
+      await waitForInvoiceAssets(root);
+      const fontEmbedCSS = await getFontEmbedCSS(root);
+      const width = 794;
+      const height = Math.ceil(root.scrollHeight);
+      if (!height) throw new Error("A4 invoice has no printable height");
+      const canvas = await toCanvas(root, {
+        backgroundColor: "#ffffff",
+        pixelRatio: 2,
+        cacheBust: false,
+        fontEmbedCSS,
+        width,
+        height,
+        style: {
+          width: width + "px",
+          height: height + "px",
+          margin: "0",
+          transform: "none",
+          fontFamily: '"Montserrat", Arial, sans-serif',
+        },
+      });
+      const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 28;
+      const contentWidth = pageWidth - margin * 2;
+      const contentHeight = pageHeight - margin * 2;
+      const scale = contentWidth / canvas.width;
+      const sliceHeight = Math.max(1, Math.floor(contentHeight / scale));
+      const pages = Math.ceil(canvas.height / sliceHeight);
+      for (let page = 0; page < pages; page += 1) {
+        if (page > 0) pdf.addPage("a4", "portrait");
+        const sourceY = page * sliceHeight;
+        const sourceHeight = Math.min(sliceHeight, canvas.height - sourceY);
+        const slice = document.createElement("canvas");
+        slice.width = canvas.width;
+        slice.height = sourceHeight;
+        const context = slice.getContext("2d");
+        if (!context) throw new Error("Could not prepare an A4 PDF page");
+        context.drawImage(canvas, 0, sourceY, canvas.width, sourceHeight, 0, 0, canvas.width, sourceHeight);
+        pdf.addImage(slice, "PNG", margin, margin, contentWidth, sourceHeight * scale, undefined, "FAST");
+      }
+      return pdf.output("blob");
+    } finally {
+      cleanup();
+    }
+  }
 
-async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
   const node = document.querySelector<HTMLElement>(".inv");
   if (!node) throw new Error("Invoice not found on this page");
-
-  const [{ jsPDF }, canvas] = await Promise.all([
-    import("jspdf"),
-    mode === "a4" ? captureInvoiceForA4(node) : captureInvoice(node),
-  ]);
-
+  const [{ jsPDF }, canvas] = await Promise.all([import("jspdf"), captureInvoice(node)]);
   if (!canvas.width || !canvas.height) throw new Error("Could not capture the invoice");
-
-  if (mode === "mobile") {
-    const paperWidthPt = (MOBILE_PAPER_WIDTH_MM * 72) / 25.4;
-    // A small white inset keeps the invoice away from the paper edges on all
-    // four sides, without changing the invoice's internal layout.
-    const pageInsetPt = 6;
-    const contentWidthPt = paperWidthPt - pageInsetPt * 2;
-    const contentHeightPt = (canvas.height / canvas.width) * contentWidthPt;
-    const paperHeightPt = contentHeightPt + pageInsetPt * 2;
-    const pdf = new jsPDF({
-      orientation: "portrait",
-      unit: "pt",
-      format: [paperWidthPt, paperHeightPt],
-      compress: true,
-    });
-    pdf.addImage(
-      canvas,
-      "PNG",
-      pageInsetPt,
-      pageInsetPt,
-      contentWidthPt,
-      contentHeightPt,
-      undefined,
-      "FAST",
-    );
-    return pdf.output("blob");
-  }
-
-  // A4: fit the complete invoice onto one sheet, centred while preserving
-  // its aspect ratio. This follows the approved single-page A4 experiment.
-  const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
-  const pageWidth = pdf.internal.pageSize.getWidth();
-  const pageHeight = pdf.internal.pageSize.getHeight();
-  const availableWidth = pageWidth - A4_MARGIN_PT * 2;
-  const availableHeight = pageHeight - A4_MARGIN_PT * 2;
-  const scale = Math.min(
-    availableWidth / canvas.width,
-    availableHeight / canvas.height,
-  );
-  const imageWidth = canvas.width * scale;
-  const imageHeight = canvas.height * scale;
-  const x = (pageWidth - imageWidth) / 2;
-  const y = (pageHeight - imageHeight) / 2;
-
-  pdf.addImage(
-    canvas,
-    "PNG",
-    x,
-    y,
-    imageWidth,
-    imageHeight,
-    undefined,
-    "FAST",
-  );
+  const paperWidthPt = (MOBILE_PAPER_WIDTH_MM * 72) / 25.4;
+  const pageInsetPt = 6;
+  const contentWidthPt = paperWidthPt - pageInsetPt * 2;
+  const contentHeightPt = (canvas.height / canvas.width) * contentWidthPt;
+  const paperHeightPt = contentHeightPt + pageInsetPt * 2;
+  const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: [paperWidthPt, paperHeightPt], compress: true });
+  pdf.addImage(canvas, "PNG", pageInsetPt, pageInsetPt, contentWidthPt, contentHeightPt, undefined, "FAST");
   return pdf.output("blob");
 }
-
 function downloadPdf(file: File) {
   const url = URL.createObjectURL(file);
   const link = document.createElement("a");
@@ -281,6 +267,32 @@ export default function InvoiceActions({
   const [sharing, setSharing] = useState<PdfMode | null>(null);
   const [preparedPdf, setPreparedPdf] = useState<{ mode: PdfMode; file: File } | null>(null);
   const files = useRef<Partial<Record<PdfMode, File>>>({});
+
+  async function printA4() {
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      setMsg({ ok: false, text: "Please allow pop-ups to print the A4 invoice." });
+      return;
+    }
+    setMsg(null);
+    setSharing("a4");
+    try {
+      let file = files.current.a4;
+      if (!file) {
+        const blob = await makeInvoicePdf("a4", invoice);
+        file = new File([blob], invoice.invoiceNumber + ".pdf", { type: "application/pdf" });
+        files.current.a4 = file;
+      }
+      const url = URL.createObjectURL(file);
+      printWindow.location.href = url;
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (error) {
+      printWindow.close();
+      setMsg({ ok: false, text: error instanceof Error ? error.message : "Could not prepare the A4 invoice for printing." });
+    } finally {
+      setSharing(null);
+    }
+  }
 
   async function sharePdf(mode: PdfMode) {
     setMsg(null);
@@ -315,7 +327,7 @@ export default function InvoiceActions({
     try {
       let file = files.current[mode];
       if (!file) {
-        const blob = await makeInvoicePdf(mode);
+        const blob = await makeInvoicePdf(mode, invoice);
         file = new File([blob], invoice.invoiceNumber + ".pdf", { type: "application/pdf" });
         files.current[mode] = file;
       }
@@ -358,7 +370,7 @@ export default function InvoiceActions({
     <div className="inv-action-layout" style={{ width: "100%", display: "grid", gap: 10 }}>
       <div aria-hidden="true" style={{ width: "46%", maxWidth: 280, height: 1, background: "#dedede", justifySelf: "center", margin: "0 0 8px" }} />
       <div className="inv-action-buttons" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
-        <button onClick={() => window.print()} className="r-btn r-btn-red inv-action-print" style={actionStyle}>
+        <button onClick={printA4} disabled={sharing !== null} className="r-btn r-btn-red inv-action-print" style={actionStyle}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM18 11h.01"/></svg>
           Print
         </button>

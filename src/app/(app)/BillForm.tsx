@@ -4,21 +4,24 @@ import { useRouter } from "next/navigation";
 import { CATEGORIES } from "@/lib/billing/categories";
 import { VEHICLE_MODEL_FALLBACK } from "@/lib/vehicles/catalog";
 
-import { submitBill } from "./actions";
+import { submitBill, submitHistoricalBill } from "./actions";
 
 interface Indicator { cardNumber: string; plan: "pay_per_wash" | "prepaid"; paidVisits: number; creditsRemaining: number; next: "paid" | "prepaid" | "free" }
 interface Item { name: string; price: string }
+const localToday = () => { const d = new Date(); const offset = d.getTimezoneOffset(); return new Date(d.getTime() - offset * 60_000).toISOString().slice(0, 10); };
 
 export default function BillForm({ billToken, prices }: { billToken: string; prices: Record<string, Record<string, number>> }) {
   const catalogPrice = (c: string, n: string): number | null => prices[c]?.[n] ?? null;
   const serviceNames = (c: string) => Object.keys(prices[c] ?? {});
   const router = useRouter();
+  const [invoiceMode, setInvoiceMode] = useState<"new" | "old">("new");
+  const [historicalDate, setHistoricalDate] = useState(localToday);
   const [name, setName] = useState(""); const [phone, setPhone] = useState("");
   const [plate, setPlate] = useState(""); const [category, setCategory] = useState<string>("");
   const [vehicleName, setVehicleName] = useState(""); const [vehicleSuggestions, setVehicleSuggestions] = useState<{make:string;modelName:string;vehicleCategory:string}[]>([]);
   const [items, setItems] = useState<Item[]>([{ name: "", price: "" }]);
   const [discount, setDiscount] = useState(""); const [received, setReceived] = useState("");
-  const [method, setMethod] = useState("CASH");
+  const [method, setMethod] = useState<"CASH" | "UPI" | "CARD">("CASH");
   const [paymentMode, setPaymentMode] = useState<"single" | "split">("single");
   const [cash, setCash] = useState(""); const [upi, setUpi] = useState(""); const [cardPay, setCardPay] = useState("");
   const [indicator, setIndicator] = useState<Indicator | null>(null);
@@ -130,9 +133,21 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
       return;
     }
     start(async () => {
+      const historicalItems = items.filter((i) => i.name.trim()).map((i) => ({ name: i.name, price: i.price === "" ? null : parseFloat(i.price) }));
+      if (invoiceMode === "old") {
+        const oldRes = await submitHistoricalBill({
+          invoiceDate: historicalDate, customerName: name, customerPhone: phone,
+          vehicleNumber: plate, vehicleName: vehicleName.trim(),
+          vehicleCategory: category as (typeof CATEGORIES)[number],
+          items: historicalItems, discount: parseFloat(discount) || 0, paymentMethod: method,
+        });
+        if (oldRes.ok) router.push(`/invoices/${encodeURIComponent(oldRes.result.invoiceNumber)}`);
+        else setMsg({ ok: false, text: oldRes.error });
+        return;
+      }
       const res = await submitBill({
         customerName: name, customerPhone: phone, vehicleNumber: plate, vehicleName: vehicleName.trim(), vehicleCategory: category as (typeof CATEGORIES)[number],
-        items: items.filter((i) => i.name.trim()).map((i) => ({ name: i.name, price: i.price === "" ? null : parseFloat(i.price) })),
+        items: historicalItems,
         discount: parseFloat(discount) || 0, paymentReceived: prepaid || free ? 0 : paymentMode === "split" ? splitTotal : (received === "" ? total : parseFloat(received) || 0),
         paymentMethod: prepaid ? "PREPAID" : free ? "LOYALTY REWARD" : method, payments: paymentMode === "split" && !prepaid && !free ? payments : undefined, billToken,
       });
@@ -143,13 +158,27 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
 
   return (
     <div className="r-narrow r-billing-studio" style={{ margin: "0 auto" }}>
-      {indicator && (
+      {invoiceMode === "new" && indicator && (
         <div className="r-notice">
           <span data-testid="lc-indicator" className="lc-badge" style={{ marginLeft: 0, marginRight: 8 }}>LC</span>
           Card {indicator.cardNumber}: {free ? "this wash is FREE (6th wash)" : prepaid ? `1 prepaid credit will be used (${indicator.creditsRemaining} left)` : `${indicator.paidVisits} of 5 paid washes. Pay in full to count this wash`}
         </div>)}
       <section className="r-billing-block">
         <h2 className="r-billing-top-heading"><span className="r-billing-heading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.5-3.4 3.1-5.5 7-5.5s6.5 2.1 7 5.5"/></svg></span><span>Customer Details</span></h2>
+        <div className={`r-billing-toggle ${invoiceMode === "old" ? "is-old" : "is-new"}`} role="group" aria-label="Invoice type" style={{ marginBottom: 12 }}>
+          <button type="button" className={invoiceMode === "new" ? "is-active" : ""} onClick={() => setInvoiceMode("new")}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg> New Invoice
+          </button>
+          <button type="button" className={invoiceMode === "old" ? "is-active" : ""} onClick={() => setInvoiceMode("old")}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg> Old Invoice
+          </button>
+        </div>
+        {invoiceMode === "old" && (
+          <div className="r-historical-notice" role="note">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2v5M8 2v5M3 9h18"/></svg>
+            <div><strong>Historical Invoice</strong><span>Create an invoice for a past wash (completed earlier).</span></div>
+          </div>
+        )}
         <div className="r-billing-section">
         <label className="r-field"><span>Customer Name</span><input value={name} onChange={(e) => setName(e.target.value)} placeholder="Enter customer name" className="r-input" /></label>
         <label className="r-field"><span>Customer Phone</span><input value={phone} onChange={(e) => setPhone(e.target.value.replace(/\D/g, "").slice(0, 10))} inputMode="numeric" placeholder="Enter phone number" className="r-input" /></label>
@@ -161,6 +190,12 @@ export default function BillForm({ billToken, prices }: { billToken: string; pri
           </div></label>
           <label className="r-field"><span>Vehicle Type</span><select value={category} onChange={(e) => { autoCat.current = null; setCategory(e.target.value); }} className="r-input"><option value="">Select Type</option>{CATEGORIES.map((c) => <option key={c} value={c}>{c === "Sedan/LUV" ? "Sedan / LUV" : c === "Bike" ? "Bike / Scooter" : c}</option>)}</select></label>
         </div>
+        {invoiceMode === "old" && (
+          <div className="r-historical-date-row">
+            <label className="r-field"><span>Wash Date <b>*</b></span><input type="date" value={historicalDate} max={localToday()} onChange={(e) => setHistoricalDate(e.target.value)} className="r-input" /></label>
+            <div className="r-historical-date-help"><span aria-hidden="true">ⓘ</span><p>Invoice will be created with the selected wash date.</p></div>
+          </div>
+        )}
         </div>
       </section>
 

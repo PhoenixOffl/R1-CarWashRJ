@@ -266,3 +266,113 @@ export async function cancelBill(db: Db, invoiceNumber: string, userId: number |
       details: { service: inv.service, total: inv.grandTotal, received: inv.paymentReceived, status: inv.paymentStatus } });
   });
 }
+
+
+/** Create a standalone historical invoice. This deliberately does not read or write loyalty tables. */
+export const historicalBillInput = z.object({
+  invoiceDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD for the historical wash date"),
+  customerName: z.string().trim().min(1, "Customer name is required"),
+  customerPhone: z.string().trim().regex(/^\d{10}$/, "Enter a valid 10-digit mobile number").optional().or(z.literal("")),
+  vehicleNumber: z.string().trim().min(1, "Vehicle number is required"),
+  vehicleName: z.string().trim().max(100).optional().default(""),
+  vehicleCategory: z.enum(CATEGORIES),
+  items: z.array(z.object({
+    name: z.string().trim().min(1),
+    price: z.number().nonnegative().nullable().optional(),
+  })).min(1, "Add at least one service"),
+  discount: z.number().nonnegative().default(0),
+  paymentMethod: z.enum(["CASH", "UPI", "CARD"]),
+});
+export type HistoricalBillInput = z.infer<typeof historicalBillInput>;
+
+export async function createHistoricalBill(db: Db, raw: HistoricalBillInput, userId: number | null): Promise<BillResult> {
+  const input = historicalBillInput.parse(raw);
+  const today = isoToday();
+  if (input.invoiceDate > today) throw new BillError("Historical wash date cannot be in the future.");
+  const plate = input.vehicleNumber.trim().toUpperCase();
+  const lines: { name: string; price: number }[] = [];
+  for (const item of input.items) {
+    const price = item.price ?? (await lookupPrice(db, input.vehicleCategory, item.name)) ?? 0;
+    lines.push({ name: item.name, price: round2(price) });
+  }
+  const subtotal = round2(lines.reduce((sum, line) => sum + line.price, 0));
+  const discount = Math.min(input.discount, subtotal);
+  const total = round2(subtotal - discount);
+
+  return db.transaction(async (tx) => {
+    // Link the standalone historical invoice to the same permanent customer/vehicle
+    // profile used by regular billing. This does not access loyalty records.
+    const phone = input.customerPhone || null;
+    let profile: typeof customers.$inferSelect | undefined;
+    if (phone) {
+      [profile] = await tx.select().from(customers).where(eq(customers.customerPhone, phone)).limit(1);
+    }
+    if (!profile) {
+      const [created] = await tx.insert(customers).values({
+        customerPhone: phone,
+        customerName: input.customerName || "Walk-in Customer",
+      }).returning();
+      profile = created;
+    } else if (input.customerName && input.customerName !== profile.customerName) {
+      await tx.update(customers).set({ customerName: input.customerName }).where(eq(customers.id, profile.id));
+      profile = { ...profile, customerName: input.customerName };
+    }
+
+    let vehicleId: number | undefined;
+    const [existingVehicle] = await tx.select().from(customerVehicles)
+      .where(and(eq(customerVehicles.customerId, profile.id), eq(customerVehicles.vehicleNumber, plate))).limit(1);
+    if (existingVehicle) {
+      vehicleId = existingVehicle.id;
+      if (existingVehicle.vehicleCategory !== input.vehicleCategory || existingVehicle.vehicleName !== input.vehicleName) {
+        await tx.update(customerVehicles).set({
+          vehicleCategory: input.vehicleCategory, vehicleName: input.vehicleName,
+        }).where(eq(customerVehicles.id, existingVehicle.id));
+      }
+    } else {
+      const [createdVehicle] = await tx.insert(customerVehicles).values({
+        customerId: profile.id, vehicleNumber: plate,
+        vehicleCategory: input.vehicleCategory, vehicleName: input.vehicleName,
+      }).returning();
+      vehicleId = createdVehicle.id;
+    }
+
+    const seq = await tx.execute(sql`SELECT nextval('r1_historical_reference_seq') AS n`);
+    const n = Number((seq as unknown as { n: string }[])[0].n);
+    const invoiceNumber = `HIST-${String(n).padStart(4, "0")}`;
+    const service = lines.map((line) => line.name).join(", ");
+    await tx.insert(invoices).values({
+      invoiceNumber,
+      invoiceDate: input.invoiceDate,
+      customerName: profile.customerName,
+      customerPhone: profile.customerPhone,
+      customerId: profile.id,
+      vehicleId,
+      vehicleNumber: plate,
+      vehicleCategory: input.vehicleCategory,
+      vehicleName: input.vehicleName,
+      service,
+      price: subtotal,
+      discount,
+      grandTotal: total,
+      paymentReceived: total,
+      balanceDue: 0,
+      paymentMethod: input.paymentMethod,
+      paymentStatus: "PAID",
+      loyaltyCredit: 0,
+      createdBy: userId,
+    });
+    await tx.insert(invoiceItems).values(lines.map((line) => ({
+      invoiceNumber,
+      serviceName: line.name,
+      price: line.price,
+      quantity: 1,
+    })));
+    await tx.insert(invoiceAudit).values({
+      invoiceNumber,
+      action: "create",
+      userId,
+      details: { historical: true, invoiceDate: input.invoiceDate },
+    });
+    return { invoiceNumber, treatment: "normal", paymentStatus: "PAID" };
+  });
+}

@@ -54,7 +54,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
   };
   const rows: Row[] = [
     ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: formatInvoiceListDate(i.invoiceDate), customer: i.customerName, customerCode: i.customerId ? `CUST-${String(i.customerId).padStart(4, "0")}` : "", vehicle: i.vehicleNumber, vehicleName: formatVehicleName(i.vehicleName),
-      service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: false, cancelled: i.paymentStatus === "CANCELLED" })),
+      service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: i.invoiceNumber.toUpperCase().startsWith("HIST-"), cancelled: i.paymentStatus === "CANCELLED" })),
     ...hist.map(({ v, c, customerId }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: formatInvoiceListDate(v.visitDate), customer: c.customerName, customerCode: customerId ? `CUST-${String(customerId).padStart(4, "0")}` : "", vehicle: c.vehicleNumber, vehicleName: "",
       service: v.serviceName, total: v.historicalAmount ?? 0, status: v.isCancelled ? "CANCELLED" : "HISTORICAL", historical: true, cancelled: v.isCancelled })),
   ].sort((a, b) => b.date.localeCompare(a.date) || b.ref.localeCompare(a.ref)).slice(0, 300);
@@ -101,7 +101,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
               </div>
             </div>
             <div className="invoice-history-total">
-              <div><strong>₹{r.total.toFixed(2)}</strong>{r.historical && <em>Estimated historical amount</em>}</div>
+              <div><strong>₹{r.total.toFixed(2)}</strong>{r.historical && !r.ref.startsWith("HIST-") ? <em>Estimated historical amount</em> : null}</div>
               <span className="invoice-history-open">View invoice <b><ArrowUpRight size={16} color="currentColor" /></b></span>
             </div>
             <div className="invoice-history-bottom-accent"/>
