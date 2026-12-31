@@ -176,9 +176,8 @@ async function makeInvoicePdf(mode: PdfMode, invoice: PdfInvoice): Promise<Blob>
         html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 794 },
         jsPDF: { unit: "mm", format: "a4", orientation: "portrait", compress: true },
         pagebreak: { mode: ["css", "legacy"], avoid: [".a4-head", ".a4-grid", ".a4-panel", ".a4-bottom", ".a4-footer", "tr"] },
-      }).from(root).toPdf();
-      const pdf = await worker.get("pdf");
-      return pdf.output("blob");
+      }).from(root).outputPdf("blob");
+      return await worker;
     } finally {
       cleanup();
     }
