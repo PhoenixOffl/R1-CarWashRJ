@@ -6,10 +6,11 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "R1 Car Wash",
     short_name: "R1 Car Wash",
     description: "R1 Car Wash billing and loyalty",
-    start_url: "/",
+    start_url: "/login",
     scope: "/",
     display: "standalone",
     display_override: ["standalone"],
+    prefer_related_applications: false,
     background_color: "#ffffff",
     theme_color: "#0b0b0d",
     icons: [
