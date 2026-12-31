@@ -169,7 +169,7 @@ async function captureInvoiceForA4(invoice: PdfInvoice): Promise<HTMLCanvasEleme
     style.remove();
   }
 }
-async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
+async function makeInvoicePdf(mode: PdfMode, invoice: PdfInvoice): Promise<Blob> {
   const node = document.querySelector<HTMLElement>(".inv");
   if (!node) throw new Error("Invoice not found on this page");
 
@@ -284,7 +284,7 @@ export default function InvoiceActions({
     try {
       let file = files.current.a4;
       if (!file) {
-        const blob = await makeInvoicePdf("a4");
+        const blob = await makeInvoicePdf("a4", invoice);
         file = new File([blob], invoice.invoiceNumber + ".pdf", { type: "application/pdf" });
         files.current.a4 = file;
       }
@@ -332,7 +332,7 @@ export default function InvoiceActions({
     try {
       let file = files.current[mode];
       if (!file) {
-        const blob = await makeInvoicePdf(mode);
+        const blob = await makeInvoicePdf(mode, invoice);
         file = new File([blob], invoice.invoiceNumber + ".pdf", { type: "application/pdf" });
         files.current[mode] = file;
       }
