@@ -8,9 +8,9 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "R1 Car Wash", statusBarStyle: "default" },
   icons: {
-    icon: "/r1-logo-cropped.png",
-    shortcut: "/r1-logo-cropped.png",
-    apple: "/r1-logo-cropped.png",
+    icon: "/r1-carwash-icon-192.png",
+    shortcut: "/r1-carwash-icon-192.png",
+    apple: { url: "/r1-apple-icon-180.png", sizes: "180x180" },
   },
 };
 
