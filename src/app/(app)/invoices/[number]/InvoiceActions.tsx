@@ -158,6 +158,7 @@ function createA4InvoiceElement(invoice: PdfInvoice): { root: HTMLElement; clean
     "<footer class='a4-footer'><b>Thank you for choosing R1 Car Wash!</b><small>PREMIUM CARE • PERFECT FINISH</small></footer>";
   const style = document.createElement("style");
   style.textContent = "@page{size:A4 portrait;margin:12mm}.r1-a4-document{box-sizing:border-box;width:100%;padding:0;background:#fff;color:#171717;font:14px Arial,sans-serif}.r1-a4-document *{box-sizing:border-box}.a4-head{border:1px solid #e8e8e8;border-bottom:4px solid #d71920;border-radius:13px;padding:18px 22px 15px;break-inside:avoid;page-break-inside:avoid}.a4-brand{display:flex;align-items:center;gap:20px;min-height:130px}.a4-logo{width:130px;height:130px;object-fit:contain}.a4-brand-copy{flex:1;border-left:1px solid #e4e4e4;padding-left:18px;text-align:center}.a4-wordmark{display:block;width:100%;height:auto;max-height:75px;object-fit:contain}.a4-brand-copy b,.a4-brand-copy small{display:block;margin-top:8px;font-size:11px;letter-spacing:1px}.a4-brand-copy b{color:#d71920}.a4-address{border-top:1px solid #e5e5e5;margin-top:12px;padding-top:10px;color:#555;font-size:11px;line-height:1.8}.a4-title{display:flex;justify-content:space-between;align-items:flex-end;margin:22px 0 18px;break-inside:avoid;page-break-inside:avoid}.a4-title small,.a4-title span{font-size:11px;color:#777;letter-spacing:1px}.a4-title h1{color:#d71920;font-size:36px;margin:8px 0 6px}.a4-title aside{min-width:185px;padding:13px 16px;border:1px solid #e5e5e5;border-radius:10px;text-align:right;background:#fafafa}.a4-title aside>*{display:block;margin:4px 0}.a4-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;break-inside:avoid;page-break-inside:avoid}.a4-panel{border:1px solid #e5e5e5;border-top:3px solid #d71920;border-radius:10px;padding:16px 17px}.a4-panel h3,.a4-services h3,.a4-notes h3{font-size:12px;color:#d71920;letter-spacing:1px;margin:0 0 11px}.a4-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eee;font-size:12px}.a4-row span{color:#777}.a4-row b{text-align:right}.a4-services{margin-top:20px}.a4-services h3{break-after:avoid;page-break-after:avoid}.a4-services table{width:100%;border-collapse:collapse;font-size:13px}.a4-services thead{display:table-header-group}.a4-services tr{break-inside:avoid;page-break-inside:avoid}.a4-services th{padding:12px 10px;background:#222;color:white;text-align:left;font-size:11px}.a4-services td{padding:13px 10px;border-bottom:1px solid #e8e8e8}.a4-services tbody tr:nth-child(even){background:#fafafa}.a4-services .right{text-align:right}.a4-services .center,.a4-services .num{text-align:center}.a4-bottom{display:grid;grid-template-columns:1fr 285px;gap:24px;margin-top:22px;align-items:start;break-inside:avoid;page-break-inside:avoid}.a4-notes{border:1px solid #e7e7e7;border-left:3px solid #d71920;border-radius:7px;padding:15px}.a4-notes p{margin:8px 0;color:#555;font-size:12px}.a4-totals{border:1px solid #e5e5e5;border-radius:9px;padding:11px 14px}.a4-totals>div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:12px}.a4-totals .grand{padding:12px 6px;border-left:3px solid #d71920;font-size:15px;font-weight:900}.a4-totals .grand b{color:#d71920}.a4-footer{margin-top:22px;padding:17px;background:#202020;color:white;text-align:center;border-top:4px solid #d71920;break-inside:avoid;page-break-inside:avoid}.a4-footer b,.a4-footer small{display:block}.a4-footer small{color:#f2b4b6;margin-top:6px;letter-spacing:1px}@media print{html,body{background:#fff!important}.r1-a4-document{width:100%!important}.a4-services tr,.a4-panel,.a4-bottom,.a4-footer{break-inside:avoid;page-break-inside:avoid}}@font-face{font-family:R1A4Print;src:local(Arial)}.r1-a4-document,.r1-a4-document *{font-family:Arial,Helvetica,sans-serif!important;font-style:normal!important;font-stretch:normal!important;font-variant:normal!important;letter-spacing:normal!important;text-rendering:geometricPrecision!important;font-kerning:normal!important}.r1-a4-document{font-size:14px!important;line-height:1.45!important}.r1-a4-document .a4-title h1{font-family:Arial,Helvetica,sans-serif!important;font-weight:800!important}.r1-a4-document .a4-row,.r1-a4-document .a4-services table,.r1-a4-document .a4-totals,.r1-a4-document .a4-notes{font-family:Arial,Helvetica,sans-serif!important}.r1-a4-document .a4-brand-copy b,.r1-a4-document .a4-brand-copy small,.r1-a4-document .a4-address,.r1-a4-document .a4-title small,.r1-a4-document .a4-title span,.r1-a4-document .a4-panel h3,.r1-a4-document .a4-services h3,.r1-a4-document .a4-notes h3,.r1-a4-document .a4-row,.r1-a4-document .a4-services th,.r1-a4-document .a4-services td,.r1-a4-document .a4-totals>div,.r1-a4-document .a4-footer{font-family:Arial,Helvetica,sans-serif!important}";
+  style.textContent += ".r1-a4-document,.r1-a4-document *{font-family:'Montserrat',Arial,sans-serif!important;font-style:normal!important;font-stretch:normal!important;font-variant:normal!important;letter-spacing:normal!important}.r1-a4-document .a4-footer,.r1-a4-document .a4-footer *{font-family:'DM Sans','Montserrat',Arial,sans-serif!important}.r1-a4-document .a4-title h1{font-weight:800!important}.r1-a4-document .a4-brand-copy b,.r1-a4-document .a4-panel h3,.r1-a4-document .a4-services h3,.r1-a4-document .a4-notes h3{font-weight:800!important}";
   document.head.appendChild(style);
   wrapper.appendChild(root);
   document.body.appendChild(wrapper);
@@ -165,19 +166,54 @@ function createA4InvoiceElement(invoice: PdfInvoice): { root: HTMLElement; clean
 }
 async function makeInvoicePdf(mode: PdfMode, invoice: PdfInvoice): Promise<Blob> {
   if (mode === "a4") {
-    const [{ default: html2pdf }] = await Promise.all([import("html2pdf.js")]);
+    const [{ toCanvas, getFontEmbedCSS }, { jsPDF }] = await Promise.all([
+      import("html-to-image"),
+      import("jspdf"),
+    ]);
     const { root, cleanup } = createA4InvoiceElement(invoice);
     try {
       await waitForInvoiceAssets(root);
-      const worker = html2pdf().set({
-        margin: [12, 12, 12, 12],
-        filename: invoice.invoiceNumber + ".pdf",
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 794 },
-        jsPDF: { unit: "mm", format: "a4", orientation: "portrait", compress: true },
-        pagebreak: { mode: ["css", "legacy"], avoid: [".a4-head", ".a4-grid", ".a4-panel", ".a4-bottom", ".a4-footer", "tr"] },
-      }).from(root).outputPdf("blob");
-      return await worker;
+      const fontEmbedCSS = await getFontEmbedCSS(root);
+      const width = 794;
+      const height = Math.ceil(root.scrollHeight);
+      if (!height) throw new Error("A4 invoice has no printable height");
+      const canvas = await toCanvas(root, {
+        backgroundColor: "#ffffff",
+        pixelRatio: 2,
+        cacheBust: false,
+        fontEmbedCSS,
+        width,
+        height,
+        style: {
+          width: width + "px",
+          height: height + "px",
+          margin: "0",
+          transform: "none",
+          fontFamily: '"Montserrat", Arial, sans-serif',
+        },
+      });
+      const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const margin = 28;
+      const contentWidth = pageWidth - margin * 2;
+      const contentHeight = pageHeight - margin * 2;
+      const scale = contentWidth / canvas.width;
+      const sliceHeight = Math.max(1, Math.floor(contentHeight / scale));
+      const pages = Math.ceil(canvas.height / sliceHeight);
+      for (let page = 0; page < pages; page += 1) {
+        if (page > 0) pdf.addPage("a4", "portrait");
+        const sourceY = page * sliceHeight;
+        const sourceHeight = Math.min(sliceHeight, canvas.height - sourceY);
+        const slice = document.createElement("canvas");
+        slice.width = canvas.width;
+        slice.height = sourceHeight;
+        const context = slice.getContext("2d");
+        if (!context) throw new Error("Could not prepare an A4 PDF page");
+        context.drawImage(canvas, 0, sourceY, canvas.width, sourceHeight, 0, 0, canvas.width, sourceHeight);
+        pdf.addImage(slice, "PNG", margin, margin, contentWidth, sourceHeight * scale, undefined, "FAST");
+      }
+      return pdf.output("blob");
     } finally {
       cleanup();
     }
