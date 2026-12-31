@@ -1,7 +1,7 @@
 "use server";
 import { db } from "@/db/client";
 import { requireSession } from "@/lib/auth/session";
-import { BillError, billInput, createBill, type BillInput, type BillResult } from "@/lib/billing/createBill";
+import { BillError, billInput, createBill, historicalBillInput, createHistoricalBill, type BillInput, type BillResult, type HistoricalBillInput } from "@/lib/billing/createBill";
 
 export async function submitBill(raw: BillInput): Promise<{ ok: true; result: BillResult } | { ok: false; error: string }> {
   const s = await requireSession();
@@ -13,5 +13,19 @@ export async function submitBill(raw: BillInput): Promise<{ ok: true; result: Bi
     if (e instanceof BillError) return { ok: false, error: e.message };
     console.error(e);
     return { ok: false, error: "Could not save the bill. Please try again." };
+  }
+}
+
+
+export async function submitHistoricalBill(raw: HistoricalBillInput): Promise<{ ok: true; result: BillResult } | { ok: false; error: string }> {
+  const s = await requireSession();
+  const parsed = historicalBillInput.safeParse(raw);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid historical invoice" };
+  try {
+    return { ok: true, result: await createHistoricalBill(db, parsed.data, s.userId) };
+  } catch (e) {
+    if (e instanceof BillError) return { ok: false, error: e.message };
+    console.error(e);
+    return { ok: false, error: "Could not save the historical invoice. Please try again." };
   }
 }

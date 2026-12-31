@@ -36,6 +36,20 @@
       "when": 1797859200001,
       "tag": "0004_customer_vehicle_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798159200000,
+      "tag": "0005_vehicle_names",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798159200001,
+      "tag": "0006_expand_vehicle_catalog",
+      "breakpoints": true
     }
   ]
 }

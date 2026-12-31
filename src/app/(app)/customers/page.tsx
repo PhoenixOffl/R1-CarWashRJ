@@ -50,13 +50,13 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
       <div className="customers-grid">
         {rows.map((r) => (
           <article key={r.id} className="customer-card">
-            <Link className="customer-card-overlay-link" href={profileUrl(r.id)} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
+            <Link prefetch={false} className="customer-card-overlay-link" href={profileUrl(r.id)} aria-label={`View full profile for ${r.name}`}><span className="sr-only">View full profile for {r.name}</span></Link>
             <div className="customer-card-accent" />
             <div className="customer-card-body">
               <div className="customer-card-heading">
                 <div className="customer-identity">
                   <h3>{r.name}</h3>
-                  <span>Customer</span>
+                  <span className="customer-id">CUST-{String(r.id).padStart(4, "0")}</span>
                 </div>
                 {r.phone && active.has(r.phone) && (
                   <span data-testid="lc-indicator" className="customer-lc-badge" title="Active loyalty card">
@@ -75,22 +75,26 @@ export default async function CustomersPage({ searchParams }: { searchParams: Pr
               </div>
 
               <div className="customer-stats">
-                <div className="customer-stat">
-                  <div className="customer-stat-item">
-                    <span className="customer-stat-icon" aria-hidden="true"><Footprints size={19} color="currentColor" /></span>
+                <div className="customer-stat customer-stat-visits">
+                  <span className="customer-stat-icon" aria-hidden="true"><Footprints size={21} color="currentColor" /></span>
+                  <span className="customer-stat-divider" />
+                  <div className="customer-stat-copy customer-stat-copy-visits">
                     <span className="customer-stat-label">TOTAL VISITS</span>
                     <strong>{r.visits}</strong>
                   </div>
-                  <div className="customer-stat-item">
-                    <span className="customer-stat-icon" aria-hidden="true"><Banknote size={19} color="currentColor" /></span>
+                </div>
+                <div className="customer-stat customer-stat-spent">
+                  <span className="customer-stat-icon" aria-hidden="true"><Banknote size={21} color="currentColor" /></span>
+                  <span className="customer-stat-divider" />
+                  <div className="customer-stat-copy customer-stat-copy-spent">
                     <span className="customer-stat-label">TOTAL SPENT</span>
-                    <strong>₹{r.spent.toFixed(2)}</strong>
+                    <strong>₹{Math.round(r.spent).toLocaleString("en-IN")}</strong>
                   </div>
                 </div>
               </div>
 
               <div className="customer-card-footer">
-                <Link href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowUpRight size={19} color="currentColor" /></span></Link>
+                <Link prefetch={false} href={profileUrl(r.id)}>View full profile <span aria-hidden="true"><ArrowUpRight size={19} color="currentColor" /></span></Link>
               </div>
             </div>
           </article>

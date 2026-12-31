@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1163" height="177" viewBox="0 0 1163 177">
+  <defs>
+    <filter id="white-wordmark" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        0 0 0 0 1
+        0 0 0 0 1
+        0 0 0 0 1
+        0 0 0 1 0"/>
+    </filter>
+    <clipPath id="red-r">
+      <rect x="0" y="0" width="235" height="177"/>
+    </clipPath>
+  </defs>
+  <image href="/r1-wordmark.png" x="0" y="0" width="1163" height="177" filter="url(#white-wordmark)"/>
+  <image href="/r1-wordmark.png" x="0" y="0" width="1163" height="177" clip-path="url(#red-r)"/>
+</svg>

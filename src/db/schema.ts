@@ -29,6 +29,7 @@ export const invoices = pgTable("invoices", {
   vehicleId: bigint("vehicle_id", { mode: "number" }).references(() => customerVehicles.id),
   vehicleNumber: text("vehicle_number").notNull(),
   vehicleCategory: text("vehicle_category").notNull(),
+  vehicleName: text("vehicle_name").notNull().default(""),
   service: text("service").notNull(),
   price: doublePrecision("price").notNull(),
   discount: doublePrecision("discount").notNull().default(0),
@@ -56,12 +57,19 @@ export const customerVehicles = pgTable("customer_vehicles", {
   customerId: bigint("customer_id", { mode: "number" }).notNull().references(() => customers.id, { onDelete: "cascade" }),
   vehicleNumber: text("vehicle_number").notNull(),
   vehicleCategory: text("vehicle_category").notNull(),
+  vehicleName: text("vehicle_name").notNull().default(""),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 }, (t) => [
   unique().on(t.customerId, t.vehicleNumber),
   index("idx_customer_vehicles_plate").on(t.vehicleNumber),
   index("idx_customer_vehicles_customer").on(t.customerId),
 ]);
+
+export const vehicleModels = pgTable("vehicle_models", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  make: text("make").notNull(), modelName: text("model_name").notNull(), vehicleCategory: text("vehicle_category").notNull(),
+  searchName: text("search_name").notNull(), isActive: boolean("is_active").notNull().default(true),
+}, (t) => [unique().on(t.make, t.modelName), index("idx_vehicle_models_search").on(t.searchName)]);
 
 export const invoiceItems = pgTable("invoice_items", {
   id: bigserial("id", { mode: "number" }).primaryKey(),
