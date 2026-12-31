@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description: "R1 Car Wash billing and loyalty",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/r1-original-og-logo.png", type: "image/png" }],
-    apple: [{ url: "/r1-original-og-logo.png", type: "image/png" }],
+    icon: [{ url: "/r1-carwash-icon-512.png", type: "image/png" }],
+    apple: [{ url: "/r1-carwash-icon-512.png", type: "image/png" }],
   },
   appleWebApp: {
     capable: true,
