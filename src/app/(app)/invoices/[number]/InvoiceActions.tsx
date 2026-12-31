@@ -223,32 +223,39 @@ async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
     return pdf.output("blob");
   }
 
-  // A4: fit the complete invoice onto one sheet, centred while preserving
-  // its aspect ratio. This follows the approved single-page A4 experiment.
+  // A4: preserve the invoice's readable width and paginate vertically.
+  // Long invoices continue onto additional A4 pages instead of being shrunk
+  // until the entire document fits on a single sheet.
   const pdf = new jsPDF({ orientation: "portrait", unit: "pt", format: "a4", compress: true });
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
   const availableWidth = pageWidth - A4_MARGIN_PT * 2;
   const availableHeight = pageHeight - A4_MARGIN_PT * 2;
-  const scale = Math.min(
-    availableWidth / canvas.width,
-    availableHeight / canvas.height,
-  );
-  const imageWidth = canvas.width * scale;
-  const imageHeight = canvas.height * scale;
-  const x = (pageWidth - imageWidth) / 2;
-  const y = (pageHeight - imageHeight) / 2;
+  const scale = availableWidth / canvas.width;
+  const pageSliceHeight = Math.max(1, Math.floor(availableHeight / scale));
+  const pageCount = Math.ceil(canvas.height / pageSliceHeight);
 
-  pdf.addImage(
-    canvas,
-    "PNG",
-    x,
-    y,
-    imageWidth,
-    imageHeight,
-    undefined,
-    "FAST",
-  );
+  for (let page = 0; page < pageCount; page += 1) {
+    if (page > 0) pdf.addPage("a4", "portrait");
+    const sourceY = page * pageSliceHeight;
+    const sourceHeight = Math.min(pageSliceHeight, canvas.height - sourceY);
+    const slice = document.createElement("canvas");
+    slice.width = canvas.width;
+    slice.height = sourceHeight;
+    const context = slice.getContext("2d");
+    if (!context) throw new Error("Could not prepare an A4 page");
+    context.drawImage(canvas, 0, sourceY, canvas.width, sourceHeight, 0, 0, canvas.width, sourceHeight);
+    pdf.addImage(
+      slice,
+      "PNG",
+      A4_MARGIN_PT,
+      A4_MARGIN_PT,
+      availableWidth,
+      sourceHeight * scale,
+      undefined,
+      "FAST",
+    );
+  }
   return pdf.output("blob");
 }
 
@@ -281,6 +288,32 @@ export default function InvoiceActions({
   const [sharing, setSharing] = useState<PdfMode | null>(null);
   const [preparedPdf, setPreparedPdf] = useState<{ mode: PdfMode; file: File } | null>(null);
   const files = useRef<Partial<Record<PdfMode, File>>>({});
+
+  async function printA4() {
+    const printWindow = window.open("", "_blank");
+    if (!printWindow) {
+      setMsg({ ok: false, text: "Please allow pop-ups to print the A4 invoice." });
+      return;
+    }
+    setMsg(null);
+    setSharing("a4");
+    try {
+      let file = files.current.a4;
+      if (!file) {
+        const blob = await makeInvoicePdf("a4");
+        file = new File([blob], invoice.invoiceNumber + ".pdf", { type: "application/pdf" });
+        files.current.a4 = file;
+      }
+      const url = URL.createObjectURL(file);
+      printWindow.location.href = url;
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (error) {
+      printWindow.close();
+      setMsg({ ok: false, text: error instanceof Error ? error.message : "Could not prepare the A4 invoice for printing." });
+    } finally {
+      setSharing(null);
+    }
+  }
 
   async function sharePdf(mode: PdfMode) {
     setMsg(null);
@@ -358,7 +391,7 @@ export default function InvoiceActions({
     <div className="inv-action-layout" style={{ width: "100%", display: "grid", gap: 10 }}>
       <div aria-hidden="true" style={{ width: "46%", maxWidth: 280, height: 1, background: "#dedede", justifySelf: "center", margin: "0 0 8px" }} />
       <div className="inv-action-buttons" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 10 }}>
-        <button onClick={() => window.print()} className="r-btn r-btn-red inv-action-print" style={actionStyle}>
+        <button onClick={printA4} disabled={sharing !== null} className="r-btn r-btn-red inv-action-print" style={actionStyle}>
           <svg viewBox="0 0 24 24" style={iconStyle} aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M7 14h10v7H7zM18 11h.01"/></svg>
           Print
         </button>
