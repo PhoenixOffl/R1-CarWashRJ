@@ -4,7 +4,7 @@ import { and, eq } from "drizzle-orm";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { db } from "@/db/client";
-import { invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyVisits, vehicleModels } from "@/db/schema";
+import { customers, invoiceItems, invoicePayments, invoices, loyaltyCards, loyaltyVisits, vehicleModels } from "@/db/schema";
 import { requireSession } from "@/lib/auth/session";
 import InvoiceActions from "./InvoiceActions";
 
@@ -90,11 +90,14 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
       const { visit, card } = record;
       const amount = visit.historicalAmount;
       if (amount == null) notFound();
+      const [customerProfile] = card.customerPhone
+        ? await db.select({ id: customers.id }).from(customers).where(eq(customers.customerPhone, card.customerPhone)).limit(1)
+        : [];
       historical = true;
       historicalNotes = visit.notes;
       inv = {
         invoiceNumber: visit.historicalReference ?? number, invoiceDate: visit.visitDate,
-        customerName: card.customerName, customerId: null, customerPhone: card.customerPhone,
+        customerName: card.customerName, customerId: customerProfile?.id ?? null, customerPhone: card.customerPhone,
         vehicleNumber: card.vehicleNumber, vehicleName: "", vehicleCategory: visit.vehicleCategory || card.vehicleCategory,
         paymentMethod: "Historical", paymentReceived: amount,
         paymentStatus: visit.isCancelled ? "CANCELLED" : "PAID", discount: 0,
