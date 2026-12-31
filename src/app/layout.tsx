@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 
 export const viewport: Viewport = {
   themeColor: "#0b0b0d",
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
   description: "R1 Car Wash billing and loyalty",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/r1-carwash-icon-512.png", type: "image/png" }],
+    icon: [
+      { url: "/r1-carwash-icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/r1-carwash-icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
     apple: [{ url: "/r1-carwash-icon-512.png", type: "image/png" }],
   },
   appleWebApp: {
@@ -38,7 +42,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ServiceWorkerRegister />
+        {children}
+      </body>
     </html>
   );
 }
