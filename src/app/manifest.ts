@@ -13,8 +13,14 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0b0b0d",
     icons: [
       {
-        src: "/r1-original-og-logo.png",
-        sizes: "1024x1024",
+        src: "/r1-carwash-icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
+      },
+      {
+        src: "/r1-carwash-icon-512.png",
+        sizes: "512x512",
         type: "image/png",
         purpose: "any",
       },
