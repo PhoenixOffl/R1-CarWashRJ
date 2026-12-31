@@ -1,9 +1,27 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: "#0b0b0d",
+};
 
 export const metadata: Metadata = {
   title: "R1 Car Wash",
+  applicationName: "R1 Car Wash",
   description: "R1 Car Wash billing and loyalty",
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/r1-logo.svg", type: "image/svg+xml" },
+      { url: "/r1-logo-cropped.png", type: "image/png" },
+    ],
+    apple: [{ url: "/r1-logo-cropped.png", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: "R1 Car Wash",
+    statusBarStyle: "default",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
