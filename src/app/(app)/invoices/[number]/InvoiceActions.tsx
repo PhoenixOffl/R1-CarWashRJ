@@ -69,8 +69,10 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
 
   // Capture a detached copy so the live invoice never flashes into its
   // light export appearance while Share Mob or Share A4 is being prepared.
-  const width = Math.ceil(node.getBoundingClientRect().width);
-  if (!width) throw new Error("Invoice has no printable width");
+  await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+  const measuredWidth = node.getBoundingClientRect().width || node.offsetWidth || node.scrollWidth || node.parentElement?.getBoundingClientRect().width || document.documentElement.clientWidth;
+  const width = Math.ceil(measuredWidth);
+  if (!width) throw new Error("Invoice has no printable width. Please make sure the invoice is visible and try again.");
 
   const wrapper = document.createElement("div");
   wrapper.style.cssText = [
