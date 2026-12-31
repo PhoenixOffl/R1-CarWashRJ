@@ -12,7 +12,9 @@ type PdfInvoice = {
   customerName: string;
   customerPhone: string;
   vehicleCategory: string;
+  vehicleName?: string;
   vehicleNumber: string;
+  customerId?: number | null;
   paymentMethod: string;
   paymentReceived: number;
   paymentStatus: string;
@@ -123,75 +125,57 @@ async function captureInvoice(node: HTMLElement): Promise<HTMLCanvasElement> {
   }
 }
 
-async function captureInvoiceForA4(node: HTMLElement): Promise<HTMLCanvasElement> {
-  // Render a detached copy at the same 850px desktop width used by the
-  // approved invoice sheet. The live mobile invoice is never resized.
+function escapeA4(value: unknown): string {
+  return String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function a4Money(value: number): string {
+  return "₹" + Math.round(Number(value) || 0).toLocaleString("en-IN");
+}
+async function captureInvoiceForA4(invoice: PdfInvoice): Promise<HTMLCanvasElement> {
   const wrapper = document.createElement("div");
-  wrapper.style.cssText = [
-    "position:absolute!important",
-    "left:-100000px!important",
-    "top:0!important",
-    "width:850px!important",
-    "height:0!important",
-    "overflow:visible!important",
-    "visibility:hidden!important",
-    "contain:layout style!important",
-    "pointer-events:none!important",
-    "z-index:-1!important",
-    "background:#fff!important",
-  ].join(";");
-
-  const clone = node.cloneNode(true) as HTMLElement;
-  clone.style.setProperty("visibility", "visible", "important");
-  clone.classList.add("inv-pdf-a4");
-  clone.style.setProperty("width", "850px", "important");
-  clone.style.setProperty("max-width", "850px", "important");
-  clone.style.setProperty("min-width", "850px", "important");
-  clone.style.setProperty("margin", "0", "important");
-  clone.style.setProperty("padding-bottom", "25px", "important");
-  wrapper.appendChild(clone);
-
+  wrapper.style.cssText = "position:absolute;left:-100000px;top:0;width:794px;height:0;overflow:visible;visibility:hidden;pointer-events:none;background:#fff";
+  const root = document.createElement("article");
+  root.className = "r1-a4-document";
+  const rows = invoice.items.map((item, index) =>
+    "<tr><td class='num'>" + (index + 1) + "</td><td>" + escapeA4(item.serviceName) +
+    "</td><td class='right'>" + a4Money(item.price) + "</td><td class='center'>" +
+    (item.quantity || 1) + "</td><td class='right'>" +
+    a4Money(item.price * (item.quantity || 1)) + "</td></tr>"
+  ).join("");
+  const payments = (invoice.paymentAllocations?.length
+    ? invoice.paymentAllocations
+    : [{ method: invoice.paymentMethod, amount: invoice.paymentReceived }])
+    .filter((item) => item.amount > 0)
+    .map((item) => "<div class='a4-row'><span>" + escapeA4(item.method) + "</span><b>" + a4Money(item.amount) + "</b></div>")
+    .join("");
+  root.innerHTML =
+    "<header class='a4-head'><div class='a4-brand'><img class='a4-logo' src='/r1-logo-cropped.png' alt='R1 logo'><div class='a4-brand-copy'><img class='a4-wordmark' src='/r1-wordmark.png' alt='R1 Car Wash'><b>PREMIUM CARE • PERFECT FINISH</b><small>9500651089　 @r1carwash_official</small></div></div><div class='a4-address'>85/2 Dinnur, Denkanikottai Road, Amman Nagar, Hosur, Tamil Nadu – 635110<br>8:00 AM – 9:00 PM　 Open Daily</div></header>" +
+    "<section class='a4-title'><div><small>CUSTOMER COPY</small><h1>INVOICE</h1><span>SERVICE INVOICE</span></div><aside><small>INVOICE REFERENCE</small><b>" + escapeA4(invoice.invoiceNumber) + "</b><span>" + escapeA4(invoice.invoiceDate) + "</span></aside></section>" +
+    "<section class='a4-grid'><div class='a4-panel'><h3>CUSTOMER DETAILS</h3><div class='a4-row'><span>Customer</span><b>" + escapeA4(invoice.customerName) + "</b></div><div class='a4-row'><span>Phone</span><b>" + escapeA4(invoice.customerPhone || "—") + "</b></div><div class='a4-row'><span>Customer ID</span><b>" + (invoice.customerId ? "CUST-" + String(invoice.customerId).padStart(4, "0") : "WALK-IN") + "</b></div></div>" +
+    "<div class='a4-panel'><h3>PAYMENT DETAILS</h3><div class='a4-row'><span>Status</span><b>" + escapeA4(invoice.paymentStatus) + "</b></div>" + payments + "<div class='a4-row'><span>Vehicle</span><b>" + escapeA4([invoice.vehicleName, invoice.vehicleCategory].filter(Boolean).join(" / ")) + "</b></div><div class='a4-row'><span>Registration</span><b>" + escapeA4(invoice.vehicleNumber || "—") + "</b></div></div></section>" +
+    "<section class='a4-services'><h3>SERVICE DETAILS</h3><table><thead><tr><th>#</th><th>SERVICE</th><th class='right'>RATE (₹)</th><th>QTY</th><th class='right'>AMOUNT (₹)</th></tr></thead><tbody>" + (rows || "<tr><td colspan='5'>No service items</td></tr>") + "</tbody></table></section>" +
+    "<section class='a4-bottom'><div class='a4-notes'><h3>NOTES</h3><p>Please check your vehicle before leaving.</p><p>Thank you for choosing R1 Car Wash.</p></div><div class='a4-totals'><div><span>Subtotal</span><b>" + a4Money(invoice.subtotal) + "</b></div><div><span>Discount</span><b>" + a4Money(invoice.discount) + "</b></div><div class='grand'><span>Total Amount</span><b>" + a4Money(invoice.grandTotal) + "</b></div><div><span>Amount Paid</span><b>" + a4Money(invoice.paymentReceived) + "</b></div><div><span>Balance Due</span><b>" + a4Money(invoice.balanceDue) + "</b></div></div></section>" +
+    "<footer class='a4-footer'><b>Thank you for choosing R1 Car Wash!</b><small>PREMIUM CARE • PERFECT FINISH</small></footer>";
   const style = document.createElement("style");
-  style.textContent = `
-    .inv-pdf-a4 .inv-header { display:block !important; margin-top:16px !important; margin-bottom:16px !important; padding:18px 30px 14px !important; transform:translateY(-15px) !important; }
-    .inv-pdf-a4 .inv-brand { display:flex !important; width:auto !important; align-items:center !important; }
-    .inv-pdf-a4 .inv-logo { width:140px !important; height:169px !important; flex:0 0 140px !important; }
-    .inv-pdf-a4 .inv-brand-copy { flex:1 1 auto !important; width:auto !important; min-width:0 !important; padding-left:0 !important; }
-    .inv-pdf-a4 .inv-name { width:auto !important; font-size:28px !important; line-height:1.12 !important; letter-spacing:.5px !important; white-space:normal !important; }
-    .inv-pdf-a4 .inv-sub { margin-top:5px !important; font-size:11px !important; letter-spacing:1.1px !important; }
-    .inv-pdf-a4 .inv-company { width:auto !important; margin-top:13px !important; font-size:17px !important; line-height:1.8 !important; }
-    .inv-pdf-a4 .inv-title { text-align:right !important; margin-top:0 !important; padding-top:0 !important; border-top:0 !important; }
-    .inv-pdf-a4 .inv-title h2 { font-size:30px !important; margin-bottom:10px !important; }
-    .inv-pdf-a4 .inv-details { grid-template-columns:1fr 1fr !important; padding:24px 35px !important; }
-    .inv-pdf-a4 .inv-table-wrap { padding:0 35px !important; }
-    .inv-pdf-a4 .inv-table { font-size:13px !important; }
-    .inv-pdf-a4 .inv-table thead th { padding:12px 10px !important; font-size:10px !important; letter-spacing:.7px !important; }
-    .inv-pdf-a4 .inv-table tbody td { padding:14px 10px !important; }
-    .inv-pdf-a4 .inv-bottom { grid-template-columns:1fr 320px !important; gap:45px !important; padding:30px 35px 0 !important; }
-    .inv-pdf-a4 .inv-totals { order:initial !important; }
-    .inv-pdf-a4 .inv-notes { order:initial !important; }
-    .inv-pdf-a4 .inv-tr.grand { font-size:19px !important; }
-    .inv-pdf-a4 .inv-footer { margin-top:28px !important; padding:14px 22px !important; }
-  `;
+  style.textContent = ".r1-a4-document{box-sizing:border-box;width:794px;padding:30px 34px 26px;background:#fff;color:#171717;font:12px Arial,sans-serif}.r1-a4-document *{box-sizing:border-box}.a4-head{border:1px solid #e8e8e8;border-bottom:4px solid #d71920;border-radius:13px;padding:17px 20px 13px}.a4-brand{display:flex;align-items:center;gap:20px;min-height:125px}.a4-logo{width:125px;height:125px;object-fit:contain}.a4-brand-copy{flex:1;border-left:1px solid #e4e4e4;padding-left:18px;text-align:center}.a4-wordmark{display:block;width:100%;height:auto;max-height:68px;object-fit:contain}.a4-brand-copy b,.a4-brand-copy small{display:block;margin-top:7px;font-size:9px;letter-spacing:1px}.a4-brand-copy b{color:#d71920}.a4-address{border-top:1px solid #e5e5e5;margin-top:12px;padding-top:9px;color:#555;font-size:9px;line-height:1.8}.a4-title{display:flex;justify-content:space-between;align-items:flex-end;margin:22px 0 17px}.a4-title small,.a4-title span{font-size:9px;color:#777;letter-spacing:1px}.a4-title h1{color:#d71920;font-size:30px;margin:7px 0 5px}.a4-title aside{min-width:175px;padding:12px 15px;border:1px solid #e5e5e5;border-radius:10px;text-align:right;background:#fafafa}.a4-title aside>*{display:block;margin:4px 0}.a4-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.a4-panel{border:1px solid #e5e5e5;border-top:3px solid #d71920;border-radius:10px;padding:14px 16px}.a4-panel h3,.a4-services h3,.a4-notes h3{font-size:10px;color:#d71920;letter-spacing:1px;margin:0 0 10px}.a4-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eee;font-size:10px}.a4-row span{color:#777}.a4-row b{text-align:right}.a4-services{margin-top:20px}.a4-services table{width:100%;border-collapse:collapse;font-size:11px}.a4-services th{padding:11px 9px;background:#222;color:white;text-align:left;font-size:9px}.a4-services td{padding:12px 9px;border-bottom:1px solid #e8e8e8}.a4-services tbody tr:nth-child(even){background:#fafafa}.a4-services .right{text-align:right}.a4-services .center,.a4-services .num{text-align:center}.a4-bottom{display:grid;grid-template-columns:1fr 285px;gap:28px;margin-top:20px;align-items:start}.a4-notes{border:1px solid #e7e7e7;border-left:3px solid #d71920;border-radius:7px;padding:13px}.a4-notes p{margin:6px 0;color:#555;font-size:10px}.a4-totals{border:1px solid #e5e5e5;border-radius:9px;padding:9px 13px}.a4-totals>div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee;font-size:10px}.a4-totals .grand{padding:11px 5px;border-left:3px solid #d71920;font-size:13px;font-weight:900}.a4-totals .grand b{color:#d71920}.a4-footer{margin-top:23px;padding:15px;background:#202020;color:white;text-align:center;border-top:4px solid #d71920}.a4-footer b,.a4-footer small{display:block}.a4-footer small{color:#f2b4b6;margin-top:6px;letter-spacing:1px}";
   document.head.appendChild(style);
+  wrapper.appendChild(root);
   document.body.appendChild(wrapper);
-
   try {
-    await waitForInvoiceAssets(clone);
-    return await captureInvoice(clone);
+    await waitForInvoiceAssets(root);
+    return await captureInvoice(root);
   } finally {
     wrapper.remove();
     style.remove();
   }
 }
-
 async function makeInvoicePdf(mode: PdfMode): Promise<Blob> {
   const node = document.querySelector<HTMLElement>(".inv");
   if (!node) throw new Error("Invoice not found on this page");
 
   const [{ jsPDF }, canvas] = await Promise.all([
     import("jspdf"),
-    mode === "a4" ? captureInvoiceForA4(node) : captureInvoice(node),
+    mode === "a4" ? captureInvoiceForA4(invoice) : captureInvoice(node),
   ]);
 
   if (!canvas.width || !canvas.height) throw new Error("Could not capture the invoice");
