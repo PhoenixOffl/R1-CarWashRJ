@@ -14,10 +14,10 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#0b0b0d",
     icons: [
       {
-        src: "/r1-logo.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        purpose: "any",
+        src: "/r1-original-og-logo.png",
+        sizes: "1024x1024",
+        type: "image/png",
+        purpose: "any maskable",
       },
     ],
   };
