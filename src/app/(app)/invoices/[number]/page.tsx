@@ -384,8 +384,8 @@ export default async function InvoicePage({ params }: { params: Promise<{ number
         <InvoiceActions number={number} canEdit={!historical && s.role === "admin" && !cancelled}
           canCancel={s.role === "admin" && !cancelled}
           invoice={{
-            invoiceNumber: inv.invoiceNumber, invoiceDate: inv.invoiceDate, customerName: inv.customerName,
-            customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleNumber: inv.vehicleNumber ?? "",
+            invoiceNumber: inv.invoiceNumber, invoiceDate: inv.invoiceDate, customerName: inv.customerName, customerId: inv.customerId,
+            customerPhone: inv.customerPhone ?? "", vehicleCategory: inv.vehicleCategory, vehicleName: vehicleDisplayName, vehicleNumber: inv.vehicleNumber ?? "",
             paymentMethod: inv.paymentMethod, paymentReceived: inv.paymentReceived, paymentStatus: inv.paymentStatus,
             discount: inv.discount, grandTotal: inv.grandTotal, balanceDue: inv.balanceDue, subtotal,
             paymentAllocations, historical, historicalNotes,
