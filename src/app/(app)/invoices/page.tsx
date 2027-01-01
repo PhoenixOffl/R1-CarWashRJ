@@ -24,7 +24,7 @@ function formatInvoiceListDate(value: string) {
   return monthName ? `${day} ${monthName} ${year}` : value;
 }
 
-interface Row { key: string; ref: string; href: string; date: string; customer: string; customerCode: string; vehicle: string; vehicleName: string; service: string; total: number; status: string; historical: boolean; cancelled: boolean }
+interface Row { key: string; ref: string; href: string; date: string; sortDate: string; customer: string; customerCode: string; vehicle: string; vehicleName: string; service: string; total: number; status: string; historical: boolean; cancelled: boolean }
 
 export default async function InvoicesPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireSession();
@@ -53,11 +53,11 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
     cancelled: (cancelledCount[0]?.value ?? 0) + (historicalCancelledCount[0]?.value ?? 0),
   };
   const rows: Row[] = [
-    ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: formatInvoiceListDate(i.invoiceDate), customer: i.customerName, customerCode: i.customerId ? `CUST-${String(i.customerId).padStart(4, "0")}` : "", vehicle: i.vehicleNumber, vehicleName: formatVehicleName(i.vehicleName),
+    ...inv.map((i): Row => ({ key: `i${i.id}`, ref: i.invoiceNumber, href: `/invoices/${i.invoiceNumber}`, date: formatInvoiceListDate(i.invoiceDate), sortDate: i.invoiceDate, customer: i.customerName, customerCode: i.customerId ? `CUST-${String(i.customerId).padStart(4, "0")}` : "", vehicle: i.vehicleNumber, vehicleName: formatVehicleName(i.vehicleName),
       service: i.service, total: i.grandTotal, status: i.paymentStatus, historical: i.invoiceNumber.toUpperCase().startsWith("HIST-"), cancelled: i.paymentStatus === "CANCELLED" })),
-    ...hist.map(({ v, c, customerId }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: formatInvoiceListDate(v.visitDate), customer: c.customerName, customerCode: customerId ? `CUST-${String(customerId).padStart(4, "0")}` : "", vehicle: c.vehicleNumber, vehicleName: "",
+    ...hist.map(({ v, c, customerId }): Row => ({ key: `h${v.id}`, ref: v.historicalReference ?? `HIST-${v.id}`, href: v.historicalReference ? `/invoices/${encodeURIComponent(v.historicalReference)}` : `/loyalty/customer/${encodeURIComponent(c.cardNumber)}`, date: formatInvoiceListDate(v.visitDate), sortDate: v.visitDate, customer: c.customerName, customerCode: customerId ? `CUST-${String(customerId).padStart(4, "0")}` : "", vehicle: c.vehicleNumber, vehicleName: "",
       service: v.serviceName, total: v.historicalAmount ?? 0, status: v.isCancelled ? "CANCELLED" : "HISTORICAL", historical: true, cancelled: v.isCancelled })),
-  ].sort((a, b) => b.date.localeCompare(a.date) || b.ref.localeCompare(a.ref)).slice(0, 300);
+  ].sort((a, b) => b.sortDate.localeCompare(a.sortDate) || b.ref.localeCompare(a.ref)).slice(0, 300);
   return (
     <>
       <div className="invoice-history-summary">
